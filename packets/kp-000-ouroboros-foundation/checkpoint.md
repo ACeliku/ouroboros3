@@ -416,3 +416,77 @@ the explicit diagnostic namespace; no linter rule or admitted value changed.
 
 - Git commit `85589521ca8df432361d501b34fa2c88144587e2`
 - Clean-clone npm, vocabulary, MAP, source-binding, Git, and LFS outputs
+
+### S1 Ratification Falsification Audit
+
+The owner gate remained pending, so no S2 artifact was created. Instead, the
+candidate was tested against the downstream namespaces it is intended to
+govern before ratification.
+
+- A broad census found 333 hash-like property names across all tracked v1 text.
+  That set is not the S1 authority boundary: it includes historical evidence,
+  excluded libraries, credentials, and protocol families that do not port.
+  Importing it would recreate v1 namespace debt rather than enforce the typed
+  harbor.
+- The corrected charter-exact S2 closure contains 25 admitted kp-002 schemas
+  and 10 admitted kp-007 schemas. All 35 pass the candidate vocabulary. The
+  product-comparison cost schema and kp-007's packet-local atom copy are the 2
+  explicit exclusions; the former is the sole source of
+  `INVALID:human_cost_policy_hash` in that contract census.
+- Preflight over the 14 named S3 JSON laws and 2 role documents exposed two
+  real omissions: `tariff_source_sha256` and `source_record_sha256`. Both are
+  now canonical fields, bound respectively to the already hashed normalized
+  provider policy and newly bound complete-cost policy source.
+- The same S3 preflight exposed an over-broad rule: generic JSON `profile` in
+  driver runtime policy means `driver`, not a worker profile. The linter now
+  governs only `profile_name` and `worker_profile`; hostile invented worker
+  profiles still fail.
+- Constitution verification now checks one inherited semantic anchor in each
+  of sections 1-10, the substantive boundary of every A1-A8 amendment, the
+  exact ten-component cost vector, and the question mandate. Hostile removal
+  of the A1 authorization predicate or section-6 proposer/verifier boundary
+  fails.
+- A new authority-consistency check requires pending state, candidate
+  vocabulary, and both pending constitution markers to agree. A partial
+  transition of only `STATE.json` to approved fails closed; the verifier also
+  defines the corresponding all-at-once ratified state for an explicit owner
+  decision.
+- The source-bound command now reports 35 S2 schemas, 2 exclusions, 14 S3 JSON
+  files, and 2 S3 Markdown files in addition to the exact v1 enum, profile,
+  telemetry, question, alias, and hash checks.
+
+Preserved verifier-development failures remain L1. The initial broad census
+misidentified `INVALID:human_cost_policy_hash` as missing until the charter's explicit
+product-comparison exclusion was applied. One new hostile amendment test first
+changed prose outside its checked predicate; another replacement missed a
+line-wrapped source phrase. Both test mutations were corrected to remove the
+actual governed clauses. No admitted term, authority rule, or acceptance
+boundary was weakened to make the tests pass.
+
+The first full-tree run after this audit also failed because the excluded field
+was repeated once without its `INVALID:` diagnostic namespace. Correcting that
+historical mention restored the intended fail-closed distinction; the field
+was not admitted.
+
+Current direct verification passes 11/11 tests, both ordinary verify stages,
+and the expanded source-bound preflight. No model, provider, worker, Docker, or
+experiment request ran. v1 remained read-only.
+
+### S1 Hardening CLAIMS
+
+- The candidate vocabulary is sufficient for every charter-admitted S2 source
+  schema and every named S3 source law checked before ratification.
+- Excluded historical namespaces remain excluded rather than silently admitted.
+- The candidate constitution is verified for substantive inherited and A1-A8
+  boundaries, not merely heading presence.
+- Ratification cannot be represented by changing only one of state,
+  constitution, or vocabulary.
+- Owner ratification remains pending and S2 has not begun.
+
+### S1 Hardening EVIDENCE
+
+- Expanded `../../scripts/verify-vocabulary.mjs` source preflight
+- `../../test/verify-law.test.mjs` hostile and authority-consistency tests
+- `../../vocabulary.json` source bindings and canonical fields
+- v1 kp-002/kp-007 contract closure and named S3 config files
+- Direct 11-test, ordinary verify, and expanded source-bound command outputs

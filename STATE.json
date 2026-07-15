@@ -48,13 +48,20 @@
       "status": "candidate-awaiting-owner-ratification",
       "tests": {
         "status": "pass",
-        "count": 9
+        "count": 11
       },
       "verify_chain": "pass",
       "source_bindings": "pass",
       "hostile_cli": "pass",
-      "candidate_commit": "85589521ca8df432361d501b34fa2c88144587e2",
-      "clean_clone": "pass",
+      "downstream_vocabulary_preflight": {
+        "status": "pass",
+        "s2_schemas": 35,
+        "s2_exclusions": 2,
+        "s3_json": 14,
+        "s3_markdown": 2
+      },
+      "candidate_commit": null,
+      "clean_clone": "pending-hardening-commit",
       "source_unchanged": true,
       "deviation_grade": "L1"
     }

@@ -31,6 +31,10 @@
       "path": "knowledge-packets/kp-002-delegation-economics/contracts/complete-cost-vector.schema.json",
       "sha256": "78125c428e89a90fe5cb4763087b28e34bb110ad9c9003512783b1c3dfd92f2d"
     },
+    "complete_cost_policy": {
+      "path": "config/complete-cost-policy-014.json",
+      "sha256": "2c7ac09541e38d0e90b94b54f435b85bb12142a830288ffb6611330d44d7a5c3"
+    },
     "telemetry_envelope": {
       "path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/candidate-telemetry-envelope.schema.json",
       "sha256": "a07e7e7f3f29e5f7aff97b39877421112c29cacd94b8402f04a341938d0511cb"
@@ -313,8 +317,10 @@
       "snapshot_hash",
       "solution_sha256",
       "source_hash",
+      "source_record_sha256",
       "source_tree_sha256",
       "target_sha256",
+      "tariff_source_sha256",
       "task_checkpoint_sha256",
       "task_config_sha256",
       "task_contract_hash",

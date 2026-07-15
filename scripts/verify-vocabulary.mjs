@@ -6,6 +6,72 @@ import { fileURLToPath } from 'node:url';
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 const DEFAULT_ROOT = path.resolve(path.dirname(SCRIPT_PATH), '..');
 
+export const SOURCE_VOCABULARY_PREFLIGHT = Object.freeze({
+  s2_kp002_schemas: [
+    'artifact-transfer-artifact.schema.json',
+    'artifact-transfer-observation.schema.json',
+    'atom.schema.json',
+    'benchmark-adapter-observation.schema.json',
+    'complete-cost-vector.schema.json',
+    'context-manifest.schema.json',
+    'contract-registry.schema.json',
+    'controlled-egress-receipt.schema.json',
+    'event.schema.json',
+    'execution-receipt.schema.json',
+    'external-platform-receipt.schema.json',
+    'external-task-admission-receipt.schema.json',
+    'external-task-admission-receipt-v2.schema.json',
+    'human-attention-allocation.schema.json',
+    'pi-policy-artifact.schema.json',
+    'policy-joint-registry.schema.json',
+    'repo-scout-output.schema.json',
+    'repo-scout-output-ref.schema.json',
+    'repo-scout-task.schema.json',
+    'semantic-replay-fixture.schema.json',
+    'semantic-replay-protocol.schema.json',
+    'semantic-rubric.schema.json',
+    'semantic-rubric-v2.schema.json',
+    'think-protocol.schema.json',
+    'worker-result.schema.json',
+  ],
+  s2_kp007_schemas: [
+    'action-set-record.schema.json',
+    'admission-trace.schema.json',
+    'candidate-telemetry-envelope.schema.json',
+    'context-selection-record.schema.json',
+    'contract-selection-record.schema.json',
+    'decomposition-record.schema.json',
+    'disposition-record.schema.json',
+    'integration-record.schema.json',
+    'routing-record.schema.json',
+    'task-feature-record.schema.json',
+  ],
+  s2_excluded_schemas: [
+    'knowledge-packets/kp-002-delegation-economics/contracts/product-comparison-cost-vector.schema.json',
+    'knowledge-packets/kp-007-delegation-instrumentation/contracts/atom.schema.json',
+  ],
+  s3_json: [
+    'config/normalized-provider-cost-v1.json',
+    'knowledge-packets/kp-002-delegation-economics/evidence/benchmark-readiness-v1/policy-joint-registry.json',
+    'config/contract-registry.json',
+    'config/driver-runtime-policy.json',
+    'config/runtime-policy.json',
+    'config/repository-policy.json',
+    'config/large-artifact-policy-v1.json',
+    'config/cost-policy.json',
+    'config/complete-cost-policy-014.json',
+    'config/paper-lift-tensor-environment-lock-v1.json',
+    'config/artifact-transfer-environment-lock-v1.json',
+    'config/benchmark-readiness-environment-lock-v1.json',
+    'config/swe-bench-census-environment-lock-v1.json',
+    'config/swe-bench-calibration-environment-lock-v1.json',
+  ],
+  s3_markdown: [
+    'config/paired-driver-role.md',
+    'config/adaptive-driver-role.md',
+  ],
+});
+
 function unique(values) {
   return [...new Set(values)];
 }
@@ -155,7 +221,7 @@ function validateNamedValue(field, value, location, sets, errors) {
   else if (field === 'event_kind') admitted = sets.eventKinds;
   else if (field === 'gate_type') admitted = sets.eventGates;
   else if (field === 'record_type' || field === 'telemetry_record_name') admitted = sets.telemetry;
-  else if (field === 'profile' || field === 'profile_name' || field === 'worker_profile') admitted = sets.profiles;
+  else if (field === 'profile_name' || field === 'worker_profile') admitted = sets.profiles;
   else if (field === 'effort' || field === 'configured_effort' || field === 'actual_effort' || field === 'thinkingLevel') admitted = sets.efforts;
   else if (field === 'relation_type') admitted = sets.relations;
   else if (field === 'complete_cost_component') admitted = sets.costs;
@@ -256,18 +322,67 @@ export function validateQuestions(markdown, vocabulary) {
 
 export function validateConstitution(markdown, vocabulary = null) {
   const errors = [];
+  const normalized = markdown.replace(/\s+/g, ' ');
+  const sectionAnchors = [
+    'A favorable ratio cannot make an unacceptable result admissible.',
+    'Sol owns problem representation, decomposition, routing, fan-out, contradiction resolution, trajectory judgment, integration, acceptance, escalation, and final claims.',
+    'Local completion is insufficient unless the overall goal advanced.',
+    'Atoms describe current belief state, not metaphysical truth.',
+    'A worker cannot authorize another worker',
+    'A proposer is never its final verifier.',
+    'Cache savings never excuse an unnecessary request.',
+    'It does not mutate model weights, this constitution, evaluators, protected tests, or ontology.',
+    'Read-only is not equivalent to private.',
+    'every amendment identifies the observed failure, cheapest disconfirmation',
+  ];
   for (let section = 1; section <= 10; section += 1) {
     if (!new RegExp(`^## ${section}\\.`, 'm').test(markdown)) errors.push(`constitution missing section ${section}`);
+    if (!normalized.includes(sectionAnchors[section - 1])) errors.push(`constitution missing inherited section ${section} anchor`);
   }
+  const amendmentAnchors = [
+    /owner signature pre-authorizes only the bounded family, cap, stopping rule, and verifier/i,
+    /All archives and blobs of at least 1 MiB use SHA-256 names in `cas\/`, Git LFS storage, and Git-tracked manifests\./,
+    /Every governed joint, gate, profile, effort, telemetry record, relation, cost component, hash field, and enum value/,
+    /strict zero-dependency baseline and owner-gated vendoring exception/,
+    /Prior volumes are immutable archive inputs bound through `archive\.json`/,
+    /Evidence is always hashed\. Protocols and law freeze only at a signed lane/,
+    /Every packet opens with three to five external primary sources/,
+    /One packet closes one milestone\. A packet open for roughly one week or fifteen atoms splits/,
+  ];
   for (let amendment = 1; amendment <= 8; amendment += 1) {
     if (!new RegExp(`^### A${amendment}\\.`, 'm').test(markdown)) errors.push(`constitution missing A${amendment}`);
+    if (!amendmentAnchors[amendment - 1].test(normalized)) errors.push(`constitution missing A${amendment} boundary`);
   }
-  if (!/pending explicit owner ratification/.test(markdown)) errors.push('constitution must remain pending owner ratification');
   if (!/Every experiment record must name exactly one primary question/.test(markdown)) errors.push('constitution missing question mandate');
   if (vocabulary) {
-    const normalized = markdown.replace(/\s+/g, ' ');
     const costVector = `The canonical complete-cost vector has exactly ten components: ${vocabulary.complete_cost_components.map(value => `\`${value}\``).join(', ')}.`;
     if (!normalized.includes(costVector)) errors.push('constitution complete-cost vector differs from vocabulary');
+  }
+  return errors;
+}
+
+export function validateS1Authority(state, vocabulary, constitution) {
+  const errors = [];
+  const gate = state.owner_gates?.s1_constitution;
+  if (gate === 'pending') {
+    if (state.current_slice !== 'S1' || state.slice_status !== 'candidate-awaiting-owner-ratification') {
+      errors.push('pending S1 authority requires the candidate S1 state');
+    }
+    if (vocabulary.status !== 'candidate-pending-s1-ratification') {
+      errors.push('pending S1 authority requires candidate vocabulary status');
+    }
+    if (!/^Status: founding candidate pending explicit owner ratification at the S1 gate\.$/m.test(constitution)
+      || !/Ratification authority: owner\. Current status: pending\./.test(constitution)) {
+      errors.push('pending S1 authority requires candidate constitution status');
+    }
+  } else if (gate === 'approved') {
+    if (vocabulary.status !== 'current') errors.push('approved S1 authority requires current vocabulary status');
+    if (!/^Status: founding constitution ratified by explicit owner decision at the S1 gate\.$/m.test(constitution)
+      || !/Ratification authority: owner\. Current status: ratified\./.test(constitution)) {
+      errors.push('approved S1 authority requires ratified constitution status');
+    }
+  } else {
+    errors.push(`unknown S1 constitution gate status: ${gate || '<missing>'}`);
   }
   return errors;
 }
@@ -374,6 +489,53 @@ export function verifySourceBindings(vocabulary, sourceRoot, questionsPreviewPat
   return unique(errors);
 }
 
+export function verifyDownstreamVocabulary(vocabulary, sourceRoot) {
+  const errors = [];
+  const kp002Root = path.join(sourceRoot, 'knowledge-packets', 'kp-002-delegation-economics', 'contracts');
+  const kp007Root = path.join(sourceRoot, 'knowledge-packets', 'kp-007-delegation-instrumentation', 'contracts');
+
+  function lintJsonFile(file, label) {
+    if (!existsSync(file)) {
+      errors.push(`downstream vocabulary source is missing: ${label}`);
+      return;
+    }
+    try {
+      errors.push(...lintJsonDocument(readJson(file), vocabulary, label));
+    } catch (error) {
+      errors.push(`${label}: invalid JSON: ${error.message}`);
+    }
+  }
+
+  for (const name of SOURCE_VOCABULARY_PREFLIGHT.s2_kp002_schemas) {
+    lintJsonFile(path.join(kp002Root, name), `S2/kp-002/${name}`);
+  }
+  for (const name of SOURCE_VOCABULARY_PREFLIGHT.s2_kp007_schemas) {
+    lintJsonFile(path.join(kp007Root, name), `S2/kp-007/${name}`);
+  }
+  for (const relative of SOURCE_VOCABULARY_PREFLIGHT.s2_excluded_schemas) {
+    if (!existsSync(path.join(sourceRoot, relative))) errors.push(`explicit S2 exclusion is missing: ${relative}`);
+  }
+  for (const relative of SOURCE_VOCABULARY_PREFLIGHT.s3_json) {
+    lintJsonFile(path.join(sourceRoot, relative), `S3/${relative}`);
+  }
+  for (const relative of SOURCE_VOCABULARY_PREFLIGHT.s3_markdown) {
+    const file = path.join(sourceRoot, relative);
+    if (!existsSync(file)) errors.push(`downstream vocabulary source is missing: S3/${relative}`);
+    else errors.push(...lintMarkdown(readFileSync(file, 'utf8'), vocabulary, `S3/${relative}`));
+  }
+
+  return {
+    errors: unique(errors),
+    counts: {
+      s2_schemas: SOURCE_VOCABULARY_PREFLIGHT.s2_kp002_schemas.length
+        + SOURCE_VOCABULARY_PREFLIGHT.s2_kp007_schemas.length,
+      s2_exclusions: SOURCE_VOCABULARY_PREFLIGHT.s2_excluded_schemas.length,
+      s3_json: SOURCE_VOCABULARY_PREFLIGHT.s3_json.length,
+      s3_markdown: SOURCE_VOCABULARY_PREFLIGHT.s3_markdown.length,
+    },
+  };
+}
+
 function parseArguments(argv) {
   const result = { root: DEFAULT_ROOT, sourceRoot: null, questionsPreview: null };
   for (let index = 0; index < argv.length; index += 1) {
@@ -390,6 +552,7 @@ export function verifyVocabularyRepository(root, options = {}) {
   const errors = [];
   const vocabularyPath = path.join(root, 'vocabulary.json');
   const vocabulary = readJson(vocabularyPath);
+  const state = readJson(path.join(root, 'STATE.json'));
   errors.push(...validateVocabulary(vocabulary));
 
   const jsonFiles = [
@@ -431,8 +594,10 @@ export function verifyVocabularyRepository(root, options = {}) {
   }
 
   const questions = readFileSync(path.join(root, 'QUESTIONS.md'), 'utf8');
+  const constitution = readFileSync(path.join(root, 'constitution.md'), 'utf8');
   errors.push(...validateQuestions(questions, vocabulary));
-  errors.push(...validateConstitution(readFileSync(path.join(root, 'constitution.md'), 'utf8'), vocabulary));
+  errors.push(...validateConstitution(constitution, vocabulary));
+  errors.push(...validateS1Authority(state, vocabulary, constitution));
 
   const hostilePath = path.join(root, 'test', 'fixtures', 'vocabulary-drift.json');
   if (!existsSync(hostilePath)) errors.push('missing hostile vocabulary fixture');
@@ -443,8 +608,11 @@ export function verifyVocabularyRepository(root, options = {}) {
     }
   }
 
+  let downstream = null;
   if (options.sourceRoot) {
     errors.push(...verifySourceBindings(vocabulary, options.sourceRoot, options.questionsPreview, questions));
+    downstream = verifyDownstreamVocabulary(vocabulary, options.sourceRoot);
+    errors.push(...downstream.errors);
   }
 
   const packageJson = readJson(path.join(root, 'package.json'));
@@ -460,6 +628,12 @@ export function verifyVocabularyRepository(root, options = {}) {
       questions: parseQuestionRows(questions).length,
       linted_json: unique(jsonFiles).length,
       linted_markdown: unique(markdownFiles).length,
+      ...(downstream ? {
+        source_preflight_s2_schemas: downstream.counts.s2_schemas,
+        source_preflight_s2_exclusions: downstream.counts.s2_exclusions,
+        source_preflight_s3_json: downstream.counts.s3_json,
+        source_preflight_s3_markdown: downstream.counts.s3_markdown,
+      } : {}),
     },
   };
 }

@@ -9,14 +9,17 @@ import {
   allRelationTypes,
   lintJsonDocument,
   parseQuestionRows,
+  SOURCE_VOCABULARY_PREFLIGHT,
   validateConstitution,
   validateQuestions,
+  validateS1Authority,
   validateVocabulary,
   verifyVocabularyRepository,
 } from '../scripts/verify-vocabulary.mjs';
 import { parseMapPaths, validateMapPaths, verifyMapRepository } from '../scripts/verify-map.mjs';
 
 const vocabulary = JSON.parse(readFileSync('vocabulary.json', 'utf8'));
+const state = JSON.parse(readFileSync('STATE.json', 'utf8'));
 const questions = readFileSync('QUESTIONS.md', 'utf8');
 const constitution = readFileSync('constitution.md', 'utf8');
 
@@ -38,6 +41,7 @@ test('hostile governed labels fail closed', () => {
   assert.match(lintJsonDocument({ effort: 'ultra' }, vocabulary).join('\n'), /unknown effort/);
   assert.match(lintJsonDocument({ record_type: 'routing_summary' }, vocabulary).join('\n'), /unknown record_type/);
   assert.match(lintJsonDocument({ mystery_sha256: '0'.repeat(64) }, vocabulary).join('\n'), /unknown hash field/);
+  assert.match(lintJsonDocument({ human_cost_policy_hash: '0'.repeat(64) }, vocabulary).join('\n'), /unknown hash field/);
 });
 
 test('known governed labels pass the same linter', () => {
@@ -50,8 +54,21 @@ test('known governed labels pass the same linter', () => {
     effort: 'medium',
     record_type: 'routing_record',
     payload_sha256: '0'.repeat(64),
+    tariff_source_sha256: '0'.repeat(64),
+    source_record_sha256: '0'.repeat(64),
   };
   assert.deepEqual(lintJsonDocument(candidate, vocabulary), []);
+  assert.deepEqual(lintJsonDocument({ profile: 'driver' }, vocabulary), []);
+});
+
+test('downstream vocabulary preflight preserves the charter closure', () => {
+  assert.equal(SOURCE_VOCABULARY_PREFLIGHT.s2_kp002_schemas.length, 25);
+  assert.equal(SOURCE_VOCABULARY_PREFLIGHT.s2_kp007_schemas.length, 10);
+  assert.equal(SOURCE_VOCABULARY_PREFLIGHT.s2_excluded_schemas.length, 2);
+  assert.equal(SOURCE_VOCABULARY_PREFLIGHT.s3_json.length, 14);
+  assert.equal(SOURCE_VOCABULARY_PREFLIGHT.s3_markdown.length, 2);
+  assert.ok(SOURCE_VOCABULARY_PREFLIGHT.s2_excluded_schemas.some(value => value.endsWith('product-comparison-cost-vector.schema.json')));
+  assert.ok(!SOURCE_VOCABULARY_PREFLIGHT.s2_kp002_schemas.includes('product-comparison-cost-vector.schema.json'));
 });
 
 test('schema type keywords stay distinct from governed atom and relation types', () => {
@@ -73,6 +90,19 @@ test('candidate constitution preserves ten sections, A1-A8, and pending authorit
   assert.deepEqual(validateConstitution(constitution, vocabulary), []);
   const drifted = constitution.replace('`human_attention`', '`human_focus`');
   assert.match(validateConstitution(drifted, vocabulary).join('\n'), /complete-cost vector differs/);
+  const hollowAmendment = constitution.replace('An owner signature pre-authorizes', 'An owner note describes');
+  assert.match(validateConstitution(hollowAmendment, vocabulary).join('\n'), /missing A1 boundary/);
+  const lostInheritance = constitution.replace('proposer is never its final verifier.', 'proposer needs review.');
+  assert.match(validateConstitution(lostInheritance, vocabulary).join('\n'), /missing inherited section 6 anchor/);
+});
+
+test('S1 authority state fails closed on partial ratification', () => {
+  assert.deepEqual(validateS1Authority(state, vocabulary, constitution), []);
+  const splitState = structuredClone(state);
+  splitState.owner_gates.s1_constitution = 'approved';
+  const errors = validateS1Authority(splitState, vocabulary, constitution).join('\n');
+  assert.match(errors, /current vocabulary status/);
+  assert.match(errors, /ratified constitution status/);
 });
 
 test('repository vocabulary verifier proves positive tree and hostile self-test', () => {
