@@ -8,7 +8,7 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S0",
-  "slice_status": "candidate",
+  "slice_status": "complete-awaiting-review",
   "active_packet": "packets/kp-000-ouroboros-foundation",
   "next_experiment_id": "E1-064",
   "registry_hashes": {},
@@ -38,6 +38,11 @@
     "cutover_declaration": "pending"
   },
   "verification": {
-    "s0": "precommit-pass-postcommit-lfs-pending"
+    "s0": {
+      "status": "pass",
+      "bootstrap_commit": "fb5fba2c2426d4047f1d362ac54ae09744630fca",
+      "clean_clone": "pass",
+      "source_unchanged": true
+    }
   }
 }

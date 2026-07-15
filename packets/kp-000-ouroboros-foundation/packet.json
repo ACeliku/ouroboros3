@@ -8,6 +8,10 @@
   "created_on": "2026-07-16",
   "authority_ref": "../../i-think-the-repository-typed-harbor.md",
   "active_slice": "S0",
+  "completed_slices": [
+    "S0"
+  ],
+  "next_slice": "S1",
   "atom_format": "atoms/*.json",
   "summary_ref": "SUMMARY.md"
 }

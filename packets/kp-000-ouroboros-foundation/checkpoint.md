@@ -153,16 +153,39 @@ No project live-model, delegated-worker, Docker, or experiment request ran.
 Driver inference and external-source lookup cost are not available in raw
 repository telemetry and remain `unknown`.
 
+## S0 Postcommit Observation
+
+- Root commit `fb5fba2c2426d4047f1d362ac54ae09744630fca` exists on `main`.
+- Postcommit `git lfs fsck` and `git fsck --strict` exited zero. The original
+  local object store reported two unreachable blobs created by precommit index
+  replacements; they are retained as an observation and are not reachable from
+  the commit.
+- A `--no-local --no-hardlinks` clone reconstructed only reachable commit
+  objects. In that clone, LFS fsck and strict Git fsck were green with no
+  dangling-object notice; status was clean at the exact root commit.
+- The clean clone repeated MAP, JSON, complete provenance, byte-port, npm
+  install, zero-test, and explicit-placeholder checks successfully.
+- v1 remained clean at `a2e4c1950aaf0a1f302c891ae292d18ef8d517f5` and its
+  canonical `git ls-tree` manifest SHA-256 remained
+  `5fc0315a337cada27a93e8df86ae219b686276e137a008e8d06e38cb5aea56c7`.
+
+Deviation grade remains L1. No causal or acceptance criterion changed.
+
 ## CLAIMS
 
-- The owner-selected strategy and blocked Phase-C disposition are explicit.
-- The S0 verifier is frozen before remaining bootstrap implementation.
-- No v1 write or model/provider request is authorized.
+- S0 establishes an independently reconstructable Git/LFS bootstrap volume.
+- The v1 archive binding and blocked Phase-C disposition are explicit and
+  source bytes remained unchanged.
+- Every S0 MAP path exists, every bootstrap JSON parses, and byte-class ports
+  match their recorded v1 SHA-256 values.
+- S0 authorizes no project live-model, delegated-worker, or experiment request.
 
 ## EVIDENCE
 
 - `../../i-think-the-repository-typed-harbor.md`
 - `../../archive.json`
 - `../../STATE.json`
+- Git commit `fb5fba2c2426d4047f1d362ac54ae09744630fca`
+- Clean-clone Git/LFS fsck, MAP, JSON, provenance, and npm command outputs
 - v1 kp-008 `SEAL.json`, `SUMMARY.md`, and `failure-manifest.json`
 - Primary-source URLs in the Prior Art table
