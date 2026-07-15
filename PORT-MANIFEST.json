@@ -54,6 +54,29 @@
       "target_sha256": "24465e6372ad334b3c90c38ba9c7f0edb8c9f5ebedab9e6997305fad150e5810",
       "class": "byte",
       "reason": "Security policy ports byte-for-byte."
+    },
+    {
+      "target_path": "constitution.md",
+      "v1_path": "docs/constitution.md",
+      "v1_sha256": "d6c860e1935eb07b23293ca08f2fbc21f7ac8640c1337b3ba079b7fb5f65566f",
+      "target_sha256": "b327b8284b99f19cc51accf5b611a8719700e6f9df3c7505d82fc3253a1407ef",
+      "class": "adapted",
+      "reason": "Preserve v1's ten-section law in substance and add charter-authorized A1-A8, question, archive, dependency, CAS, and hash-regime boundaries."
+    },
+    {
+      "target_path": "QUESTIONS.md",
+      "v1_path": "knowledge-packets/kp-006-delegation-function-space/design/delegation-function-space.md",
+      "v1_sha256": "a3ca2ea173e1f6c396c5ca33dceda550dbd43d0df53bcb366d87ef33888fb636",
+      "target_sha256": "c914b93bb70c75c02d74510df5059d25ea358bc8fb874295bb51ec8af9c75420",
+      "class": "adapted",
+      "reason": "Extract exact Q0-Q8 estimands into the D10 registry and normalize joint IDs, statuses, and evidence-reference fields.",
+      "additional_sources": [
+        {
+          "kind": "owner-supplied-architect-preview",
+          "path": "C:\\Users\\armir\\OneDrive\\Desktop\\QUESTIONS.md",
+          "sha256": "8222c827efdee3ed5e553826b61b98350de135b9452fb090e7f733d0c98c0668"
+        }
+      ]
     }
   ]
 }

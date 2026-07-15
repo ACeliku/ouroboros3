@@ -2,9 +2,11 @@
 
 ## Status
 
-S0 is in progress. The owner approved the build charter and subsequently
-resolved its Phase-C anchor divergence: kp-008 is immutable blocked input, and
-the sanitizer repair occurs prospectively in ouroboros3 at S6. v1 is read-only.
+S0 is complete and independently reconstructed. S1 has a verified candidate
+awaiting explicit owner ratification; S2 has not begun. The owner approved the
+build charter and subsequently resolved its Phase-C anchor divergence: kp-008
+is immutable blocked input, and the sanitizer repair occurs prospectively in
+ouroboros3 at S6. v1 is read-only.
 
 ## Classification
 
@@ -189,3 +191,199 @@ Deviation grade remains L1. No causal or acceptance criterion changed.
 - Clean-clone Git/LFS fsck, MAP, JSON, provenance, and npm command outputs
 - v1 kp-008 `SEAL.json`, `SUMMARY.md`, and `failure-manifest.json`
 - Primary-source URLs in the Prior Art table
+
+## S1 Law And Vocabulary
+
+### S1 Observed Problem
+
+v1 has binding constitutional law but distributes governed names across the
+policy-joint registry, event and atom schemas, profile frontmatter, cost law,
+and telemetry contracts. Free-text reuse would preserve the known spelling
+drift and make S2/S3 contracts capable of silently inventing vocabulary.
+
+Source localization also found a charter/source discrepancy: `supersedes` is
+already present in v1's atom relation enum. S1 therefore treats it as inherited
+and reaffirmed, while `measured_under` and `binds_evidence` are the only net-new
+relation values.
+
+### S1 Hypothesis
+
+A structured root vocabulary with exact source bindings, namespace-aware tree
+linting, and hostile fixtures can make law drift executable without turning
+ordinary prose or every JSON property into a second schema system.
+
+### S1 Localization
+
+- Behavior: establish candidate v2 law and reject unknown governed enum or
+  hash-field labels before schemas and registries enter.
+- Implicated files: `constitution.md`, `QUESTIONS.md`, `vocabulary.json`, two
+  verification scripts, hostile tests/fixtures, MAP/STATE/package/provenance,
+  and this packet.
+- Existing coverage: v1 constitution; kp-006 function-space design; kp-002
+  policy, event, atom, and cost contracts; kp-007 sealed telemetry envelope;
+  six exact agent profiles; owner-supplied question preview.
+- Smallest acceptance test: the drifted `INVALID:D10_context` fixture must be rejected
+  while the canonical tree and all source-derived arrays pass.
+- Confidence: medium. Exact enums are high-confidence; field-namespace linting
+  must remain narrow enough to avoid misclassifying ordinary prose.
+- Credible strategies remaining: structured vocabulary plus targeted linter;
+  prose-only law; generated vocabulary derived from later schemas.
+
+### S1 Verifier
+
+Hard gates:
+
+- The candidate constitution preserves v1's ten sections in substance, records
+  A1-A8 and the question mandate, and remains explicitly pending owner
+  ratification.
+- Q0-Q8 appear exactly once with `open|answered|killed` status and a non-empty
+  evidence-reference field. Their estimands remain those of sealed kp-006.
+- Joint IDs, decision gates, event gates/kinds, atom types, inherited relation
+  types, effort levels, profile names, ten cost components, and nine telemetry
+  record names equal their recorded v1 sources in exact order.
+- `supersedes` remains inherited; only `measured_under` and `binds_evidence`
+  are net-new relation values.
+- Every governed label found by the linter is admitted by `vocabulary.json`.
+  The hostile drift fixture must fail for the intended reason.
+- Every source binding hash matches v1 when run with `--source-root`; the
+  Desktop question preview hash remains
+  `8222c827efdee3ed5e553826b61b98350de135b9452fb090e7f733d0c98c0668`.
+- MAP/STATE paths and hashes, target provenance hashes, package lock, zero
+  third-party dependencies, tests, and staged whitespace all pass.
+- v1 HEAD and worktree remain unchanged.
+
+Acceptance tests:
+
+```powershell
+node scripts/verify-vocabulary.mjs --source-root B:\MythiPiPhonenix --questions-preview C:\Users\armir\OneDrive\Desktop\QUESTIONS.md
+node scripts/verify-map.mjs
+npm.cmd test
+npm.cmd run verify
+git diff --check
+git lfs fsck
+git -C B:\MythiPiPhonenix status --porcelain=v2 --branch
+```
+
+Forbidden moves:
+
+- Ratifying the constitution on the owner's behalf.
+- Inventing governed vocabulary beyond the charter-authorized relation values.
+- Treating all prose words or ordinary JSON keys as governed enums.
+- Adding dependencies, model requests, delegation, registries, or S2 schemas.
+- Editing v1 or the architect's Desktop preview.
+
+Success evidence:
+
+- Hostile and positive test output, source-binding verifier output, map verifier
+  output, exact hashes, candidate commit, clean-clone replay, and unchanged v1
+  status.
+
+### S1 Strategies
+
+| Strategy | Expected files | Predicted failure | Cheapest disconfirmation | Reversibility | Disposition |
+| --- | --- | --- | --- | --- | --- |
+| Structured vocabulary plus namespace-aware checks | JSON law, two scripts, hostile tests | Missed context-specific enum or over-broad prose match | Drift fixture plus canonical-tree lint | high before ratification | selected: most falsifiable and testable |
+| Constitution and questions as prose only | two Markdown files | spelling drift remains non-executable | introduce one unknown joint | high | rejected: fails A3 |
+| Generate vocabulary from S2 schemas | generator plus schemas | schemas become authority over law and S1 cannot close independently | remove one schema and observe lost term | medium | rejected: reverses authority and slice order |
+
+### S1 Predictions
+
+- The exact source arrays will compare without ordering changes.
+- The hostile fixture will fail on `INVALID:D10_context` before any positive tree
+  result is accepted.
+- Existing S0 documents will require only hash-field lexicon entries, not
+  semantic rewrites.
+- Expected deviation grade: L0. Any source enum conflict beyond the known
+  `supersedes` discrepancy is at least L2 and stops the slice.
+
+### S1 CLAIMS
+
+- S1's verifier is frozen before law and verifier implementation.
+- The constitution owner gate remains pending.
+- The net-new relation boundary is explicit and source-grounded.
+
+### S1 EVIDENCE
+
+- `../../i-think-the-repository-typed-harbor.md` S1 contract
+- v1 `docs/constitution.md`
+- v1 kp-006 `design/delegation-function-space.md`
+- v1 kp-002 policy-joint registry and event/atom/cost schemas
+- v1 kp-007 telemetry envelope and seal
+- v1 `.omp/agents/*.md`
+- Owner-supplied Desktop `QUESTIONS.md` hash recorded above
+
+### S1 Candidate Observation
+
+The structured-vocabulary hypothesis is supported for the S1 scope. The
+candidate remains unratified and authorizes neither S2 nor live execution.
+
+- `npm.cmd ci` installed and audited the single zero-dependency root package;
+  it reported zero vulnerabilities.
+- `npm.cmd test` passed 9/9 tests. The suite includes direct positive and
+  hostile linter cases, schema-keyword disambiguation, exact Q0-Q8 checks,
+  constitution structure and cost-vector checks, full-tree verification, a
+  temporary-repository CLI mutation that exits nonzero on
+  `INVALID:D10_context`, and
+  duplicate/missing MAP mutations.
+- `npm.cmd run verify` passed both stages. Vocabulary verification reported 9
+  joints, 6 exact profiles, 9 telemetry records, 9 questions, 5 linted JSON
+  files, and 5 linted Markdown files. MAP verification reported 23 paths, 8
+  provenance rows, and no premature registry hashes.
+- The source-bound vocabulary command passed against v1 and the owner-supplied
+  Desktop preview. All recorded source hashes and exact ordered arrays matched.
+- Candidate law SHA-256 is
+  `b327b8284b99f19cc51accf5b611a8719700e6f9df3c7505d82fc3253a1407ef`;
+  candidate question-registry SHA-256 is
+  `c914b93bb70c75c02d74510df5059d25ea358bc8fb874295bb51ec8af9c75420`.
+  The PORT manifest binds both and the map verifier recomputed them.
+- `git diff --check` and `git lfs fsck` exited zero. Strict Git fsck retained
+  the two previously observed unreachable S0 staging blobs; neither is
+  reachable from `HEAD`. A no-local reconstruction remains required after the
+  S1 candidate commit.
+- v1 remained clean at
+  `a2e4c1950aaf0a1f302c891ae292d18ef8d517f5`; its canonical tree-manifest
+  SHA-256 remained
+  `5fc0315a337cada27a93e8df86ae219b686276e137a008e8d06e38cb5aea56c7`.
+- No project model, provider, worker, Docker, or experiment request ran. Raw
+  Driver and helper-command cost telemetry is unavailable and remains
+  `unknown`.
+
+Prediction deviation: L1. The first focused hostile run rejected the invented
+joint as intended but its test expected a different diagnostic phrase. The
+diagnostic was normalized and the same frozen hostile boundary then passed.
+Review also found that v1-style prose could make retrieval, escalation, and
+reintegration look like extra governed cost components; the candidate now
+names exactly the ten source-bound components and attributes those activities
+within them. Neither repair changed the causal model or acceptance criterion.
+
+One evidence-reporting retry is preserved separately from candidate behavior:
+the host PowerShell lacked the static `.NET` `SHA256.HashData` method. A
+compatible `SHA256.Create().ComputeHash` retry reproduced the existing source
+tree hash. This was not a project verifier failure.
+
+The first full-tree retry after appending this observation also failed closed:
+the historical invented joint was initially written as a governed backtick
+token rather than `INVALID:D10_context`. The checkpoint was corrected to use
+the explicit diagnostic namespace; no linter rule or admitted value changed.
+
+### S1 Candidate CLAIMS
+
+- The unratified constitution carries the ten-section law, A1-A8, the question
+  mandate, and the exact ten-component cost-vector boundary.
+- The root vocabulary is source-bound, internally coherent, and fail-closed for
+  the tested governed-label, schema-context, hash-field, and tree-drift cases.
+- Q0-Q8 retain their source estimands and all required registry fields.
+- The owner ratification gate remains pending; S1 is not complete and S2 is not
+  authorized by this candidate.
+
+### S1 Candidate EVIDENCE
+
+- `../../constitution.md`
+- `../../vocabulary.json`
+- `../../QUESTIONS.md`
+- `../../scripts/verify-vocabulary.mjs`
+- `../../scripts/verify-map.mjs`
+- `../../test/verify-law.test.mjs`
+- `../../test/fixtures/vocabulary-drift.json`
+- `../../PORT-MANIFEST.json`
+- Direct npm, source-binding, Git/LFS, and v1 tree-manifest command outputs

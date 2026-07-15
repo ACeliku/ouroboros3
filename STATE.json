@@ -7,8 +7,8 @@
     "sha256": "362aba80be910eef9c3c89b6dc6d487965707fc56806c4f9474695bcae18d082",
     "owner_approved_on": "2026-07-16"
   },
-  "current_slice": "S0",
-  "slice_status": "complete-awaiting-review",
+  "current_slice": "S1",
+  "slice_status": "candidate-awaiting-owner-ratification",
   "active_packet": "packets/kp-000-ouroboros-foundation",
   "next_experiment_id": "E1-064",
   "registry_hashes": {},
@@ -43,6 +43,19 @@
       "bootstrap_commit": "fb5fba2c2426d4047f1d362ac54ae09744630fca",
       "clean_clone": "pass",
       "source_unchanged": true
+    },
+    "s1": {
+      "status": "candidate-awaiting-owner-ratification",
+      "tests": {
+        "status": "pass",
+        "count": 9
+      },
+      "verify_chain": "pass",
+      "source_bindings": "pass",
+      "hostile_cli": "pass",
+      "clean_clone": "pending-candidate-commit",
+      "source_unchanged": true,
+      "deviation_grade": "L1"
     }
   }
 }

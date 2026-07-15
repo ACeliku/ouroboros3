@@ -7,9 +7,11 @@
     "node": ">=22.5.0"
   },
   "scripts": {
-    "test": "node --test",
+    "test": "node --test \"test/*.test.mjs\"",
     "source:bootstrap": "node -e \"console.log('S0 placeholder: source bootstrap enters in S4c')\"",
-    "verify": "node -e \"console.log('S0 placeholder: staged verification enters in S1')\""
+    "verify:vocabulary": "node scripts/verify-vocabulary.mjs",
+    "verify:map": "node scripts/verify-map.mjs",
+    "verify": "npm run verify:vocabulary && npm run verify:map"
   },
   "license": "MIT"
 }

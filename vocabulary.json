@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "kind": "phoenix-vocabulary-v2",
+  "status": "candidate-pending-s1-ratification",
+  "source_bindings": {
+    "constitution": {
+      "path": "docs/constitution.md",
+      "sha256": "d6c860e1935eb07b23293ca08f2fbc21f7ac8640c1337b3ba079b7fb5f65566f"
+    },
+    "question_design": {
+      "path": "knowledge-packets/kp-006-delegation-function-space/design/delegation-function-space.md",
+      "sha256": "a3ca2ea173e1f6c396c5ca33dceda550dbd43d0df53bcb366d87ef33888fb636"
+    },
+    "question_preview": {
+      "path": "C:\\Users\\armir\\OneDrive\\Desktop\\QUESTIONS.md",
+      "sha256": "8222c827efdee3ed5e553826b61b98350de135b9452fb090e7f733d0c98c0668"
+    },
+    "policy_joint_registry": {
+      "path": "knowledge-packets/kp-002-delegation-economics/evidence/benchmark-readiness-v1/policy-joint-registry.json",
+      "sha256": "5fddc5fe40d0400dc0c128a2accc76376e0012a2b4e5b8b75dda1d548fad383e"
+    },
+    "event_schema": {
+      "path": "knowledge-packets/kp-002-delegation-economics/contracts/event.schema.json",
+      "sha256": "2ad4116601c53f34d755a96d79f8f326e3676d70fb2cc5c202c213ff8480a415"
+    },
+    "atom_schema": {
+      "path": "knowledge-packets/kp-002-delegation-economics/contracts/atom.schema.json",
+      "sha256": "fc319adb4233363ab3fcfddfe9b64594fd15bccf657f8eb2213dd6fe9a4bce83"
+    },
+    "complete_cost_schema": {
+      "path": "knowledge-packets/kp-002-delegation-economics/contracts/complete-cost-vector.schema.json",
+      "sha256": "78125c428e89a90fe5cb4763087b28e34bb110ad9c9003512783b1c3dfd92f2d"
+    },
+    "telemetry_envelope": {
+      "path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/candidate-telemetry-envelope.schema.json",
+      "sha256": "a07e7e7f3f29e5f7aff97b39877421112c29cacd94b8402f04a341938d0511cb"
+    },
+    "telemetry_seal": {
+      "path": "knowledge-packets/kp-007-delegation-instrumentation/SEAL.json",
+      "sha256": "546940bb504c8b16e7130247646f6b0cf492ddb9eacf6ee2436a9863c94d9b00"
+    },
+    "normalized_cost_policy": {
+      "path": "config/normalized-provider-cost-v1.json",
+      "sha256": "ccd03b619440a72dcfc8729db4dfd08cd9dd25593953c0ac0ca77a7f3b77e344"
+    },
+    "normalized_cost_implementation": {
+      "path": "lib/normalized-provider-cost.mjs",
+      "sha256": "911b29456dacb0c1c7855ad9c52fa48845455b0a564dbe9aab8e3acdf3edacd5"
+    },
+    "hash_alias_evidence": [
+      {
+        "alias": "normalized_cost_policy_canonical_sha256",
+        "path": "config/paper-product-pilot-projection-v1.json",
+        "sha256": "70fabe7acce1f56b845ac5fe828893b160d11ea85b87f2f19fe2901dea692f39"
+      },
+      {
+        "alias": "normalized_cost_policy_hash",
+        "path": "knowledge-packets/kp-002-delegation-economics/atoms/OBSERVATION-002-025.json",
+        "sha256": "9927c851aca437a98ec4ba574267beec39802c9e5a010912e94b288b54019a8d"
+      },
+      {
+        "alias": "normalized_provider_cost_policy_canonical_sha256",
+        "path": "config/e1-native-adaptive-product-cohort-031.json",
+        "sha256": "f99a1e623fad0182153298ace42a368b3dd333260216faed153671cd86ff0ece"
+      },
+      {
+        "alias": "normalized_provider_cost_policy_hash",
+        "path": "lib/product-comparison-cost.mjs",
+        "sha256": "87c3f45354a32de6c396a23528db9d95fbc9ec5b1b13ba4fb69ded9fa3613e94"
+      },
+      {
+        "alias": "normalized_policy_canonical_sha256",
+        "path": "config/e1-swe-bench-model-calibration-062.json",
+        "sha256": "4b7a2024e5716451b87cc33e464446abc123f98287e8b3566551d640be42ffc0"
+      }
+    ],
+    "agent_profiles": [
+      {
+        "path": ".omp/agents/phoenix_scout.md",
+        "sha256": "0f4a2b4affc5dfc1900da14f47dd920166a328ff87963a7e53c85f5c31b3b544",
+        "name": "phoenix_scout",
+        "effort": "medium"
+      },
+      {
+        "path": ".omp/agents/phoenix_implementer.md",
+        "sha256": "ea53265ed90f5e5d0417a7ef58225dcbf40b93051f2ec94539318b6e3450c64d",
+        "name": "phoenix_implementer",
+        "effort": "high"
+      },
+      {
+        "path": ".omp/agents/phoenix_falsifier.md",
+        "sha256": "1932789700731404a1acbb9b361977373ea27c024d7e41b80fb1d9ccd6f25c5c",
+        "name": "phoenix_falsifier",
+        "effort": "high"
+      },
+      {
+        "path": ".omp/agents/phoenix_test_adversary.md",
+        "sha256": "e3c09202dafb15f413b7dbc2b9776138f006a944f883d141320f8aed1ed30147",
+        "name": "phoenix_test_adversary",
+        "effort": "high"
+      },
+      {
+        "path": ".omp/agents/phoenix_record_auditor.md",
+        "sha256": "f96dad912664a7d1e9e4e63bcda00036d080b537bbd0ad6f489e1b70ca60487a",
+        "name": "phoenix_record_auditor",
+        "effort": "high"
+      },
+      {
+        "path": ".omp/agents/phoenix_omp_specialist.md",
+        "sha256": "aceb4552374ed3286a86bc7e6fb41dc724759584f7529fdf5b325c02b0ce9da5",
+        "name": "phoenix_omp_specialist",
+        "effort": "max"
+      }
+    ]
+  },
+  "joint_ids": [
+    "D1_context",
+    "D2_instructions",
+    "D3_model_routing",
+    "D4_effort_routing",
+    "D5_tools",
+    "D6_budgets",
+    "D7_topology_and_delegation",
+    "D8_disposition_verification_repair",
+    "D9_session_and_cache"
+  ],
+  "decision_gates": [
+    "context_compilation",
+    "contract_compilation",
+    "worker_selection",
+    "reasoning_budget_selection",
+    "tool_authority",
+    "budget_allocation",
+    "execution_topology",
+    "accept_verify_repair_escalate",
+    "state_reuse"
+  ],
+  "event_kinds": [
+    "gate_opened",
+    "decision_recorded",
+    "artifact_registered",
+    "atom_recorded",
+    "context_compiled",
+    "delegation_started",
+    "delegation_finished",
+    "model_usage_recorded",
+    "evaluation_recorded",
+    "human_correction_recorded",
+    "run_finished"
+  ],
+  "event_gate_types": [
+    "problem_representation",
+    "decomposition",
+    "knowledge_retrieval",
+    "scouting_decision",
+    "worker_selection",
+    "context_compilation",
+    "execution",
+    "acceptance_escalation",
+    "verification",
+    "trajectory_review",
+    "knowledge_consolidation"
+  ],
+  "atom_types": [
+    "goal",
+    "constraint",
+    "task",
+    "assumption",
+    "uncertainty",
+    "claim",
+    "hypothesis",
+    "prediction",
+    "observation",
+    "surprise",
+    "decision",
+    "invariant",
+    "procedure",
+    "verifier_finding"
+  ],
+  "relation_types": {
+    "inherited": [
+      "supports",
+      "contradicts",
+      "depends_on",
+      "supersedes",
+      "derived_from",
+      "evaluates",
+      "part_of",
+      "produced_by",
+      "selected_for",
+      "invalidated_by"
+    ],
+    "added_by_charter": [
+      "measured_under",
+      "binds_evidence"
+    ],
+    "reaffirmed_existing": [
+      "supersedes"
+    ]
+  },
+  "effort_levels": [
+    "low",
+    "medium",
+    "high",
+    "xhigh",
+    "max"
+  ],
+  "profile_names": [
+    "phoenix_scout",
+    "phoenix_implementer",
+    "phoenix_falsifier",
+    "phoenix_test_adversary",
+    "phoenix_record_auditor",
+    "phoenix_omp_specialist"
+  ],
+  "complete_cost_components": [
+    "driver_inference",
+    "worker_inference",
+    "context_transfer",
+    "tools",
+    "verification",
+    "repair",
+    "retry",
+    "latency",
+    "quota",
+    "human_attention"
+  ],
+  "telemetry_record_names": [
+    "task_feature_record",
+    "action_set_record",
+    "decomposition_record",
+    "contract_selection_record",
+    "context_selection_record",
+    "routing_record",
+    "disposition_record",
+    "admission_trace",
+    "integration_record"
+  ],
+  "authority_stages": [
+    "E1",
+    "E2",
+    "E3",
+    "E4"
+  ],
+  "question_statuses": [
+    "open",
+    "answered",
+    "killed"
+  ],
+  "hash_fields": {
+    "canonical": [
+      "accepted_claim_sha256",
+      "action_set_payload_sha256",
+      "archive_sha256",
+      "arguments_hash",
+      "artifact_hash",
+      "artifact_payload_sha256",
+      "artifact_sha256",
+      "audit_hash",
+      "authority_hash",
+      "authority_sha256",
+      "budget_sha256",
+      "candidate_script_hash",
+      "closure_sha256",
+      "content_hash",
+      "content_sha256",
+      "context_hash",
+      "context_manifest_hash",
+      "contract_hash",
+      "contract_sha256",
+      "cost_policy_canonical_sha256",
+      "cost_policy_hash",
+      "event_hash",
+      "evidence_sha256",
+      "excerpt_sha256",
+      "fixed_information_base_sha256",
+      "gate_state_sha256",
+      "hash",
+      "human_cost_policy_canonical_sha256",
+      "human_input_sha256",
+      "input_hash",
+      "instruction_sha256",
+      "manifest_sha256",
+      "model_config_hash",
+      "observation_hash",
+      "payload_sha256",
+      "policy_canonical_sha256",
+      "policy_sha256",
+      "previous_event_hash",
+      "probe_script_sha256",
+      "protocol_canonical_sha256",
+      "protocol_hash",
+      "protocol_sha256",
+      "proxy_script_hash",
+      "proxy_script_sha256",
+      "receipt_hash",
+      "record_sha256",
+      "registry_hash",
+      "replay_sha256",
+      "replayed_candidate_sha256",
+      "request_log_sha256",
+      "result_hash",
+      "role_contract_hash",
+      "root_hash",
+      "row_payload_sha256",
+      "run_audit_hash",
+      "seal_file_sha256",
+      "seal_root_sha256",
+      "selected_contract_sha256",
+      "selected_manifest_sha256",
+      "semantic_rubric_hash",
+      "sha256",
+      "snapshot_hash",
+      "solution_sha256",
+      "source_hash",
+      "source_tree_sha256",
+      "target_sha256",
+      "task_checkpoint_sha256",
+      "task_config_sha256",
+      "task_contract_hash",
+      "task_hash",
+      "tests_sha256",
+      "tools_hash",
+      "v1_sha256",
+      "vector_payload_hash",
+      "verifier_sha256",
+      "verifier_tests_sha256"
+    ],
+    "aliases": {
+      "policy_canonical_sha256": [
+        "normalized_cost_policy_canonical_sha256",
+        "normalized_cost_policy_hash",
+        "normalized_provider_cost_policy_canonical_sha256",
+        "normalized_provider_cost_policy_hash",
+        "normalized_policy_canonical_sha256"
+      ]
+    }
+  }
+}
