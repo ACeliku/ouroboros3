@@ -53,7 +53,8 @@
       "verify_chain": "pass",
       "source_bindings": "pass",
       "hostile_cli": "pass",
-      "clean_clone": "pending-candidate-commit",
+      "candidate_commit": "85589521ca8df432361d501b34fa2c88144587e2",
+      "clean_clone": "pass",
       "source_unchanged": true,
       "deviation_grade": "L1"
     }

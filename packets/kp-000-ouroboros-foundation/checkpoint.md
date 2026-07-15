@@ -387,3 +387,32 @@ the explicit diagnostic namespace; no linter rule or admitted value changed.
 - `../../test/fixtures/vocabulary-drift.json`
 - `../../PORT-MANIFEST.json`
 - Direct npm, source-binding, Git/LFS, and v1 tree-manifest command outputs
+
+### S1 Candidate Reconstruction
+
+- Candidate commit `85589521ca8df432361d501b34fa2c88144587e2`
+  contains the 13-file S1 change and has a clean source worktree.
+- A `--no-local --no-hardlinks` clone at
+  `B:\tmp\ouroboros3-s1-8558952` reconstructed that exact commit with a clean
+  branch tracking its local origin at zero divergence.
+- In the clone, `npm.cmd ci` retained the zero-dependency lock and reported
+  zero vulnerabilities; `npm.cmd test` passed 9/9; `npm.cmd run verify` passed
+  both stages; and the explicit v1 plus Desktop-preview source-binding command
+  passed.
+- Clone-local `git lfs fsck` and `git fsck --strict` exited zero without the
+  source repository's unreachable S0 staging objects. This distinguishes
+  reachable candidate history from local object-store residue.
+- The reconstruction changes no authority disposition: constitution
+  ratification remains pending, S1 remains open, and S2 has not begun.
+
+### S1 Reconstruction CLAIMS
+
+- The S1 candidate is independently reconstructable from reachable Git/LFS
+  history and replays its frozen verifiers successfully.
+- The reconstructed candidate remains an owner-gated proposal, not ratified
+  law.
+
+### S1 Reconstruction EVIDENCE
+
+- Git commit `85589521ca8df432361d501b34fa2c88144587e2`
+- Clean-clone npm, vocabulary, MAP, source-binding, Git, and LFS outputs
