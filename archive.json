@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "phoenix-archive-binding",
+  "program": "Phoenix",
+  "source_volume": "MythiPiPhonenix",
+  "local_path": "B:\\MythiPiPhonenix",
+  "remote_url": "https://github.com/ACeliku/MythicPiPhoenix",
+  "baseline_commit": "f423030705cb070eb54cdc282fceef79153ff9f8",
+  "archive_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+  "archive_tree": {
+    "git_sha1": "ca2f23b9e169e06b4d7e2e70b0f9a242c3742737",
+    "manifest_command": "git ls-tree -r --full-tree a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+    "manifest_bytes": "raw-command-stdout",
+    "manifest_sha256": "5fc0315a337cada27a93e8df86ae219b686276e137a008e8d06e38cb5aea56c7"
+  },
+  "phase_c": {
+    "packet_path": "knowledge-packets/kp-008-task-substrate",
+    "packet_status": "complete-blocked",
+    "seal_file_sha256": "8cf9a897e3a6e99ed32a12bc4a271415f52a902a36f1671c08c8b65c3d94533c",
+    "seal_root_sha256": "e8f34820b6647a8ed34d10d4a681a9f9a739e57b77c7db188955185e44c590a5",
+    "admitted_swe_receipts": 0,
+    "required_swe_receipts": 10,
+    "disposition": "blocked_before_candidate_seal",
+    "repair_policy": "prospective-only-in-ouroboros3"
+  },
+  "declared_read_only": true,
+  "history_rewrite_forbidden": true,
+  "owner_disposition": {
+    "recorded_on": "2026-07-16",
+    "decision": "Treat the sealed Phase-C result as blocked input and perform the repair at the corresponding stage in ouroboros3."
+  }
+}

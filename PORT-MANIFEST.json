@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "kind": "phoenix-port-manifest",
+  "source": {
+    "repository": "B:\\MythiPiPhonenix",
+    "remote_url": "https://github.com/ACeliku/MythicPiPhoenix",
+    "commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5"
+  },
+  "files": [
+    {
+      "target_path": ".gitattributes",
+      "v1_path": ".gitattributes",
+      "v1_sha256": "b0ab0358be0276175062671600742c12d7bf542a11c1a7f518cd472fd2164f9b",
+      "target_sha256": "5277111d8d7ff95fbbc07ee4d8de54e36f64c9abcaac68196f87ee185701623b",
+      "class": "adapted",
+      "reason": "Retain v1 EOL and binary policy; add owner-selected LFS routes from the build charter."
+    },
+    {
+      "target_path": ".gitignore",
+      "v1_path": ".gitignore",
+      "v1_sha256": "e151a6597169257e03ca07c3444973bb9123d295bd9828bd751b461246ed0de5",
+      "target_sha256": "5339575af4e8e4ad0d99d24e004671e83bddf6a23770258ddafdafe17c0de780",
+      "class": "adapted",
+      "reason": "Retain v1 exclusions and add cas/tmp/."
+    },
+    {
+      "target_path": ".github/workflows/ci.yml",
+      "v1_path": ".github/workflows/ci.yml",
+      "v1_sha256": "8767333279143dafbb9dda2905164936d3d558af508a037fc0c2e686f738b68d",
+      "target_sha256": "2502dccd2b76ba814d4d24bafb43b164bded3a66d5dac623dd8de55f477a5211",
+      "class": "adapted",
+      "reason": "Retain the v1 Windows/Node pipeline and enable LFS checkout."
+    },
+    {
+      "target_path": "LICENSE",
+      "v1_path": "LICENSE",
+      "v1_sha256": "4f77d39b0935e1954ca8b345215506ba3c3b1ccd57f6051fcabea838477eb4ab",
+      "target_sha256": "4f77d39b0935e1954ca8b345215506ba3c3b1ccd57f6051fcabea838477eb4ab",
+      "class": "byte",
+      "reason": "MIT license ports byte-for-byte."
+    },
+    {
+      "target_path": "README.md",
+      "v1_path": "README.md",
+      "v1_sha256": "07a62a63cafbe6e6d73b8719c7a551f46c5b5bdbf41e115923d19acc7e2fa2f0",
+      "target_sha256": "5e394827bacd1f0536d52347e16e707269d5e65f3f69204e58b2a619769bda85",
+      "class": "adapted",
+      "reason": "Replace v1 entry points with the staged ouroboros3 charter, archive, and blocked-Phase-C status."
+    },
+    {
+      "target_path": "SECURITY.md",
+      "v1_path": "SECURITY.md",
+      "v1_sha256": "24465e6372ad334b3c90c38ba9c7f0edb8c9f5ebedab9e6997305fad150e5810",
+      "target_sha256": "24465e6372ad334b3c90c38ba9c7f0edb8c9f5ebedab9e6997305fad150e5810",
+      "class": "byte",
+      "reason": "Security policy ports byte-for-byte."
+    }
+  ]
+}

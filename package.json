@@ -1,0 +1,15 @@
+{
+  "name": "phoenix-ouroboros3",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "source:bootstrap": "node -e \"console.log('S0 placeholder: source bootstrap enters in S4c')\"",
+    "verify": "node -e \"console.log('S0 placeholder: staged verification enters in S1')\""
+  },
+  "license": "MIT"
+}

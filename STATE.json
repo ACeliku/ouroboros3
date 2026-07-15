@@ -1,0 +1,43 @@
+{
+  "schema_version": 0,
+  "program": "Phoenix",
+  "volume": "ouroboros3",
+  "build_charter": {
+    "path": "i-think-the-repository-typed-harbor.md",
+    "sha256": "362aba80be910eef9c3c89b6dc6d487965707fc56806c4f9474695bcae18d082",
+    "owner_approved_on": "2026-07-16"
+  },
+  "current_slice": "S0",
+  "slice_status": "candidate",
+  "active_packet": "packets/kp-000-ouroboros-foundation",
+  "next_experiment_id": "E1-064",
+  "registry_hashes": {},
+  "admitted_routes": [],
+  "admitted_slices": [],
+  "source_archive": {
+    "binding": "archive.json",
+    "write_policy": "read-only",
+    "commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5"
+  },
+  "blocked_repairs": [
+    {
+      "id": "phase-c-swe-workspace-sanitizer",
+      "source_packet": "kp-008-task-substrate",
+      "repair_volume": "ouroboros3",
+      "earliest_slice": "S6",
+      "status": "blocked-until-s6"
+    }
+  ],
+  "owner_gates": {
+    "build_charter": "approved",
+    "phase_c_blocked_port": "approved",
+    "s1_constitution": "pending",
+    "github_remote_and_first_push": "pending",
+    "e1_064_measurement_lane": "pending",
+    "v1_archive_notice": "pending",
+    "cutover_declaration": "pending"
+  },
+  "verification": {
+    "s0": "precommit-pass-postcommit-lfs-pending"
+  }
+}

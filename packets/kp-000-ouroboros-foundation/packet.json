@@ -1,0 +1,13 @@
+{
+  "schema_version": 0,
+  "kp_id": "kp-000-ouroboros-foundation",
+  "title": "Ouroboros3 Foundation",
+  "tier": "THINK",
+  "status": "open",
+  "objective": "Build a clean Phoenix volume from the sealed v1 archive through typed, independently verifiable slices without importing historical or evidence-path debt.",
+  "created_on": "2026-07-16",
+  "authority_ref": "../../i-think-the-repository-typed-harbor.md",
+  "active_slice": "S0",
+  "atom_format": "atoms/*.json",
+  "summary_ref": "SUMMARY.md"
+}
