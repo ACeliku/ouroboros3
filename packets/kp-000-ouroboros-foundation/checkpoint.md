@@ -490,3 +490,32 @@ experiment request ran. v1 remained read-only.
 - `../../vocabulary.json` source bindings and canonical fields
 - v1 kp-002/kp-007 contract closure and named S3 config files
 - Direct 11-test, ordinary verify, and expanded source-bound command outputs
+
+### S1 Hardened Candidate Reconstruction
+
+- Commit `a8ddc0800dd497381b9409c667c54f7ab1651c45` records the
+  ratification-hardening changes with a clean target worktree.
+- A `--no-local --no-hardlinks` clone at
+  `B:\tmp\ouroboros3-s1-hardened-a8ddc08` reconstructed that exact commit.
+- The first helper invocation ran `npm.cmd ci` from `B:\tmp`, the clone's
+  parent, and failed because that directory correctly has no package lock. The
+  retry ran from the clone root and audited the zero-dependency package with no
+  vulnerabilities.
+- Clone-local tests passed 11/11. The ordinary vocabulary and MAP stages, the
+  expanded source-bound S2/S3 preflight, Git LFS fsck, and strict Git fsck all
+  exited zero. The clone was clean at zero divergence from its local origin.
+- v1 remained clean at
+  `a2e4c1950aaf0a1f302c891ae292d18ef8d517f5`.
+- The owner gate remains pending. This reconstruction is evidence for a
+  ratification decision, not a substitute for that decision.
+
+### S1 Hardened Reconstruction CLAIMS
+
+- The hardened S1 candidate is reproducible from reachable history and its
+  expanded authority and downstream-vocabulary checks replay independently.
+- No S2 implementation or live execution authority is implied.
+
+### S1 Hardened Reconstruction EVIDENCE
+
+- Git commit `a8ddc0800dd497381b9409c667c54f7ab1651c45`
+- Clean-clone npm, test, ordinary verify, source-preflight, Git, and LFS outputs
