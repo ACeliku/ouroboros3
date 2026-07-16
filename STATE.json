@@ -8,7 +8,7 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S3",
-  "slice_status": "implementation-candidate",
+  "slice_status": "pass",
   "active_packet": "packets/kp-002-registries-and-pinned-data",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
@@ -89,9 +89,14 @@
       "sha256": "efd883fb1f858ba91eaf12568bc978ab25816c69b390f47253745de860a024ef"
     }
   },
-  "admitted_routes": [],
+  "admitted_routes": [
+    "luna",
+    "terra",
+    "sol"
+  ],
   "admitted_slices": [
-    "S2"
+    "S2",
+    "S3"
   ],
   "source_archive": {
     "binding": "archive.json",
@@ -233,7 +238,7 @@
       }
     },
     "s3": {
-      "status": "verifier-frozen",
+      "status": "pass",
       "source_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
       "source_closure_ref": "packets/kp-002-registries-and-pinned-data/source-closure.json",
       "source_files": 17,
@@ -250,6 +255,7 @@
       },
       "implementation_candidate": {
         "status": "candidate-pass",
+        "candidate_commit": "8269b4ce99233464293caf5e5b1bc85b8e020f2c",
         "source_targets": 17,
         "byte_targets": 12,
         "adapted_targets": 5,
@@ -272,6 +278,22 @@
           "external_refs": 0
         },
         "zero_model_provider_worker_docker_experiment_requests": true
+      },
+      "closure": {
+        "status": "pass",
+        "candidate_commit": "8269b4ce99233464293caf5e5b1bc85b8e020f2c",
+        "clean_reconstruction": "pass",
+        "no_local_object_reuse": true,
+        "reconstruction_setup_retries": 1,
+        "tests": 66,
+        "verify_chain": "pass",
+        "source_bound_verify": "pass",
+        "lfs_fsck": "pass",
+        "git_fsck_strict": "pass",
+        "reconstruction_unreachable_objects": 0,
+        "source_unchanged": true,
+        "closed_on": "2026-07-16",
+        "deviation_grade": "L2"
       },
       "zero_model_provider_worker_docker_experiment_requests": true
     }

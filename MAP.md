@@ -70,7 +70,8 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-001-schema-layer/SUMMARY.md` | Closed S2 schema-layer outcome | current |
 | `packets/kp-001-schema-layer/source-closure.json` | Frozen S2 source closure and disconfirmation | current |
 | `packets/kp-002-registries-and-pinned-data/checkpoint.md` | Active S3 reasoning and frozen verifier contract | current |
-| `packets/kp-002-registries-and-pinned-data/packet.json` | Active S3 packet metadata | current |
+| `packets/kp-002-registries-and-pinned-data/packet.json` | Closed S3 packet metadata | current |
+| `packets/kp-002-registries-and-pinned-data/SUMMARY.md` | Closed S3 registry outcome | current |
 | `packets/kp-002-registries-and-pinned-data/source-closure.json` | Frozen S3 source closure and generator boundary | current |
 | `PORT-MANIFEST.json` | Per-file v1 provenance | current |
 | `QUESTIONS.md` | Q0-Q8 research-question registry | current |

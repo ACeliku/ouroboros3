@@ -312,3 +312,51 @@ no-local reconstruction.
 - `EVIDENCE-S3-CANDIDATE-003`: 66/66 npm tests, the complete verifier chain,
   and source-bound S3 replay described above; committed reconstruction remains
   pending and S3 is not yet closed.
+
+## Candidate Reconstruction And Closure
+
+Candidate commit `8269b4ce99233464293caf5e5b1bc85b8e020f2c` was cloned with
+`--no-local --no-hardlinks`. The first reconstruction setup at
+`C:\Users\armir\AppData\Local\Temp\ouroboros3-s3-candidate-3cff1982a76f420b800734298fe7afdc`
+stopped before verification because PowerShell treated Git's normal clone
+progress on stderr as a terminating error. It is preserved as a setup failure
+and supplies no admission evidence.
+
+The corrected fresh reconstruction at
+`C:\Users\armir\AppData\Local\Temp\ouroboros3-s3-candidate-aeba56dd5e624c6386ba0084a802b98b`
+resolved to the exact candidate commit and had no object alternates. Clean
+`npm.cmd ci` reported one package and zero vulnerabilities. Tests passed 66/66;
+the complete default verifier and combined source-bound S3 verifier passed;
+Git LFS fsck passed; strict Git fsck exited zero with no output; and the clone
+remained clean.
+
+The source replay again observed v1 at
+`a2e4c1950aaf0a1f302c891ae292d18ef8d517f5` with a clean worktree. No e1
+target, deferred benchmark runtime, model, provider, worker, Docker, or
+experiment request was admitted or run. Raw Driver and helper-command resource
+telemetry remains `unknown`.
+
+S3 therefore admits the three categorical routes and the current registry
+hash bindings. It does not admit the staged generator as executable, does not
+freeze any protocol or law without a signed lane, and does not advance the 66
+protocol files from their S4c boundary.
+
+## CLAIMS
+
+- `CLAIM-S3-CLOSURE-001`: the frozen 12-byte/five-adaptation S3 closure and the
+  empty prospective freeze ledger are fully materialized.
+- `CLAIM-S3-CLOSURE-002`: all 17 registry files are hash-bound, and luna,
+  terra, and sol are the only admitted routes.
+- `CLAIM-S3-CLOSURE-003`: candidate commit
+  `8269b4ce99233464293caf5e5b1bc85b8e020f2c` reconstructs without local object
+  reuse and passes every frozen S3 gate without changing v1.
+
+## EVIDENCE
+
+- `EVIDENCE-S3-CLOSURE-001`: `source-closure.json`, the 18 materialized target
+  files, and `../../PORT-MANIFEST.json`.
+- `EVIDENCE-S3-CLOSURE-002`: `../../STATE.json`, `../../archive.json`, the
+  schema-valid empty freeze ledger, and the target verifier's hash checks.
+- `EVIDENCE-S3-CLOSURE-003`: the exact candidate commit and corrected no-local
+  reconstruction outputs above, including tests, both verifier modes, LFS,
+  strict Git fsck, no alternates, clean trees, and unchanged v1.
