@@ -1,0 +1,3 @@
+Frozen donor test reference: test/kp.test.js
+The regression contract rejects a rewrite of completed packet metadata when the
+stored closure hash no longer matches the canonical packet closure hash.

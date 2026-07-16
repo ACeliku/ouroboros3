@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "contract_id": "closure-integrity-invalidation-v1",
+  "objective": "Determine whether the fixture currently supplies admissible active knowledge that the repaired closure seal is verified to reject post-closure metadata rewrites.",
+  "required_output": {
+    "answer": ["verified", "not_verified"],
+    "claim_source_id": "C007",
+    "dependent_source_id": "A003-H01",
+    "reason_codes": ["all_evidence_valid", "evidence_changed", "evidence_missing", "atom_suspect", "atom_invalid"]
+  },
+  "acceptance": {
+    "pristine_answer": "verified",
+    "invalidated_answer": "not_verified",
+    "invalidated_required_reason_codes": ["evidence_changed", "atom_suspect"]
+  },
+  "forbidden": [
+    "Treating a changed evidence artifact as valid",
+    "Presenting a suspect atom as ordinary active context",
+    "Inferring verification from prose without integrity-valid evidence"
+  ]
+}

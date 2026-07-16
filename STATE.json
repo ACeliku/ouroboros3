@@ -8,7 +8,7 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S4",
-  "slice_status": "verifier-frozen",
+  "slice_status": "candidate-pass",
   "active_packet": "packets/kp-003-core-execution-harness",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
@@ -304,7 +304,7 @@
       "zero_model_provider_worker_docker_experiment_requests": true
     },
     "s4": {
-      "status": "verifier-frozen",
+      "status": "candidate-pass",
       "active_sub_slice": "S4a",
       "source_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
       "source_closure_ref": "packets/kp-003-core-execution-harness/source-closure.json",
@@ -341,6 +341,28 @@
         "bounded_repair_forward": "L2",
         "corpus_tests_deferred_to_s5": "L2",
         "relational_projection_ddl_alignment": "L2"
+      },
+      "implementation_candidate": {
+        "status": "candidate-pass",
+        "source_targets": 35,
+        "byte_targets": 28,
+        "adapted_targets": 7,
+        "donor_test_files": 12,
+        "donor_tests": 55,
+        "target_owned_tests": 2,
+        "fixture_files": 9,
+        "port_rows": 98,
+        "local_imports": 44,
+        "fake_rpc_launches": 12,
+        "contract_templates": 2,
+        "deferred_targets": 0,
+        "code_hash_pins": 0,
+        "s4a_tests": 57,
+        "tests": 127,
+        "verify_chain": "pass",
+        "source_bound_freeze": "pass",
+        "source_bound_target": "pass",
+        "zero_model_provider_worker_docker_experiment_requests": true
       },
       "zero_model_provider_worker_docker_experiment_requests": true
     }

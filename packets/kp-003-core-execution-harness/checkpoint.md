@@ -186,6 +186,74 @@ explicit native exit-code checks in the same detached clone. The failed setup
 attempt is preserved and supplies no pass evidence; reconstruction setup
 retries equal one.
 
+The first relational amendment commit
+`c84d2dfce412c12ba8c278d3a5099f5485a9e73f` reconstructed at
+`C:/Users/armir/AppData/Local/Temp/ouroboros3-s4a-amendment-2ccc0bd5a87243e7a1262d7d4ffcf46c`.
+Its first reporting expression mis-bound PowerShell `-join`; a corrected replay
+in the same detached clone proved 68/68 tests, all verifier stages, source
+replay, LFS fsck, strict Git fsck, and clean worktrees. The complete amendment
+commit `e74b8aeac4e26017ad37fe116f25d7ff539d5309` then reconstructed at
+`C:/Users/armir/AppData/Local/Temp/ouroboros3-s4a-amendment2-6075a05ae5474f63835a15b73579d22f`
+with the same 68/68 and clean-gate result before the final view-join edit.
+
+## Materialization Candidate
+
+All 35 donor files first materialized with exact source SHA-256 and byte count.
+The final target contains 28 byte ports and seven verifier-bounded adaptations.
+`PORT-MANIFEST.json` has 98 unique rows, including one exact row for every S4a
+target. The target verifier checks 44 local imports, 12 local fake-RPC launches,
+two unchanged contract definitions, nine fixture files, zero deferred test
+targets, zero early `knowledge-packets` root, and zero code hash pins.
+
+The focused S4a suite passes 57/57: 55 donor tests plus two target-owned
+projection cases. The complete repository suite passes 127/127. The default
+verifier chain, source-bound freeze replay, and source-bound target adaptation
+replay all pass. No project model, provider, worker, Docker, experiment, or
+live OMP request occurred; execution-runtime tests launched only the pinned
+local Node fake-RPC fixture.
+
+## Preserved Materialization Failures And Retries
+
+The first bulk `apply_patch` transfer returned only two of four requested
+modules and inserted a truncation marker into `execution-runtime`. Immediate
+pre-adaptation hashes rejected it. The corrupt untracked target was deleted and
+every donor file was then transferred individually through `apply_patch`;
+35/35 source hashes and byte counts passed before adaptation.
+
+The first focused target run passed all 55 donor tests but failed both new
+target-owned cases: Windows retained a SQLite file lock during cleanup, and
+the mixed Driver-cost expectation incorrectly said `unknown`. The corrected
+semantic expectation is `partial` with the known direct cost retained. A
+second run passed 56/57 but retained the cleanup lock. Moving the disposable
+fixture projection to SQLite `:memory:` removed that environmental variable
+and exposed the 16-value/15-column donor defect. After the prospective insert
+amendment, a 1/2 run exposed the obsolete direct `effective_status` read. The
+fully frozen two-part repair then passed 2/2 and 57/57. None of the failed runs
+is admission evidence.
+
+## CLAIMS
+
+- `CLAIM-S4A-CANDIDATE-001`: all 35 S4a donor targets retain exact provenance;
+  28 are byte-identical and seven differ only under the frozen adaptations.
+- `CLAIM-S4A-CANDIDATE-002`: the focused 57-test S4a suite and complete
+  127-test repository suite pass.
+- `CLAIM-S4A-CANDIDATE-003`: target and source-bound verifiers close import,
+  schema-path, registry, relational, fake-RPC, manifest, and deferral drift.
+- `CLAIM-S4A-CANDIDATE-004`: the candidate made zero project model, provider,
+  worker, Docker, experiment, or live OMP requests.
+- `CLAIM-S4A-CANDIDATE-005`: the working tree is a candidate, not a closed S4a
+  milestone, until its exact commit reconstructs cleanly.
+
+## EVIDENCE
+
+- `EVIDENCE-S4A-CANDIDATE-001`: 35/35 pre-adaptation source hashes,
+  `PORT-MANIFEST.json`, and normal/source-bound target verifier outputs.
+- `EVIDENCE-S4A-CANDIDATE-002`: focused 57/57 TAP and full 127/127 TAP outputs.
+- `EVIDENCE-S4A-CANDIDATE-003`: complete default verifier chain, 44-import
+  replay, 12 fake-RPC launch checks, and hostile target tests.
+- `EVIDENCE-S4A-CANDIDATE-004`: source worktree status and frozen zero-request
+  boundary.
+
 ## CLAIMS
 
 - `CLAIM-S4A-FREEZE-001`: the S4a source and dependency boundary is exact and

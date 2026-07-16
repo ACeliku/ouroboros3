@@ -1,0 +1,1 @@
+{"id":"A003-H01","type":"hypothesis","status":"falsified","statement":"The initial hypothesis that packet.json could be excluded from the knowledge-packet closure seal was false; mutable packet metadata weakened closure integrity.","evidence":["claims.json#C007"],"next_check":"Keep the metadata-rewrite regression in the mandatory suite.","deviation_level":2}

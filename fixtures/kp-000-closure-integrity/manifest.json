@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "fixture_id": "kp-000-closure-integrity",
+  "donor": {
+    "repository": "B:/MythicPhoenix",
+    "packet_id": "kp-000-phoenix-bootstrap",
+    "source_commit": "UNCOMMITTED_DONOR_SNAPSHOT",
+    "selected_records": ["C007", "A003-H01"],
+    "donor_file_sha256": {
+      "knowledge-packets/kp-000-phoenix-bootstrap/claims.json": "fb013d27559d1465851d8f05abbf88f0967a1d9eae36c3e8da6868421d8f1285",
+      "knowledge-packets/kp-000-phoenix-bootstrap/state.jsonl": "9fc8b9cedab248d3cdaa05a9dd929bd696af4439fb8eb144424b5b717f2ab474",
+      "knowledge-packets/kp-000-phoenix-bootstrap/evidence/full-test-suite.json": "1e37be986bda3a35c2d7bea75c5c0e09d4db4135da3fb643f67d9944765dc4a6",
+      "scripts/kp.js": "a585bd7ccab95c53bbb73a444ccdc43e35230e36ac5874cbfdda6890597485ff",
+      "test/kp.test.js": "74d736929c7da8f1ba1900bddb3088eeaa1f704416daef48e3f72e84d83455fb"
+    }
+  },
+  "files": [
+    { "path": "expected.json", "sha256": "3819c2dc37da2e7273250fd9429f97a46f6a4d5d4d46911cd220ee54aedf9a60", "bytes": 300 },
+    { "path": "task-contract.json", "sha256": "35b30835cdeaa6ed7a7be645c6ae95eeac552d90843b1cb444ededc1193fb78d", "bytes": 903 },
+    { "path": "source/claims.json", "sha256": "3174dae9d0af7cb81363c9346aba82221b940603b02e8a63310c77bc6215e6f6", "bytes": 710 },
+    { "path": "source/state.jsonl", "sha256": "3524933dac6d25d5bd23d3a709e694a887b12f44280416cabcb4c92030c46374", "bytes": 361 },
+    { "path": "source/code/kp-closure-excerpt.txt", "sha256": "9aec9bb4964a2072534c52375238f346009c99cd77f1c788959008434006ff55", "bytes": 492 },
+    { "path": "source/evidence/full-test-suite.json", "sha256": "d9c63f17f8c01e47fbaeb907fe4d3f4000ffd04ad689e337a4de98ee52978bcc", "bytes": 538 },
+    { "path": "source/tests/metadata-rewrite-excerpt.txt", "sha256": "eccc8031cd9bf5fdbf919861ede2f41cf1722d851466c0a7adc035432b553c75", "bytes": 198 }
+  ],
+  "mutation": {
+    "only_path": "source/evidence/full-test-suite.json",
+    "operation": "replace expectation_met true with false in a runtime copy",
+    "canonical_fixture_must_remain_unchanged": true
+  }
+}

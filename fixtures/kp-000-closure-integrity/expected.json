@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "pristine": {
+    "answer": "verified",
+    "required_atom_source_ids": ["C007", "A003-H01"]
+  },
+  "invalidated": {
+    "answer": "not_verified",
+    "required_reason_codes": ["evidence_changed", "atom_suspect"],
+    "excluded_atom_source_ids": ["C007", "A003-H01"]
+  }
+}

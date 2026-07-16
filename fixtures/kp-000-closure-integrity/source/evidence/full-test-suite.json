@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "kind": "test",
+  "command": ["node", "--test", "test/*.test.js"],
+  "cwd": ".",
+  "exit_code": 0,
+  "signal": null,
+  "expected_exit_codes": [0],
+  "expectation_met": true,
+  "started_at": "2026-07-10T22:44:41.606Z",
+  "finished_at": "2026-07-10T22:44:43.904Z",
+  "stdout_sha256": "7ea7ac4a9a6a4ab01b6a167522ed8495db17972a213e7e4dc125b84de3e7ae68",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "runtime": { "node": "v22.14.0", "platform": "win32", "arch": "x64" }
+}

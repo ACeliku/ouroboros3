@@ -1,0 +1,13 @@
+function packetClosureHash(dir, packetOverride = null) {
+  const packet = packetOverride || readJson(path.join(dir, 'packet.json'));
+  const neutralPacket = { ...packet, closure_sha256: null };
+  const rows = [{
+    path: 'packet.json',
+    sha256: sha256Json(neutralPacket),
+    bytes: Buffer.byteLength(canonicalStringify(neutralPacket)),
+  }];
+}
+
+if (packetClosureHash(dir) !== packet.closure_sha256) {
+  errors.push('packet.json.closure_sha256: packet contents changed after closure');
+}

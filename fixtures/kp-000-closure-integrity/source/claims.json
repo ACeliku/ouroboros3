@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "packet_id": "kp-000-phoenix-bootstrap",
+  "claims": [
+    {
+      "id": "C007",
+      "statement": "Adversarial bootstrap review falsified the initial closure-seal design because it excluded packet metadata; the repaired seal canonically binds packet metadata with only closure_sha256 neutralized, and a regression test rejects post-closure metadata rewrites.",
+      "source_type": "test_result",
+      "confidence": "high",
+      "evidence": [
+        { "kind": "file", "ref": "scripts/kp.js" },
+        { "kind": "file", "ref": "test/kp.test.js" },
+        { "kind": "test", "ref": "knowledge-packets/kp-000-phoenix-bootstrap/evidence/full-test-suite.json" }
+      ]
+    }
+  ]
+}
