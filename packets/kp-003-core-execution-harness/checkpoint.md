@@ -231,6 +231,39 @@ amendment, a 1/2 run exposed the obsolete direct `effective_status` read. The
 fully frozen two-part repair then passed 2/2 and 57/57. None of the failed runs
 is admission evidence.
 
+## Candidate Reconstruction And Closure
+
+Candidate commit `59e1ef790ae77894e232249d18bf49005a422140` was reconstructed at
+`C:/Users/armir/AppData/Local/Temp/ouroboros3-s4a-candidate-2c74d2874bcb4b1eb8f8ac8163f446e1`
+with `--no-local --no-hardlinks`; no alternates file exists. `npm ci` audited
+one package with zero vulnerabilities. The reconstruction passed 127/127
+tests, every default verifier stage, both source-bound S4a verifiers, Git LFS
+fsck, and strict Git fsck with no output. The clone and v1 source worktrees
+were clean and the exact candidate HEAD was checked.
+
+The packet closes `S4a` only. `completed_slices` remains empty and canonical
+`admitted_slices` does not include `S4`. The packet records
+`completed_sub_slices: ["S4a"]`; S4b, S4c, and S4d remain pending. The map
+verifier now fails closed unless a closed packet names either the active whole
+slice or the active sub-slice, preventing a false whole-S4 completion claim.
+
+## CLAIMS
+
+- `CLAIM-S4A-CLOSURE-001`: the exact implementation candidate reconstructs
+  cleanly and passes every frozen S4a admission gate.
+- `CLAIM-S4A-CLOSURE-002`: S4a is closed without admitting S4 or opening S4b.
+- `CLAIM-S4A-CLOSURE-003`: v1 remains unchanged and read-only.
+
+## EVIDENCE
+
+- `EVIDENCE-S4A-CLOSURE-001`: exact candidate commit and no-local
+  reconstruction path, HEAD, absent alternates, npm, TAP, verifier, LFS, Git,
+  and clean-worktree outputs.
+- `EVIDENCE-S4A-CLOSURE-002`: closed packet metadata, `SUMMARY.md`, `STATE.json`,
+  `MAP.md`, and sub-slice-aware hostile verifier test.
+- `EVIDENCE-S4A-CLOSURE-003`: source-bound freeze and target replay plus clean
+  v1 status.
+
 ## CLAIMS
 
 - `CLAIM-S4A-CANDIDATE-001`: all 35 S4a donor targets retain exact provenance;

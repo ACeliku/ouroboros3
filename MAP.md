@@ -95,8 +95,9 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-002-registries-and-pinned-data/packet.json` | Closed S3 packet metadata | current |
 | `packets/kp-002-registries-and-pinned-data/SUMMARY.md` | Closed S3 registry outcome | current |
 | `packets/kp-002-registries-and-pinned-data/source-closure.json` | Frozen S3 source closure and generator boundary | current |
-| `packets/kp-003-core-execution-harness/checkpoint.md` | Active S4a reasoning and frozen verifier contract | current |
-| `packets/kp-003-core-execution-harness/packet.json` | Open S4a packet metadata | current |
+| `packets/kp-003-core-execution-harness/checkpoint.md` | Closed S4a reasoning and verifier record | current |
+| `packets/kp-003-core-execution-harness/packet.json` | Closed S4a packet metadata | current |
+| `packets/kp-003-core-execution-harness/SUMMARY.md` | Closed S4a core harness outcome | current |
 | `packets/kp-003-core-execution-harness/source-closure.json` | Frozen S4a source, dependency, adaptation, and test boundary | current |
 | `PORT-MANIFEST.json` | Per-file v1 provenance | current |
 | `QUESTIONS.md` | Q0-Q8 research-question registry | current |

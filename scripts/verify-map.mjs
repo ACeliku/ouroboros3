@@ -57,8 +57,11 @@ export function verifyMapRepository(root = DEFAULT_ROOT) {
     if (!packet.summary_ref) errors.push('active packet summary reference is missing');
     else if (packet.status === 'closed' && !existsSync(summaryFile)) errors.push('active packet summary is missing');
     else if (existsSync(summaryFile) && !mapPaths.includes(summaryRelative)) errors.push('MAP omits active packet summary');
-    if (packet.status === 'closed' && !packet.completed_slices?.includes(state.current_slice)) {
-      errors.push('closed packet does not include the current slice');
+    const activeSubSlice = state.verification?.[state.current_slice.toLowerCase()]?.active_sub_slice;
+    const closesSlice = packet.completed_slices?.includes(state.current_slice);
+    const closesSubSlice = typeof activeSubSlice === 'string' && packet.completed_sub_slices?.includes(activeSubSlice);
+    if (packet.status === 'closed' && !closesSlice && !closesSubSlice) {
+      errors.push('closed packet does not include the current slice or active sub-slice');
     }
   }
 

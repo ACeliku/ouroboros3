@@ -8,7 +8,7 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S4",
-  "slice_status": "candidate-pass",
+  "slice_status": "s4a-pass",
   "active_packet": "packets/kp-003-core-execution-harness",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
@@ -304,8 +304,12 @@
       "zero_model_provider_worker_docker_experiment_requests": true
     },
     "s4": {
-      "status": "candidate-pass",
+      "status": "s4a-pass",
       "active_sub_slice": "S4a",
+      "completed_sub_slices": [
+        "S4a"
+      ],
+      "next_sub_slice": "S4b",
       "source_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
       "source_closure_ref": "packets/kp-003-core-execution-harness/source-closure.json",
       "charter_modules": 15,
@@ -344,6 +348,7 @@
       },
       "implementation_candidate": {
         "status": "candidate-pass",
+        "candidate_commit": "59e1ef790ae77894e232249d18bf49005a422140",
         "source_targets": 35,
         "byte_targets": 28,
         "adapted_targets": 7,
@@ -363,6 +368,22 @@
         "source_bound_freeze": "pass",
         "source_bound_target": "pass",
         "zero_model_provider_worker_docker_experiment_requests": true
+      },
+      "closure": {
+        "status": "pass",
+        "candidate_commit": "59e1ef790ae77894e232249d18bf49005a422140",
+        "clean_reconstruction": "pass",
+        "no_local_object_reuse": true,
+        "tests": 127,
+        "focused_s4a_tests": 57,
+        "verify_chain": "pass",
+        "source_bound_freeze": "pass",
+        "source_bound_target": "pass",
+        "lfs_fsck": "pass",
+        "git_fsck_strict": "pass",
+        "source_unchanged": true,
+        "closed_on": "2026-07-16",
+        "deviation_grade": "L2"
       },
       "zero_model_provider_worker_docker_experiment_requests": true
     }

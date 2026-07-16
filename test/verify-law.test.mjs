@@ -150,7 +150,11 @@ test('MAP parser and repository verifier fail closed on structural drift', () =>
 test('an open packet may defer its summary but a closed packet may not', () => {
   const packet = JSON.parse(readFileSync(path.join(state.active_packet, 'packet.json'), 'utf8'));
   assert.ok(['open', 'closed'].includes(packet.status));
-  if (packet.status === 'closed') assert.ok(packet.completed_slices.includes(state.current_slice));
+  if (packet.status === 'closed') {
+    const activeSubSlice = state.verification?.[state.current_slice.toLowerCase()]?.active_sub_slice;
+    assert.ok(packet.completed_slices.includes(state.current_slice)
+      || packet.completed_sub_slices?.includes(activeSubSlice));
+  }
   assert.deepEqual(verifyMapRepository(process.cwd()).errors, []);
 
   const temporaryRoot = mkdtempSync(path.join(tmpdir(), 'ouroboros3-open-packet-'));
@@ -165,8 +169,15 @@ test('an open packet may defer its summary but a closed packet may not', () => {
     const temporaryMapPath = path.join(temporaryRoot, 'MAP.md');
     const summaryRelative = `${state.active_packet}/${temporaryPacket.summary_ref}`;
 
+    temporaryPacket.status = 'closed';
+    temporaryPacket.completed_slices = [];
+    temporaryPacket.completed_sub_slices = [];
+    writeFileSync(temporaryPacketPath, `${JSON.stringify(temporaryPacket, null, 2)}\n`);
+    assert.match(verifyMapRepository(temporaryRoot).errors.join('\n'), /current slice or active sub-slice/);
+
     temporaryPacket.status = 'open';
     temporaryPacket.completed_slices = [];
+    temporaryPacket.completed_sub_slices = [];
     writeFileSync(temporaryPacketPath, `${JSON.stringify(temporaryPacket, null, 2)}\n`);
     rmSync(temporarySummaryPath, { force: true });
     const mapWithoutSummary = readFileSync(temporaryMapPath, 'utf8')
@@ -177,7 +188,8 @@ test('an open packet may defer its summary but a closed packet may not', () => {
     assert.deepEqual(verifyMapRepository(temporaryRoot).errors, []);
 
     temporaryPacket.status = 'closed';
-    temporaryPacket.completed_slices = [state.current_slice];
+    temporaryPacket.completed_slices = [];
+    temporaryPacket.completed_sub_slices = [state.verification.s4.active_sub_slice];
     writeFileSync(temporaryPacketPath, `${JSON.stringify(temporaryPacket, null, 2)}\n`);
     assert.match(verifyMapRepository(temporaryRoot).errors.join('\n'), /active packet summary is missing/);
   } finally {

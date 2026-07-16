@@ -3,13 +3,17 @@
   "kp_id": "kp-003-core-execution-harness",
   "title": "Ouroboros3 Core Execution Harness",
   "tier": "THINK",
-  "status": "open",
+  "status": "closed",
   "objective": "Port the S4a core execution harness with exact provenance, bounded path localization, local-only runtime tests, and explicit deferral of corpus-bound integration tests until S5.",
   "created_on": "2026-07-16",
   "authority_ref": "../../i-think-the-repository-typed-harbor.md#s4--harness-port-the-big-slice-sub-sliced-test-gated-throughout",
   "active_slice": "S4",
   "completed_slices": [],
+  "completed_sub_slices": [
+    "S4a"
+  ],
   "next_slice": "S4",
+  "next_sub_slice": "S4b",
   "source_closure_ref": "source-closure.json",
   "summary_ref": "SUMMARY.md"
 }
