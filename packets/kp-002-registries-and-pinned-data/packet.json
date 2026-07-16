@@ -1,0 +1,15 @@
+{
+  "schema_version": 0,
+  "kp_id": "kp-002-registries-and-pinned-data",
+  "title": "Ouroboros3 Registries And Pinned Data",
+  "tier": "THINK",
+  "status": "open",
+  "objective": "Port the charter-admitted live registries and pinned policy data, preserve exact source semantics, and establish the single prospective freeze ledger without importing deferred protocol families.",
+  "created_on": "2026-07-16",
+  "authority_ref": "../../i-think-the-repository-typed-harbor.md#s3--registries-and-pinned-data",
+  "active_slice": "S3",
+  "completed_slices": [],
+  "next_slice": "S4",
+  "source_closure_ref": "source-closure.json",
+  "summary_ref": "SUMMARY.md"
+}

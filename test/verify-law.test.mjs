@@ -149,8 +149,8 @@ test('MAP parser and repository verifier fail closed on structural drift', () =>
 
 test('an open packet may defer its summary but a closed packet may not', () => {
   const packet = JSON.parse(readFileSync(path.join(state.active_packet, 'packet.json'), 'utf8'));
-  assert.equal(packet.status, 'closed');
-  assert.ok(packet.completed_slices.includes(state.current_slice));
+  assert.ok(['open', 'closed'].includes(packet.status));
+  if (packet.status === 'closed') assert.ok(packet.completed_slices.includes(state.current_slice));
   assert.deepEqual(verifyMapRepository(process.cwd()).errors, []);
 
   const temporaryRoot = mkdtempSync(path.join(tmpdir(), 'ouroboros3-open-packet-'));
@@ -168,7 +168,7 @@ test('an open packet may defer its summary but a closed packet may not', () => {
     temporaryPacket.status = 'open';
     temporaryPacket.completed_slices = [];
     writeFileSync(temporaryPacketPath, `${JSON.stringify(temporaryPacket, null, 2)}\n`);
-    rmSync(temporarySummaryPath);
+    rmSync(temporarySummaryPath, { force: true });
     const mapWithoutSummary = readFileSync(temporaryMapPath, 'utf8')
       .split(/\r?\n/)
       .filter(line => !line.includes(`\`${summaryRelative}\``))

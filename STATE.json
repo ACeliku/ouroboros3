@@ -7,14 +7,18 @@
     "sha256": "362aba80be910eef9c3c89b6dc6d487965707fc56806c4f9474695bcae18d082",
     "owner_approved_on": "2026-07-16"
   },
-  "current_slice": "S2",
-  "slice_status": "closed",
-  "active_packet": "packets/kp-001-schema-layer",
+  "current_slice": "S3",
+  "slice_status": "verifier-frozen",
+  "active_packet": "packets/kp-002-registries-and-pinned-data",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
     "s2_source_closure": {
       "path": "packets/kp-001-schema-layer/source-closure.json",
       "sha256": "c2179797e1b5a0984251007db7807c2b8afa9e2f1309c80da1ebf4dcb8f0e02e"
+    },
+    "s3_source_closure": {
+      "path": "packets/kp-002-registries-and-pinned-data/source-closure.json",
+      "sha256": "5b492309a4d2138e274e0531d9af8cf3fc8ffaaa15258060a61994254f5158c4"
     }
   },
   "admitted_routes": [],
@@ -145,7 +149,9 @@
       "closure": {
         "status": "pass",
         "candidate_commit": "12b493392409339fad9f0e18ad922f1d0bcb6ba7",
+        "closure_transition_commit": "a84d133eda4442b9166f45963a4dac304679937c",
         "clean_reconstruction": "pass",
+        "closure_transition_reconstruction": "pass",
         "no_local_object_reuse": true,
         "tests": 62,
         "verify_chain": "pass",
@@ -157,6 +163,24 @@
         "closed_on": "2026-07-16",
         "deviation_grade": "L1"
       }
+    },
+    "s3": {
+      "status": "verifier-frozen",
+      "source_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+      "source_closure_ref": "packets/kp-002-registries-and-pinned-data/source-closure.json",
+      "source_files": 17,
+      "byte_targets": 12,
+      "adapted_targets": 5,
+      "new_targets": 1,
+      "target_registry_and_library_files": 18,
+      "deferred_e1_protocols": 66,
+      "generator_disconfirmation": {
+        "status": "confirmed-staged-import-boundary",
+        "deferred_module": "lib/benchmark-readiness.mjs",
+        "deferred_protocol": "config/e1-benchmark-readiness-zero-request-055.json",
+        "deviation_grade": "L2"
+      },
+      "zero_model_provider_worker_docker_experiment_requests": true
     }
   }
 }

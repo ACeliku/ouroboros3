@@ -68,12 +68,16 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-001-schema-layer/packet.json` | Closed S2 packet metadata | current |
 | `packets/kp-001-schema-layer/SUMMARY.md` | Closed S2 schema-layer outcome | current |
 | `packets/kp-001-schema-layer/source-closure.json` | Frozen S2 source closure and disconfirmation | current |
+| `packets/kp-002-registries-and-pinned-data/checkpoint.md` | Active S3 reasoning and frozen verifier contract | current |
+| `packets/kp-002-registries-and-pinned-data/packet.json` | Active S3 packet metadata | current |
+| `packets/kp-002-registries-and-pinned-data/source-closure.json` | Frozen S3 source closure and generator boundary | current |
 | `PORT-MANIFEST.json` | Per-file v1 provenance | current |
 | `QUESTIONS.md` | Q0-Q8 research-question registry | current |
 | `README.md` | Human entry point | current |
 | `scripts/verify-map.mjs` | MAP, STATE, and provenance verifier | current |
 | `scripts/verify-s2-freeze.mjs` | S2 source-closure and disconfirmation verifier | current |
 | `scripts/verify-s2-target.mjs` | S2 materialization, witness, provenance, and SQLite verifier | current |
+| `scripts/verify-s3-freeze.mjs` | S3 source-closure, protocol-deferral, and regeneration verifier | current |
 | `scripts/verify-schema-subset.mjs` | Fail-closed root schema subset guard | current |
 | `scripts/verify-vocabulary.mjs` | Governed vocabulary and source-binding verifier | current |
 | `SECURITY.md` | Security policy | current |
@@ -81,6 +85,7 @@ backtick-delimited path in the table is a required repository-relative path.
 | `test/fixtures/schema-subset-hostile.json` | Frozen hostile schema assertion cases | current |
 | `test/fixtures/vocabulary-drift.json` | Required hostile vocabulary fixture | current |
 | `test/s2-freeze.test.mjs` | S2 closure-freeze tests | current |
+| `test/s3-freeze.test.mjs` | S3 source-freeze and hostile-boundary tests | current |
 | `test/schema-layer.test.mjs` | Direct schema, hostile, witness, and target tests | current |
 | `test/verify-law.test.mjs` | S1 law and verifier tests | current |
 | `vocabulary.json` | Governed enum and hash-field source | current |

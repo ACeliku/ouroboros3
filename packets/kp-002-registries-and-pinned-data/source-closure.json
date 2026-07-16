@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "kind": "s3-source-closure",
+  "archive_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+  "captured_on": "2026-07-16",
+  "counts": {
+    "admitted_source_files": 17,
+    "byte_targets": 12,
+    "adapted_targets": 5,
+    "new_targets": 1,
+    "target_registry_and_library_files": 18,
+    "deferred_e1_protocols": 66
+  },
+  "admitted_files": [
+    {
+      "target_path": "registry/routes.json",
+      "v1_path": "config/normalized-provider-cost-v1.json",
+      "v1_sha256": "ccd03b619440a72dcfc8729db4dfd08cd9dd25593953c0ac0ca77a7f3b77e344",
+      "class": "adapted",
+      "reason": "Extract only the categorical luna, terra, and sol tariffs into the S2 routes contract."
+    },
+    {
+      "target_path": "registry/policy-joint-registry.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/evidence/benchmark-readiness-v1/policy-joint-registry.json",
+      "v1_sha256": "5fddc5fe40d0400dc0c128a2accc76376e0012a2b4e5b8b75dda1d548fad383e",
+      "class": "adapted",
+      "reason": "Regenerate with semantic content and the sealed registry hash identical to v1."
+    },
+    {
+      "target_path": "registry/contract-registry.json",
+      "v1_path": "config/contract-registry.json",
+      "v1_sha256": "dd094b4fba74737f69f0b5226238ba003c0221f39b7152e351ae34377e3153ac",
+      "class": "byte"
+    },
+    {
+      "target_path": "registry/driver-runtime-policy.json",
+      "v1_path": "config/driver-runtime-policy.json",
+      "v1_sha256": "d11c799a3105f4ea7f2541184889398f41959e6eef18bddc1c7a8417307d3133",
+      "class": "adapted",
+      "reason": "Change only controller_extension from scripts/runtime-tool-wall.ts to .omp/extensions/runtime-tool-wall.ts."
+    },
+    {
+      "target_path": "registry/runtime-policy.json",
+      "v1_path": "config/runtime-policy.json",
+      "v1_sha256": "8b173e0726a450de8ef19c20ddc6d289b441862a9e11df368fada72e76228b2e",
+      "class": "adapted",
+      "reason": "Change only controller_extension from scripts/runtime-tool-wall.ts to .omp/extensions/runtime-tool-wall.ts."
+    },
+    {
+      "target_path": "registry/repository-policy.json",
+      "v1_path": "config/repository-policy.json",
+      "v1_sha256": "4076ab0975346bf2fef811ac446dad6a929bf9141a33d14a6e00c0439ac612b3",
+      "class": "byte"
+    },
+    {
+      "target_path": "registry/large-artifact-policy.json",
+      "v1_path": "config/large-artifact-policy-v1.json",
+      "v1_sha256": "b8d6191b9d1a3db4b179a3c82140096e38dfcacfe1c753269f2ef14d338722fd",
+      "class": "adapted",
+      "reason": "Replace the v1 grandfathering policy with the constitution's prospective SHA-256 CAS and Git LFS policy."
+    },
+    {
+      "target_path": "registry/cost-policy.json",
+      "v1_path": "config/cost-policy.json",
+      "v1_sha256": "20a000df7279ff32a65f499a0b2f4b363d515c620a84a3850c26adb801a504e3",
+      "class": "byte"
+    },
+    {
+      "target_path": "registry/complete-cost-policy-014.json",
+      "v1_path": "config/complete-cost-policy-014.json",
+      "v1_sha256": "2c7ac09541e38d0e90b94b54f435b85bb12142a830288ffb6611330d44d7a5c3",
+      "class": "byte"
+    },
+    {
+      "target_path": "registry/paper-lift-tensor-environment-lock-v1.json",
+      "v1_path": "config/paper-lift-tensor-environment-lock-v1.json",
+      "v1_sha256": "b2b44c2592d58330fdd2511d47e35c014ecd4c8d6901eea9b098ba1dcb622668",
+      "class": "byte"
+    },
+    {
+      "target_path": "registry/artifact-transfer-environment-lock-v1.json",
+      "v1_path": "config/artifact-transfer-environment-lock-v1.json",
+      "v1_sha256": "d56406d2ea83d06d57cc9581eef5d576b3066a208a62e804f37f5b0ff7294f2a",
+      "class": "byte"
+    },
+    {
+      "target_path": "registry/benchmark-readiness-environment-lock-v1.json",
+      "v1_path": "config/benchmark-readiness-environment-lock-v1.json",
+      "v1_sha256": "4be2892f2784df7102f547454076bca48d20525bfee513bf36c136af9e6e17f4",
+      "class": "byte"
+    },
+    {
+      "target_path": "registry/swe-bench-census-environment-lock-v1.json",
+      "v1_path": "config/swe-bench-census-environment-lock-v1.json",
+      "v1_sha256": "efd883fb1f858ba91eaf12568bc978ab25816c69b390f47253745de860a024ef",
+      "class": "byte"
+    },
+    {
+      "target_path": "registry/swe-bench-calibration-environment-lock-v1.json",
+      "v1_path": "config/swe-bench-calibration-environment-lock-v1.json",
+      "v1_sha256": "fe66b645fc111302cfdbc4e6d8083bf02e5c4624af224570e262d9586af30d4d",
+      "class": "byte"
+    },
+    {
+      "target_path": "registry/paired-driver-role.md",
+      "v1_path": "config/paired-driver-role.md",
+      "v1_sha256": "3d3e0cb776627e13ae7dbfb7217a9c4e37ff0f3c4df2cb28531434a77106f929",
+      "class": "byte"
+    },
+    {
+      "target_path": "registry/adaptive-driver-role.md",
+      "v1_path": "config/adaptive-driver-role.md",
+      "v1_sha256": "432bdb329bef87d47ed96d0fdeef1735fd0625c9e012060524b2e4ebad925a69",
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/benchmark-readiness-policy.mjs",
+      "v1_path": "lib/benchmark-readiness-policy.mjs",
+      "v1_sha256": "6ebf6cbef2e85a37ca65f289eca04b37e849b26c4b198aeabd19139e578b4808",
+      "class": "byte"
+    }
+  ],
+  "new_targets": [
+    {
+      "target_path": "registry/frozen.json",
+      "reason": "D11 single freeze ledger; entries remain empty until an owner-signed measurement lane freezes protocol or law bytes."
+    }
+  ],
+  "deferred_inputs": [
+    {
+      "v1_path": "lib/benchmark-readiness.mjs",
+      "v1_sha256": "c91c4f537ab29a9a78a968546fd45945f12e5792eacfe06c070fcb6be3622897",
+      "earliest_slice": "S4",
+      "reason": "The benchmark-readiness runtime family ports by S4c code closure, not S3."
+    },
+    {
+      "v1_path": "config/e1-benchmark-readiness-zero-request-055.json",
+      "v1_sha256": "aff030bce1e9d2efa10dc993a882ff396fc2c0baa6b981106e44f5b3eda527ae",
+      "earliest_slice": "S4",
+      "reason": "One of the 66 frozen e1 protocol configs deferred to S4 strict code closure."
+    }
+  ],
+  "adaptation_contract": {
+    "routes": {
+      "schema_version": 1,
+      "kind": "phoenix-routes-v1",
+      "registry_id": "phoenix-routes-v1",
+      "currency": "USD",
+      "unit": "per_million_tokens",
+      "source_ref": "archive.json#config/normalized-provider-cost-v1.json",
+      "source_record_sha256": "ccd03b619440a72dcfc8729db4dfd08cd9dd25593953c0ac0ca77a7f3b77e344",
+      "routing_rule": "categorical-routes",
+      "routes": [
+        {
+          "route_id": "luna",
+          "provider": "openai-codex",
+          "model": "gpt-5.6-luna",
+          "rates": { "input": 1, "output": 6, "cache_read": 0.1, "cache_write": 1.25 }
+        },
+        {
+          "route_id": "terra",
+          "provider": "openai-codex",
+          "model": "gpt-5.6-terra",
+          "rates": { "input": 2.5, "output": 15, "cache_read": 0.25, "cache_write": 3.125 }
+        },
+        {
+          "route_id": "sol",
+          "provider": "openai-codex",
+          "model": "gpt-5.6-sol",
+          "rates": { "input": 5, "output": 30, "cache_read": 0.5, "cache_write": 6.25 }
+        }
+      ]
+    },
+    "policy_joint_registry": {
+      "registry_hash": "a6c5a3397ce0985881b782a3698e83e04865004710d3372ee03e104fbf5466eb",
+      "semantic_rule": "Target canonical JSON must equal the pinned v1 record regenerated by the byte-ported generator.",
+      "s3_target_import_executable": false,
+      "source_replay_required": true,
+      "deferred_import": "lib/benchmark-readiness.mjs"
+    },
+    "runtime_tool_wall": {
+      "source": "scripts/runtime-tool-wall.ts",
+      "target": ".omp/extensions/runtime-tool-wall.ts",
+      "only_changed_property": "controller_extension"
+    },
+    "large_artifact_policy": {
+      "schema_version": 2,
+      "policy_id": "ouroboros3-cas-lfs-v2",
+      "content_address_algorithm": "sha256",
+      "cas_root": "cas/",
+      "ordinary_git_max_bytes_exclusive": 1048576,
+      "archives_always_governed": true,
+      "git_tracks": "manifests_and_lfs_pointers_only",
+      "lfs_required": true,
+      "lfs_fsck_required": true,
+      "manifest_required": true,
+      "missing_object_disposition": "missing_evidence",
+      "object_immutability": "sha256_addressed_blobs_are_immutable",
+      "source_archive_rule": "v1_history_remains_read_only_and_unchanged",
+      "forbidden_operations": [
+        "git lfs migrate",
+        "filter-repo",
+        "rebase",
+        "force-push",
+        "history rewrite",
+        "archive recompression"
+      ]
+    },
+    "frozen_ledger": {
+      "schema_version": 1,
+      "kind": "phoenix-frozen-ledger-v1",
+      "entries": []
+    },
+    "archive_source_registry": {
+      "path": "knowledge-packets/kp-002-delegation-economics/evidence/benchmark-readiness-v1/policy-joint-registry.json",
+      "v1_sha256": "5fddc5fe40d0400dc0c128a2accc76376e0012a2b4e5b8b75dda1d548fad383e",
+      "registry_hash": "a6c5a3397ce0985881b782a3698e83e04865004710d3372ee03e104fbf5466eb"
+    }
+  },
+  "generator_boundary": {
+    "target": "lib/benchmark-readiness-policy.mjs",
+    "s3_target_import_executable": false,
+    "required_local_imports": [
+      "lib/canonical.mjs",
+      "lib/json-schema.mjs",
+      "lib/benchmark-readiness.mjs"
+    ],
+    "present_by_end_of_s2": [
+      "lib/canonical.mjs",
+      "lib/json-schema.mjs"
+    ],
+    "deferred_to_s4c": [
+      "lib/benchmark-readiness.mjs",
+      "config/e1-benchmark-readiness-zero-request-055.json"
+    ],
+    "deviation_grade": "L2"
+  }
+}
