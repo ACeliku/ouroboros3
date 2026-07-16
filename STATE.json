@@ -8,7 +8,7 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S4",
-  "slice_status": "s4b-source-frozen",
+  "slice_status": "candidate-pass",
   "active_packet": "packets/kp-004-governance-cost-knowledge",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
@@ -308,7 +308,7 @@
       "zero_model_provider_worker_docker_experiment_requests": true
     },
     "s4": {
-      "status": "s4b-source-frozen",
+      "status": "candidate-pass",
       "active_sub_slice": "S4b",
       "completed_sub_slices": [
         "S4a"
@@ -326,7 +326,7 @@
       "donor_tests": 55,
       "deferred_test_files": 2,
       "s4b": {
-        "status": "source-frozen",
+        "status": "candidate-pass",
         "source_closure_ref": "packets/kp-004-governance-cost-knowledge/source-closure.json",
         "charter_surface_files": 18,
         "inherited_files": 9,
@@ -362,6 +362,31 @@
           "git_fsck_strict": "pass",
           "reconstruction_unreachable_objects": 0,
           "source_unchanged": true
+        },
+        "implementation_candidate": {
+          "status": "candidate-pass",
+          "source_targets": 25,
+          "byte_targets": 12,
+          "adapted_targets": 13,
+          "donor_test_files": 7,
+          "donor_tests": 20,
+          "target_owned_test_files": 4,
+          "target_owned_tests": 17,
+          "fixture_files": 1,
+          "port_rows": 123,
+          "source_local_imports": 58,
+          "local_imports": 59,
+          "deferred_targets": 0,
+          "excluded_targets": 0,
+          "code_hash_pins": 0,
+          "semantic_witnesses": 7,
+          "routes": 3,
+          "s4b_tests": 37,
+          "tests": 168,
+          "verify_chain": "pass",
+          "source_bound_freeze": "pass",
+          "source_bound_target": "pass",
+          "zero_model_provider_worker_docker_experiment_requests": true
         },
         "whole_s4_admitted": false,
         "zero_model_provider_worker_docker_experiment_requests": true

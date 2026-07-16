@@ -11,6 +11,7 @@ backtick-delimited path in the table is a required repository-relative path.
 | `.github/workflows/ci.yml` | Hosted verification entry point | current |
 | `AGENTS.md` | Agent operating rules | current |
 | `archive.json` | v1 archive binding | current |
+| `config/e1-scout-task-002.json` | Byte-bound repository scout task | current |
 | `constitution.md` | Owner-ratified binding law | current |
 | `contracts/action-set-record.schema.json` | Byte-bound root telemetry contract | current |
 | `contracts/admission-trace.schema.json` | Byte-bound root telemetry contract | current |
@@ -62,25 +63,42 @@ backtick-delimited path in the table is a required repository-relative path.
 | `fixtures/kp-000-closure-integrity/source/state.jsonl` | Byte-bound closure-integrity state source | current |
 | `fixtures/kp-000-closure-integrity/source/tests/metadata-rewrite-excerpt.txt` | Byte-bound closure-integrity test excerpt | current |
 | `fixtures/kp-000-closure-integrity/task-contract.json` | Byte-bound closure-integrity task contract | current |
+| `fixtures/s4b-complete-cost/phase2-human-rate-sources.json` | Relocated byte-bound human-rate source record | current |
 | `i-think-the-repository-typed-harbor.md` | Owner-approved build charter | current |
 | `LICENSE` | Project license | current |
+| `lib/audit-policy.mjs` | Byte-bound branch and early-stop audit policy | current |
 | `lib/canonical.mjs` | Byte-bound canonical JSON and hash helper | current |
 | `lib/benchmark-readiness-policy.mjs` | Byte-bound staged policy-joint generator | current |
 | `lib/bounded-repair.mjs` | Adapted bounded one-round repair controller | current |
+| `lib/complete-cost-input.mjs` | Adapted human-attention input binding | current |
+| `lib/complete-cost-replay.mjs` | Byte-bound independent complete-cost replay | current |
+| `lib/complete-cost-run-audit.mjs` | Byte-bound run-audit complete-cost adapter | current |
+| `lib/complete-cost-vector.mjs` | Byte-bound complete-cost vector builder | current |
+| `lib/complete-cost.mjs` | Adapted complete-cost policy and vector verifier | current |
 | `lib/context-authority.mjs` | Byte-bound fixture and execution-sandbox authority | current |
 | `lib/contract-registry.mjs` | Adapted root contract-registry loader | current |
 | `lib/delegation-policy.mjs` | Byte-bound admitted-worker policy | current |
+| `lib/direct-comparator.mjs` | Byte-bound independent direct comparator | current |
 | `lib/driver-usage.mjs` | Byte-bound Driver usage receipt binding | current |
 | `lib/evaluator.mjs` | Byte-bound structured result evaluator | current |
 | `lib/event-ledger.mjs` | Adapted append-only hash-chain ledger | current |
 | `lib/execution-receipt.mjs` | Adapted execution receipt verifier | current |
 | `lib/execution-runtime.mjs` | Byte-bound receipt-producing RPC runtime | current |
 | `lib/json-schema.mjs` | Adapted exact-subset schema validator | current |
+| `lib/knowledge-authoring.mjs` | Adapted root-schema knowledge authoring | current |
+| `lib/kp-seal.mjs` | D6 root-schema-bound packet sealing | current |
+| `lib/normalized-provider-cost.mjs` | Adapted canonical route-cost projection | current |
 | `lib/omp-capacity.mjs` | Byte-bound OMP capacity parser | current |
+| `lib/paired-driver.mjs` | Adapted paired Driver review | current |
 | `lib/relational-foundation.mjs` | Adapted disposable relational projection | current |
+| `lib/repo-scout-runner.mjs` | Adapted repository scout controller | current |
+| `lib/repo-scout-verifier.mjs` | Adapted repository excerpt verifier | current |
 | `lib/replay.mjs` | Byte-bound replay cut and branch comparator | current |
 | `lib/run-projection.mjs` | Byte-bound preserved-run projection | current |
+| `lib/semantic-rubric.mjs` | Adapted semantic rubric evaluator | current |
+| `lib/semantic-witnesses.mjs` | Private extracted legacy semantic witnesses | current |
 | `lib/slice-orchestrator.mjs` | Adapted context and slice orchestration | current |
+| `lib/think-pipeline.mjs` | Adapted four-stage THINK pipeline | current |
 | `MAP.md` | Canonical location map | current |
 | `package-lock.json` | Reproducible zero-dependency package lock | current |
 | `package.json` | Node engine and staged command surface | current |
@@ -130,6 +148,7 @@ backtick-delimited path in the table is a required repository-relative path.
 | `scripts/verify-s4a-freeze.mjs` | S4a source-closure, dependency, adaptation, and request-boundary verifier | current |
 | `scripts/verify-s4a-target.mjs` | S4a target provenance, adaptation, import, and transport verifier | current |
 | `scripts/verify-s4b-freeze.mjs` | S4b source-closure, exclusion, adaptation, and request-boundary verifier | current |
+| `scripts/verify-s4b-target.mjs` | S4b target provenance, D6, cost, semantic, and deferral verifier | current |
 | `scripts/verify-schema-subset.mjs` | Fail-closed root schema subset guard | current |
 | `scripts/verify-vocabulary.mjs` | Governed vocabulary and source-binding verifier | current |
 | `SECURITY.md` | Security policy | current |
@@ -141,20 +160,32 @@ backtick-delimited path in the table is a required repository-relative path.
 | `test/s3-target.test.mjs` | S3 target and hostile-adaptation tests | current |
 | `test/s4a-freeze.test.mjs` | S4a closure-freeze and hostile-boundary tests | current |
 | `test/s4b-freeze.test.mjs` | S4b source-freeze and hostile-boundary tests | current |
+| `test/audit-policy.test.mjs` | Byte-bound branch-audit tests | current |
 | `test/bounded-repair.test.mjs` | Byte-bound bounded-repair tests | current |
+| `test/complete-cost-vector.test.mjs` | Adapted complete-cost vector tests | current |
 | `test/context-authority.test.mjs` | Byte-bound context-authority tests | current |
 | `test/contract-registry.test.mjs` | Byte-bound contract-registry test | current |
 | `test/delegation-policy.test.mjs` | Byte-bound delegation-policy tests | current |
+| `test/direct-comparator.test.mjs` | Byte-bound direct-comparator tests | current |
 | `test/driver-usage.test.mjs` | Byte-bound Driver usage tests | current |
 | `test/evaluator.test.mjs` | Adapted evaluator tests | current |
 | `test/event-ledger.test.mjs` | Byte-bound event-ledger tests | current |
 | `test/execution-receipt.test.mjs` | Byte-bound execution-receipt tests | current |
 | `test/execution-runtime.test.mjs` | Byte-bound local fake-RPC runtime tests | current |
 | `test/fixtures/fake-omp-rpc.mjs` | Byte-bound local RPC lifecycle fixture | current |
+| `test/kp-seal.test.mjs` | Adapted D6 packet-seal test | current |
 | `test/omp-capacity.test.mjs` | Byte-bound OMP capacity tests | current |
+| `test/paired-driver.test.mjs` | Byte-bound paired Driver test | current |
 | `test/replay.test.mjs` | Byte-bound replay tests | current |
+| `test/repo-scout-runner.test.mjs` | Byte-bound repository scout controller tests | current |
+| `test/repo-scout-verifier.test.mjs` | Byte-bound repository excerpt verifier test | current |
 | `test/s4a-run-projection.test.mjs` | Target-owned closure-fixture and run-projection tests | current |
 | `test/s4a-target.test.mjs` | S4a target and hostile-drift tests | current |
+| `test/s4b-knowledge-authoring.test.mjs` | Target-owned D6 knowledge-authoring tests | current |
+| `test/s4b-normalized-provider-cost.test.mjs` | Target-owned canonical route-cost tests | current |
+| `test/s4b-semantic-rubric.test.mjs` | Target-owned semantic rubric and witness tests | current |
+| `test/s4b-target.test.mjs` | S4b target and hostile-drift tests | current |
+| `test/s4b-think-pipeline.test.mjs` | Target-owned synthetic THINK pipeline tests | current |
 | `test/slice-orchestrator.test.mjs` | Byte-bound slice-orchestrator tests | current |
 | `test/schema-layer.test.mjs` | Direct schema, hostile, witness, and target tests | current |
 | `test/verify-law.test.mjs` | S1 law and verifier tests | current |

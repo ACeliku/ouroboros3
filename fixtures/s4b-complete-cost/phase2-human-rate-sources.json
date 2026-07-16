@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "human-cost-rate-source-record",
+  "experiment_id": "phase2-human-rate-sources",
+  "retrieved_at": "2026-07-13T15:38:02.555Z",
+  "wage": {
+    "publisher": "State Statistical Office of the Republic of North Macedonia",
+    "series": "Average paid net wage per employee, by sectors of activity, by NKD Rev.2, by months",
+    "api_url": "https://makstat.stat.gov.mk/PXWeb/api/v1/en/MakStat/PazarNaTrud/Plati/MesecnaBrutoNeto/175_PazTrud_Mk_neto_ml.px",
+    "query": {
+      "sector_code": "100",
+      "sector_label": "Total average monthly net wage, paid in denars",
+      "month_code": "281",
+      "month_label": "2026M04"
+    },
+    "value_mkd": 48779,
+    "statistic": "average_monthly_net_wage",
+    "median_status": "not_exposed_by_current_official_monthly_series"
+  },
+  "working_time": {
+    "publisher": "Ministry of Labour and Social Policy of the Republic of North Macedonia",
+    "source_url": "https://www.mtsp.gov.mk/content/pdf/dokumenti/2019/Manual%20%5BEng%5D.pdf",
+    "hours_per_week": 40,
+    "hours_per_month_formula": "40*52/12"
+  },
+  "foreign_exchange": {
+    "publisher": "National Bank of the Republic of North Macedonia",
+    "api_url": "https://www.nbrm.mk/KLServiceNOV/GetExchangeRate?StartDate=13.07.2026&EndDate=13.07.2026&format=json",
+    "validity_date": "2026-07-13",
+    "list_number": 128,
+    "currency": "USD",
+    "currency_code": "840",
+    "nominal_units": 1,
+    "middle_rate_mkd": 53.9125,
+    "list_created_at": "2026-07-10T00:00:00"
+  },
+  "derived_rate": {
+    "hours_per_month": 173.33333333333334,
+    "usd_per_hour": 5.219889778665573,
+    "usd_per_second": 0.0014499693829626592,
+    "formula": "(48779/(40*52/12))/53.9125"
+  },
+  "claim_boundary": "This is an owner-authorized opportunity-cost valuation proxy. It is not a median wage, an observed payment, provider usage, or evidence that unrecorded human attention was zero."
+}

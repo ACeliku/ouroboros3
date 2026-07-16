@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "task_id": "e1-scout-002-economics-observability",
+  "task_atom_id": "TASK-002-002",
+  "contract_template": "repo-scout-evidence-v1",
+  "objective": "Determine which E1 delegation-economics facts are queryable per scout run and which direct-work comparator facts remain unobserved.",
+  "question": "Return exactly three evidence-grounded findings: identify the current SQL records for delegated acceptance and provider cost; identify the complete-cost or utility components that remain unknown under the constitution and roadmap; and determine whether the current projection stores a direct-work comparator for this scout task. Report repository facts only and do not recommend a strategy.",
+  "stopping_rule": "Stop after exactly three findings, each no longer than 280 characters and supported by no more than two controller-generated excerpt handles.",
+  "snapshot_paths": [
+    "docs/constitution.md",
+    "docs/roadmap.md",
+    "knowledge-packets/kp-002-delegation-economics/contracts/sqlite-v1.sql",
+    "knowledge-packets/kp-002-delegation-economics/evidence/e1-scout-001-result.json",
+    "lib/run-projection.mjs"
+  ],
+  "acceptance": {
+    "min_findings": 3,
+    "max_findings": 3,
+    "max_claim_chars": 280,
+    "max_evidence_per_finding": 2
+  }
+}

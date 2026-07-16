@@ -797,6 +797,206 @@
     "target_sha256": "35b30835cdeaa6ed7a7be645c6ae95eeac552d90843b1cb444ededc1193fb78d",
     "class": "byte",
     "reason": "Port byte-for-byte from the frozen S4a source closure."
+  },
+  {
+    "target_path": "config/e1-scout-task-002.json",
+    "v1_path": "config/e1-scout-task-002.json",
+    "v1_sha256": "f280dd64231d4dde67227628cb8e1d1f560468effd4317e3f09ff3da322afc28",
+    "target_sha256": "f280dd64231d4dde67227628cb8e1d1f560468effd4317e3f09ff3da322afc28",
+    "class": "byte",
+    "reason": "Port byte-for-byte from the frozen S4b source closure."
+  },
+  {
+    "target_path": "fixtures/s4b-complete-cost/phase2-human-rate-sources.json",
+    "v1_path": "knowledge-packets/kp-002-delegation-economics/evidence/phase2-human-rate-sources.json",
+    "v1_sha256": "483b0ffc9803b3ef416b2d33d5506751556207a44bfd273c7018b5f8b8789847",
+    "target_sha256": "483b0ffc9803b3ef416b2d33d5506751556207a44bfd273c7018b5f8b8789847",
+    "class": "byte",
+    "reason": "Relocate one hash-bound complete-cost source record required for executable policy verification; do not port the excluded kp-002 evidence tree."
+  },
+  {
+    "target_path": "lib/audit-policy.mjs",
+    "v1_path": "lib/audit-policy.mjs",
+    "v1_sha256": "06910b66d134072912b3d51d695ad9013132bf4f7a544bc295d154b1a10b5cdf",
+    "target_sha256": "06910b66d134072912b3d51d695ad9013132bf4f7a544bc295d154b1a10b5cdf",
+    "class": "byte",
+    "reason": "Port byte-for-byte from the frozen S4b source closure."
+  },
+  {
+    "target_path": "lib/complete-cost-input.mjs",
+    "v1_path": "lib/complete-cost-input.mjs",
+    "v1_sha256": "13c861eacf82cffa0403472f11bb0108edc9a2666ee93d6f6d6668dd20c6b7a5",
+    "target_sha256": "d4d0c47321c3c0c464038c9a12a307575d1f4fcc85a18884e793d453644a9207",
+    "class": "adapted",
+    "reason": "Retarget only the human-attention schema URL to contracts/human-attention-allocation.schema.json."
+  },
+  {
+    "target_path": "lib/complete-cost-replay.mjs",
+    "v1_path": "lib/complete-cost-replay.mjs",
+    "v1_sha256": "c8d47d7c85443db58bb2184aaf8039a1cba9d7c8dfec7946ae3cc686035280d0",
+    "target_sha256": "c8d47d7c85443db58bb2184aaf8039a1cba9d7c8dfec7946ae3cc686035280d0",
+    "class": "byte",
+    "reason": "Port byte-for-byte from the frozen S4b source closure."
+  },
+  {
+    "target_path": "lib/complete-cost-run-audit.mjs",
+    "v1_path": "lib/complete-cost-run-audit.mjs",
+    "v1_sha256": "6ef50ee16250b3263e427feb6c13ef1a8e0b02567d5bd5e17f2b22fe28e3848b",
+    "target_sha256": "6ef50ee16250b3263e427feb6c13ef1a8e0b02567d5bd5e17f2b22fe28e3848b",
+    "class": "byte",
+    "reason": "Port byte-for-byte from the frozen S4b source closure."
+  },
+  {
+    "target_path": "lib/complete-cost-vector.mjs",
+    "v1_path": "lib/complete-cost-vector.mjs",
+    "v1_sha256": "b6df113d709977f9b9c51ae3c7de00e3214426479354dcb095063c1bc5f04ace",
+    "target_sha256": "b6df113d709977f9b9c51ae3c7de00e3214426479354dcb095063c1bc5f04ace",
+    "class": "byte",
+    "reason": "Port byte-for-byte from the frozen S4b source closure."
+  },
+  {
+    "target_path": "lib/complete-cost.mjs",
+    "v1_path": "lib/complete-cost.mjs",
+    "v1_sha256": "981abd2cee49e45cb94a40f2ad04049e1978e8e01535f6e3bd1a1a09a7854c19",
+    "target_sha256": "65332b972a2bda1a57d3c2d98880c2ac7eef2d79506a4a307bf396801ff2e33c",
+    "class": "adapted",
+    "reason": "Retarget the vector schema to root contracts and resolve the one legacy human-rate source reference to its hash-identical bounded fixture."
+  },
+  {
+    "target_path": "lib/direct-comparator.mjs",
+    "v1_path": "lib/direct-comparator.mjs",
+    "v1_sha256": "a3c4405457fbfcbc51ff13a391aac96034ad5b6a3c6bcb3aa5aa6ac80f866844",
+    "target_sha256": "a3c4405457fbfcbc51ff13a391aac96034ad5b6a3c6bcb3aa5aa6ac80f866844",
+    "class": "byte",
+    "reason": "Port byte-for-byte from the frozen S4b source closure."
+  },
+  {
+    "target_path": "lib/knowledge-authoring.mjs",
+    "v1_path": "lib/knowledge-authoring.mjs",
+    "v1_sha256": "867ce93676885d7922dde4704f12e5d87ea9a7533135082046869d2103b444da",
+    "target_sha256": "5168a791aa8db1dcc33ea6cc599abd044710263aa77e773ff5e4e4ca1ad83d00",
+    "class": "adapted",
+    "reason": "Resolve and hash-check the packet's D6 root atom-schema binding instead of reading a packet-local schema copy."
+  },
+  {
+    "target_path": "lib/kp-seal.mjs",
+    "v1_path": "lib/kp-seal.mjs",
+    "v1_sha256": "d4b8b1251eaa3eba1a38a06c70273d5cf3005c8f92c62759ccef312150335d4e",
+    "target_sha256": "8a8a1a007cff1e313982675770bc1ff56983b8ffddc2023e977aa0160e162dc7",
+    "class": "adapted",
+    "reason": "Implement D6 by validating the packet's root atom-schema reference and hash and including that binding in the seal root."
+  },
+  {
+    "target_path": "lib/normalized-provider-cost.mjs",
+    "v1_path": "lib/normalized-provider-cost.mjs",
+    "v1_sha256": "911b29456dacb0c1c7855ad9c52fa48845455b0a564dbe9aab8e3acdf3edacd5",
+    "target_sha256": "06f3346d6708941ee57e76da08017b45716002f879088b74ef62b228e345c20f",
+    "class": "adapted",
+    "reason": "Rebind tariff projection to canonical registry/routes.json, derive its hash at load time, and remove the v1 code-level source SHA-256 pin and excluded evidence dependency."
+  },
+  {
+    "target_path": "lib/paired-driver.mjs",
+    "v1_path": "lib/paired-driver.mjs",
+    "v1_sha256": "32c71e32a5837236c0fee25a323d99d0b9a5111e6986574de57e8b1851280007",
+    "target_sha256": "87239f90a2e9cf7a41303c71d5afab2b0bda8c27f5e63ba6df3d02b333f164ff",
+    "class": "adapted",
+    "reason": "Retarget only the context-manifest schema URL to contracts/context-manifest.schema.json."
+  },
+  {
+    "target_path": "lib/repo-scout-runner.mjs",
+    "v1_path": "lib/repo-scout-runner.mjs",
+    "v1_sha256": "737ad58292cf97d2e93a1347aca09cbf407bae687961fa6e64438ab26b0729cd",
+    "target_sha256": "ebba31b51d7b8c121b2200f0be8e7d6ed7c251aac2872706fad2063c02a36f05",
+    "class": "adapted",
+    "reason": "Retarget four packet-local schema URLs and the emitted legacy output-schema reference to the root contracts layer."
+  },
+  {
+    "target_path": "lib/repo-scout-verifier.mjs",
+    "v1_path": "lib/repo-scout-verifier.mjs",
+    "v1_sha256": "97341a97ffe705c0ed5357341a95c50ad5fb8d54b583ce230ba7b251267d0f25",
+    "target_sha256": "fc39c8cf38d19f22a94f7e3f7dc6f1f3fabbee5285e9a043b6ce45aaa263f8eb",
+    "class": "adapted",
+    "reason": "Retarget only the default repo-scout output schema path to contracts/repo-scout-output.schema.json."
+  },
+  {
+    "target_path": "lib/semantic-rubric.mjs",
+    "v1_path": "lib/semantic-rubric.mjs",
+    "v1_sha256": "8b6a011249a8bf6a1fe4d284594711c689505226e28220f57e9fb5399ae5f2b2",
+    "target_sha256": "61cebdbeeb324739bde5c9f29ccb813ad489d5f8e97a014fac20a0bf425e70e8",
+    "class": "adapted",
+    "reason": "Retarget only semantic-rubric v1/v2 schema URLs to root contracts."
+  },
+  {
+    "target_path": "lib/semantic-witnesses.mjs",
+    "v1_path": "lib/semantic-witnesses.mjs",
+    "v1_sha256": "df4dcabaeb5d2a945fad2aa1eae1a51a092ae81fb2f15c752193260f0267b4e5",
+    "target_sha256": "ef1168b45ff4a3eca3fe555fea000761e2826eeecc52a20154cfad7e99e5b232",
+    "class": "adapted",
+    "reason": "Inline only the exact legacy V1 classifier subset required by the seven witnesses so excluded phase2-gate and product families do not port."
+  },
+  {
+    "target_path": "lib/think-pipeline.mjs",
+    "v1_path": "lib/think-pipeline.mjs",
+    "v1_sha256": "90899dd04ab93db7a337ac766169ef9eb2ef7ace56ec43c49dd8556db4e57dd0",
+    "target_sha256": "47f6c3c260bc285deb0ff78fc54b5aea363698ac5c775ecdbd70a9f72278c3a6",
+    "class": "adapted",
+    "reason": "Retarget context, THINK, and emitted repo-scout schema references to root contracts."
+  },
+  {
+    "target_path": "test/audit-policy.test.mjs",
+    "v1_path": "test/audit-policy.test.mjs",
+    "v1_sha256": "0e79def1cf69fdca8a392fc4b702fa555f35b67f2730ed2748cefb1290ffbd00",
+    "target_sha256": "0e79def1cf69fdca8a392fc4b702fa555f35b67f2730ed2748cefb1290ffbd00",
+    "class": "byte",
+    "reason": "Port byte-for-byte from the frozen S4b source closure."
+  },
+  {
+    "target_path": "test/complete-cost-vector.test.mjs",
+    "v1_path": "test/complete-cost-vector.test.mjs",
+    "v1_sha256": "333114ec92df0e987b93ff310cce768a339d939356f0f4fda44e16805ab64c84",
+    "target_sha256": "66203804823a634768ee4391aa19c6aee312f14402d1573277d6758b69038951",
+    "class": "adapted",
+    "reason": "Retarget only the complete-cost policy and its hash-identical source-record fixture paths."
+  },
+  {
+    "target_path": "test/direct-comparator.test.mjs",
+    "v1_path": "test/direct-comparator.test.mjs",
+    "v1_sha256": "87d13a7d3e10bebfbb61f32406d46216bd80863b86d8d0bba068857ae5d1cf11",
+    "target_sha256": "87d13a7d3e10bebfbb61f32406d46216bd80863b86d8d0bba068857ae5d1cf11",
+    "class": "byte",
+    "reason": "Port byte-for-byte from the frozen S4b source closure."
+  },
+  {
+    "target_path": "test/kp-seal.test.mjs",
+    "v1_path": "test/kp-seal.test.mjs",
+    "v1_sha256": "9015d3809f7416bbe5bf28d5be81adf3143615df64abbdbb115833614a406058",
+    "target_sha256": "7a0afda0e31f399b17edcf372efb481db47f6b6116c1ea929ef94af4b7845927",
+    "class": "adapted",
+    "reason": "Create a synthetic repository-root schema binding and prove D6 seal drift detection without a packet-local contract copy."
+  },
+  {
+    "target_path": "test/paired-driver.test.mjs",
+    "v1_path": "test/paired-driver.test.mjs",
+    "v1_sha256": "25c07a9c905a3e1464ae6fcff0b5a558c57f7981aad3ad7ae5694525a9d99cba",
+    "target_sha256": "25c07a9c905a3e1464ae6fcff0b5a558c57f7981aad3ad7ae5694525a9d99cba",
+    "class": "byte",
+    "reason": "Port byte-for-byte from the frozen S4b source closure."
+  },
+  {
+    "target_path": "test/repo-scout-runner.test.mjs",
+    "v1_path": "test/repo-scout-runner.test.mjs",
+    "v1_sha256": "19a96e94238eb17c81e9b4d50104e8df49975d9c9a5ab9aff041439c367cfb29",
+    "target_sha256": "19a96e94238eb17c81e9b4d50104e8df49975d9c9a5ab9aff041439c367cfb29",
+    "class": "byte",
+    "reason": "Port byte-for-byte from the frozen S4b source closure."
+  },
+  {
+    "target_path": "test/repo-scout-verifier.test.mjs",
+    "v1_path": "test/repo-scout-verifier.test.mjs",
+    "v1_sha256": "6230c98c054bcaa6d6bfa52aea787cb6ada474b24b1f8ee8088a1d29462e480a",
+    "target_sha256": "6230c98c054bcaa6d6bfa52aea787cb6ada474b24b1f8ee8088a1d29462e480a",
+    "class": "byte",
+    "reason": "Port byte-for-byte from the frozen S4b source closure."
   }
   ]
 }

@@ -106,6 +106,41 @@ passed. The source-bound verifier observed 58 admitted local imports. Git LFS
 fsck and strict full Git fsck passed, no unreachable object was reported, and
 both the reconstructed target and immutable v1 source remained clean.
 
+## Implementation Candidate
+
+The frozen 25-file set is materialized with 12 byte-identical ports and 13
+bounded adaptations. The port manifest now contains 123 unique rows. D6
+resolves one packet-declared root atom schema, rejects reference/hash/version
+or symlink drift, and binds `schema_binding` with `entries` in the packet seal
+root. Knowledge authoring uses the same resolver rather than a packet-local
+schema copy.
+
+Complete-cost policy loading accepts only the frozen legacy source reference,
+maps it to the hash-identical bounded fixture, and rejects lexical, symlink,
+or resolved-path escape. Normalized provider cost reads the canonical routes
+registry, derives its policy hash at load time, retains unknown usage as
+unknown, and contains no code-level SHA-256 pin or excluded tariff evidence
+dependency. Semantic witnesses contain only the private exact V1 classifier
+spans needed by the seven differential witnesses; the excluded gate is not an
+import or export. THINK tests use synthetic hash-bound inputs and make no live
+request.
+
+The admitted donor set passes 20/20 and the four target-owned files pass
+17/17. Together with two S4b target-verifier cases, the repository passes
+168/168 tests. The complete default verifier, source-bound freeze verifier,
+and source-bound target verifier pass. Target code has 59 local imports: the
+source's 58 lose the excluded semantic-gate import, gain the shared D6
+authoring resolver, and gain the synthetic seal test's canonical-hash helper.
+All deferred and excluded target counts remain zero.
+
+The first target-owned run passed 16/17. Its failing assertion scanned the
+entire THINK prompt even though the output example intentionally contains a
+placeholder evidence identifier; the governed prohibition applies to the
+predecessor-artifact section. The assertion was narrowed to that exact section
+and the corrected run passed 17/17. This failed run is not passing evidence.
+No project model, provider, worker, Docker, experiment, or live OMP request was
+made. Driver and helper resource telemetry remains unknown.
+
 ## CLAIMS
 
 - `CLAIM-S4B-FREEZE-001`: the exact S4b source, dependency, test, and
@@ -116,6 +151,13 @@ both the reconstructed target and immutable v1 source remained clean.
   outside the target boundary, and S4 remains unadmitted.
 - `CLAIM-S4B-FREEZE-004`: the committed freeze boundary reconstructs without
   local object reuse and passes every frozen target and source-bound verifier.
+- `CLAIM-S4B-CANDIDATE-001`: all 25 admitted files are materialized with exact
+  provenance, bounded adaptations, and no deferred or excluded target.
+- `CLAIM-S4B-CANDIDATE-002`: D6, complete-cost, canonical route projection,
+  semantic witnesses, and synthetic THINK behavior fail closed under their
+  frozen target verifiers.
+- `CLAIM-S4B-CANDIDATE-003`: 168/168 tests and the complete ordinary and
+  source-bound verifier chains pass without a project execution request.
 
 ## EVIDENCE
 
@@ -128,3 +170,10 @@ both the reconstructed target and immutable v1 source remained clean.
 - `EVIDENCE-S4B-FREEZE-004`: exact no-local freeze reconstruction HEAD, absent
   alternates, 129/129 TAP result, verifier outputs, Git/LFS integrity outputs,
   and clean target/source status.
+- `EVIDENCE-S4B-CANDIDATE-001`: `PORT-MANIFEST.json`, 12 exact byte hashes,
+  13 adaptation reasons, 123 unique rows, and `scripts/verify-s4b-target.mjs`.
+- `EVIDENCE-S4B-CANDIDATE-002`: 20 donor cases, 17 target-owned cases, two
+  hostile target-verifier cases, and the preserved initial 16/17 failure.
+- `EVIDENCE-S4B-CANDIDATE-003`: 168/168 TAP result, complete default verifier,
+  source-bound freeze and target outputs, zero request counters, and unknown
+  helper resource telemetry.
