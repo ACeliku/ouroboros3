@@ -218,9 +218,10 @@ export function validateS4aTargetDocuments(documents) {
     'test/s4a-target.test.mjs',
   ]) if (!mapped.includes(relative)) errors.push(`MAP omits S4a target surface: ${relative}`);
 
-  if (state.current_slice !== 'S4' || state.active_packet !== 'packets/kp-003-core-execution-harness') {
-    errors.push('STATE does not identify S4a target');
-  }
+  const s4aCurrent = state.active_packet === 'packets/kp-003-core-execution-harness';
+  const s4aClosed = state.verification?.s4?.completed_sub_slices?.includes('S4a')
+    && state.verification?.s4?.closure?.status === 'pass';
+  if (state.current_slice !== 'S4' || (!s4aCurrent && !s4aClosed)) errors.push('STATE does not retain closed S4a target');
   if (closure.request_boundary.model_requests !== 0
       || closure.request_boundary.provider_requests !== 0
       || closure.request_boundary.worker_requests !== 0

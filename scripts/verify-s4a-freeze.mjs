@@ -253,9 +253,10 @@ export function validateS4aClosure(root = DEFAULT_ROOT, { sourceBound = false } 
   const binding = state.registry_hashes?.s4a_source_closure;
   if (binding?.path !== CLOSURE_PATH) errors.push('STATE S4a closure path differs');
   else if (binding.sha256 !== hashFile(path.join(root, CLOSURE_PATH))) errors.push('STATE S4a closure hash differs');
-  if (state.current_slice !== 'S4' || state.active_packet !== 'packets/kp-003-core-execution-harness') {
-    errors.push('STATE does not identify the S4a packet');
-  }
+  const s4aCurrent = state.active_packet === 'packets/kp-003-core-execution-harness';
+  const s4aClosed = state.verification?.s4?.completed_sub_slices?.includes('S4a')
+    && state.verification?.s4?.closure?.status === 'pass';
+  if (state.current_slice !== 'S4' || (!s4aCurrent && !s4aClosed)) errors.push('STATE does not retain closed S4a');
 
   const manifest = readJson(path.join(root, 'PORT-MANIFEST.json'));
   for (const inherited of closure.inherited_foundations || []) {

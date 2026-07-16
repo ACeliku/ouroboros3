@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "kind": "s4b-source-closure",
+  "archive_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+  "captured_on": "2026-07-17",
+  "counts": {
+    "charter_surface_files": 18,
+    "inherited_files": 9,
+    "new_runtime_modules": 16,
+    "new_admitted_files": 25,
+    "byte_targets": 12,
+    "adapted_targets": 13,
+    "donor_test_files": 7,
+    "donor_tests": 20,
+    "deferred_donor_test_files": 5,
+    "deferred_donor_tests": 22,
+    "deferred_replay_scripts": 2,
+    "target_owned_test_files": 4,
+    "target_owned_tests": 17,
+    "source_code_sha256_pins_removed": 1,
+    "target_code_sha256_pins": 0
+  },
+  "inherited_files": [
+    { "target_path": "lib/bounded-repair.mjs", "v1_path": "lib/bounded-repair.mjs", "v1_sha256": "f973041a8715eb32ce98e91bb7bfdee5092dcb6b2f16150c3ad807a502cf89da", "v1_bytes": 8439, "target_sha256": "f86716fb0b79f6c4ecbd70ebbc2a6f3e3bdfd4e9be5e1def51002fb5002151ff", "admitted_by": "S4a" },
+    { "target_path": "test/bounded-repair.test.mjs", "v1_path": "test/bounded-repair.test.mjs", "v1_sha256": "53400c1c314e94ddfb08757d4781aa4df53d976dbb89b8409d471cd4b24306b9", "v1_bytes": 3879, "target_sha256": "53400c1c314e94ddfb08757d4781aa4df53d976dbb89b8409d471cd4b24306b9", "admitted_by": "S4a" },
+    { "target_path": "lib/canonical.mjs", "v1_path": "lib/canonical.mjs", "v1_sha256": "d1a6b817793585745cbdb7012d74a053b983f3aebd387b99e361dca9ed2f3cec", "v1_bytes": 1437, "target_sha256": "d1a6b817793585745cbdb7012d74a053b983f3aebd387b99e361dca9ed2f3cec", "admitted_by": "S2" },
+    { "target_path": "lib/json-schema.mjs", "v1_path": "lib/json-schema.mjs", "v1_sha256": "a58dc5d4595a91e400180c4461b5d101f3c1b5889f5c0924e037e89a4197dd04", "v1_bytes": 4139, "target_sha256": "d66833ef97db7e0df2081c78593cc9b6bdee1040f85d49152e4cc8b2b49d1a42", "admitted_by": "S2" },
+    { "target_path": "lib/evaluator.mjs", "v1_path": "lib/evaluator.mjs", "v1_sha256": "5be68517d777174c9f50655a9465f1249884f88d86972cd0f85988dc697fa69d", "v1_bytes": 2852, "target_sha256": "5be68517d777174c9f50655a9465f1249884f88d86972cd0f85988dc697fa69d", "admitted_by": "S4a" },
+    { "target_path": "lib/context-authority.mjs", "v1_path": "lib/context-authority.mjs", "v1_sha256": "8e568e12c0ae3f57715cb4698ddd133a71c73b14104dfb63a510fb7e839132ce", "v1_bytes": 3686, "target_sha256": "8e568e12c0ae3f57715cb4698ddd133a71c73b14104dfb63a510fb7e839132ce", "admitted_by": "S4a" },
+    { "target_path": "lib/contract-registry.mjs", "v1_path": "lib/contract-registry.mjs", "v1_sha256": "92fb56f0f9bcaab34a5439d034b115dc8f23d8cb623ba265857d41dc7c8b8d32", "v1_bytes": 2309, "target_sha256": "538cbce18415c0fbb5466a5935da8649e97254b6b9da6ad306501b410090d99b", "admitted_by": "S4a" },
+    { "target_path": "lib/relational-foundation.mjs", "v1_path": "lib/relational-foundation.mjs", "v1_sha256": "2042e34e554a40880b7cb3f79019fbe5cdf33565bd9011f68731cfe7b3939603", "v1_bytes": 14004, "target_sha256": "4289401cc32565bc620968ccf31b42e6d6b5f0fd0fc9413b00e8880390d09fef", "admitted_by": "S4a" },
+    { "target_path": "lib/execution-receipt.mjs", "v1_path": "lib/execution-receipt.mjs", "v1_sha256": "308c16153d43a49f156fb7ebcd70fbdab70abdcef2f50107b9c81df6a1c0af2d", "v1_bytes": 6842, "target_sha256": "2c9861a7d205cc9320bf554807fa6c6cccc056df7f098cf998312f6970a6c4fe", "admitted_by": "S4a" }
+  ],
+  "admitted_files": [
+    { "target_path": "config/e1-scout-task-002.json", "v1_path": "config/e1-scout-task-002.json", "v1_sha256": "f280dd64231d4dde67227628cb8e1d1f560468effd4317e3f09ff3da322afc28", "v1_bytes": 1286, "class": "byte" },
+    { "target_path": "fixtures/s4b-complete-cost/phase2-human-rate-sources.json", "v1_path": "knowledge-packets/kp-002-delegation-economics/evidence/phase2-human-rate-sources.json", "v1_sha256": "483b0ffc9803b3ef416b2d33d5506751556207a44bfd273c7018b5f8b8789847", "v1_bytes": 1916, "class": "byte", "reason": "Relocate one hash-bound complete-cost source record required for executable policy verification; do not port the excluded kp-002 evidence tree." },
+    { "target_path": "lib/audit-policy.mjs", "v1_path": "lib/audit-policy.mjs", "v1_sha256": "06910b66d134072912b3d51d695ad9013132bf4f7a544bc295d154b1a10b5cdf", "v1_bytes": 3093, "class": "byte" },
+    { "target_path": "lib/complete-cost-input.mjs", "v1_path": "lib/complete-cost-input.mjs", "v1_sha256": "13c861eacf82cffa0403472f11bb0108edc9a2666ee93d6f6d6668dd20c6b7a5", "v1_bytes": 2878, "class": "adapted", "reason": "Retarget only the human-attention schema URL to contracts/human-attention-allocation.schema.json." },
+    { "target_path": "lib/complete-cost-replay.mjs", "v1_path": "lib/complete-cost-replay.mjs", "v1_sha256": "c8d47d7c85443db58bb2184aaf8039a1cba9d7c8dfec7946ae3cc686035280d0", "v1_bytes": 8675, "class": "byte" },
+    { "target_path": "lib/complete-cost-run-audit.mjs", "v1_path": "lib/complete-cost-run-audit.mjs", "v1_sha256": "6ef50ee16250b3263e427feb6c13ef1a8e0b02567d5bd5e17f2b22fe28e3848b", "v1_bytes": 3890, "class": "byte" },
+    { "target_path": "lib/complete-cost-vector.mjs", "v1_path": "lib/complete-cost-vector.mjs", "v1_sha256": "b6df113d709977f9b9c51ae3c7de00e3214426479354dcb095063c1bc5f04ace", "v1_bytes": 10692, "class": "byte" },
+    { "target_path": "lib/complete-cost.mjs", "v1_path": "lib/complete-cost.mjs", "v1_sha256": "981abd2cee49e45cb94a40f2ad04049e1978e8e01535f6e3bd1a1a09a7854c19", "v1_bytes": 14128, "class": "adapted", "reason": "Retarget the vector schema to root contracts and resolve the one legacy human-rate source reference to its hash-identical bounded fixture." },
+    { "target_path": "lib/direct-comparator.mjs", "v1_path": "lib/direct-comparator.mjs", "v1_sha256": "a3c4405457fbfcbc51ff13a391aac96034ad5b6a3c6bcb3aa5aa6ac80f866844", "v1_bytes": 11238, "class": "byte" },
+    { "target_path": "lib/knowledge-authoring.mjs", "v1_path": "lib/knowledge-authoring.mjs", "v1_sha256": "867ce93676885d7922dde4704f12e5d87ea9a7533135082046869d2103b444da", "v1_bytes": 3782, "class": "adapted", "reason": "Resolve and hash-check the packet's D6 root atom-schema binding instead of reading a packet-local schema copy." },
+    { "target_path": "lib/kp-seal.mjs", "v1_path": "lib/kp-seal.mjs", "v1_sha256": "d4b8b1251eaa3eba1a38a06c70273d5cf3005c8f92c62759ccef312150335d4e", "v1_bytes": 3067, "class": "adapted", "reason": "Implement D6 by validating the packet's root atom-schema reference and hash and including that binding in the seal root." },
+    { "target_path": "lib/normalized-provider-cost.mjs", "v1_path": "lib/normalized-provider-cost.mjs", "v1_sha256": "911b29456dacb0c1c7855ad9c52fa48845455b0a564dbe9aab8e3acdf3edacd5", "v1_bytes": 5845, "class": "adapted", "reason": "Rebind tariff projection to canonical registry/routes.json, derive its hash at load time, and remove the v1 code-level source SHA-256 pin and excluded evidence dependency." },
+    { "target_path": "lib/paired-driver.mjs", "v1_path": "lib/paired-driver.mjs", "v1_sha256": "32c71e32a5837236c0fee25a323d99d0b9a5111e6986574de57e8b1851280007", "v1_bytes": 6605, "class": "adapted", "reason": "Retarget only the context-manifest schema URL to contracts/context-manifest.schema.json." },
+    { "target_path": "lib/repo-scout-runner.mjs", "v1_path": "lib/repo-scout-runner.mjs", "v1_sha256": "737ad58292cf97d2e93a1347aca09cbf407bae687961fa6e64438ab26b0729cd", "v1_bytes": 17677, "class": "adapted", "reason": "Retarget four packet-local schema URLs and the emitted legacy output-schema reference to the root contracts layer." },
+    { "target_path": "lib/repo-scout-verifier.mjs", "v1_path": "lib/repo-scout-verifier.mjs", "v1_sha256": "97341a97ffe705c0ed5357341a95c50ad5fb8d54b583ce230ba7b251267d0f25", "v1_bytes": 2623, "class": "adapted", "reason": "Retarget only the default repo-scout output schema path to contracts/repo-scout-output.schema.json." },
+    { "target_path": "lib/semantic-rubric.mjs", "v1_path": "lib/semantic-rubric.mjs", "v1_sha256": "8b6a011249a8bf6a1fe4d284594711c689505226e28220f57e9fb5399ae5f2b2", "v1_bytes": 16296, "class": "adapted", "reason": "Retarget only semantic-rubric v1/v2 schema URLs to root contracts." },
+    { "target_path": "lib/semantic-witnesses.mjs", "v1_path": "lib/semantic-witnesses.mjs", "v1_sha256": "df4dcabaeb5d2a945fad2aa1eae1a51a092ae81fb2f15c752193260f0267b4e5", "v1_bytes": 5286, "class": "adapted", "reason": "Inline only the exact legacy V1 classifier subset required by the seven witnesses so excluded phase2-gate and product families do not port." },
+    { "target_path": "lib/think-pipeline.mjs", "v1_path": "lib/think-pipeline.mjs", "v1_sha256": "90899dd04ab93db7a337ac766169ef9eb2ef7ace56ec43c49dd8556db4e57dd0", "v1_bytes": 13059, "class": "adapted", "reason": "Retarget context, THINK, and emitted repo-scout schema references to root contracts." },
+    { "target_path": "test/audit-policy.test.mjs", "v1_path": "test/audit-policy.test.mjs", "v1_sha256": "0e79def1cf69fdca8a392fc4b702fa555f35b67f2730ed2748cefb1290ffbd00", "v1_bytes": 2977, "class": "byte" },
+    { "target_path": "test/complete-cost-vector.test.mjs", "v1_path": "test/complete-cost-vector.test.mjs", "v1_sha256": "333114ec92df0e987b93ff310cce768a339d939356f0f4fda44e16805ab64c84", "v1_bytes": 13091, "class": "adapted", "reason": "Retarget only the complete-cost policy and its hash-identical source-record fixture paths." },
+    { "target_path": "test/direct-comparator.test.mjs", "v1_path": "test/direct-comparator.test.mjs", "v1_sha256": "87d13a7d3e10bebfbb61f32406d46216bd80863b86d8d0bba068857ae5d1cf11", "v1_bytes": 9399, "class": "byte" },
+    { "target_path": "test/kp-seal.test.mjs", "v1_path": "test/kp-seal.test.mjs", "v1_sha256": "9015d3809f7416bbe5bf28d5be81adf3143615df64abbdbb115833614a406058", "v1_bytes": 1138, "class": "adapted", "reason": "Create a synthetic repository-root schema binding and prove D6 seal drift detection without a packet-local contract copy." },
+    { "target_path": "test/paired-driver.test.mjs", "v1_path": "test/paired-driver.test.mjs", "v1_sha256": "25c07a9c905a3e1464ae6fcff0b5a558c57f7981aad3ad7ae5694525a9d99cba", "v1_bytes": 1274, "class": "byte" },
+    { "target_path": "test/repo-scout-runner.test.mjs", "v1_path": "test/repo-scout-runner.test.mjs", "v1_sha256": "19a96e94238eb17c81e9b4d50104e8df49975d9c9a5ab9aff041439c367cfb29", "v1_bytes": 5767, "class": "byte" },
+    { "target_path": "test/repo-scout-verifier.test.mjs", "v1_path": "test/repo-scout-verifier.test.mjs", "v1_sha256": "6230c98c054bcaa6d6bfa52aea787cb6ada474b24b1f8ee8088a1d29462e480a", "v1_bytes": 1744, "class": "byte" }
+  ],
+  "donor_test_files": [
+    "test/audit-policy.test.mjs",
+    "test/complete-cost-vector.test.mjs",
+    "test/direct-comparator.test.mjs",
+    "test/kp-seal.test.mjs",
+    "test/paired-driver.test.mjs",
+    "test/repo-scout-runner.test.mjs",
+    "test/repo-scout-verifier.test.mjs"
+  ],
+  "deferred_sources": [
+    { "v1_path": "test/semantic-rubric.test.mjs", "v1_sha256": "8832bf23b77f79c951fa418a0148b7f7d20140f4cb3928bd86ace7f1bc199e15", "v1_bytes": 7290, "tests": 5, "boundary": "v1-evidence", "reason": "Two cases require the excluded phase2-gate source, test, roadmap, and kp-002 evidence record; use a target-owned synthetic semantic verifier." },
+    { "v1_path": "test/semantic-witness-replay.test.mjs", "v1_sha256": "03406356aca4f7ec0159ddc719d6d5c8900e287e30194ad7d3a96d183ff379b8", "v1_bytes": 6386, "tests": 7, "boundary": "v1-evidence-replay", "reason": "The file launches the excluded E1-013 replay and binds preserved v1 results; use a target-owned witness verifier." },
+    { "v1_path": "test/think-pipeline.test.mjs", "v1_sha256": "bf26f25d45e516afd93150bfc6d3e435b3df66fbaef3de181a4006cf5fdb78bd", "v1_bytes": 6479, "tests": 4, "boundary": "v1-evidence", "reason": "Every fixture load binds the excluded Phase-2 task, rubric, source files, and result; use a target-owned synthetic protocol verifier." },
+    { "v1_path": "test/knowledge-authoring.test.mjs", "v1_sha256": "e8edcd46581ac91e18936c32c8db3851d160b8a35b5394ede3edfca3a610195d", "v1_bytes": 4867, "tests": 2, "boundary": "S5", "reason": "Both cases copy the complete v1 knowledge corpus; preserve them in v1 and add target-owned D6 fixtures until S5 seeds the target corpus." },
+    { "v1_path": "test/normalized-provider-cost.test.mjs", "v1_sha256": "0912bf2db69cf4ff4a4671209f5767a7fafe8572f490e205ff6dcc221a79547a", "v1_bytes": 3369, "tests": 4, "boundary": "v1-evidence", "reason": "Three cases read excluded calibration and tariff-source evidence; verify the S3 routes successor with target-owned synthetic usage." },
+    { "v1_path": "scripts/replay-semantic-rubric.mjs", "v1_sha256": "1054968cf5d8eb731270406745baeed2d696da9b0c0c8099d6f844e7e258999a", "v1_bytes": 14223, "boundary": "S4d-v2-evidence", "reason": "Charter stage 5 remains excluded until v2 evidence exists." },
+    { "v1_path": "scripts/replay-complete-cost.mjs", "v1_sha256": "89b9636e506797fee41eb9437cb2aec22d30b0691305304fca3aac1af54a21a8", "v1_bytes": 6142, "boundary": "S4d-v2-evidence", "reason": "The sixth complete-cost family file is charter stage 6 and remains excluded until v2 evidence exists." },
+    { "v1_path": "config/e1-think-protocol-012.json", "v1_sha256": "115791edaeeaa45009727d0b0e54c24b3156089bf3058b4e5542202721caa294", "v1_bytes": 3742, "boundary": "v1-evidence", "reason": "Supporting input for the deferred v1 THINK test." },
+    { "v1_path": "config/e1-pair-task-011.json", "v1_sha256": "46752b1ca8893e9e7666c4f14ef040a9bf0ceb795db53919039681f7d1721e8e", "v1_bytes": 1254, "boundary": "v1-evidence", "reason": "Supporting input for deferred semantic and THINK tests." },
+    { "v1_path": "config/e1-pair-rubric-011.json", "v1_sha256": "06644039ebc0444f0ee47091b2dd51a8b867f1ad9f5ca0bf0871a289ca63b2a0", "v1_bytes": 2530, "boundary": "v1-evidence", "reason": "Supporting input for deferred semantic and THINK tests." },
+    { "v1_path": "config/e1-semantic-rubric-013.json", "v1_sha256": "cb876a6d8208c5849b58cb74aa0c15babcd6f57d56b77a9b519e7b9fcd55a490", "v1_bytes": 5147, "boundary": "v1-evidence-replay", "reason": "Supporting input for deferred E1-013 replay." },
+    { "v1_path": "config/e1-semantic-replay-013.json", "v1_sha256": "a7abb90c2441de30dffbf209fe65a9d11c38aa11063495fc943f066058a9cea4", "v1_bytes": 1233, "boundary": "v1-evidence-replay", "reason": "Supporting input for deferred E1-013 replay." },
+    { "v1_path": "test/fixtures/e1-013-preserved-findings.json", "v1_sha256": "a3f9b0824b0f3c55411149c4230959e9ef026433bb3b4b2be1c25b0c95bd593c", "v1_bytes": 13613, "boundary": "v1-evidence-replay", "reason": "Preserved v1 results stay in the archive with their replay." }
+  ],
+  "target_owned_verifiers": [
+    { "path": "test/s4b-semantic-rubric.test.mjs", "cases": 5, "scope": "Synthetic v1/v2 rubric binding, all seven legacy witnesses, grading, and fail-closed verifier disposition." },
+    { "path": "test/s4b-think-pipeline.test.mjs", "cases": 4, "scope": "Synthetic protocol binding, disclosure, artifact stripping, and fixed event planning." },
+    { "path": "test/s4b-knowledge-authoring.test.mjs", "cases": 3, "scope": "Synthetic root-schema authoring, unresolved relation rejection, and schema/seal drift rejection." },
+    { "path": "test/s4b-normalized-provider-cost.test.mjs", "cases": 5, "scope": "Canonical routes validation, three-route projection, native/OMP normalization, and unknown propagation." }
+  ],
+  "adaptation_contract": {
+    "root_schema_paths": [
+      ["lib/complete-cost-input.mjs", "../knowledge-packets/kp-002-delegation-economics/contracts/human-attention-allocation.schema.json", "../contracts/human-attention-allocation.schema.json"],
+      ["lib/complete-cost.mjs", "../knowledge-packets/kp-002-delegation-economics/contracts/complete-cost-vector.schema.json", "../contracts/complete-cost-vector.schema.json"],
+      ["lib/paired-driver.mjs", "../knowledge-packets/kp-002-delegation-economics/contracts/context-manifest.schema.json", "../contracts/context-manifest.schema.json"],
+      ["lib/semantic-rubric.mjs", "../knowledge-packets/kp-002-delegation-economics/contracts/semantic-rubric.schema.json", "../contracts/semantic-rubric.schema.json"],
+      ["lib/semantic-rubric.mjs", "../knowledge-packets/kp-002-delegation-economics/contracts/semantic-rubric-v2.schema.json", "../contracts/semantic-rubric-v2.schema.json"],
+      ["lib/think-pipeline.mjs", "../knowledge-packets/kp-002-delegation-economics/contracts/think-protocol.schema.json", "../contracts/think-protocol.schema.json"],
+      ["lib/think-pipeline.mjs", "../knowledge-packets/kp-002-delegation-economics/contracts/context-manifest.schema.json", "../contracts/context-manifest.schema.json"]
+    ],
+    "semantic_witness_classifier": {
+      "excluded_module": "lib/phase2-gate.mjs",
+      "source_line_spans": [[18, 21], [36, 115], [197, 252]],
+      "admitted_export": null,
+      "required_function": "classifyPhase2RecordsV1",
+      "differential_witnesses": 7,
+      "deviation_grade": "L2"
+    },
+    "packet_schema_binding": {
+      "decision": "D6",
+      "packet_field": "atom_schema",
+      "required_keys": ["version", "ref", "sha256"],
+      "required_ref": "contracts/atom.schema.json",
+      "root_hash_payload": ["schema_binding", "entries"],
+      "reject_schema_escape": true,
+      "reject_schema_hash_drift": true,
+      "reject_symlinks": true
+    },
+    "complete_cost_source": {
+      "policy_ref": "registry/complete-cost-policy-014.json",
+      "legacy_source_ref": "knowledge-packets/kp-002-delegation-economics/evidence/phase2-human-rate-sources.json",
+      "target_source_ref": "fixtures/s4b-complete-cost/phase2-human-rate-sources.json",
+      "sha256": "483b0ffc9803b3ef416b2d33d5506751556207a44bfd273c7018b5f8b8789847",
+      "excluded_tree_ported": false
+    },
+    "normalized_provider_cost": {
+      "policy_ref": "registry/routes.json",
+      "policy_hash_source": "runtime canonical hash of registry/routes.json",
+      "rate_key": "routes[].model -> routes[].rates",
+      "source_policy_ref": "config/normalized-provider-cost-v1.json",
+      "source_record_sha256": "ccd03b619440a72dcfc8729db4dfd08cd9dd25593953c0ac0ca77a7f3b77e344",
+      "code_sha256_pin_allowed": false,
+      "excluded_evidence_allowed": false
+    }
+  },
+  "excluded_paths": [
+    "lib/phase2-gate.mjs",
+    "lib/product-comparison-cost.mjs",
+    "lib/product-comparison-cost-replay.mjs",
+    "knowledge-packets/kp-002-delegation-economics"
+  ],
+  "external_primary_sources": [
+    { "url": "https://nodejs.org/docs/latest-v22.x/api/test.html", "disposition": "adopt", "use": "Use node:test process exit status as the executable admission signal." },
+    { "url": "https://nodejs.org/docs/latest-v22.x/api/fs.html", "disposition": "adapt", "use": "Use promise filesystem primitives with explicit path containment and symlink rejection." },
+    { "url": "https://nodejs.org/docs/latest-v22.x/api/crypto.html", "disposition": "adopt", "use": "Retain SHA-256 byte and canonical-object bindings through Node crypto." },
+    { "url": "https://nodejs.org/docs/latest-v22.x/api/sqlite.html", "disposition": "adapt", "use": "Use the installed Node 22 DatabaseSync projection only in local deterministic tests; preserve its experimental warning." },
+    { "url": "https://json-schema.org/draft/2020-12/json-schema-core", "disposition": "adapt", "use": "Resolve one root schema authority and bind packet schema identity by version, reference, and SHA-256." }
+  ],
+  "source_control": {
+    "head": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+    "no_local_object_reuse": true,
+    "alternates_file_absent": true,
+    "selected_test_files": 13,
+    "selected_tests": 46,
+    "selected_pass": 46,
+    "selected_fail": 0,
+    "non_corpus_tests": 44,
+    "corpus_copy_tests": 2,
+    "reconstruction_setup_retries": 1,
+    "source_unchanged": true
+  },
+  "request_boundary": {
+    "model_requests": 0,
+    "provider_requests": 0,
+    "worker_requests": 0,
+    "docker_requests": 0,
+    "experiment_requests": 0,
+    "live_omp_requests": 0,
+    "external_source_tool_calls": 3,
+    "underlying_http_requests": "unknown",
+    "driver_resource_telemetry": "unknown",
+    "helper_command_resource_telemetry": "unknown"
+  }
+}
