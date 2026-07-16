@@ -22,14 +22,17 @@ repair or retroactive success claim is permitted.
 - S1 tests, ordinary verification, exact v1/architect source bindings, the
   35-schema S2 and 16-file S3 vocabulary preflight, and Git/LFS checks passed
   before ratification.
+- Ratification transition commit
+  `f4dc8a01293ebf501afbcf981de3a2dfd26a08a7` reconstructed from a no-local
+  clone and replayed the same checks successfully.
 - No model, provider, worker, Docker, or experiment request ran in S0-S1.
 
 ## CLAIMS
 
 - The clean volume and founding law are independently verifiable.
 - v1 remains read-only and Phase C remains blocked until prospective S6 repair.
-- S2 may open only after the ratification transition itself reconstructs and
-  passes the frozen S1 verifier.
+- The reconstructed ratification transition authorizes S2 to open under its
+  own frozen verifier.
 
 ## EVIDENCE
 

@@ -77,7 +77,8 @@
         "owner_decision_on": "2026-07-16",
         "evidence_ref": "packets/kp-000-ouroboros-foundation/checkpoint.md#s1-owner-ratification"
       },
-      "clean_clone": "pending-ratification-transition",
+      "ratification_transition_commit": "f4dc8a01293ebf501afbcf981de3a2dfd26a08a7",
+      "clean_clone": "pass",
       "source_unchanged": true,
       "deviation_grade": "L1"
     }

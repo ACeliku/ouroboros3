@@ -577,3 +577,29 @@ S2 remains unopened.
 - Candidate constitution SHA-256 recorded above
 - `../../STATE.json`, `../../constitution.md`, and `../../vocabulary.json`
 - Pre-edit in-memory authority-transition verifier output
+
+### S1 Ratification Reconstruction
+
+- Commit `f4dc8a01293ebf501afbcf981de3a2dfd26a08a7` records the
+  owner-ratified state, closes this packet, and adds its summary without
+  introducing an S2 artifact.
+- A `--no-local --no-hardlinks` clone at
+  `B:\tmp\ouroboros3-s1-ratified-f4dc8a0` reconstructed that exact commit at
+  zero divergence.
+- Clone-local `npm.cmd ci` retained the zero-dependency lock with no
+  vulnerabilities. Tests passed 11/11; ordinary vocabulary/MAP verification
+  passed with 24 mapped paths; and the source-bound verifier passed 35 S2
+  schemas, 2 explicit exclusions, 14 S3 JSON files, and 2 S3 Markdown files.
+- Clone-local Git LFS fsck and strict Git fsck exited zero. v1 remained clean
+  at `a2e4c1950aaf0a1f302c891ae292d18ef8d517f5`.
+
+### S1 Closure CLAIMS
+
+- S1 is owner-ratified, closed, and independently reconstructable.
+- The frozen transition verifier authorizes opening S2 but no live execution,
+  provider request, or spend.
+
+### S1 Closure EVIDENCE
+
+- Git commit `f4dc8a01293ebf501afbcf981de3a2dfd26a08a7`
+- Clean-clone npm, test, verify, source-preflight, Git, and LFS outputs
