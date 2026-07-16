@@ -134,6 +134,13 @@ module repair to authorize exactly one behavioral deletion:
 status computation, or corpus path changes. This prospective L2 repair raises
 adapted targets from six to seven and lowers byte targets from 29 to 28.
 
+After the insert correction, the in-memory verifier progressed to the fixture
+dump and failed on `no such column: effective_status`. The donor fixture dump
+still selected that obsolete stored column directly from `atom`, while the
+same module's corpus dump already joins the authoritative
+`atom_effective_status` view. The amendment therefore covers that exact query
+localization as the second and final half of the same DDL-alignment repair.
+
 ## Frozen Verifier
 
 Before implementation, the following verifier contract is executable:
@@ -209,3 +216,5 @@ retries equal one.
 - `EVIDENCE-S4A-FREEZE-006`: preserved 55/57 and 1/2 target runs, the 16-value
   source insert, the 15-column admitted DDL, and the existing 15-value corpus
   insert in the same donor module.
+- `EVIDENCE-S4A-FREEZE-007`: preserved 1/2 post-insert target run, the missing
+  stored-column error, and the donor module's existing corpus-view join.

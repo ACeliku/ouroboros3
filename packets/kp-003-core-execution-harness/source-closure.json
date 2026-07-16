@@ -64,7 +64,7 @@
       "v1_sha256": "2042e34e554a40880b7cb3f79019fbe5cdf33565bd9011f68731cfe7b3939603",
       "v1_bytes": 14004,
       "class": "adapted",
-      "reason": "Remove only the obsolete effective_status atom insert value so closure-fixture rebuild matches the admitted 15-column DDL and the module's existing corpus rebuild path."
+      "reason": "Remove only the obsolete effective_status atom insert value and read that derived status through atom_effective_status so closure-fixture rebuild matches the admitted DDL and the module's existing corpus rebuild path."
     },
     {
       "target_path": "lib/run-projection.mjs",
@@ -386,6 +386,8 @@
       "target_insert_values": 15,
       "removed_value": "atom.effective_status",
       "effective_status_authority": "atom_effective_status view",
+      "source_dump_relation": "atom",
+      "target_dump_relation": "atom JOIN atom_effective_status USING (atom_id)",
       "match_existing_function": "rebuildCorpusProjection"
     }
   },

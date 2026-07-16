@@ -216,6 +216,8 @@ export function validateS4aClosureDocument(archive, closure) {
     target_insert_values: 15,
     removed_value: 'atom.effective_status',
     effective_status_authority: 'atom_effective_status view',
+    source_dump_relation: 'atom',
+    target_dump_relation: 'atom JOIN atom_effective_status USING (atom_id)',
     match_existing_function: 'rebuildCorpusProjection',
   })) errors.push('S4a relational projection adaptation differs');
 

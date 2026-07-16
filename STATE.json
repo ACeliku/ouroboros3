@@ -22,7 +22,7 @@
     },
     "s4a_source_closure": {
       "path": "packets/kp-003-core-execution-harness/source-closure.json",
-      "sha256": "d4c14ec4afe4f7fed3a8abbf6b0f3563728c4e5f7f1e452b3a8d406736382992"
+      "sha256": "0bf441d98ac3b413d10f5a2a1145302606eebb7a1098e67bb7aeecf05c375bfa"
     },
     "adaptive_driver_role": {
       "path": "registry/adaptive-driver-role.md",

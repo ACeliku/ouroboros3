@@ -32,6 +32,7 @@ test('S4a closure rejects broadened adaptations, requests, and concealed exclusi
     value => { value.adaptation_contract.schema_urls[0].to = '../knowledge-packets/context-manifest.schema.json'; },
     value => { value.adaptation_contract.contract_registry.reject_other_prefixes = false; },
     value => { value.adaptation_contract.relational_projection.target_insert_values = 16; },
+    value => { value.adaptation_contract.relational_projection.target_dump_relation = 'atom'; },
     value => { value.request_boundary.provider_requests = 1; },
     value => { value.counts.code_hash_pins = 1; },
     value => { value.source_control.selected_tests = 54; },
