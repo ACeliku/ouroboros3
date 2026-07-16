@@ -117,8 +117,9 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-003-core-execution-harness/packet.json` | Closed S4a packet metadata | current |
 | `packets/kp-003-core-execution-harness/SUMMARY.md` | Closed S4a core harness outcome | current |
 | `packets/kp-003-core-execution-harness/source-closure.json` | Frozen S4a source, dependency, adaptation, and test boundary | current |
-| `packets/kp-004-governance-cost-knowledge/checkpoint.md` | Open S4b reasoning and frozen verifier record | current |
-| `packets/kp-004-governance-cost-knowledge/packet.json` | Open S4b packet metadata | current |
+| `packets/kp-004-governance-cost-knowledge/checkpoint.md` | Closed S4b reasoning and verifier record | current |
+| `packets/kp-004-governance-cost-knowledge/packet.json` | Closed S4b packet metadata | current |
+| `packets/kp-004-governance-cost-knowledge/SUMMARY.md` | Closed S4b governance, cost, and knowledge outcome | current |
 | `packets/kp-004-governance-cost-knowledge/source-closure.json` | Frozen S4b source, exclusion, adaptation, and test boundary | current |
 | `PORT-MANIFEST.json` | Per-file v1 provenance | current |
 | `QUESTIONS.md` | Q0-Q8 research-question registry | current |

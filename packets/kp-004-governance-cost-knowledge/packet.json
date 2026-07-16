@@ -3,14 +3,15 @@
   "kp_id": "kp-004-governance-cost-knowledge",
   "title": "Ouroboros3 Governance, Cost, and Knowledge Harness",
   "tier": "THINK",
-  "status": "open",
+  "status": "closed",
   "objective": "Port and verify the S4b governance, complete-cost, semantic, THINK, and knowledge-authoring surface while preserving the root-schema, canonical-registry, archive, and zero-request boundaries.",
   "created_on": "2026-07-17",
   "authority_ref": "../../i-think-the-repository-typed-harbor.md#s4--harness-port-the-big-slice-sub-sliced-test-gated-throughout",
   "active_slice": "S4",
-  "active_sub_slice": "S4b",
   "completed_slices": [],
-  "completed_sub_slices": [],
+  "completed_sub_slices": [
+    "S4b"
+  ],
   "previous_packet_ref": "../kp-003-core-execution-harness/packet.json",
   "next_slice": "S4",
   "next_sub_slice": "S4c",

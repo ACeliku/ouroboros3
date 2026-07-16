@@ -141,6 +141,21 @@ and the corrected run passed 17/17. This failed run is not passing evidence.
 No project model, provider, worker, Docker, experiment, or live OMP request was
 made. Driver and helper resource telemetry remains unknown.
 
+## Candidate Reconstruction
+
+Candidate commit `1de1078cdd497f0c9b6ab02afd464a8bb25566b9` was cloned with
+`--no-local --no-hardlinks` at
+`C:\Users\armir\AppData\Local\Temp\ouroboros3-s4b-candidate-c2c694671700416394c1fb97d1851538`.
+The clone had exact HEAD, no alternates file, no setup retry, and a clean
+initial tree. `npm ci` audited one package with zero vulnerabilities. The
+clone passed 168/168 tests, the complete default verifier, both source-bound
+S4b verifiers, Git LFS fsck, and strict full Git fsck. No unreachable object
+was reported, and reconstructed target, original target, and immutable v1
+source worktrees remained clean.
+
+This evidence closes only S4b. S4c campaign/benchmark code and S4d
+verify-chain/OMP surfaces remain pending, so S4 is not admitted.
+
 ## CLAIMS
 
 - `CLAIM-S4B-FREEZE-001`: the exact S4b source, dependency, test, and
@@ -158,6 +173,10 @@ made. Driver and helper resource telemetry remains unknown.
   frozen target verifiers.
 - `CLAIM-S4B-CANDIDATE-003`: 168/168 tests and the complete ordinary and
   source-bound verifier chains pass without a project execution request.
+- `CLAIM-S4B-CLOSURE-001`: the exact implementation candidate reconstructs
+  without local object reuse and passes every frozen closure gate.
+- `CLAIM-S4B-CLOSURE-002`: packet kp-004 and S4b close while S4c, S4d, and
+  whole-slice S4 admission remain pending.
 
 ## EVIDENCE
 
@@ -177,3 +196,8 @@ made. Driver and helper resource telemetry remains unknown.
 - `EVIDENCE-S4B-CANDIDATE-003`: 168/168 TAP result, complete default verifier,
   source-bound freeze and target outputs, zero request counters, and unknown
   helper resource telemetry.
+- `EVIDENCE-S4B-CLOSURE-001`: exact candidate clone path and HEAD, absent
+  alternates, clean install, 168/168 tests, verifier outputs, Git/LFS fsck,
+  zero unreachable-object output, and clean target/source status.
+- `EVIDENCE-S4B-CLOSURE-002`: closed packet metadata, `SUMMARY.md`, S4b state
+  transition, and explicit `whole_s4_admitted: false`.

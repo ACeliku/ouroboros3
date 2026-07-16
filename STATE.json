@@ -8,7 +8,7 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S4",
-  "slice_status": "candidate-pass",
+  "slice_status": "s4b-pass",
   "active_packet": "packets/kp-004-governance-cost-knowledge",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
@@ -308,12 +308,13 @@
       "zero_model_provider_worker_docker_experiment_requests": true
     },
     "s4": {
-      "status": "candidate-pass",
+      "status": "s4b-pass",
       "active_sub_slice": "S4b",
       "completed_sub_slices": [
-        "S4a"
+        "S4a",
+        "S4b"
       ],
-      "next_sub_slice": "S4b",
+      "next_sub_slice": "S4c",
       "source_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
       "source_closure_ref": "packets/kp-003-core-execution-harness/source-closure.json",
       "charter_modules": 15,
@@ -326,7 +327,7 @@
       "donor_tests": 55,
       "deferred_test_files": 2,
       "s4b": {
-        "status": "candidate-pass",
+        "status": "pass",
         "source_closure_ref": "packets/kp-004-governance-cost-knowledge/source-closure.json",
         "charter_surface_files": 18,
         "inherited_files": 9,
@@ -365,6 +366,7 @@
         },
         "implementation_candidate": {
           "status": "candidate-pass",
+          "candidate_commit": "1de1078cdd497f0c9b6ab02afd464a8bb25566b9",
           "source_targets": 25,
           "byte_targets": 12,
           "adapted_targets": 13,
@@ -387,6 +389,27 @@
           "source_bound_freeze": "pass",
           "source_bound_target": "pass",
           "zero_model_provider_worker_docker_experiment_requests": true
+        },
+        "closure": {
+          "status": "pass",
+          "candidate_commit": "1de1078cdd497f0c9b6ab02afd464a8bb25566b9",
+          "clean_reconstruction": "pass",
+          "no_local_object_reuse": true,
+          "reconstruction_setup_retries": 0,
+          "npm_ci_packages": 1,
+          "npm_audit_vulnerabilities": 0,
+          "tests": 168,
+          "focused_s4b_tests": 37,
+          "verify_chain": "pass",
+          "source_bound_freeze": "pass",
+          "source_bound_target": "pass",
+          "lfs_fsck": "pass",
+          "git_fsck_strict": "pass",
+          "reconstruction_unreachable_objects": 0,
+          "whole_s4_admitted": false,
+          "source_unchanged": true,
+          "closed_on": "2026-07-17",
+          "deviation_grade": "L2"
         },
         "whole_s4_admitted": false,
         "zero_model_provider_worker_docker_experiment_requests": true
