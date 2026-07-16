@@ -7,9 +7,9 @@
     "sha256": "362aba80be910eef9c3c89b6dc6d487965707fc56806c4f9474695bcae18d082",
     "owner_approved_on": "2026-07-16"
   },
-  "current_slice": "S3",
-  "slice_status": "pass",
-  "active_packet": "packets/kp-002-registries-and-pinned-data",
+  "current_slice": "S4",
+  "slice_status": "verifier-frozen",
+  "active_packet": "packets/kp-003-core-execution-harness",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
     "s2_source_closure": {
@@ -19,6 +19,10 @@
     "s3_source_closure": {
       "path": "packets/kp-002-registries-and-pinned-data/source-closure.json",
       "sha256": "5b492309a4d2138e274e0531d9af8cf3fc8ffaaa15258060a61994254f5158c4"
+    },
+    "s4a_source_closure": {
+      "path": "packets/kp-003-core-execution-harness/source-closure.json",
+      "sha256": "32c5e36722870c7c9358e9e09c91f9d5fb4a2c45bd6ff1c400e1b481a88b4be9"
     },
     "adaptive_driver_role": {
       "path": "registry/adaptive-driver-role.md",
@@ -296,6 +300,33 @@
         "source_unchanged": true,
         "closed_on": "2026-07-16",
         "deviation_grade": "L2"
+      },
+      "zero_model_provider_worker_docker_experiment_requests": true
+    },
+    "s4": {
+      "status": "verifier-frozen",
+      "active_sub_slice": "S4a",
+      "source_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+      "source_closure_ref": "packets/kp-003-core-execution-harness/source-closure.json",
+      "charter_modules": 15,
+      "inherited_foundations": 2,
+      "forward_dependency_modules": 1,
+      "new_admitted_files": 35,
+      "byte_targets": 29,
+      "adapted_targets": 6,
+      "donor_test_files": 12,
+      "donor_tests": 55,
+      "deferred_test_files": 2,
+      "source_control": {
+        "status": "pass",
+        "no_local_object_reuse": true,
+        "tests": 55,
+        "broader_mixed_suite_tests": 62,
+        "source_unchanged": true
+      },
+      "dependency_corrections": {
+        "bounded_repair_forward": "L2",
+        "corpus_tests_deferred_to_s5": "L2"
       },
       "zero_model_provider_worker_docker_experiment_requests": true
     }

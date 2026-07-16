@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "kind": "s4a-source-closure",
+  "archive_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+  "captured_on": "2026-07-16",
+  "counts": {
+    "charter_modules": 15,
+    "inherited_foundations": 2,
+    "forward_dependency_modules": 1,
+    "new_admitted_files": 35,
+    "byte_targets": 29,
+    "adapted_targets": 6,
+    "donor_test_files": 12,
+    "donor_tests": 55,
+    "deferred_test_files": 2,
+    "fixture_files": 9,
+    "code_hash_pins": 0
+  },
+  "inherited_foundations": [
+    {
+      "target_path": "lib/canonical.mjs",
+      "v1_path": "lib/canonical.mjs",
+      "v1_sha256": "d1a6b817793585745cbdb7012d74a053b983f3aebd387b99e361dca9ed2f3cec",
+      "v1_bytes": 1437,
+      "target_sha256": "d1a6b817793585745cbdb7012d74a053b983f3aebd387b99e361dca9ed2f3cec",
+      "admitted_by": "S2"
+    },
+    {
+      "target_path": "lib/json-schema.mjs",
+      "v1_path": "lib/json-schema.mjs",
+      "v1_sha256": "a58dc5d4595a91e400180c4461b5d101f3c1b5889f5c0924e037e89a4197dd04",
+      "v1_bytes": 4139,
+      "target_sha256": "d66833ef97db7e0df2081c78593cc9b6bdee1040f85d49152e4cc8b2b49d1a42",
+      "admitted_by": "S2"
+    }
+  ],
+  "admitted_files": [
+    {
+      "target_path": "lib/event-ledger.mjs",
+      "v1_path": "lib/event-ledger.mjs",
+      "v1_sha256": "7a059264061b5240697a47db2f21eb373cd4c3e5d18213c6ead19fead8386905",
+      "v1_bytes": 6443,
+      "class": "adapted",
+      "reason": "Retarget only the event schema URL from the v1 knowledge-packet copy to contracts/event.schema.json."
+    },
+    {
+      "target_path": "lib/execution-receipt.mjs",
+      "v1_path": "lib/execution-receipt.mjs",
+      "v1_sha256": "308c16153d43a49f156fb7ebcd70fbdab70abdcef2f50107b9c81df6a1c0af2d",
+      "v1_bytes": 6842,
+      "class": "adapted",
+      "reason": "Retarget only the receipt schema URL from the v1 knowledge-packet copy to contracts/execution-receipt.schema.json."
+    },
+    {
+      "target_path": "lib/execution-runtime.mjs",
+      "v1_path": "lib/execution-runtime.mjs",
+      "v1_sha256": "327aef6ca0e8dcaaaef7f9b8acc5b09cdc92bdc650835f9808b4bae9343a4f60",
+      "v1_bytes": 23125,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/relational-foundation.mjs",
+      "v1_path": "lib/relational-foundation.mjs",
+      "v1_sha256": "2042e34e554a40880b7cb3f79019fbe5cdf33565bd9011f68731cfe7b3939603",
+      "v1_bytes": 14004,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/run-projection.mjs",
+      "v1_path": "lib/run-projection.mjs",
+      "v1_sha256": "c9397eaba242f47026bf76db97a9589637873a90a19e76166aa12341e95972e2",
+      "v1_bytes": 30979,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/replay.mjs",
+      "v1_path": "lib/replay.mjs",
+      "v1_sha256": "d4ef948a544dd2318ccfadbc2be344e56e8bcb5d99d8b775683666bf4298cf26",
+      "v1_bytes": 5186,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/evaluator.mjs",
+      "v1_path": "lib/evaluator.mjs",
+      "v1_sha256": "5be68517d777174c9f50655a9465f1249884f88d86972cd0f85988dc697fa69d",
+      "v1_bytes": 2852,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/context-authority.mjs",
+      "v1_path": "lib/context-authority.mjs",
+      "v1_sha256": "8e568e12c0ae3f57715cb4698ddd133a71c73b14104dfb63a510fb7e839132ce",
+      "v1_bytes": 3686,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/slice-orchestrator.mjs",
+      "v1_path": "lib/slice-orchestrator.mjs",
+      "v1_sha256": "04812ed22822f1e25cf1a6c1ffea7d43b6934a626e8918ac12293052356b43b4",
+      "v1_bytes": 13444,
+      "class": "adapted",
+      "reason": "Retarget only the context schema URL from the v1 knowledge-packet copy to contracts/context-manifest.schema.json."
+    },
+    {
+      "target_path": "lib/contract-registry.mjs",
+      "v1_path": "lib/contract-registry.mjs",
+      "v1_sha256": "92fb56f0f9bcaab34a5439d034b115dc8f23d8cb623ba265857d41dc7c8b8d32",
+      "v1_bytes": 2309,
+      "class": "adapted",
+      "reason": "Retarget only default schema, registry, and exact legacy output-schema references to the S2/S3 root locations while preserving registry definition bytes and contract hashes."
+    },
+    {
+      "target_path": "lib/delegation-policy.mjs",
+      "v1_path": "lib/delegation-policy.mjs",
+      "v1_sha256": "284d9649c30d6d032f5fc6928b995d653f043408e124a2273519a8dfd85007f3",
+      "v1_bytes": 646,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/omp-capacity.mjs",
+      "v1_path": "lib/omp-capacity.mjs",
+      "v1_sha256": "9bab8191ad13ecd570f216e0297a1f4ac4e11d02da2e0ffbec8d19217cd752a8",
+      "v1_bytes": 4914,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/driver-usage.mjs",
+      "v1_path": "lib/driver-usage.mjs",
+      "v1_sha256": "a5ea90194f4f5522469cf35343d7db9216dacb38fa9786f228891ecb1318b160",
+      "v1_bytes": 5007,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/bounded-repair.mjs",
+      "v1_path": "lib/bounded-repair.mjs",
+      "v1_sha256": "f973041a8715eb32ce98e91bb7bfdee5092dcb6b2f16150c3ad807a502cf89da",
+      "v1_bytes": 8439,
+      "class": "adapted",
+      "reason": "Move the module forward from S4b because run-projection imports it, and retarget only its context schema URL to contracts/context-manifest.schema.json."
+    },
+    {
+      "target_path": "test/context-authority.test.mjs",
+      "v1_path": "test/context-authority.test.mjs",
+      "v1_sha256": "af30be824612deae7960781991a781a3e56a3d68db227e7ac99e315a890184dd",
+      "v1_bytes": 2037,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/contract-registry.test.mjs",
+      "v1_path": "test/contract-registry.test.mjs",
+      "v1_sha256": "82c3abeee7023c2feeb6de77875e0cf1b406621f14c42801317fa2de5519d417",
+      "v1_bytes": 1260,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/delegation-policy.test.mjs",
+      "v1_path": "test/delegation-policy.test.mjs",
+      "v1_sha256": "7157ff0c2720f9155bf5f38a5005362239c92a5e8a2b2a212491b984ec15922d",
+      "v1_bytes": 705,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/driver-usage.test.mjs",
+      "v1_path": "test/driver-usage.test.mjs",
+      "v1_sha256": "33ff2cf2318a16cbad0bf145086b6633e63d559f1ea943b19a6027ca3bb8e566",
+      "v1_bytes": 5592,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/evaluator.test.mjs",
+      "v1_path": "test/evaluator.test.mjs",
+      "v1_sha256": "f62c92d48a3a0cf903db8ad012b6b78f49a0586f9a24e7b7ab6c519ad75dc1ec",
+      "v1_bytes": 2621,
+      "class": "adapted",
+      "reason": "Retarget only the worker-result schema URL from the v1 knowledge-packet copy to contracts/worker-result.schema.json."
+    },
+    {
+      "target_path": "test/event-ledger.test.mjs",
+      "v1_path": "test/event-ledger.test.mjs",
+      "v1_sha256": "e67b2d18153c67d2479b89210a19172081f62bb5654dfbbfd9530eadce5102b7",
+      "v1_bytes": 4863,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/execution-receipt.test.mjs",
+      "v1_path": "test/execution-receipt.test.mjs",
+      "v1_sha256": "04b02c3ef2aa57f790dcd358be9738c34788c1b806607387c326267dd67c5224",
+      "v1_bytes": 2923,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/execution-runtime.test.mjs",
+      "v1_path": "test/execution-runtime.test.mjs",
+      "v1_sha256": "293c815574629d557c322f0bc3e3d4be5ff4946926d6bee793582cc617826b08",
+      "v1_bytes": 18929,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/omp-capacity.test.mjs",
+      "v1_path": "test/omp-capacity.test.mjs",
+      "v1_sha256": "bcb44b41bf26d33f1a2c323a72228302d9d0878fd047d5689b63d64a866975ee",
+      "v1_bytes": 4009,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/replay.test.mjs",
+      "v1_path": "test/replay.test.mjs",
+      "v1_sha256": "537ce67406cfe5a3410125bc5e6160eba61e956bf2a8facfbc4239382014fca1",
+      "v1_bytes": 6588,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/slice-orchestrator.test.mjs",
+      "v1_path": "test/slice-orchestrator.test.mjs",
+      "v1_sha256": "78399c2292e5f731826076113ffaa94c94a697b34d47afd339860bfc0b078d8b",
+      "v1_bytes": 7652,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/bounded-repair.test.mjs",
+      "v1_path": "test/bounded-repair.test.mjs",
+      "v1_sha256": "53400c1c314e94ddfb08757d4781aa4df53d976dbb89b8409d471cd4b24306b9",
+      "v1_bytes": 3879,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/fixtures/fake-omp-rpc.mjs",
+      "v1_path": "test/fixtures/fake-omp-rpc.mjs",
+      "v1_sha256": "eb4954560f60ab7d9012cb893b1c42a6587a2294d63eada215fe3244ebdf7368",
+      "v1_bytes": 5492,
+      "class": "byte"
+    },
+    {
+      "target_path": "fixtures/kp-000-closure-integrity/expected.json",
+      "v1_path": "fixtures/kp-000-closure-integrity/expected.json",
+      "v1_sha256": "3819c2dc37da2e7273250fd9429f97a46f6a4d5d4d46911cd220ee54aedf9a60",
+      "v1_bytes": 300,
+      "class": "byte"
+    },
+    {
+      "target_path": "fixtures/kp-000-closure-integrity/manifest.json",
+      "v1_path": "fixtures/kp-000-closure-integrity/manifest.json",
+      "v1_sha256": "a329530fd85be73e778a5db8dcbbce47dc9ca88b5e45663dc5f5a6354c1040f2",
+      "v1_bytes": 2085,
+      "class": "byte"
+    },
+    {
+      "target_path": "fixtures/kp-000-closure-integrity/source/claims.json",
+      "v1_path": "fixtures/kp-000-closure-integrity/source/claims.json",
+      "v1_sha256": "3174dae9d0af7cb81363c9346aba82221b940603b02e8a63310c77bc6215e6f6",
+      "v1_bytes": 710,
+      "class": "byte"
+    },
+    {
+      "target_path": "fixtures/kp-000-closure-integrity/source/code/kp-closure-excerpt.txt",
+      "v1_path": "fixtures/kp-000-closure-integrity/source/code/kp-closure-excerpt.txt",
+      "v1_sha256": "9aec9bb4964a2072534c52375238f346009c99cd77f1c788959008434006ff55",
+      "v1_bytes": 492,
+      "class": "byte"
+    },
+    {
+      "target_path": "fixtures/kp-000-closure-integrity/source/evidence/full-test-suite.json",
+      "v1_path": "fixtures/kp-000-closure-integrity/source/evidence/full-test-suite.json",
+      "v1_sha256": "d9c63f17f8c01e47fbaeb907fe4d3f4000ffd04ad689e337a4de98ee52978bcc",
+      "v1_bytes": 538,
+      "class": "byte"
+    },
+    {
+      "target_path": "fixtures/kp-000-closure-integrity/source/state.jsonl",
+      "v1_path": "fixtures/kp-000-closure-integrity/source/state.jsonl",
+      "v1_sha256": "3524933dac6d25d5bd23d3a709e694a887b12f44280416cabcb4c92030c46374",
+      "v1_bytes": 361,
+      "class": "byte"
+    },
+    {
+      "target_path": "fixtures/kp-000-closure-integrity/source/tests/metadata-rewrite-excerpt.txt",
+      "v1_path": "fixtures/kp-000-closure-integrity/source/tests/metadata-rewrite-excerpt.txt",
+      "v1_sha256": "eccc8031cd9bf5fdbf919861ede2f41cf1722d851466c0a7adc035432b553c75",
+      "v1_bytes": 198,
+      "class": "byte"
+    },
+    {
+      "target_path": "fixtures/kp-000-closure-integrity/task-contract.json",
+      "v1_path": "fixtures/kp-000-closure-integrity/task-contract.json",
+      "v1_sha256": "35b30835cdeaa6ed7a7be645c6ae95eeac552d90843b1cb444ededc1193fb78d",
+      "v1_bytes": 903,
+      "class": "byte"
+    }
+  ],
+  "donor_test_files": [
+    "test/bounded-repair.test.mjs",
+    "test/context-authority.test.mjs",
+    "test/contract-registry.test.mjs",
+    "test/delegation-policy.test.mjs",
+    "test/driver-usage.test.mjs",
+    "test/evaluator.test.mjs",
+    "test/event-ledger.test.mjs",
+    "test/execution-receipt.test.mjs",
+    "test/execution-runtime.test.mjs",
+    "test/omp-capacity.test.mjs",
+    "test/replay.test.mjs",
+    "test/slice-orchestrator.test.mjs"
+  ],
+  "deferred_tests": [
+    {
+      "v1_path": "test/run-projection.test.mjs",
+      "v1_sha256": "44be24c69c45b7701d40569614b1af62449f86caf1af1d74513c10e58ea2a12e",
+      "v1_bytes": 21669,
+      "earliest_slice": "S5",
+      "reason": "Six of seven tests rebuild from the complete v1 knowledge-packets corpus and its packet-local DDL. Porting that corpus in S4a would violate the S5 knowledge-seed boundary; skipping or rewriting those tests would weaken the charter DoD."
+    },
+    {
+      "v1_path": "test/corpus-projection.test.mjs",
+      "v1_sha256": "4feaefe617c73f1a97328f59e1fb63650a247dafa87d85e88fc15f7a8990ee0b",
+      "v1_bytes": 2890,
+      "earliest_slice": "S5",
+      "reason": "The test explicitly verifies deterministic rebuild and invalidation over the complete knowledge-packets corpus, whose target replacement first exists in S5."
+    }
+  ],
+  "dependency_corrections": {
+    "forward_from_s4b": {
+      "module": "lib/bounded-repair.mjs",
+      "test": "test/bounded-repair.test.mjs",
+      "required_by": "lib/run-projection.mjs",
+      "deviation_grade": "L2"
+    },
+    "local_rpc_fixture": {
+      "fixture": "test/fixtures/fake-omp-rpc.mjs",
+      "required_by": "test/execution-runtime.test.mjs",
+      "live_runtime_allowed": false
+    },
+    "corpus_test_boundary": {
+      "deferred": [
+        "test/corpus-projection.test.mjs",
+        "test/run-projection.test.mjs"
+      ],
+      "replacement_corpus_allowed_in_s4a": false,
+      "skipped_donor_tests_allowed": false,
+      "deviation_grade": "L2"
+    }
+  },
+  "adaptation_contract": {
+    "schema_urls": [
+      {
+        "target_path": "lib/bounded-repair.mjs",
+        "from": "../knowledge-packets/kp-000-relational-foundation/contracts/context-manifest.schema.json",
+        "to": "../contracts/context-manifest.schema.json"
+      },
+      {
+        "target_path": "lib/event-ledger.mjs",
+        "from": "../knowledge-packets/kp-000-relational-foundation/contracts/event.schema.json",
+        "to": "../contracts/event.schema.json"
+      },
+      {
+        "target_path": "lib/execution-receipt.mjs",
+        "from": "../knowledge-packets/kp-000-relational-foundation/contracts/execution-receipt.schema.json",
+        "to": "../contracts/execution-receipt.schema.json"
+      },
+      {
+        "target_path": "lib/slice-orchestrator.mjs",
+        "from": "../knowledge-packets/kp-000-relational-foundation/contracts/context-manifest.schema.json",
+        "to": "../contracts/context-manifest.schema.json"
+      },
+      {
+        "target_path": "test/evaluator.test.mjs",
+        "from": "../knowledge-packets/kp-000-relational-foundation/contracts/worker-result.schema.json",
+        "to": "../contracts/worker-result.schema.json"
+      }
+    ],
+    "contract_registry": {
+      "target_path": "lib/contract-registry.mjs",
+      "schema_from": "knowledge-packets/kp-002-delegation-economics/contracts/contract-registry.schema.json",
+      "schema_to": "contracts/contract-registry.schema.json",
+      "registry_from": "config/contract-registry.json",
+      "registry_to": "registry/contract-registry.json",
+      "output_schema_prefix_from": "knowledge-packets/kp-002-delegation-economics/contracts/",
+      "output_schema_root_to": "contracts/",
+      "preserve_definition_json": true,
+      "reject_other_prefixes": true
+    }
+  },
+  "target_owned_verifier": {
+    "path": "test/s4a-run-projection.test.mjs",
+    "cases": [
+      "closure fixture rebuild uses root contracts/sqlite-v1.sql",
+      "run projection query preserves unknown cost and final disposition semantics on a minimal disposable projection"
+    ],
+    "does_not_replace_deferred_donor_tests": true
+  },
+  "source_control": {
+    "reconstruction": "C:/Users/armir/AppData/Local/Temp/ouroboros3-s4a-source-54f7c69c8efb43bf9d4ecf4fdb3f6c55",
+    "head": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+    "no_local_object_reuse": true,
+    "alternates_file_absent": true,
+    "npm_ci_packages": 1,
+    "npm_audit_vulnerabilities": 0,
+    "selected_test_files": 12,
+    "selected_tests": 55,
+    "selected_pass": 55,
+    "selected_fail": 0,
+    "broader_mixed_suite_tests": 62,
+    "broader_mixed_suite_pass": 62,
+    "source_unchanged": true
+  },
+  "request_boundary": {
+    "model_requests": 0,
+    "provider_requests": 0,
+    "worker_requests": 0,
+    "docker_requests": 0,
+    "experiment_requests": 0,
+    "execution_runtime_test_transport": "local-node-fake-rpc-only"
+  }
+}

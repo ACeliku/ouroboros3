@@ -16,9 +16,11 @@
     "verify:s3-freeze": "node scripts/verify-s3-freeze.mjs",
     "verify:s3-source": "node scripts/verify-s3-target.mjs --source",
     "verify:s3-target": "node scripts/verify-s3-target.mjs",
+    "verify:s4a-freeze": "node scripts/verify-s4a-freeze.mjs",
+    "verify:s4a-source": "node scripts/verify-s4a-freeze.mjs --source",
     "verify:schema-subset": "node scripts/verify-schema-subset.mjs",
     "verify:s2-target": "node scripts/verify-s2-target.mjs",
-    "verify": "npm run verify:vocabulary && npm run verify:map && npm run verify:s2-freeze && npm run verify:s3-freeze && npm run verify:schema-subset && npm run verify:s2-target && npm run verify:s3-target"
+    "verify": "npm run verify:vocabulary && npm run verify:map && npm run verify:s2-freeze && npm run verify:s3-freeze && npm run verify:s4a-freeze && npm run verify:schema-subset && npm run verify:s2-target && npm run verify:s3-target"
   },
   "license": "MIT"
 }
