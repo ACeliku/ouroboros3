@@ -55,7 +55,7 @@ no technical evidence.
 ## Frozen Source Closure
 
 `source-closure.json` freezes two inherited S2 foundations, 35 new target
-files, 29 byte ports, six bounded adaptations, 12 donor test files containing
+files, 28 byte ports, seven bounded adaptations, 12 donor test files containing
 55 tests, nine fixture files, two S5-deferred test files, and zero code hash
 pins. Every donor file has an exact SHA-256 and byte count.
 
@@ -116,6 +116,24 @@ unchanged; any other output-schema prefix fails closed.
 No other behavior, string constant, import, fixture, pin, or protocol is
 authorized to change.
 
+## Post-Freeze Disconfirmation Amendment
+
+The first target-owned projection run passed all 55 donor tests but failed both
+new cases. The query expectation was corrected to the observed and intended
+mixed state: one known Driver branch plus one unknown branch is `partial`, and
+the known direct cost remains visible. The fixture case first exposed a
+Windows cleanup lock, then an in-memory rerun removed that environmental
+variable and exposed the causal failure: `rebuildProjection` supplied 16 atom
+values to the admitted 15-column DDL.
+
+The donor module's `rebuildCorpusProjection` already uses the correct 15-value
+insert and omits stored `effective_status`; the DDL derives that value through
+the `atom_effective_status` view. The freeze is therefore amended before the
+module repair to authorize exactly one behavioral deletion:
+`atom.effective_status` from `rebuildProjection`'s insert. No schema, fixture,
+status computation, or corpus path changes. This prospective L2 repair raises
+adapted targets from six to seven and lowers byte targets from 29 to 28.
+
 ## Frozen Verifier
 
 Before implementation, the following verifier contract is executable:
@@ -172,6 +190,8 @@ retries equal one.
 - `CLAIM-S4A-FREEZE-004`: implementation is not admitted by this checkpoint.
 - `CLAIM-S4A-FREEZE-005`: the committed freeze reconstructs without local Git
   object reuse and passes all frozen gates.
+- `CLAIM-S4A-FREEZE-006`: the closure-fixture projection is incompatible with
+  the admitted DDL until the one-value relational adaptation is applied.
 
 ## EVIDENCE
 
@@ -186,3 +206,6 @@ retries equal one.
   and `verifier-frozen` state.
 - `EVIDENCE-S4A-FREEZE-005`: exact freeze commit, no-local reconstruction path,
   npm, test, verifier, source, LFS, strict Git, and clean-worktree outputs.
+- `EVIDENCE-S4A-FREEZE-006`: preserved 55/57 and 1/2 target runs, the 16-value
+  source insert, the 15-column admitted DDL, and the existing 15-value corpus
+  insert in the same donor module.

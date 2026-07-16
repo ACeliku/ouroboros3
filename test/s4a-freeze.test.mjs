@@ -17,8 +17,8 @@ test('S4a source closure freezes harness provenance and dependency corrections',
   const result = validateS4aClosure(process.cwd());
   assert.deepEqual(result.errors, []);
   assert.equal(result.counts.new_admitted_files, 35);
-  assert.equal(result.counts.byte_targets, 29);
-  assert.equal(result.counts.adapted_targets, 6);
+  assert.equal(result.counts.byte_targets, 28);
+  assert.equal(result.counts.adapted_targets, 7);
   assert.equal(result.counts.donor_tests, 55);
   assert.equal(result.counts.code_hash_pins, 0);
 });
@@ -31,6 +31,7 @@ test('S4a closure rejects broadened adaptations, requests, and concealed exclusi
     value => { value.admitted_files.push({ ...value.deferred_tests[0], target_path: value.deferred_tests[0].v1_path, class: 'byte' }); },
     value => { value.adaptation_contract.schema_urls[0].to = '../knowledge-packets/context-manifest.schema.json'; },
     value => { value.adaptation_contract.contract_registry.reject_other_prefixes = false; },
+    value => { value.adaptation_contract.relational_projection.target_insert_values = 16; },
     value => { value.request_boundary.provider_requests = 1; },
     value => { value.counts.code_hash_pins = 1; },
     value => { value.source_control.selected_tests = 54; },

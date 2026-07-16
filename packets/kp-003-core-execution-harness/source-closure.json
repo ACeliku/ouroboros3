@@ -8,8 +8,8 @@
     "inherited_foundations": 2,
     "forward_dependency_modules": 1,
     "new_admitted_files": 35,
-    "byte_targets": 29,
-    "adapted_targets": 6,
+    "byte_targets": 28,
+    "adapted_targets": 7,
     "donor_test_files": 12,
     "donor_tests": 55,
     "deferred_test_files": 2,
@@ -63,7 +63,8 @@
       "v1_path": "lib/relational-foundation.mjs",
       "v1_sha256": "2042e34e554a40880b7cb3f79019fbe5cdf33565bd9011f68731cfe7b3939603",
       "v1_bytes": 14004,
-      "class": "byte"
+      "class": "adapted",
+      "reason": "Remove only the obsolete effective_status atom insert value so closure-fixture rebuild matches the admitted 15-column DDL and the module's existing corpus rebuild path."
     },
     {
       "target_path": "lib/run-projection.mjs",
@@ -377,6 +378,15 @@
       "output_schema_root_to": "contracts/",
       "preserve_definition_json": true,
       "reject_other_prefixes": true
+    },
+    "relational_projection": {
+      "target_path": "lib/relational-foundation.mjs",
+      "function": "rebuildProjection",
+      "source_insert_values": 16,
+      "target_insert_values": 15,
+      "removed_value": "atom.effective_status",
+      "effective_status_authority": "atom_effective_status view",
+      "match_existing_function": "rebuildCorpusProjection"
     }
   },
   "target_owned_verifier": {

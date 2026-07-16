@@ -22,7 +22,7 @@
     },
     "s4a_source_closure": {
       "path": "packets/kp-003-core-execution-harness/source-closure.json",
-      "sha256": "32c5e36722870c7c9358e9e09c91f9d5fb4a2c45bd6ff1c400e1b481a88b4be9"
+      "sha256": "d4c14ec4afe4f7fed3a8abbf6b0f3563728c4e5f7f1e452b3a8d406736382992"
     },
     "adaptive_driver_role": {
       "path": "registry/adaptive-driver-role.md",
@@ -312,8 +312,8 @@
       "inherited_foundations": 2,
       "forward_dependency_modules": 1,
       "new_admitted_files": 35,
-      "byte_targets": 29,
-      "adapted_targets": 6,
+      "byte_targets": 28,
+      "adapted_targets": 7,
       "donor_test_files": 12,
       "donor_tests": 55,
       "deferred_test_files": 2,
@@ -339,7 +339,8 @@
       },
       "dependency_corrections": {
         "bounded_repair_forward": "L2",
-        "corpus_tests_deferred_to_s5": "L2"
+        "corpus_tests_deferred_to_s5": "L2",
+        "relational_projection_ddl_alignment": "L2"
       },
       "zero_model_provider_worker_docker_experiment_requests": true
     }

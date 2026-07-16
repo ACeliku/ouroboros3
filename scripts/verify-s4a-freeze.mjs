@@ -13,8 +13,8 @@ const EXPECTED_COUNTS = {
   inherited_foundations: 2,
   forward_dependency_modules: 1,
   new_admitted_files: 35,
-  byte_targets: 29,
-  adapted_targets: 6,
+  byte_targets: 28,
+  adapted_targets: 7,
   donor_test_files: 12,
   donor_tests: 55,
   deferred_test_files: 2,
@@ -65,6 +65,7 @@ const EXPECTED_ADAPTED = [
   'lib/contract-registry.mjs',
   'lib/event-ledger.mjs',
   'lib/execution-receipt.mjs',
+  'lib/relational-foundation.mjs',
   'lib/slice-orchestrator.mjs',
   'test/evaluator.test.mjs',
 ];
@@ -147,7 +148,7 @@ export function validateS4aClosureDocument(archive, closure) {
   if (!sameStrings(admitted.filter(row => row.class === 'adapted').map(row => row.target_path), EXPECTED_ADAPTED)) {
     errors.push('S4a adapted target set differs');
   }
-  if (admitted.filter(row => row.class === 'byte').length !== 29) errors.push('S4a byte target count differs');
+  if (admitted.filter(row => row.class === 'byte').length !== 28) errors.push('S4a byte target count differs');
 
   const inherited = closure.inherited_foundations || [];
   if (!sameStrings(inherited.map(row => row.target_path), ['lib/canonical.mjs', 'lib/json-schema.mjs'])) {
@@ -208,6 +209,15 @@ export function validateS4aClosureDocument(archive, closure) {
     preserve_definition_json: true,
     reject_other_prefixes: true,
   })) errors.push('S4a contract registry adaptation differs');
+  if (!sameJson(closure.adaptation_contract?.relational_projection, {
+    target_path: 'lib/relational-foundation.mjs',
+    function: 'rebuildProjection',
+    source_insert_values: 16,
+    target_insert_values: 15,
+    removed_value: 'atom.effective_status',
+    effective_status_authority: 'atom_effective_status view',
+    match_existing_function: 'rebuildCorpusProjection',
+  })) errors.push('S4a relational projection adaptation differs');
 
   const targetOwned = closure.target_owned_verifier;
   if (targetOwned?.path !== 'test/s4a-run-projection.test.mjs'
