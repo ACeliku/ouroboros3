@@ -360,3 +360,29 @@ protocol files from their S4c boundary.
 - `EVIDENCE-S3-CLOSURE-003`: the exact candidate commit and corrected no-local
   reconstruction outputs above, including tests, both verifier modes, LFS,
   strict Git fsck, no alternates, clean trees, and unchanged v1.
+
+## Closure Transition Reconstruction
+
+Closed-state transition commit
+`37e65265b8f48c2a89abf8972d8e7b3821b59d03` was independently cloned with
+`--no-local --no-hardlinks` at
+`C:\Users\armir\AppData\Local\Temp\ouroboros3-s3-closure-25b140ff2d954854b8fd10c3749c8e28`.
+The clone resolved to the exact transition commit and had no alternates.
+
+Clean install reported one package and zero vulnerabilities; tests passed
+66/66; the complete verifier and source-bound S3 verifier passed; Git LFS fsck
+passed; strict Git fsck emitted no output; and the reconstructed worktree stayed
+clean. The source archive remained clean at
+`a2e4c1950aaf0a1f302c891ae292d18ef8d517f5`. This evidence-only recording does
+not change registry law, route admission, protocol deferral, or freeze state.
+
+## CLAIMS
+
+- `CLAIM-S3-TRANSITION-001`: closed-state transition commit
+  `37e65265b8f48c2a89abf8972d8e7b3821b59d03` reconstructs without local object
+  reuse and preserves every S3 closure gate.
+
+## EVIDENCE
+
+- `EVIDENCE-S3-TRANSITION-001`: the exact no-local reconstruction path and npm,
+  verifier, source, LFS, Git, alternates, cleanliness, and v1 outputs above.

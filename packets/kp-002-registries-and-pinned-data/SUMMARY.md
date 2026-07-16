@@ -22,6 +22,9 @@ and the 66 e1 protocols.
 
 - A `--no-local --no-hardlinks` clone reconstructed the exact candidate with
   no object alternates.
+- Closed-state transition commit
+  `37e65265b8f48c2a89abf8972d8e7b3821b59d03` passed a second no-local,
+  no-hardlink reconstruction with the same clean results.
 - `npm.cmd ci` reported one zero-dependency package and zero vulnerabilities;
   `npm.cmd test` passed 66/66 tests.
 - The complete verifier and source-bound S3 replay passed 17 source targets,
