@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "swe-bench-calibration-environment-lock-v1",
+  "node": "22.14.0",
+  "python": "3.13.2",
+  "pyarrow": "22.0.0",
+  "git": "2.48.1.windows.1",
+  "docker_cli": "observe_at_static_admission",
+  "docker_server": "observe_at_static_admission",
+  "host_platform": "win32",
+  "host_architecture": "x64",
+  "container_platform": "linux/amd64",
+  "dependency_admissions": 0
+}

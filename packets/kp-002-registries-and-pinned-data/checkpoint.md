@@ -216,3 +216,99 @@ committed opening transition still requires no-local reconstruction.
   `source-closure.json`.
 - `EVIDENCE-S3-FREEZE-003`: generator imports, deferred input hashes, the
   66-protocol archive census, and the authority resolution above.
+
+## Target Verifier Freeze
+
+Before registry materialization, `scripts/verify-s3-target.mjs` and its hostile
+test were added to the default verification chain. The first target run exited
+one and named exactly 18 missing targets: the 17 source-derived files and the
+new empty freeze ledger. No semantic or provenance error was hidden behind the
+missing-file gate.
+
+The target verifier binds byte targets to the frozen source SHA-256 values,
+reseals the D1-D9 policy registry, reconstructs both runtime-policy source
+objects after reversing only `controller_extension`, validates live registry
+instances, checks every S3 port row and STATE registry hash, rejects early e1
+or benchmark-runtime admission during S3, and checks the CAS/LFS path rules.
+Its six hostile cases are tariff drift, an extra runtime-policy change, an
+unsigned freeze entry, early e1 admission, policy-joint semantic drift, and a
+missing LFS rule.
+
+Verifier SHA-256:
+`e6c42ba73c0e170f5678af05bcaeea9822a040fcd5d822c915cc23d1cc1bc167`.
+Verifier-test SHA-256:
+`259d92f9895fade49c46e7edc8811595335ad898449a48db7744d3ec2d4d1c80`.
+
+## Materialization Candidate
+
+The 12 byte-class files are hash-identical to the pinned v1 blobs. Executing
+the byte-identical generator in the clean pinned source tree produced a
+pretty-serialized policy-joint registry whose complete file SHA-256 is
+`5fddc5fe40d0400dc0c128a2accc76376e0012a2b4e5b8b75dda1d548fad383e`,
+identical to the source record, and whose semantic `registry_hash` is
+`a6c5a3397ce0985881b782a3698e83e04865004710d3372ee03e104fbf5466eb`.
+The target generator remains staged because neither deferred import exists in
+the target tree.
+
+The five source adaptations match the frozen contract. Routes contain only
+luna, terra, and sol with the exact tariffs. The two runtime policies
+reconstruct their source hashes after reversing the one tool-wall path. The
+large-artifact policy requires SHA-256 CAS, Git LFS, the inclusive one MiB
+boundary, all archives, immutable addressed objects, and missing-evidence
+disposition. `registry/frozen.json` is schema-valid and empty. `archive.json`
+and `contracts/archive-ref.schema.json` now bind the pinned policy-joint source
+path, source-record SHA-256, and semantic registry hash.
+
+STATE binds all 17 registry files by complete-file SHA-256 but leaves
+`admitted_routes` empty and does not admit S3 before reconstruction. The port
+manifest has 63 total rows, including all 17 S3 source targets, and MAP has 103
+current paths. The target reports 17 registry files, nine policy joints, zero
+deferred e1 targets, and zero code-level `*_SHA256` pins.
+
+## Preserved Candidate Failures And Retries
+
+The first source-text materialization helper stopped before `apply_patch`
+because the orchestration isolate lacked `TextDecoder`. Its retry also stopped
+before edits because the isolate lacked `atob`. A bounded UTF-8 JSON transfer
+then materialized the same pinned bytes through `apply_patch`; all 12 byte
+targets and the regenerated policy registry matched their frozen hashes.
+
+After materialization, the first full test run passed 65/66 and failed only
+because `test/schema-layer.test.mjs` still expected the S2 total of 64 distinct
+local schema references. The new archive binding definition adds one distinct
+local reference, and the executable subset verifier reported 65. The test was
+updated to that observed count without changing a keyword or assertion. The
+same run's complete verifier chain passed.
+
+The corrected candidate passed 66/66 tests, the complete default verifier, and
+the combined source-bound S3 verifier. The source-bound run rechecked the v1
+HEAD at `a2e4c1950aaf0a1f302c891ae292d18ef8d517f5`, its clean worktree, every
+source hash, the 66-file exclusion, and source-side policy regeneration. The
+v1 status remained clean and ahead of its remote by the pre-existing four
+commits. No project model, provider, worker, Docker, or experiment request ran.
+Raw Driver and helper-command resource telemetry remains `unknown`.
+
+Git LFS fsck exited zero. Source-tree strict Git fsck exited zero and repeated
+the same six dangling blobs already observed at S3 opening, with no new object.
+They remain local object-store residue rather than candidate evidence; the
+candidate commit must still pass strict fsck without unreachable objects in a
+no-local reconstruction.
+
+## CLAIMS
+
+- `CLAIM-S3-CANDIDATE-001`: all 12 byte targets and five bounded adaptations
+  materialize the frozen S3 source closure without importing deferred code.
+- `CLAIM-S3-CANDIDATE-002`: current registry law is hash-bound in STATE and the
+  archive records the generator source relationship without admitting routes.
+- `CLAIM-S3-CANDIDATE-003`: the local candidate passes the frozen target,
+  hostile, schema, source-replay, vocabulary, MAP, and provenance gates.
+
+## EVIDENCE
+
+- `EVIDENCE-S3-CANDIDATE-001`: the 18 target files, `../../PORT-MANIFEST.json`,
+  and exact target hashes enforced by `../../scripts/verify-s3-target.mjs`.
+- `EVIDENCE-S3-CANDIDATE-002`: `../../STATE.json`, `../../archive.json`,
+  `../../contracts/archive-ref.schema.json`, and the empty freeze ledger.
+- `EVIDENCE-S3-CANDIDATE-003`: 66/66 npm tests, the complete verifier chain,
+  and source-bound S3 replay described above; committed reconstruction remains
+  pending and S3 is not yet closed.

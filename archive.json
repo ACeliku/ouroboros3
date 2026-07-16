@@ -13,6 +13,14 @@
     "manifest_bytes": "raw-command-stdout",
     "manifest_sha256": "5fc0315a337cada27a93e8df86ae219b686276e137a008e8d06e38cb5aea56c7"
   },
+  "source_registry_bindings": [
+    {
+      "registry_id": "policy-joint-registry-v1",
+      "path": "knowledge-packets/kp-002-delegation-economics/evidence/benchmark-readiness-v1/policy-joint-registry.json",
+      "source_record_sha256": "5fddc5fe40d0400dc0c128a2accc76376e0012a2b4e5b8b75dda1d548fad383e",
+      "registry_hash": "a6c5a3397ce0985881b782a3698e83e04865004710d3372ee03e104fbf5466eb"
+    }
+  ],
   "phase_c": {
     "packet_path": "knowledge-packets/kp-008-task-substrate",
     "packet_status": "complete-blocked",

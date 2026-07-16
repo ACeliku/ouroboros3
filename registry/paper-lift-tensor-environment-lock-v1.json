@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "lift-tensor-analysis-environment-lock-v1",
+  "runtime": {
+    "node": "v22.14.0",
+    "v8": "12.4.254.21-node.22",
+    "module_system": "esm"
+  },
+  "host_observation": {
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "dependencies": {
+    "third_party_runtime": [],
+    "third_party_test": [],
+    "package_manager_install_required": false
+  },
+  "determinism": {
+    "integer_rng_arithmetic": "ECMAScript uint32 bitwise operations",
+    "floating_point": "IEEE-754 binary64 under the locked Node and V8 versions",
+    "serialized_decimal_places": 12,
+    "timezone_sensitive_operations": false,
+    "locale_sensitive_operations": false
+  },
+  "commands": {
+    "test": "node --test test/lift-tensor-statistics.test.mjs test/lift-tensor-simulation.test.mjs",
+    "regenerate": "node scripts/run-lift-tensor-simulations.mjs"
+  }
+}

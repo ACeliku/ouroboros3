@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "policy_version": "provider-reported-usd-v1",
+  "currency": "USD",
+  "model_cost": "provider_reported_only",
+  "local_fixture_read_monetary_cost": 0,
+  "local_fixture_grep_monetary_cost": 0,
+  "local_verifier_monetary_cost": 0,
+  "controller_model_requests": 0,
+  "engineering_cost_scope": "experiment_level_not_branch",
+  "missing_component": "unknown"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "policy_version": "phase2-complete-cost-v1",
+  "currency": "USD",
+  "source_record_ref": "knowledge-packets/kp-002-delegation-economics/evidence/phase2-human-rate-sources.json",
+  "source_record_sha256": "483b0ffc9803b3ef416b2d33d5506751556207a44bfd273c7018b5f8b8789847",
+  "human_rate": {
+    "monthly_wage_mkd": 48779,
+    "hours_per_week": 40,
+    "weeks_per_year": 52,
+    "months_per_year": 12,
+    "usd_mkd_middle_rate": 53.9125
+  },
+  "provider_monetary_cost": "receipt_raw_cost_events_only",
+  "local_marginal_monetary_cost": 0,
+  "local_measurement_required": [
+    "latency_ms",
+    "event_hash"
+  ],
+  "human_measurement": "owner_supplied_seconds",
+  "task_boundary": "from the preregistered run gate_opened event through its run_finished event; benchmark construction and reusable harness development are experiment-level costs recorded separately",
+  "unknown_required_component": "incomplete",
+  "historical_backfill": "forbidden"
+}

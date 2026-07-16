@@ -184,7 +184,7 @@ test('schema subset inspection rejects unsupported and malformed authoring', () 
     schemas: 41,
     active_keywords: 32,
     supported_keywords: 32,
-    local_refs: 64,
+    local_refs: 65,
     external_refs: 0,
   });
 });

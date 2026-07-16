@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "environment_id": "benchmark-readiness-v1",
+  "platform": "win32",
+  "architecture": "x64",
+  "node": "22.14.0",
+  "npm": "10.9.2",
+  "git": "2.48.1.windows.1",
+  "omp": "16.4.6",
+  "docker_cli": "29.2.0",
+  "dependencies": {},
+  "simulation_seed": "e1-055-benchmark-readiness-seed-v1",
+  "advisory_thresholds": {
+    "alpha": 0.05,
+    "accuracy_floor_delta": -0.05,
+    "advisory_min_confirmation_tasks": 8,
+    "promotion_min_confirmation_tasks": 40,
+    "critical_regression_limit": 0,
+    "simulation_replicates": 4096
+  },
+  "model_requests": 0,
+  "provider_requests": 0,
+  "docker_runs": 0
+}

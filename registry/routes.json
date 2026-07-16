@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "kind": "phoenix-routes-v1",
+  "registry_id": "phoenix-routes-v1",
+  "currency": "USD",
+  "unit": "per_million_tokens",
+  "source_ref": "archive.json#config/normalized-provider-cost-v1.json",
+  "source_record_sha256": "ccd03b619440a72dcfc8729db4dfd08cd9dd25593953c0ac0ca77a7f3b77e344",
+  "routing_rule": "categorical-routes",
+  "routes": [
+    {
+      "route_id": "luna",
+      "provider": "openai-codex",
+      "model": "gpt-5.6-luna",
+      "rates": {
+        "input": 1,
+        "output": 6,
+        "cache_read": 0.1,
+        "cache_write": 1.25
+      }
+    },
+    {
+      "route_id": "terra",
+      "provider": "openai-codex",
+      "model": "gpt-5.6-terra",
+      "rates": {
+        "input": 2.5,
+        "output": 15,
+        "cache_read": 0.25,
+        "cache_write": 3.125
+      }
+    },
+    {
+      "route_id": "sol",
+      "provider": "openai-codex",
+      "model": "gpt-5.6-sol",
+      "rates": {
+        "input": 5,
+        "output": 30,
+        "cache_read": 0.5,
+        "cache_write": 6.25
+      }
+    }
+  ]
+}

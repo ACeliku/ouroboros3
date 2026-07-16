@@ -57,6 +57,7 @@ backtick-delimited path in the table is a required repository-relative path.
 | `i-think-the-repository-typed-harbor.md` | Owner-approved build charter | current |
 | `LICENSE` | Project license | current |
 | `lib/canonical.mjs` | Byte-bound canonical JSON and hash helper | current |
+| `lib/benchmark-readiness-policy.mjs` | Byte-bound staged policy-joint generator | current |
 | `lib/json-schema.mjs` | Adapted exact-subset schema validator | current |
 | `MAP.md` | Canonical location map | current |
 | `package-lock.json` | Reproducible zero-dependency package lock | current |
@@ -73,11 +74,29 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-002-registries-and-pinned-data/source-closure.json` | Frozen S3 source closure and generator boundary | current |
 | `PORT-MANIFEST.json` | Per-file v1 provenance | current |
 | `QUESTIONS.md` | Q0-Q8 research-question registry | current |
+| `registry/adaptive-driver-role.md` | Byte-bound adaptive Driver role law | current |
+| `registry/artifact-transfer-environment-lock-v1.json` | Byte-bound artifact-transfer environment lock | current |
+| `registry/benchmark-readiness-environment-lock-v1.json` | Byte-bound benchmark-readiness environment lock | current |
+| `registry/complete-cost-policy-014.json` | Byte-bound complete-cost and human-attention law | current |
+| `registry/contract-registry.json` | Byte-bound scout contract registry | current |
+| `registry/cost-policy.json` | Byte-bound provider-cost evidence law | current |
+| `registry/driver-runtime-policy.json` | Adapted Driver runtime policy | current |
+| `registry/frozen.json` | Prospective protocol and law freeze ledger | current |
+| `registry/large-artifact-policy.json` | Prospective SHA-256 CAS and Git LFS law | current |
+| `registry/paired-driver-role.md` | Byte-bound paired Driver role law | current |
+| `registry/paper-lift-tensor-environment-lock-v1.json` | Byte-bound lift-tensor environment lock | current |
+| `registry/policy-joint-registry.json` | Generator-bound D1-D9 policy-joint registry | current |
+| `registry/repository-policy.json` | Byte-bound repository surface policy | current |
+| `registry/routes.json` | Categorical route and tariff registry | current |
+| `registry/runtime-policy.json` | Adapted bounded-worker runtime policy | current |
+| `registry/swe-bench-calibration-environment-lock-v1.json` | Byte-bound SWE-bench calibration lock | current |
+| `registry/swe-bench-census-environment-lock-v1.json` | Byte-bound SWE-bench census lock | current |
 | `README.md` | Human entry point | current |
 | `scripts/verify-map.mjs` | MAP, STATE, and provenance verifier | current |
 | `scripts/verify-s2-freeze.mjs` | S2 source-closure and disconfirmation verifier | current |
 | `scripts/verify-s2-target.mjs` | S2 materialization, witness, provenance, and SQLite verifier | current |
 | `scripts/verify-s3-freeze.mjs` | S3 source-closure, protocol-deferral, and regeneration verifier | current |
+| `scripts/verify-s3-target.mjs` | S3 registry materialization and hostile-drift verifier | current |
 | `scripts/verify-schema-subset.mjs` | Fail-closed root schema subset guard | current |
 | `scripts/verify-vocabulary.mjs` | Governed vocabulary and source-binding verifier | current |
 | `SECURITY.md` | Security policy | current |
@@ -86,6 +105,7 @@ backtick-delimited path in the table is a required repository-relative path.
 | `test/fixtures/vocabulary-drift.json` | Required hostile vocabulary fixture | current |
 | `test/s2-freeze.test.mjs` | S2 closure-freeze tests | current |
 | `test/s3-freeze.test.mjs` | S3 source-freeze and hostile-boundary tests | current |
+| `test/s3-target.test.mjs` | S3 target and hostile-adaptation tests | current |
 | `test/schema-layer.test.mjs` | Direct schema, hostile, witness, and target tests | current |
 | `test/verify-law.test.mjs` | S1 law and verifier tests | current |
 | `vocabulary.json` | Governed enum and hash-field source | current |

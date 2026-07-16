@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "lock_id": "artifact-transfer-zero-request-environment-v1",
+  "runtime": {
+    "node": "v22.14.0",
+    "v8": "12.4.254.21-node.22",
+    "platform": "win32",
+    "architecture": "x64"
+  },
+  "dependencies": [],
+  "locale": "en-US",
+  "generated_timestamps": "forbidden",
+  "rng": "xoshiro128starstar with splitmix32 state expansion",
+  "model_requests": 0,
+  "benchmark_runs": 0,
+  "network_requests": 0,
+  "docker_runs": 0
+}

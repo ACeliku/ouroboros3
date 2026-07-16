@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "policy_id": "ouroboros3-cas-lfs-v2",
+  "content_address_algorithm": "sha256",
+  "cas_root": "cas/",
+  "ordinary_git_max_bytes_exclusive": 1048576,
+  "archives_always_governed": true,
+  "git_tracks": "manifests_and_lfs_pointers_only",
+  "lfs_required": true,
+  "lfs_fsck_required": true,
+  "manifest_required": true,
+  "missing_object_disposition": "missing_evidence",
+  "object_immutability": "sha256_addressed_blobs_are_immutable",
+  "source_archive_rule": "v1_history_remains_read_only_and_unchanged",
+  "forbidden_operations": [
+    "git lfs migrate",
+    "filter-repo",
+    "rebase",
+    "force-push",
+    "history rewrite",
+    "archive recompression"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "registry_id": "contract-registry-v1",
+  "templates": [
+    {
+      "template_id": "repo-scout-evidence-v1",
+      "version": 1,
+      "policy_kind": "contract",
+      "registered_at": "2026-07-12T22:15:00.000Z",
+      "profile": "phoenix_scout",
+      "role_contract": ".omp/agents/phoenix_scout.md",
+      "tool_profile": "repository_snapshot_read_only_v1",
+      "task_kind": "repository_evidence_scout",
+      "objective_template": "Inspect the controller-provided repository snapshot and return evidence-grounded findings for the requested task without proposing edits or writes.",
+      "required_output": {
+        "task_status": [
+          "completed"
+        ],
+        "finding_disposition": [
+          "supported",
+          "contradicted",
+          "insufficient_evidence"
+        ],
+        "evidence_kind": [
+          "repo_excerpt_v1"
+        ]
+      },
+      "acceptance": {
+        "min_findings": 1,
+        "max_findings": 12,
+        "require_evidence_per_finding": true,
+        "allow_requested_escalation": true
+      },
+      "verifier": {
+        "kind": "repo_excerpt_handles_v1",
+        "output_schema_ref": "knowledge-packets/kp-002-delegation-economics/contracts/repo-scout-output.schema.json"
+      },
+      "repair_round_limit": 1,
+      "escalation_conditions": [
+        "The task requires write access, code execution, or runtime state outside the repository snapshot.",
+        "The task cannot be answered from bounded repository evidence without inventing unsupported claims."
+      ],
+      "forbidden": [
+        "Inventing file content, line numbers, or excerpt hashes.",
+        "Citing repository evidence without a controller-verifiable excerpt handle.",
+        "Requesting or assuming write access, shell execution, or ambient workspace discovery."
+      ]
+    },
+    {
+      "template_id": "repo-scout-evidence-ref-v2",
+      "version": 2,
+      "policy_kind": "contract",
+      "registered_at": "2026-07-12T21:32:28.024Z",
+      "profile": "phoenix_scout",
+      "role_contract": ".omp/agents/phoenix_scout.md",
+      "tool_profile": "repository_snapshot_read_only_v2",
+      "task_kind": "repository_evidence_scout",
+      "objective_template": "Inspect the controller-provided repository snapshot and return evidence-grounded findings using only opaque controller evidence references.",
+      "required_output": {
+        "task_status": ["completed"],
+        "finding_disposition": ["supported", "contradicted", "insufficient_evidence"],
+        "evidence_kind": ["repo_excerpt_ref_v1"]
+      },
+      "acceptance": {
+        "min_findings": 1,
+        "max_findings": 12,
+        "require_evidence_per_finding": true,
+        "allow_requested_escalation": true
+      },
+      "verifier": {
+        "kind": "repo_excerpt_refs_v1",
+        "output_schema_ref": "knowledge-packets/kp-002-delegation-economics/contracts/repo-scout-output-ref.schema.json"
+      },
+      "repair_round_limit": 1,
+      "escalation_conditions": [
+        "The task requires write access, code execution, or runtime state outside the repository snapshot.",
+        "The task cannot be answered from bounded repository evidence without inventing unsupported claims."
+      ],
+      "forbidden": [
+        "Inventing or altering controller evidence IDs.",
+        "Citing repository evidence without a controller-issued evidence ID.",
+        "Requesting or assuming write access, shell execution, or ambient workspace discovery."
+      ]
+    }
+  ]
+}

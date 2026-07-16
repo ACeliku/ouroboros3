@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "kind": "policy-joint-registry-v1",
+  "protocol_ref": "config/e1-benchmark-readiness-zero-request-055.json",
+  "protocol_canonical_sha256": "7a6c5cc34e9d2dd3b3b543b72346fb506dc1135324acfc182ff3fdc0fed5c71e",
+  "implementation_version": "policy-joint-registry-v1",
+  "joints": [
+    {
+      "joint_id": "D1_context",
+      "stable_treatment_id": "phoenix-policy/D1_context/v1",
+      "implementation_version": "policy-joint-registry-v1",
+      "current_status": "ready_after_owner_gates",
+      "decision_gate": "context_compilation",
+      "null": "No specialist artifact is admitted.",
+      "treatment": "Admit one task-matched, receipt-bound specialist artifact.",
+      "frozen_factors": [
+        "task",
+        "recipient",
+        "effort",
+        "tools",
+        "budget",
+        "verifier",
+        "stopping_rule"
+      ],
+      "eligible_features": [
+        "artifact_available",
+        "artifact_schema_valid",
+        "estimated_context_tokens",
+        "task_risk",
+        "verifier_available"
+      ],
+      "authority": "Driver admits immutable context; recipient cannot alter provenance.",
+      "required_telemetry": [
+        "artifact_hash",
+        "context_manifest_hash",
+        "input_tokens",
+        "reward",
+        "receipt",
+        "replay"
+      ],
+      "complete_cost_components": [
+        "driver_inference",
+        "worker_inference",
+        "context_transfer",
+        "tools",
+        "verification",
+        "repair",
+        "retry",
+        "latency",
+        "quota",
+        "human_attention"
+      ],
+      "falsifier": "Matched context does not outperform crossed genuine context or causes unacceptable harm/cost.",
+      "claim_scope": "Artifact specificity and recipient utilization within fixed cells, not policy transfer.",
+      "pi_representation": "context_admission decision rule"
+    },
+    {
+      "joint_id": "D2_instructions",
+      "stable_treatment_id": "phoenix-policy/D2_instructions/v1",
+      "implementation_version": "policy-joint-registry-v1",
+      "current_status": "proposed",
+      "decision_gate": "contract_compilation",
+      "null": "Use one frozen role instruction.",
+      "treatment": "Use one prospectively specified instruction variant.",
+      "frozen_factors": [
+        "task",
+        "context",
+        "model",
+        "effort",
+        "tools",
+        "budget",
+        "verifier"
+      ],
+      "eligible_features": [
+        "task_risk",
+        "output_schema",
+        "verifier_available"
+      ],
+      "authority": "Driver selects only registered instruction contracts.",
+      "required_telemetry": [
+        "contract_hash",
+        "prompt_hash",
+        "receipt",
+        "reward",
+        "replay"
+      ],
+      "complete_cost_components": [
+        "driver_inference",
+        "worker_inference",
+        "context_transfer",
+        "tools",
+        "verification",
+        "repair",
+        "retry",
+        "latency",
+        "quota",
+        "human_attention"
+      ],
+      "falsifier": "Instruction variant fails exact schema or degrades verified outcomes/cost.",
+      "claim_scope": "Contract effect, not model capability.",
+      "pi_representation": "contract selection table"
+    },
+    {
+      "joint_id": "D3_model_routing",
+      "stable_treatment_id": "phoenix-policy/D3_model_routing/v1",
+      "implementation_version": "policy-joint-registry-v1",
+      "current_status": "proposed",
+      "decision_gate": "worker_selection",
+      "null": "Use one frozen model route.",
+      "treatment": "Select among admitted models using a frozen feature rule.",
+      "frozen_factors": [
+        "task",
+        "context",
+        "effort",
+        "contract",
+        "tools",
+        "budget",
+        "verifier"
+      ],
+      "eligible_features": [
+        "task_risk",
+        "estimated_context_tokens",
+        "tool_need",
+        "verifier_available"
+      ],
+      "authority": "Driver owns routing; substitutions fail closed.",
+      "required_telemetry": [
+        "configured_route",
+        "actual_route",
+        "model_config_hash",
+        "receipt",
+        "reward"
+      ],
+      "complete_cost_components": [
+        "driver_inference",
+        "worker_inference",
+        "context_transfer",
+        "tools",
+        "verification",
+        "repair",
+        "retry",
+        "latency",
+        "quota",
+        "human_attention"
+      ],
+      "falsifier": "Actual route differs, selection adds cost without floor-safe accuracy, or a bundle is misread as a pure model effect.",
+      "claim_scope": "Routing-policy effect across admitted categorical routes.",
+      "pi_representation": "model route decision table"
+    },
+    {
+      "joint_id": "D4_effort_routing",
+      "stable_treatment_id": "phoenix-policy/D4_effort_routing/v1",
+      "implementation_version": "policy-joint-registry-v1",
+      "current_status": "proposed",
+      "decision_gate": "reasoning_budget_selection",
+      "null": "Use one frozen effort.",
+      "treatment": "Select effort using a frozen feature rule.",
+      "frozen_factors": [
+        "task",
+        "context",
+        "model",
+        "contract",
+        "tools",
+        "verifier"
+      ],
+      "eligible_features": [
+        "task_risk",
+        "estimated_context_tokens",
+        "prior_verifier_failure",
+        "deadline_class"
+      ],
+      "authority": "Driver selects only receipt-verifiable admitted efforts.",
+      "required_telemetry": [
+        "configured_effort",
+        "actual_effort",
+        "usage",
+        "receipt",
+        "reward"
+      ],
+      "complete_cost_components": [
+        "driver_inference",
+        "worker_inference",
+        "context_transfer",
+        "tools",
+        "verification",
+        "repair",
+        "retry",
+        "latency",
+        "quota",
+        "human_attention"
+      ],
+      "falsifier": "Effort coercion occurs or added reasoning cost fails the accuracy floor.",
+      "claim_scope": "Effort-policy effect; effort labels are not capability ranks.",
+      "pi_representation": "effort decision table"
+    },
+    {
+      "joint_id": "D5_tools",
+      "stable_treatment_id": "phoenix-policy/D5_tools/v1",
+      "implementation_version": "policy-joint-registry-v1",
+      "current_status": "proposed",
+      "decision_gate": "tool_authority",
+      "null": "Expose the frozen minimal tool set.",
+      "treatment": "Expose one additional admitted tool or tool bundle.",
+      "frozen_factors": [
+        "task",
+        "context",
+        "model",
+        "effort",
+        "contract",
+        "budget",
+        "verifier"
+      ],
+      "eligible_features": [
+        "task_requires_edit",
+        "task_requires_shell",
+        "task_requires_web",
+        "failure_criticality"
+      ],
+      "authority": "Controller owns least-privilege tool registration.",
+      "required_telemetry": [
+        "tool_schema_hash",
+        "tool_calls",
+        "tool_outputs",
+        "rejected_outputs",
+        "receipt"
+      ],
+      "complete_cost_components": [
+        "driver_inference",
+        "worker_inference",
+        "context_transfer",
+        "tools",
+        "verification",
+        "repair",
+        "retry",
+        "latency",
+        "quota",
+        "human_attention"
+      ],
+      "falsifier": "Tool authority leaks protected state, drifts, or adds no verified value after cost.",
+      "claim_scope": "Tool-policy effect under one authority boundary.",
+      "pi_representation": "tool allowlist rule"
+    },
+    {
+      "joint_id": "D6_budgets",
+      "stable_treatment_id": "phoenix-policy/D6_budgets/v1",
+      "implementation_version": "policy-joint-registry-v1",
+      "current_status": "proposed",
+      "decision_gate": "budget_allocation",
+      "null": "Use one frozen request/tool/time budget.",
+      "treatment": "Select a bounded budget using frozen features.",
+      "frozen_factors": [
+        "task",
+        "context",
+        "model",
+        "effort",
+        "contract",
+        "tools",
+        "verifier"
+      ],
+      "eligible_features": [
+        "task_risk",
+        "estimated_context_tokens",
+        "deadline_class",
+        "failure_criticality"
+      ],
+      "authority": "Driver allocates budgets; workers cannot expand them.",
+      "required_telemetry": [
+        "budget",
+        "usage",
+        "timeout",
+        "stopping_reason",
+        "receipt"
+      ],
+      "complete_cost_components": [
+        "driver_inference",
+        "worker_inference",
+        "context_transfer",
+        "tools",
+        "verification",
+        "repair",
+        "retry",
+        "latency",
+        "quota",
+        "human_attention"
+      ],
+      "falsifier": "Budget expansion raises complete cost without floor-safe accuracy or hides truncation.",
+      "claim_scope": "Budget-policy effect.",
+      "pi_representation": "budget decision table"
+    },
+    {
+      "joint_id": "D7_topology_and_delegation",
+      "stable_treatment_id": "phoenix-policy/D7_topology_and_delegation/v1",
+      "implementation_version": "policy-joint-registry-v1",
+      "current_status": "ready_after_owner_gates",
+      "decision_gate": "execution_topology",
+      "null": "Run governed Driver with no worker-launch authority.",
+      "treatment": "Permit one bounded admitted delegation under the same runtime and task authority.",
+      "frozen_factors": [
+        "task",
+        "context",
+        "driver_model",
+        "driver_effort",
+        "tools",
+        "budget",
+        "verifier"
+      ],
+      "eligible_features": [
+        "task_risk",
+        "specialist_information_need",
+        "estimated_worker_cost",
+        "verifier_available"
+      ],
+      "authority": "Driver alone decides launch and integration.",
+      "required_telemetry": [
+        "delegation_decision",
+        "worker_receipt",
+        "worker_result_disposition",
+        "integration",
+        "reward"
+      ],
+      "complete_cost_components": [
+        "driver_inference",
+        "worker_inference",
+        "context_transfer",
+        "tools",
+        "verification",
+        "repair",
+        "retry",
+        "latency",
+        "quota",
+        "human_attention"
+      ],
+      "falsifier": "Delegation loses accuracy, violates authority, or fails to repay generation and integration cost.",
+      "claim_scope": "Single-joint delegation availability, not native-vs-OMP product bundles.",
+      "pi_representation": "delegation threshold rule"
+    },
+    {
+      "joint_id": "D8_disposition_verification_repair",
+      "stable_treatment_id": "phoenix-policy/D8_disposition_verification_repair/v1",
+      "implementation_version": "policy-joint-registry-v1",
+      "current_status": "ready_after_owner_gates",
+      "decision_gate": "accept_verify_repair_escalate",
+      "null": "Use one frozen verifier and no repair.",
+      "treatment": "Apply one bounded verification, repair, or escalation rule.",
+      "frozen_factors": [
+        "task",
+        "context",
+        "model",
+        "effort",
+        "contract",
+        "tools",
+        "initial_budget"
+      ],
+      "eligible_features": [
+        "verifier_available",
+        "verifier_result",
+        "failure_criticality",
+        "remaining_budget"
+      ],
+      "authority": "Controller owns verifier and final disposition.",
+      "required_telemetry": [
+        "verifier_hash",
+        "initial_result",
+        "repair_receipt",
+        "final_disposition",
+        "reward"
+      ],
+      "complete_cost_components": [
+        "driver_inference",
+        "worker_inference",
+        "context_transfer",
+        "tools",
+        "verification",
+        "repair",
+        "retry",
+        "latency",
+        "quota",
+        "human_attention"
+      ],
+      "falsifier": "Rule weakens verification, hides the initial failure, or spends more without floor-safe benefit.",
+      "claim_scope": "Disposition-policy effect with preserved attempts.",
+      "pi_representation": "verification and repair decision table"
+    },
+    {
+      "joint_id": "D9_session_and_cache",
+      "stable_treatment_id": "phoenix-policy/D9_session_and_cache/v1",
+      "implementation_version": "policy-joint-registry-v1",
+      "current_status": "proposed",
+      "decision_gate": "state_reuse",
+      "null": "Use a fresh ephemeral session and cold context.",
+      "treatment": "Reuse only an admitted compatible session/cache state.",
+      "frozen_factors": [
+        "task",
+        "context",
+        "model",
+        "effort",
+        "contract",
+        "tools",
+        "budget",
+        "verifier"
+      ],
+      "eligible_features": [
+        "compatibility_hash",
+        "cache_available",
+        "privacy_class",
+        "estimated_context_tokens"
+      ],
+      "authority": "Controller verifies compatibility; transient memory is never canonical.",
+      "required_telemetry": [
+        "session_id",
+        "compatibility_hash",
+        "cache_read",
+        "cache_write",
+        "receipt"
+      ],
+      "complete_cost_components": [
+        "driver_inference",
+        "worker_inference",
+        "context_transfer",
+        "tools",
+        "verification",
+        "repair",
+        "retry",
+        "latency",
+        "quota",
+        "human_attention"
+      ],
+      "falsifier": "Reuse crosses task/privacy boundaries, changes outcomes adversely, or lacks measured cache benefit.",
+      "claim_scope": "Compatible state-reuse policy, not assumed cache savings.",
+      "pi_representation": "session/cache compatibility rule"
+    }
+  ],
+  "priority": [
+    "D1_context",
+    "D7_topology_and_delegation",
+    "D4_effort_routing",
+    "D8_disposition_verification_repair"
+  ],
+  "driver_owned_decomposition": true,
+  "model_effort_factor_rule": "Model and effort values are categorical factors unless an explicit routing rule is the treatment.",
+  "registry_hash": "a6c5a3397ce0985881b782a3698e83e04865004710d3372ee03e104fbf5466eb"
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "default": "deny",
+  "root_files": [
+    ".gitattributes",
+    ".gitignore",
+    "AGENTS.md",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md",
+    "draft papers/lift_tensor_methods.md",
+    "draft papers/paper_claim_audit.md",
+    "draft papers/transfer_signatures_v0_2.md",
+    "package-lock.json",
+    "package.json"
+  ],
+  "allowed_roots": [
+    ".agents/",
+    ".github/",
+    ".omp/",
+    "config/",
+    "docs/",
+    "fixtures/",
+    "knowledge/",
+    "knowledge-packets/",
+    "lib/",
+    "scripts/",
+    "test/"
+  ],
+  "forbidden_surfaces": [
+    ".env*",
+    "*.local.*",
+    "auth/",
+    "private/",
+    "runs/",
+    "runtime/"
+  ],
+  "symlinks": "forbidden",
+  "text_eol": "lf",
+  "windows_launcher_eol": "lf"
+}

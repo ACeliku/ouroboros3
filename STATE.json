@@ -8,7 +8,7 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S3",
-  "slice_status": "verifier-frozen",
+  "slice_status": "implementation-candidate",
   "active_packet": "packets/kp-002-registries-and-pinned-data",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
@@ -19,6 +19,74 @@
     "s3_source_closure": {
       "path": "packets/kp-002-registries-and-pinned-data/source-closure.json",
       "sha256": "5b492309a4d2138e274e0531d9af8cf3fc8ffaaa15258060a61994254f5158c4"
+    },
+    "adaptive_driver_role": {
+      "path": "registry/adaptive-driver-role.md",
+      "sha256": "432bdb329bef87d47ed96d0fdeef1735fd0625c9e012060524b2e4ebad925a69"
+    },
+    "artifact_transfer_environment_lock_v1": {
+      "path": "registry/artifact-transfer-environment-lock-v1.json",
+      "sha256": "d56406d2ea83d06d57cc9581eef5d576b3066a208a62e804f37f5b0ff7294f2a"
+    },
+    "benchmark_readiness_environment_lock_v1": {
+      "path": "registry/benchmark-readiness-environment-lock-v1.json",
+      "sha256": "4be2892f2784df7102f547454076bca48d20525bfee513bf36c136af9e6e17f4"
+    },
+    "complete_cost_policy_014": {
+      "path": "registry/complete-cost-policy-014.json",
+      "sha256": "2c7ac09541e38d0e90b94b54f435b85bb12142a830288ffb6611330d44d7a5c3"
+    },
+    "contract_registry": {
+      "path": "registry/contract-registry.json",
+      "sha256": "dd094b4fba74737f69f0b5226238ba003c0221f39b7152e351ae34377e3153ac"
+    },
+    "cost_policy": {
+      "path": "registry/cost-policy.json",
+      "sha256": "20a000df7279ff32a65f499a0b2f4b363d515c620a84a3850c26adb801a504e3"
+    },
+    "driver_runtime_policy": {
+      "path": "registry/driver-runtime-policy.json",
+      "sha256": "3412bbfbd18d43e3205dda402aa852aa6a9b55d4855e86a61edf34426fa9c365"
+    },
+    "frozen": {
+      "path": "registry/frozen.json",
+      "sha256": "5c1b4ef5217c7eb09c73c3776bc9bb2363c15a861de737509f4963715ea7c2a1"
+    },
+    "large_artifact_policy": {
+      "path": "registry/large-artifact-policy.json",
+      "sha256": "18f85daad3b7c1dd264b52280ffa4fac8e9f935e372ae938ebef28dd18073f54"
+    },
+    "paired_driver_role": {
+      "path": "registry/paired-driver-role.md",
+      "sha256": "3d3e0cb776627e13ae7dbfb7217a9c4e37ff0f3c4df2cb28531434a77106f929"
+    },
+    "paper_lift_tensor_environment_lock_v1": {
+      "path": "registry/paper-lift-tensor-environment-lock-v1.json",
+      "sha256": "b2b44c2592d58330fdd2511d47e35c014ecd4c8d6901eea9b098ba1dcb622668"
+    },
+    "policy_joint_registry": {
+      "path": "registry/policy-joint-registry.json",
+      "sha256": "5fddc5fe40d0400dc0c128a2accc76376e0012a2b4e5b8b75dda1d548fad383e"
+    },
+    "repository_policy": {
+      "path": "registry/repository-policy.json",
+      "sha256": "4076ab0975346bf2fef811ac446dad6a929bf9141a33d14a6e00c0439ac612b3"
+    },
+    "routes": {
+      "path": "registry/routes.json",
+      "sha256": "9dd7fdd027dc09b57e01e78f93c1b4e1fd731935187887aef82774c3bc3c9eb2"
+    },
+    "runtime_policy": {
+      "path": "registry/runtime-policy.json",
+      "sha256": "086297ac0554071e3616909fb4edbdc004954e9382ffcdc38c20dd61ae171f19"
+    },
+    "swe_bench_calibration_environment_lock_v1": {
+      "path": "registry/swe-bench-calibration-environment-lock-v1.json",
+      "sha256": "fe66b645fc111302cfdbc4e6d8083bf02e5c4624af224570e262d9586af30d4d"
+    },
+    "swe_bench_census_environment_lock_v1": {
+      "path": "registry/swe-bench-census-environment-lock-v1.json",
+      "sha256": "efd883fb1f858ba91eaf12568bc978ab25816c69b390f47253745de860a024ef"
     }
   },
   "admitted_routes": [],
@@ -179,6 +247,31 @@
         "deferred_module": "lib/benchmark-readiness.mjs",
         "deferred_protocol": "config/e1-benchmark-readiness-zero-request-055.json",
         "deviation_grade": "L2"
+      },
+      "implementation_candidate": {
+        "status": "candidate-pass",
+        "source_targets": 17,
+        "byte_targets": 12,
+        "adapted_targets": 5,
+        "new_targets": 1,
+        "registry_files": 17,
+        "state_registry_hashes": 17,
+        "policy_joints": 9,
+        "deferred_e1_protocols": 66,
+        "deferred_e1_targets": 0,
+        "code_hash_pins": 0,
+        "hostile_cases": 6,
+        "tests": 66,
+        "verify_chain": "pass",
+        "source_bound_verify": "pass",
+        "schema_subset": {
+          "schemas": 41,
+          "active_keywords": 32,
+          "supported_keywords": 32,
+          "local_refs": 65,
+          "external_refs": 0
+        },
+        "zero_model_provider_worker_docker_experiment_requests": true
       },
       "zero_model_provider_worker_docker_experiment_requests": true
     }

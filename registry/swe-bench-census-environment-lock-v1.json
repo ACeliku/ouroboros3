@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "environment_id": "e1-056-swe-bench-census-v1",
+  "platform": "win32",
+  "architecture": "x64",
+  "node": "22.14.0",
+  "git": "2.48.1.windows.1",
+  "git_lfs": "3.6.1",
+  "python": "3.13.2",
+  "pyarrow": "22.0.0",
+  "project_dependencies": {},
+  "model_requests": 0,
+  "provider_requests": 0,
+  "docker_runs": 0
+}
