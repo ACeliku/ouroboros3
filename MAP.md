@@ -64,8 +64,9 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-000-ouroboros-foundation/checkpoint.md` | Closed foundation reasoning record | current |
 | `packets/kp-000-ouroboros-foundation/packet.json` | Closed foundation packet metadata | current |
 | `packets/kp-000-ouroboros-foundation/SUMMARY.md` | Closed foundation outcome | current |
-| `packets/kp-001-schema-layer/checkpoint.md` | Active S2 reasoning and frozen verifier contract | current |
-| `packets/kp-001-schema-layer/packet.json` | Active S2 packet metadata | current |
+| `packets/kp-001-schema-layer/checkpoint.md` | Closed S2 reasoning and verifier record | current |
+| `packets/kp-001-schema-layer/packet.json` | Closed S2 packet metadata | current |
+| `packets/kp-001-schema-layer/SUMMARY.md` | Closed S2 schema-layer outcome | current |
 | `packets/kp-001-schema-layer/source-closure.json` | Frozen S2 source closure and disconfirmation | current |
 | `PORT-MANIFEST.json` | Per-file v1 provenance | current |
 | `QUESTIONS.md` | Q0-Q8 research-question registry | current |

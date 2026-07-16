@@ -8,7 +8,7 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S2",
-  "slice_status": "implementation-candidate",
+  "slice_status": "closed",
   "active_packet": "packets/kp-001-schema-layer",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
@@ -18,7 +18,9 @@
     }
   },
   "admitted_routes": [],
-  "admitted_slices": [],
+  "admitted_slices": [
+    "S2"
+  ],
   "source_archive": {
     "binding": "archive.json",
     "write_policy": "read-only",
@@ -88,7 +90,7 @@
       "deviation_grade": "L1"
     },
     "s2": {
-      "status": "verifier-frozen",
+      "status": "pass",
       "source_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
       "source_closure_ref": "packets/kp-001-schema-layer/source-closure.json",
       "source_files": 38,
@@ -120,6 +122,7 @@
       },
       "implementation_candidate": {
         "status": "candidate-pass",
+        "candidate_commit": "12b493392409339fad9f0e18ad922f1d0bcb6ba7",
         "source_targets": 38,
         "source_schemas": 35,
         "new_schemas": 6,
@@ -138,6 +141,21 @@
           "indexes": 8
         },
         "zero_model_provider_docker_requests": true
+      },
+      "closure": {
+        "status": "pass",
+        "candidate_commit": "12b493392409339fad9f0e18ad922f1d0bcb6ba7",
+        "clean_reconstruction": "pass",
+        "no_local_object_reuse": true,
+        "tests": 62,
+        "verify_chain": "pass",
+        "source_bound_verify": "pass",
+        "lfs_fsck": "pass",
+        "git_fsck_strict": "pass",
+        "reconstruction_unreachable_objects": 0,
+        "source_unchanged": true,
+        "closed_on": "2026-07-16",
+        "deviation_grade": "L1"
       }
     }
   }

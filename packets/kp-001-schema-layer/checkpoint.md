@@ -316,3 +316,126 @@ reconstruction remain required before closure.
 - `../../test/schema-layer.test.mjs` and the frozen hostile fixture
 - `../../PORT-MANIFEST.json`, `../../MAP.md`, and `source-closure.json`
 - Direct npm, source-bound archive, SQLite, Git, and v1 status command outputs
+
+## S2 Candidate Reconstruction And Closure
+
+### Pre-closure Anchor Replay
+
+On 2026-07-16 the target was clean at
+`12b493392409339fad9f0e18ad922f1d0bcb6ba7`. The charter SHA-256 was
+`362aba80be910eef9c3c89b6dc6d487965707fc56806c4f9474695bcae18d082`,
+and the frozen source-closure SHA-256 was
+`c2179797e1b5a0984251007db7807c2b8afa9e2f1309c80da1ebf4dcb8f0e02e`.
+The v1 archive was clean at
+`a2e4c1950aaf0a1f302c891ae292d18ef8d517f5`; its branch relation remained
+`main...origin/main [ahead 4]` before and after reconstruction.
+
+The target replay passed 62/62 tests and all five ordinary verify stages. The
+first source-bound replay failed closed because its child Git commands did not
+inherit the exact v1 `safe.directory` override. No source read was admitted
+from that failed attempt. A retry with process-scoped Git configuration for
+only `B:/MythiPiPhonenix` passed all 38 admitted files, both exclusions, every
+collapsed copy, the kp-007 seal, and all five source fail-open observations.
+No global Git configuration changed.
+
+### No-local Reconstruction
+
+The frozen disconfirmation used this unique destination:
+
+`C:\Users\armir\AppData\Local\Temp\ouroboros3-s2-reconstruction-0cf22430373145fd9d5723bf66dd9a4b`
+
+The material commands were:
+
+```powershell
+git clone --no-local --no-hardlinks --branch main --single-branch B:\ouroboros3 <destination>
+git -c safe.directory=<exact-destination> -C <destination> rev-parse HEAD
+Test-Path <destination>\.git\objects\info\alternates
+npm.cmd ci
+npm.cmd test
+npm.cmd run verify
+npm.cmd run verify:s2-source
+git -c safe.directory=<exact-destination> -C <destination> lfs fsck
+git -c safe.directory=<exact-destination> -C <destination> fsck --strict
+git -c safe.directory=<exact-destination> -C <destination> status --short --branch --untracked-files=all
+```
+
+The first clone-local `rev-parse` reproduced Git's dubious-ownership guard.
+The exact per-command `safe.directory` retry shown above was used for every
+clone-local Git command. No global exception was added. The source-bound npm
+command inherited exactly two process-scoped safe directories: the unique
+clone and the read-only v1 path.
+
+The decisive outputs were:
+
+```text
+HEAD: 12b493392409339fad9f0e18ad922f1d0bcb6ba7
+object alternates present: False
+npm ci: up to date, audited 1 package; 0 vulnerabilities
+npm test: tests 62; pass 62; fail 0
+verify:vocabulary: pass; 9 joints; 6 profiles; 9 telemetry records; 9 questions
+verify:map: pass; 77 paths; 46 port rows; 1 registry hash
+verify:s2-freeze: pass; 38 admitted source files; 35 source schemas; 2 exclusions
+verify:schema-subset: pass; 41 schemas; 32/32 keywords; 64 local refs; 0 external refs
+verify:s2-target: pass; 41 witnesses; 6 hostile cases; SQLite 16 tables/1 view/8 indexes
+verify:s2-source: pass; 38 admitted files; 2 exclusions; 5 disconfirmation cases
+git lfs fsck: Git LFS fsck OK
+git fsck --strict: exit 0; no output
+clone status: ## main...origin/main
+v1 status before/after: ## main...origin/main [ahead 4]
+```
+
+The visible `node:sqlite` ExperimentalWarning remained non-fatal. Unlike the
+source object store, reconstructed strict fsck reported none of the five
+preserved unreachable blobs. The clone remained clean after every command,
+and v1 HEAD and worktree status were unchanged.
+
+### S2 Closure Disposition
+
+The first test run over the closure representation passed 61/62 and failed
+the packet-summary transition test because that test still hardcoded the active
+packet as `open`. The test was not removed or relaxed. It now proves both
+branches: the real closed packet must include its mapped summary, while a
+temporary open-packet projection may omit both summary and MAP row; closing
+that same projection without a summary fails closed.
+
+The corrected closure representation passed 62/62 tests. The ordinary verify
+chain passed with 78 mapped paths, 46 port rows, one registry hash, all 41
+schemas, and the same SQLite counts. The process-scoped source-bound replay
+also passed after the closure-only edits.
+
+Final source-tree strict fsck exited zero and repeated the five preserved
+unreachable blobs plus one additional local unreachable blob observed during closure editing,
+`4e5b6346da7da3f4b5138f9d9c83fcb4860131a1`. None is closure evidence. The
+no-local candidate reconstruction reported no unreachable object, and the
+committed closure transition remains subject to the same reachable-history
+check.
+
+The frozen S2 verifier passed against independently reconstructed reachable
+history. The exact candidate commit is therefore admitted, S2 is closed, and
+the packet summary and current-state index record that transition. The frozen
+source closure, selected strategy, failed runs, and hostile fixtures are
+unchanged. S3 may open only after this closure transition is committed.
+
+No project model, provider, worker, Docker, or experiment request ran during
+the repository verification. Raw Driver inference and helper-command resource
+telemetry is unavailable and remains `unknown`, never zero.
+
+### S2 Closure CLAIMS
+
+- `CLAIM-S2-CLOSURE-001`: candidate commit
+  `12b493392409339fad9f0e18ad922f1d0bcb6ba7` reconstructs without local object
+  reuse and passes the complete frozen S2 verifier.
+- `CLAIM-S2-CLOSURE-002`: all 41 root schemas, 32 active keywords, six hostile
+  cases, source provenance, and SQLite DDL pass executable verification.
+- `CLAIM-S2-CLOSURE-003`: v1 remained read-only and unchanged, so S2 closes
+  without importing the source repository's unreachable object residue.
+
+### S2 Closure EVIDENCE
+
+- `EVIDENCE-S2-CLOSURE-001`: no-local clone HEAD, absent-alternates, npm,
+  verifier, Git, and LFS outputs recorded above.
+- `EVIDENCE-S2-CLOSURE-002`: `source-closure.json`, the root contracts,
+  `../../scripts/verify-schema-subset.mjs`, and
+  `../../scripts/verify-s2-target.mjs`.
+- `EVIDENCE-S2-CLOSURE-003`: exact v1 HEAD and clean before/after status plus
+  the passing source-bound verifier output recorded above.
