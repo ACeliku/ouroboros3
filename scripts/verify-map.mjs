@@ -53,8 +53,10 @@ export function verifyMapRepository(root = DEFAULT_ROOT) {
     if (packet.active_slice !== state.current_slice) errors.push('packet and STATE active slices differ');
     const summaryFile = path.join(packetRoot, packet.summary_ref || '');
     const summaryRelative = path.relative(root, summaryFile).split(path.sep).join('/');
-    if (!packet.summary_ref || !existsSync(summaryFile)) errors.push('active packet summary is missing');
-    else if (!mapPaths.includes(summaryRelative)) errors.push('MAP omits active packet summary');
+    if (!['open', 'closed'].includes(packet.status)) errors.push('active packet status is invalid');
+    if (!packet.summary_ref) errors.push('active packet summary reference is missing');
+    else if (packet.status === 'closed' && !existsSync(summaryFile)) errors.push('active packet summary is missing');
+    else if (existsSync(summaryFile) && !mapPaths.includes(summaryRelative)) errors.push('MAP omits active packet summary');
     if (packet.status === 'closed' && !packet.completed_slices?.includes(state.current_slice)) {
       errors.push('closed packet does not include the current slice');
     }

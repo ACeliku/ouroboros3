@@ -7,11 +7,16 @@
     "sha256": "362aba80be910eef9c3c89b6dc6d487965707fc56806c4f9474695bcae18d082",
     "owner_approved_on": "2026-07-16"
   },
-  "current_slice": "S1",
-  "slice_status": "complete-owner-ratified",
-  "active_packet": "packets/kp-000-ouroboros-foundation",
+  "current_slice": "S2",
+  "slice_status": "verifier-frozen",
+  "active_packet": "packets/kp-001-schema-layer",
   "next_experiment_id": "E1-064",
-  "registry_hashes": {},
+  "registry_hashes": {
+    "s2_source_closure": {
+      "path": "packets/kp-001-schema-layer/source-closure.json",
+      "sha256": "c2179797e1b5a0984251007db7807c2b8afa9e2f1309c80da1ebf4dcb8f0e02e"
+    }
+  },
   "admitted_routes": [],
   "admitted_slices": [],
   "source_archive": {
@@ -81,6 +86,28 @@
       "clean_clone": "pass",
       "source_unchanged": true,
       "deviation_grade": "L1"
+    },
+    "s2": {
+      "status": "verifier-frozen",
+      "source_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+      "source_closure_ref": "packets/kp-001-schema-layer/source-closure.json",
+      "source_files": 38,
+      "source_schemas": 35,
+      "new_schemas_planned": 6,
+      "target_schemas_planned": 41,
+      "validator_disconfirmation": {
+        "status": "confirmed-fail-open",
+        "cases": 5,
+        "source_hash": "a58dc5d4595a91e400180c4461b5d101f3c1b5889f5c0924e037e89a4197dd04",
+        "deviation_grade": "L2"
+      },
+      "atom_collapse": {
+        "charter_baseline_count": 6,
+        "archive_count": 7,
+        "sha256": "fc319adb4233363ab3fcfddfe9b64594fd15bccf657f8eb2213dd6fe9a4bce83",
+        "deviation_grade": "L1"
+      },
+      "implementation_decision": "minimal-exact-keyword-validator-repair"
     }
   }
 }

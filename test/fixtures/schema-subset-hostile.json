@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "kind": "schema-subset-hostile-cases",
+  "cases": [
+    {
+      "id": "allOf-rejects",
+      "covers": ["allOf", "const"],
+      "schema": { "allOf": [{ "const": 1 }] },
+      "valid": 1,
+      "invalid": 2
+    },
+    {
+      "id": "conditional-then-rejects",
+      "covers": ["if", "then", "else", "properties", "const", "type", "required", "enum"],
+      "schema": {
+        "type": "object",
+        "required": ["record_class", "disposition"],
+        "properties": {
+          "record_class": { "enum": ["canonical", "synthetic"] },
+          "disposition": { "enum": ["admitted", "fixture_only"] }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "record_class": { "const": "canonical" } } },
+            "then": { "properties": { "disposition": { "const": "admitted" } } },
+            "else": { "properties": { "disposition": { "const": "fixture_only" } } }
+          }
+        ]
+      },
+      "valid": { "record_class": "canonical", "disposition": "admitted" },
+      "invalid": { "record_class": "canonical", "disposition": "fixture_only" }
+    },
+    {
+      "id": "conditional-else-rejects",
+      "covers": ["if", "then", "else"],
+      "schema": {
+        "if": { "const": "canonical" },
+        "then": { "const": "admitted" },
+        "else": { "const": "fixture_only" }
+      },
+      "valid": "fixture_only",
+      "invalid": "other"
+    },
+    {
+      "id": "not-rejects",
+      "covers": ["not", "const"],
+      "schema": { "type": "string", "not": { "const": "/" } },
+      "valid": "/app",
+      "invalid": "/"
+    },
+    {
+      "id": "prefixItems-rejects",
+      "covers": ["prefixItems", "const", "minItems", "maxItems"],
+      "schema": {
+        "type": "array",
+        "prefixItems": [{ "const": "127.0.0.1" }],
+        "minItems": 1,
+        "maxItems": 1
+      },
+      "valid": ["127.0.0.1"],
+      "invalid": ["8.8.8.8"]
+    },
+    {
+      "id": "contains-minContains-rejects",
+      "covers": ["contains", "minContains", "const"],
+      "schema": {
+        "type": "array",
+        "contains": { "const": "egress-proxy:172.30.250.2" },
+        "minContains": 1
+      },
+      "valid": ["egress-proxy:172.30.250.2"],
+      "invalid": ["untrusted:203.0.113.10"]
+    }
+  ]
+}

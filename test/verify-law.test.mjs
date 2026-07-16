@@ -146,3 +146,25 @@ test('MAP parser and repository verifier fail closed on structural drift', () =>
   assert.match(validateMapPaths(process.cwd(), [...paths, 'missing-path']).join('\n'), /MAP path is missing/);
   assert.deepEqual(verifyMapRepository(process.cwd()).errors, []);
 });
+
+test('an open packet may defer its summary but a closed packet may not', () => {
+  const packet = JSON.parse(readFileSync(path.join(state.active_packet, 'packet.json'), 'utf8'));
+  assert.equal(packet.status, 'open');
+  assert.deepEqual(verifyMapRepository(process.cwd()).errors, []);
+
+  const temporaryRoot = mkdtempSync(path.join(tmpdir(), 'ouroboros3-open-packet-'));
+  try {
+    cpSync(process.cwd(), temporaryRoot, {
+      recursive: true,
+      filter: source => path.basename(source) !== '.git',
+    });
+    const temporaryPacketPath = path.join(temporaryRoot, state.active_packet, 'packet.json');
+    const temporaryPacket = JSON.parse(readFileSync(temporaryPacketPath, 'utf8'));
+    temporaryPacket.status = 'closed';
+    temporaryPacket.completed_slices = [state.current_slice];
+    writeFileSync(temporaryPacketPath, `${JSON.stringify(temporaryPacket, null, 2)}\n`);
+    assert.match(verifyMapRepository(temporaryRoot).errors.join('\n'), /active packet summary is missing/);
+  } finally {
+    rmSync(temporaryRoot, { recursive: true, force: true });
+  }
+});

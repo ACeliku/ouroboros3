@@ -1,0 +1,16 @@
+{
+  "schema_version": 0,
+  "kp_id": "kp-001-schema-layer",
+  "title": "Ouroboros3 Schema Layer",
+  "tier": "THINK",
+  "status": "open",
+  "objective": "Collapse the admitted v1 contract closure into one root schema layer, prove the validator subset, and add the six charter-required Ouroboros3 contracts without semantic drift.",
+  "created_on": "2026-07-16",
+  "authority_ref": "../../i-think-the-repository-typed-harbor.md#s2--schema-layer-root-contracts",
+  "active_slice": "S2",
+  "completed_slices": [],
+  "next_slice": "S3",
+  "schema_version_ref": "../../contracts/",
+  "source_closure_ref": "source-closure.json",
+  "summary_ref": "SUMMARY.md"
+}

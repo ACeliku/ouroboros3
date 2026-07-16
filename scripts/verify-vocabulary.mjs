@@ -376,7 +376,10 @@ export function validateS1Authority(state, vocabulary, constitution) {
       errors.push('pending S1 authority requires candidate constitution status');
     }
   } else if (gate === 'approved') {
-    if (state.slice_status !== 'complete-owner-ratified'
+    const sliceMatch = state.current_slice?.match(/^S([1-8])$/);
+    const sliceNumber = sliceMatch ? Number(sliceMatch[1]) : 0;
+    if (sliceNumber < 1
+      || (sliceNumber === 1 && state.slice_status !== 'complete-owner-ratified')
       || state.verification?.s1?.status !== 'pass-owner-ratified') {
       errors.push('approved S1 authority requires completed ratified S1 state');
     }
