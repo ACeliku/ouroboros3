@@ -393,9 +393,11 @@
         "closure": {
           "status": "pass",
           "candidate_commit": "1de1078cdd497f0c9b6ab02afd464a8bb25566b9",
+          "closure_transition_commit": "de716d36e27369db685ffc7d47587fa5ed68c5f7",
           "clean_reconstruction": "pass",
+          "closure_transition_reconstruction": "pass",
           "no_local_object_reuse": true,
-          "reconstruction_setup_retries": 0,
+          "reconstruction_setup_retries": 1,
           "npm_ci_packages": 1,
           "npm_audit_vulnerabilities": 0,
           "tests": 168,

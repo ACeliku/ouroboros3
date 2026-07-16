@@ -201,3 +201,42 @@ verify-chain/OMP surfaces remain pending, so S4 is not admitted.
   zero unreachable-object output, and clean target/source status.
 - `EVIDENCE-S4B-CLOSURE-002`: closed packet metadata, `SUMMARY.md`, S4b state
   transition, and explicit `whole_s4_admitted: false`.
+
+## Closure Transition Reconstruction
+
+Closure transition commit `de716d36e27369db685ffc7d47587fa5ed68c5f7`
+was reconstructed at
+`C:/Users/armir/AppData/Local/Temp/ouroboros3-s4b-closure-ae9ee5b67b3d4c298b084799f6647b7d`
+with `--no-local --no-hardlinks`, exact HEAD, and no alternates. It reproduced
+one audited package, zero vulnerabilities, 168/168 tests, the complete default
+verifier, both source-bound S4b verifiers, passing LFS fsck, strict Git fsck
+with no output, zero reported unreachable objects, and clean reconstructed,
+original target, and immutable v1 source worktrees.
+
+The first setup wrapper stopped before any verification gate because Windows
+PowerShell promoted Git's normal clone-progress stderr to an exception. That
+attempt at
+`C:/Users/armir/AppData/Local/Temp/ouroboros3-s4b-closure-989c986078eb40a2bf562e2680dcd5f5`
+is preserved as one setup retry; the corrected wrapper handled native exit
+codes explicitly. This was not a repository or verifier failure.
+
+This evidence-only recording does not open S4c. Canonical state remains on
+closed S4b, `whole_s4_admitted` is false, and `admitted_slices` remains S2/S3.
+
+## CLAIMS
+
+- `CLAIM-S4B-TRANSITION-001`: the exact closure transition reconstructs
+  independently and preserves every candidate gate.
+- `CLAIM-S4B-TRANSITION-002`: the recorded setup retry occurred before any
+  verifier and does not conceal a repository failure.
+- `CLAIM-S4B-TRANSITION-003`: S4b closure does not admit the whole S4 slice.
+
+## EVIDENCE
+
+- `EVIDENCE-S4B-TRANSITION-001`: exact closure transition commit and no-local
+  reconstruction path, HEAD, npm, TAP, verifier, source, LFS, Git, and clean
+  status outputs.
+- `EVIDENCE-S4B-TRANSITION-002`: failed wrapper path and stderr-promotion error,
+  followed by the corrected run with `setup_retries: 1`.
+- `EVIDENCE-S4B-TRANSITION-003`: `STATE.json`, closed packet metadata, and
+  explicit `whole_s4_admitted: false`.

@@ -7,6 +7,8 @@ S4b is closed at candidate commit
 files: 12 byte-identical files and 13 bounded adaptations. The focused donor
 and target-owned suite passes 37/37, and the complete repository suite passes
 168/168 in a no-local reconstruction.
+Closure transition `de716d36e27369db685ffc7d47587fa5ed68c5f7`
+independently reproduces the same result.
 
 This closes only S4b. S4c campaign/benchmark code and S4d verify-chain/OMP
 surfaces remain pending; S4 is not admitted.
@@ -30,7 +32,9 @@ alternates file, one audited package, zero vulnerabilities, 168/168 tests, the
 complete verifier chain, both source-bound S4b verifiers, Git LFS fsck, strict
 Git fsck, zero unreachable-object output, and clean target/source worktrees.
 No project model, provider, worker, Docker, experiment, or live OMP request
-occurred.
+occurred. The closure-transition wrapper required one setup retry before any
+gate ran because Windows PowerShell promoted normal Git progress stderr to an
+exception; the corrected run handled native exit codes explicitly.
 
 ## CLAIMS
 
@@ -40,6 +44,8 @@ occurred.
 - `CLAIM-S4B-SUMMARY-002`: deferred evidence, S5 corpus inputs, S4c, and S4d
   remain outside this milestone.
 - `CLAIM-S4B-SUMMARY-003`: S4 remains unadmitted.
+- `CLAIM-S4B-SUMMARY-004`: the exact closure transition independently
+  reproduces every candidate gate, with its pre-verifier setup retry retained.
 
 ## EVIDENCE
 
@@ -49,3 +55,7 @@ occurred.
   at `C:/Users/armir/AppData/Local/Temp/ouroboros3-s4b-candidate-c2c694671700416394c1fb97d1851538`.
 - `EVIDENCE-S4B-SUMMARY-003`: 37/37 focused tests, 168/168 complete tests,
   Git/LFS integrity results, zero request counters, and clean source status.
+- `EVIDENCE-S4B-SUMMARY-004`: closure transition and its no-local
+  reconstruction at
+  `C:/Users/armir/AppData/Local/Temp/ouroboros3-s4b-closure-ae9ee5b67b3d4c298b084799f6647b7d`,
+  plus the preserved setup-wrapper failure and `setup_retries: 1`.
