@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "phoenix://schemas/state-v1",
+  "title": "Phoenix current-state index V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "program",
+    "volume",
+    "build_charter",
+    "current_slice",
+    "slice_status",
+    "active_packet",
+    "next_experiment_id",
+    "registry_hashes",
+    "admitted_routes",
+    "admitted_slices",
+    "source_archive",
+    "blocked_repairs",
+    "owner_gates",
+    "owner_gate_policy",
+    "verification"
+  ],
+  "properties": {
+    "schema_version": { "const": 0 },
+    "program": { "const": "Phoenix" },
+    "volume": { "const": "ouroboros3" },
+    "build_charter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "owner_approved_on"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "sha256": { "$ref": "#/definitions/hash" },
+        "owner_approved_on": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+      }
+    },
+    "current_slice": { "type": "string", "pattern": "^S[0-8]$" },
+    "slice_status": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "active_packet": { "type": "string", "pattern": "^packets/kp-[0-9]{3}-[a-z0-9-]+$" },
+    "next_experiment_id": { "type": "string", "pattern": "^E[0-9]+-[0-9]{3}$" },
+    "registry_hashes": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/definitions/hash_binding" }
+    },
+    "admitted_routes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 160 }
+    },
+    "admitted_slices": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^S[0-8]$" }
+    },
+    "source_archive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["binding", "write_policy", "commit"],
+      "properties": {
+        "binding": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "write_policy": { "const": "read-only" },
+        "commit": { "$ref": "#/definitions/commit" }
+      }
+    },
+    "blocked_repairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "source_packet", "repair_volume", "earliest_slice", "status"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "source_packet": { "type": "string", "pattern": "^kp-[0-9]{3}-[a-z0-9-]+$" },
+          "repair_volume": { "type": "string", "minLength": 1, "maxLength": 100 },
+          "earliest_slice": { "type": "string", "pattern": "^S[0-8]$" },
+          "status": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+        }
+      }
+    },
+    "owner_gates": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^(?:pending|approved)$" }
+    },
+    "owner_gate_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["handoff_silence"],
+      "properties": {
+        "handoff_silence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scope",
+            "unanswered_continuations_before_approval",
+            "result",
+            "owner_decision_ref",
+            "status"
+          ],
+          "properties": {
+            "scope": { "type": "string", "minLength": 1, "maxLength": 500 },
+            "unanswered_continuations_before_approval": { "const": 2 },
+            "result": { "const": "approved" },
+            "owner_decision_ref": { "type": "string", "minLength": 1, "maxLength": 500 },
+            "status": { "const": "active" }
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": { "type": "object" }
+    }
+  },
+  "definitions": {
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+    "hash_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "sha256": { "$ref": "#/definitions/hash" }
+      }
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/semantic-replay-fixture-v1",
+  "title": "Semantic replay fixture V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "fixture_id", "sources"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "fixture_id": { "const": "e1-013-preserved-findings-v1" },
+    "sources": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "artifact_ref",
+          "receipt_hash",
+          "result_hash",
+          "historical_accuracy",
+          "findings"
+        ],
+        "properties": {
+          "source_id": { "type": "string", "minLength": 8, "maxLength": 80 },
+          "artifact_ref": { "type": "string", "pattern": "^ART-[0-9]{3}-[0-9]{3}$" },
+          "receipt_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "result_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "historical_accuracy": { "const": 0 },
+          "findings": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["finding_id", "disposition", "claim", "evidence"],
+              "properties": {
+                "finding_id": { "type": "string", "pattern": "^F[0-9]{3}$" },
+                "disposition": { "enum": ["supported", "contradicted", "insufficient_evidence"] },
+                "claim": { "type": "string", "minLength": 1, "maxLength": 500 },
+                "evidence": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 6,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["kind", "path", "line_start", "line_end", "excerpt_sha256"],
+                    "properties": {
+                      "kind": { "const": "repo_excerpt_v1" },
+                      "path": { "type": "string", "minLength": 1 },
+                      "line_start": { "type": "integer", "minimum": 1 },
+                      "line_end": { "type": "integer", "minimum": 1 },
+                      "excerpt_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

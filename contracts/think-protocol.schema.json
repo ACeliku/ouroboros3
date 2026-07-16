@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/think-protocol-v1",
+  "title": "Governed THINK protocol V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "protocol_id",
+    "experiment_id",
+    "task_ref",
+    "task_hash",
+    "snapshot_repository_commit",
+    "snapshot_hash",
+    "semantic_rubric_ref",
+    "semantic_rubric_hash",
+    "baseline",
+    "context_policy",
+    "stages",
+    "minimum_semantic_accuracy",
+    "repair_round_limit",
+    "human_cost_treatment"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "protocol_id": { "type": "string", "minLength": 8, "maxLength": 100 },
+    "experiment_id": { "type": "string", "minLength": 8, "maxLength": 100 },
+    "task_ref": { "type": "string", "minLength": 1 },
+    "task_hash": { "$ref": "#/$defs/hash" },
+    "snapshot_repository_commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+    "snapshot_hash": { "$ref": "#/$defs/hash" },
+    "semantic_rubric_ref": { "type": "string", "minLength": 1 },
+    "semantic_rubric_hash": { "$ref": "#/$defs/hash" },
+    "baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_ref", "run_id", "audit_hash", "direct_accuracy", "delegated_accuracy"],
+      "properties": {
+        "evidence_ref": { "type": "string", "minLength": 1 },
+        "run_id": { "type": "string", "minLength": 1 },
+        "audit_hash": { "$ref": "#/$defs/hash" },
+        "direct_accuracy": { "type": "number", "minimum": 0, "maximum": 1 },
+        "delegated_accuracy": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "context_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy_version",
+        "predecessor_artifact_form",
+        "final_evidence_rule",
+        "max_predecessor_artifact_chars",
+        "protected_paths"
+      ],
+      "properties": {
+        "policy_version": { "const": "think-disclosure-v1" },
+        "predecessor_artifact_form": { "const": "claims-and-source-locators-v1" },
+        "final_evidence_rule": { "const": "fresh-synthesis-repo-excerpt-calls-only" },
+        "max_predecessor_artifact_chars": { "type": "integer", "minimum": 1, "maximum": 20000 },
+        "protected_paths": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stage_id",
+          "actor_kind",
+          "profile",
+          "provider",
+          "model",
+          "thinking",
+          "role_contract",
+          "objective",
+          "receives",
+          "context_budget_tokens",
+          "output_budget_chars",
+          "semantic_final"
+        ],
+        "properties": {
+          "stage_id": { "type": "string", "minLength": 1 },
+          "actor_kind": { "enum": ["worker", "driver"] },
+          "profile": { "type": "string", "minLength": 1 },
+          "provider": { "const": "openai-codex" },
+          "model": { "type": "string", "minLength": 1 },
+          "thinking": { "enum": ["medium", "high", "max"] },
+          "role_contract": { "type": "string", "minLength": 1 },
+          "objective": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "receives": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "context_budget_tokens": { "type": "integer", "minimum": 1 },
+          "output_budget_chars": { "type": "integer", "minimum": 1 },
+          "semantic_final": { "type": "boolean" }
+        }
+      }
+    },
+    "minimum_semantic_accuracy": { "type": "number", "minimum": 0, "maximum": 1 },
+    "repair_round_limit": { "const": 0 },
+    "human_cost_treatment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assumption", "numeric_usage_status", "sensitivity_scenario_usd_per_hour"],
+      "properties": {
+        "assumption": { "const": "owner_declared_equal_branch_invariant" },
+        "numeric_usage_status": { "const": "unknown" },
+        "sensitivity_scenario_usd_per_hour": { "type": "number", "minimum": 0 }
+      }
+    }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

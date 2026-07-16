@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "phoenix://schemas/routes-v1",
+  "title": "Phoenix route and tariff registry V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "registry_id",
+    "currency",
+    "unit",
+    "source_ref",
+    "source_record_sha256",
+    "routing_rule",
+    "routes"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "phoenix-routes-v1" },
+    "registry_id": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "currency": { "const": "USD" },
+    "unit": { "const": "per_million_tokens" },
+    "source_ref": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "source_record_sha256": { "$ref": "#/definitions/hash" },
+    "routing_rule": { "const": "categorical-routes" },
+    "routes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["route_id", "provider", "model", "rates"],
+        "properties": {
+          "route_id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,79}$" },
+          "provider": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "model": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "rates": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["input", "output", "cache_read", "cache_write"],
+            "properties": {
+              "input": { "type": "number", "minimum": 0 },
+              "output": { "type": "number", "minimum": 0 },
+              "cache_read": { "type": "number", "minimum": 0 },
+              "cache_write": { "type": "number", "minimum": 0 }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

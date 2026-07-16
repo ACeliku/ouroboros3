@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/contract-registry-v1",
+  "title": "Delegation contract registry V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "registry_id",
+    "templates"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "registry_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "templates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/template"
+      }
+    }
+  },
+  "definitions": {
+    "template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "version",
+        "policy_kind",
+        "registered_at",
+        "profile",
+        "role_contract",
+        "tool_profile",
+        "task_kind",
+        "objective_template",
+        "required_output",
+        "acceptance",
+        "verifier",
+        "repair_round_limit",
+        "escalation_conditions",
+        "forbidden"
+      ],
+      "properties": {
+        "template_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "policy_kind": {
+          "const": "contract"
+        },
+        "registered_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role_contract": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool_profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "task_kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "objective_template": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "required_output": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "task_status",
+            "finding_disposition",
+            "evidence_kind"
+          ],
+          "properties": {
+            "task_status": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "finding_disposition": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "evidence_kind": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "acceptance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min_findings",
+            "max_findings",
+            "require_evidence_per_finding",
+            "allow_requested_escalation"
+          ],
+          "properties": {
+            "min_findings": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max_findings": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "require_evidence_per_finding": {
+              "type": "boolean"
+            },
+            "allow_requested_escalation": {
+              "type": "boolean"
+            }
+          }
+        },
+        "verifier": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "output_schema_ref"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "minLength": 1
+            },
+            "output_schema_ref": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "repair_round_limit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "escalation_conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "forbidden": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/external-task-admission-receipt-v2",
+  "title": "External task admission receipt V2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "admission_id",
+    "attempt_id",
+    "mode",
+    "bindings",
+    "task",
+    "image",
+    "candidate",
+    "authority",
+    "lifecycle",
+    "verifier",
+    "resource",
+    "observations",
+    "receipt_hash"
+  ],
+  "properties": {
+    "schema_version": { "const": 2 },
+    "kind": { "const": "external-task-admission-receipt-v2" },
+    "admission_id": { "type": "string", "minLength": 8, "maxLength": 140 },
+    "attempt_id": { "type": "string", "minLength": 8, "maxLength": 180 },
+    "mode": { "enum": ["baseline", "oracle"] },
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository_commit", "protocol_hash", "source_commit"],
+      "properties": {
+        "repository_commit": { "$ref": "#/definitions/commit" },
+        "protocol_hash": { "$ref": "#/definitions/hash" },
+        "source_commit": { "$ref": "#/definitions/commit" }
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ordinal",
+        "task_id",
+        "source_tree_oid",
+        "source_tree_sha256",
+        "tree_bytes",
+        "task_config_sha256",
+        "instruction_sha256",
+        "solution_sha256",
+        "tests_sha256"
+      ],
+      "properties": {
+        "ordinal": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "task_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,78}$" },
+        "source_tree_oid": { "$ref": "#/definitions/commit" },
+        "source_tree_sha256": { "$ref": "#/definitions/hash" },
+        "tree_bytes": { "type": "integer", "minimum": 1 },
+        "task_config_sha256": { "$ref": "#/definitions/hash" },
+        "instruction_sha256": { "$ref": "#/definitions/hash" },
+        "solution_sha256": { "$ref": "#/definitions/hash" },
+        "tests_sha256": { "$ref": "#/definitions/hash" }
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requested_ref", "resolved_id", "resolved_digest", "os", "arch", "size_bytes"],
+      "properties": {
+        "requested_ref": { "type": "string", "minLength": 1 },
+        "resolved_id": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "resolved_digest": { "type": "string", "pattern": "^.+@sha256:[a-f0-9]{64}$" },
+        "os": { "const": "linux" },
+        "arch": { "const": "amd64" },
+        "size_bytes": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command_argv", "working_dir", "artifact_delta"],
+      "properties": {
+        "command_argv": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 16,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "working_dir": { "type": "string", "minLength": 2, "not": { "const": "/" } },
+        "artifact_delta": { "$ref": "#/definitions/artifact" }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_network",
+        "candidate_mount_count",
+        "candidate_credential_environment",
+        "candidate_extra_hosts",
+        "tests_before_candidate",
+        "tests_after_candidate",
+        "solution_before_candidate",
+        "solution_injected",
+        "network_transition",
+        "network_destination_observability",
+        "verifier_network",
+        "verifier_mount_count",
+        "verifier_credential_environment",
+        "verifier_tests_sha256",
+        "working_dir"
+      ],
+      "properties": {
+        "candidate_network": { "const": "bridge" },
+        "candidate_mount_count": { "const": 0 },
+        "candidate_credential_environment": { "type": "array", "maxItems": 0 },
+        "candidate_extra_hosts": { "type": "array", "maxItems": 0 },
+        "tests_before_candidate": { "const": false },
+        "tests_after_candidate": { "const": false },
+        "solution_before_candidate": { "const": false },
+        "solution_injected": { "type": "boolean" },
+        "network_transition": { "type": "array", "maxItems": 0 },
+        "network_destination_observability": { "const": "unknown" },
+        "verifier_network": { "const": "bridge" },
+        "verifier_mount_count": { "const": 0 },
+        "verifier_credential_environment": { "type": "array", "maxItems": 0 },
+        "verifier_tests_sha256": { "$ref": "#/definitions/hash" },
+        "working_dir": { "type": "string", "minLength": 2, "not": { "const": "/" } }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["candidate", "verifier", "container"],
+      "properties": {
+        "candidate": { "$ref": "#/definitions/phase" },
+        "verifier": { "$ref": "#/definitions/phase" },
+        "container": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["container_id", "started_at", "finished_at", "elapsed_ms", "exit_code", "removed"],
+          "properties": {
+            "container_id": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "started_at": { "type": "string", "format": "date-time" },
+            "finished_at": { "type": "string", "format": "date-time" },
+            "elapsed_ms": { "type": "integer", "minimum": 0 },
+            "exit_code": { "const": 0 },
+            "removed": { "const": true }
+          }
+        }
+      }
+    },
+    "verifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expected_reward", "observed_reward", "status"],
+      "properties": {
+        "expected_reward": { "enum": [0, 1] },
+        "observed_reward": { "enum": [0, 1] },
+        "status": { "const": "completed" }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_stats_container_id",
+        "candidate_stats_name",
+        "candidate_network_io",
+        "stats_container_id",
+        "stats_name",
+        "cpu_percent",
+        "memory_usage",
+        "network_io",
+        "block_io",
+        "pids"
+      ],
+      "properties": {
+        "candidate_stats_container_id": { "type": "string", "minLength": 12, "maxLength": 64 },
+        "candidate_stats_name": { "type": "string", "minLength": 1 },
+        "candidate_network_io": { "type": "string", "minLength": 1 },
+        "stats_container_id": { "type": "string", "minLength": 12, "maxLength": 64 },
+        "stats_name": { "type": "string", "minLength": 1 },
+        "cpu_percent": { "type": "string", "minLength": 1 },
+        "memory_usage": { "type": "string", "minLength": 1 },
+        "network_io": { "type": "string", "minLength": 1 },
+        "block_io": { "type": "string", "minLength": 1 },
+        "pids": { "type": "string", "minLength": 1 }
+      }
+    },
+    "observations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "image",
+        "pre_inspect",
+        "pre_tests",
+        "pre_solution",
+        "candidate_input",
+        "candidate_stdout",
+        "candidate_stderr",
+        "candidate_lifecycle",
+        "post_tests",
+        "verifier_tests",
+        "network_transition",
+        "verifier_inspect",
+        "verifier_stdout",
+        "verifier_stderr",
+        "verifier_lifecycle",
+        "reward",
+        "stats",
+        "final_inspect",
+        "remove",
+        "candidate_command",
+        "candidate_diff",
+        "candidate_stats"
+      ],
+      "properties": {
+        "source": { "$ref": "#/definitions/artifact" },
+        "image": { "$ref": "#/definitions/artifact" },
+        "pre_inspect": { "$ref": "#/definitions/artifact" },
+        "pre_tests": { "$ref": "#/definitions/artifact" },
+        "pre_solution": { "$ref": "#/definitions/artifact" },
+        "candidate_input": { "$ref": "#/definitions/artifact" },
+        "candidate_stdout": { "$ref": "#/definitions/artifact" },
+        "candidate_stderr": { "$ref": "#/definitions/artifact" },
+        "candidate_lifecycle": { "$ref": "#/definitions/artifact" },
+        "post_tests": { "$ref": "#/definitions/artifact" },
+        "verifier_tests": { "$ref": "#/definitions/artifact" },
+        "network_transition": { "$ref": "#/definitions/artifact" },
+        "verifier_inspect": { "$ref": "#/definitions/artifact" },
+        "verifier_stdout": { "$ref": "#/definitions/artifact" },
+        "verifier_stderr": { "$ref": "#/definitions/artifact" },
+        "verifier_lifecycle": { "$ref": "#/definitions/artifact" },
+        "reward": { "$ref": "#/definitions/artifact" },
+        "stats": { "$ref": "#/definitions/artifact" },
+        "final_inspect": { "$ref": "#/definitions/artifact" },
+        "remove": { "$ref": "#/definitions/artifact" },
+        "candidate_command": { "$ref": "#/definitions/artifact" },
+        "candidate_diff": { "$ref": "#/definitions/artifact" },
+        "candidate_stats": { "$ref": "#/definitions/artifact" }
+      }
+    },
+    "receipt_hash": { "$ref": "#/definitions/hash" }
+  },
+  "definitions": {
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bytes", "sha256"],
+      "properties": {
+        "bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "$ref": "#/definitions/hash" }
+      }
+    },
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["started_at", "finished_at", "elapsed_ms", "exit_code"],
+      "properties": {
+        "started_at": { "type": "string", "format": "date-time" },
+        "finished_at": { "type": "string", "format": "date-time" },
+        "elapsed_ms": { "type": "integer", "minimum": 0 },
+        "exit_code": { "const": 0 }
+      }
+    }
+  }
+}

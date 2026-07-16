@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mythipi.local/schemas/pi-policy-artifact-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "kind", "policy_id", "deployment_status", "source_protocols", "feature_extractor", "decision_table", "routes", "contracts", "tools", "budgets", "fallback", "stopping", "verifier_scope", "uncertainty", "overrides", "rollback", "implementation_version", "claim_boundary", "artifact_hash"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "kind": {"const": "pi-policy-artifact-v1"},
+    "policy_id": {"type": "string", "minLength": 1},
+    "deployment_status": {"const": "shadow_only"},
+    "source_protocols": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+    "feature_extractor": {"type": "object"},
+    "decision_table": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+    "routes": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+    "contracts": {"type": "array", "minItems": 1, "items": {"type": "object"}},
+    "tools": {"type": "object"},
+    "budgets": {"type": "object"},
+    "fallback": {"type": "object"},
+    "stopping": {"type": "object"},
+    "verifier_scope": {"type": "object"},
+    "uncertainty": {"type": "object"},
+    "overrides": {"type": "object"},
+    "rollback": {"type": "object"},
+    "implementation_version": {"const": "pi-policy-artifact-v1"},
+    "claim_boundary": {"type": "string", "minLength": 1},
+    "artifact_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

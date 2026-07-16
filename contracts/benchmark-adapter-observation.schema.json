@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mythipi.local/schemas/benchmark-adapter-observation-v1.json",
+  "title": "Benchmark Adapter Observation V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "kind", "benchmark_id", "adapter_id", "source_identity",
+    "task_id", "task_digest", "arm", "task_materialization", "writable_candidate",
+    "protected_verifier", "reward", "reset", "authority", "lifecycle",
+    "cost_components", "exclusion", "archive", "independent_replay",
+    "protocol_hash", "implementation_version", "observation_hash"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "kind": {"const": "benchmark-adapter-observation-v1"},
+    "benchmark_id": {"type": "string", "minLength": 1},
+    "adapter_id": {"type": "string", "minLength": 1},
+    "source_identity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repository", "version", "dataset", "source_hash", "fixture_only"],
+      "properties": {
+        "repository": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "dataset": {"type": "string", "minLength": 1},
+        "source_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "fixture_only": {"const": true}
+      }
+    },
+    "task_id": {"type": "string", "minLength": 1},
+    "task_digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "arm": {"enum": ["base", "reference", "oracle"]},
+    "task_materialization": {
+      "type": "object", "additionalProperties": false,
+      "required": ["input_hash", "candidate_root_id", "candidate_kind", "protected_verifier_exposed_before_completion"],
+      "properties": {
+        "input_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "candidate_root_id": {"type": "string", "minLength": 1},
+        "candidate_kind": {"enum": ["filesystem_snapshot", "unified_diff"]},
+        "protected_verifier_exposed_before_completion": {"const": false}
+      }
+    },
+    "writable_candidate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["content_sha256", "completed"],
+      "properties": {
+        "content_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "completed": {"const": true}
+      }
+    },
+    "protected_verifier": {
+      "type": "object", "additionalProperties": false,
+      "required": ["verifier_id", "verifier_sha256", "injected_after_candidate_completion"],
+      "properties": {
+        "verifier_id": {"type": "string", "minLength": 1},
+        "verifier_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "injected_after_candidate_completion": {"const": true}
+      }
+    },
+    "reward": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "value"],
+      "properties": {
+        "status": {"const": "verified"},
+        "value": {"type": "integer", "minimum": 0, "maximum": 1}
+      }
+    },
+    "reset": {
+      "type": "object", "additionalProperties": false,
+      "required": ["reset_id", "fresh"],
+      "properties": {
+        "reset_id": {"type": "string", "minLength": 1},
+        "fresh": {"const": true}
+      }
+    },
+    "authority": {
+      "type": "object", "additionalProperties": false,
+      "required": ["network", "delegation", "tools"],
+      "properties": {
+        "network": {"const": false},
+        "delegation": {"const": false},
+        "tools": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+      }
+    },
+    "lifecycle": {
+      "type": "object", "additionalProperties": false,
+      "required": ["materialized", "candidate_completed", "verifier_completed", "cleanup_completed"],
+      "properties": {
+        "materialized": {"const": true},
+        "candidate_completed": {"const": true},
+        "verifier_completed": {"const": true},
+        "cleanup_completed": {"const": true}
+      }
+    },
+    "cost_components": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "provider_model_usd", "tools_usd", "verification_usd", "complete_total_usd"],
+      "properties": {
+        "status": {"const": "synthetic_not_applicable"},
+        "provider_model_usd": {"type": "null"},
+        "tools_usd": {"type": "null"},
+        "verification_usd": {"type": "null"},
+        "complete_total_usd": {"type": "null"}
+      }
+    },
+    "exclusion": {
+      "type": "object", "additionalProperties": false,
+      "required": ["class", "detail"],
+      "properties": {
+        "class": {"const": "none"},
+        "detail": {"type": "null"}
+      }
+    },
+    "archive": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "content_sha256"],
+      "properties": {
+        "status": {"const": "synthetic_fixture"},
+        "content_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "independent_replay": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "reward", "replayed_candidate_sha256"],
+      "properties": {
+        "status": {"const": "valid"},
+        "reward": {"type": "integer", "minimum": 0, "maximum": 1},
+        "replayed_candidate_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "protocol_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "implementation_version": {"const": "benchmark-adapter-core-v1"},
+    "observation_hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

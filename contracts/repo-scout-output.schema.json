@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/repo-scout-output-v1",
+  "title": "Repository scout output V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_status",
+    "findings",
+    "requested_escalation_reason"
+  ],
+  "properties": {
+    "task_status": {
+      "const": "completed"
+    },
+    "findings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/definitions/finding"
+      }
+    },
+    "requested_escalation_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    }
+  },
+  "definitions": {
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_id",
+        "disposition",
+        "claim",
+        "evidence"
+      ],
+      "properties": {
+        "finding_id": {
+          "type": "string",
+          "pattern": "^F[0-9]{3}$"
+        },
+        "disposition": {
+          "enum": [
+            "supported",
+            "contradicted",
+            "insufficient_evidence"
+          ]
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/definitions/repo_excerpt"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "repo_excerpt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "path",
+        "line_start",
+        "line_end",
+        "excerpt_sha256"
+      ],
+      "properties": {
+        "kind": {
+          "const": "repo_excerpt_v1"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "excerpt_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}

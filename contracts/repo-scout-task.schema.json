@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/repo-scout-task-v1",
+  "title": "Repository scout task V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "task_atom_id",
+    "contract_template",
+    "objective",
+    "question",
+    "stopping_rule",
+    "snapshot_paths"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "task_id": { "type": "string", "minLength": 8, "maxLength": 60 },
+    "task_atom_id": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*-[0-9]{3}-[0-9]{3}$" },
+    "contract_template": { "type": "string", "minLength": 1 },
+    "objective": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "question": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "stopping_rule": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "snapshot_paths": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "semantic_rubric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "sha256"],
+      "properties": {
+        "ref": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "complete_cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy_ref", "policy_sha256", "human_input_ref", "human_input_sha256"],
+      "properties": {
+        "policy_ref": { "type": "string", "minLength": 1 },
+        "policy_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "human_input_ref": { "type": "string", "minLength": 1 },
+        "human_input_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min_findings", "max_findings", "max_claim_chars", "max_evidence_per_finding"],
+      "properties": {
+        "min_findings": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "max_findings": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "max_claim_chars": { "type": "integer", "minimum": 1, "maximum": 500 },
+        "max_evidence_per_finding": { "type": "integer", "minimum": 1, "maximum": 6 }
+      }
+    }
+  }
+}

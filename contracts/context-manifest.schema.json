@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/context-manifest-v1",
+  "title": "Bounded context manifest V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "context_manifest_id", "run_id", "gate_event_id",
+    "task_atom_id", "task_contract_hash", "worker", "token_budget",
+    "tokenizer", "policy_version", "repository_commit", "state_ref",
+    "held_atom_versions", "items", "exclusions", "token_count",
+    "rendered_artifact_id", "context_hash", "created_at"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "context_manifest_id": { "type": "string", "minLength": 1 },
+    "run_id": { "type": "string", "minLength": 1 },
+    "gate_event_id": { "type": "string", "minLength": 1 },
+    "task_atom_id": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*-[0-9]{3}-[0-9]{3}$" },
+    "task_contract_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "worker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["worker_id", "runtime", "provider", "model"],
+      "properties": {
+        "worker_id": { "type": "string", "minLength": 1 },
+        "runtime": { "type": "string", "minLength": 1 },
+        "provider": { "type": "string", "minLength": 1 },
+        "model": { "type": "string", "minLength": 1 }
+      }
+    },
+    "token_budget": { "type": "integer", "minimum": 1 },
+    "tokenizer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "policy_version": { "type": "string", "minLength": 1 },
+    "repository_commit": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$" }
+      ]
+    },
+    "state_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ledger_offset", "event_hash"],
+      "properties": {
+        "ledger_offset": { "type": "integer", "minimum": -1 },
+        "event_hash": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "held_atom_versions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/atomVersion" }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "atom_id", "content_hash", "ordinal", "selection_reason",
+          "token_count", "supports_atom_id", "hydrated_artifact_ids"
+        ],
+        "properties": {
+          "atom_id": { "type": "string" },
+          "content_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "ordinal": { "type": "integer", "minimum": 0 },
+          "selection_reason": {
+            "enum": [
+              "contract", "required_key", "direct_support", "dependency",
+              "contradiction", "limitation", "surprise", "procedure"
+            ]
+          },
+          "token_count": { "type": "integer", "minimum": 0 },
+          "supports_atom_id": { "type": ["string", "null"] },
+          "hydrated_artifact_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["atom_id", "reason", "details"],
+        "properties": {
+          "atom_id": { "type": "string" },
+          "reason": {
+            "enum": [
+              "invalid", "suspect_not_explicit", "superseded", "historical",
+              "already_held", "irrelevant", "budget", "artifact_integrity",
+              "unresolved_contradiction"
+            ]
+          },
+          "details": { "type": "string" }
+        }
+      }
+    },
+    "token_count": { "type": "integer", "minimum": 0 },
+    "rendered_artifact_id": { "type": "string", "minLength": 1 },
+    "context_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "atomVersion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["atom_id", "content_hash"],
+      "properties": {
+        "atom_id": { "type": "string" },
+        "content_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    }
+  }
+}

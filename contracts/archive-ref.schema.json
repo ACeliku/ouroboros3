@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "phoenix://schemas/archive-ref-v1",
+  "title": "Phoenix immutable archive binding V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "program",
+    "source_volume",
+    "local_path",
+    "remote_url",
+    "baseline_commit",
+    "archive_commit",
+    "archive_tree",
+    "phase_c",
+    "declared_read_only",
+    "history_rewrite_forbidden",
+    "owner_disposition"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "phoenix-archive-binding" },
+    "program": { "const": "Phoenix" },
+    "source_volume": { "type": "string", "minLength": 1, "maxLength": 160 },
+    "local_path": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "remote_url": { "type": "string", "pattern": "^https://" },
+    "baseline_commit": { "$ref": "#/definitions/commit" },
+    "archive_commit": { "$ref": "#/definitions/commit" },
+    "archive_tree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["git_sha1", "manifest_command", "manifest_bytes", "manifest_sha256"],
+      "properties": {
+        "git_sha1": { "$ref": "#/definitions/commit" },
+        "manifest_command": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "manifest_bytes": { "const": "raw-command-stdout" },
+        "manifest_sha256": { "$ref": "#/definitions/hash" }
+      }
+    },
+    "phase_c": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packet_path",
+        "packet_status",
+        "seal_file_sha256",
+        "seal_root_sha256",
+        "admitted_swe_receipts",
+        "required_swe_receipts",
+        "disposition",
+        "repair_policy"
+      ],
+      "properties": {
+        "packet_path": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "packet_status": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "seal_file_sha256": { "$ref": "#/definitions/hash" },
+        "seal_root_sha256": { "$ref": "#/definitions/hash" },
+        "admitted_swe_receipts": { "type": "integer", "minimum": 0 },
+        "required_swe_receipts": { "type": "integer", "minimum": 0 },
+        "disposition": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "repair_policy": { "type": "string", "minLength": 1, "maxLength": 200 }
+      }
+    },
+    "declared_read_only": { "const": true },
+    "history_rewrite_forbidden": { "const": true },
+    "owner_disposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recorded_on", "decision"],
+      "properties": {
+        "recorded_on": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "decision": { "type": "string", "minLength": 1, "maxLength": 2000 }
+      }
+    }
+  },
+  "definitions": {
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" }
+  }
+}

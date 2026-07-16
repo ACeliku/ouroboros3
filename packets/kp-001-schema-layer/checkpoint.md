@@ -18,6 +18,46 @@ No worker was delegated. The governed OMP runtime is not yet admitted in this
 volume, and all current uncertainty is cheaper to resolve with deterministic
 source and fixture checks.
 
+## Restart Reconciliation
+
+The host restarted after 38 S2 target files had been materialized but before
+they were added to Git. On 2026-07-16 Sol treated every one of those files as
+untrusted and reconciled them before continuing:
+
+- Ouroboros3 remained at `72fa9d983812ac84cbdf05d10a8e641ea07473f7` with
+  no tracked changes. The charter SHA-256 remained
+  `362aba80be910eef9c3c89b6dc6d487965707fc56806c4f9474695bcae18d082`,
+  `STATE.json` remained byte-identical to HEAD at SHA-256
+  `446b4788f6c2e7817ecd1bf873db2ff7976bb0ca4e2d0c84e7b14851934fe061`,
+  and the source-closure SHA-256 remained
+  `c2179797e1b5a0984251007db7807c2b8afa9e2f1309c80da1ebf4dcb8f0e02e`.
+- The bound v1 archive was clean at
+  `a2e4c1950aaf0a1f302c891ae292d18ef8d517f5`. The source-bound frozen
+  verifier passed all 38 admitted files, both exclusions, every collapsed
+  copy, the kp-007 seal, and all five preserved fail-open observations.
+- The untracked set contained exactly the 38 admitted target paths and no
+  others. All 36 `byte` rows matched their frozen v1 SHA-256 values. No file
+  was absent, truncated, or mismatched.
+- The adapted atom had pre-continuation SHA-256
+  `28eb7f2837cd1fd6d9fea2ba3adbb6a588c18406c544a66bbbf74df30310be84`.
+  Removing only `measured_under` and `binds_evidence` from its relation enum
+  made it structurally identical to the frozen v1 source; inherited
+  `supersedes` remained unchanged.
+- The adapted validator had pre-continuation SHA-256
+  `477b33c4e0edc135b0bc08922a77f499f0743a27d89120404eeda1a7d9209374`.
+  Its diff was limited to the selected assertion-keyword repair, it parsed,
+  every frozen valid witness returned zero errors, and every corresponding
+  hostile instance returned a non-empty error list.
+
+No restart artifact required rematerialization, so the reconciled files were
+preserved rather than silently replaced. A clean tracked-tree clone then
+passed `npm ci`, all 14 pre-S2-implementation tests, and the complete current
+verify chain. Two failed setup attempts remain visible: `B:\tmp` rejected the
+first clone with `Permission denied`, and the process temp directory rejected
+the second clone because Git did not trust the source `.git` ownership under
+the sandbox identity. A per-command read-only `safe.directory` override made
+the third attempt pass without changing Git configuration.
+
 ## Localization
 
 - Behavior: invalid values pass when rejection depends on `allOf`,
@@ -145,3 +185,134 @@ executions, or measurements.
   observed error list `[]` at source module SHA-256 `a58dc5d...`.
 - `EVIDENCE-S2-FREEZE-003`: the strategy and authority-resolution records in
   this checkpoint.
+
+## S2 Implementation Candidate
+
+The exact-keyword strategy is implemented as an open candidate. This section
+records the precommit boundary; it does not close S2 or admit S3.
+
+### Materialization
+
+- The root contains exactly 41 JSON schemas: all 35 frozen source schemas and
+  exactly the six charter-required new schemas. The SQLite DDL and canonical
+  helper remain byte-identical to the frozen source. The 34 other `byte`
+  targets also retain exact source hashes.
+- The adapted atom reconstructs the frozen source bytes after removing only
+  `measured_under` and `binds_evidence`. The target verifier performs this
+  reconstruction rather than trusting a second copied source schema.
+- `PORT-MANIFEST.json` now binds all 38 source-derived targets. `MAP.md` closes
+  over every source target, every new schema, and the verifier/test surface.
+- The six new contracts cover experiment preregistration plus observation,
+  route tariffs without model-name consts, the live state index, the immutable
+  archive binding, the protocol/law freeze ledger, and signed bounded
+  measurement lanes. The experiment contract restricts primary and secondary
+  questions to the current Q0-Q8 registry.
+
+### Validator And Subset Guard
+
+- `lib/json-schema.mjs` exposes one exact 32-keyword surface. The verifier
+  found those same 32 keywords active across all 41 schemas, 64 local refs,
+  and zero external refs.
+- The five preserved fail-open families now reject their hostile instances:
+  `allOf`, conditional branches, `not`, `prefixItems`, and
+  `contains`/`minContains`. `$ref` and `oneOf` now compose with sibling
+  assertions; direct hostile tests prevent the inherited early-return behavior
+  from returning.
+- The structural guard rejects unknown keywords, external or unresolved refs,
+  unsupported formats, boolean schema nodes, malformed keyword values, and
+  orphaned conditional or `minContains` assertions. A property literally
+  named `anyOf` remains valid because property names are not schema keywords.
+- One deterministic valid witness is synthesized and validated for each of the
+  41 root schemas. `STATE.json` and `archive.json` additionally validate as
+  live instances. The six frozen hostile pairs all return zero errors for the
+  valid member and non-empty errors for the invalid member.
+- Node's local SQLite engine parsed the byte-bound DDL in memory and created
+  exactly 16 tables, one view, and eight explicit indexes. The deterministic
+  structural fallback is reserved for hosts without `node:sqlite`; a DDL error
+  from an available engine is never converted into a fallback pass.
+
+### Candidate Execution
+
+- `npm.cmd ci` audited the one zero-dependency root package and reported zero
+  vulnerabilities.
+- `npm.cmd test` passed 62/62 tests. This includes direct behavior for every
+  active keyword, all frozen hostile pairs, a temporary-tree unsupported
+  keyword CLI rejection, 41 schema witnesses, six new-contract hostile cases,
+  provenance closure, and SQLite execution.
+- `npm.cmd run verify` passed all five stages. Vocabulary reported 9 joints, 6
+  profiles, 9 telemetry records, 9 questions, 48 JSON inputs, and 7 Markdown
+  inputs. MAP reported 77 paths, 46 port rows, and one current registry hash.
+  Source freeze, the 32-keyword subset, and the 41-schema target verifier all
+  passed with the counts above.
+- `npm.cmd run verify:s2-source` independently replayed all 38 source files,
+  both exclusions, every collapsed copy, the kp-007 seal, and all five source
+  fail-open observations. v1 remained clean at
+  `a2e4c1950aaf0a1f302c891ae292d18ef8d517f5`.
+- The 52-file staged candidate had no unstaged or untracked paths;
+  `git diff --cached --check` and `git lfs fsck` exited zero. Strict Git fsck
+  also exited zero while reporting five unreachable local blobs:
+  `34702df0da35ab0888d3497743e1342c7180cb4a`,
+  `5cff91382e65bbdb23947995502deeec04602086`,
+  `9be75fc2448f575efedb3b2a0a44521f18744cb9`,
+  `ab1d9bc76a2d733e9df8ff3db287fa2b20acc93c`, and
+  `ad7940ee00f6a371be536796c36769703f393f02`. They are not candidate
+  evidence; the required no-local reconstruction will test reachable history
+  independently of this object-store residue.
+- No project model, provider, worker, Docker, or experiment request ran. Raw
+  Driver and helper-command resource telemetry is unavailable and remains
+  `unknown`.
+
+### Preserved Development Failures
+
+- Two read-only ad hoc validator probes failed before execution because native
+  PowerShell argument handling stripped JavaScript quote characters. Feeding
+  the same source through standard input produced the recorded passing result;
+  no repository file changed during either failed attempt.
+- The first vocabulary run over the new contracts rejected the schema-local
+  helper name `INVALID:nullable_hash` as an unregistered hash field. It was
+  renamed to `optional_digest`; the governed `protocol_sha256` and
+  `verifier_sha256` fields and their constraints did not change.
+- The first witness prototype passed 34 of 35 inherited schemas. The remaining
+  controlled-egress schema requires an `observed` property without defining a
+  child schema and leaves additional properties admitted. The witness builder
+  was corrected to materialize such required names as `null`; no contract or
+  validator rule was weakened. The committed verifier passes all 41 targets.
+- The first target-verifier run failed closed on the intentionally absent
+  PORT-MANIFEST and MAP rows while already reporting 41 witnesses and a
+  successful 16-table SQLite parse. Adding the required canonical bindings,
+  rather than suppressing those errors, made the same verifier pass.
+
+The first full-tree retry after recording these failures also failed closed:
+the rejected helper name was initially written as a governed backtick token.
+Changing only that historical mention to the explicit `INVALID:` diagnostic
+namespace restored the intended distinction; no hash field was admitted.
+
+Prediction deviation is `L1`. The frozen checkpoint had already predicted
+branch-composition and unsupported-authoring risks. Review found and removed
+the inherited `$ref`/`oneOf` early returns even though no admitted inherited
+`oneOf` node currently has assertion siblings, and tightened experiment
+question IDs from an unbounded numeric pattern to Q0-Q8. Neither finding
+changes the frozen strategy or source closure. Candidate commit and no-local
+reconstruction remain required before closure.
+
+### S2 Candidate CLAIMS
+
+- `CLAIM-S2-CANDIDATE-001`: the S2 source closure is materialized exactly,
+  with 36 byte ports and two bounded adaptations whose provenance is recorded.
+- `CLAIM-S2-CANDIDATE-002`: every active root schema keyword is implemented,
+  directly tested, and guarded against unsupported authoring.
+- `CLAIM-S2-CANDIDATE-003`: all 41 root schemas have executable valid
+  witnesses, and the six new contracts reject the tested lifecycle and
+  authority drift.
+- `CLAIM-S2-CANDIDATE-004`: the candidate is locally green but S2 remains open
+  until its committed history is reconstructed without local object reuse.
+
+### S2 Candidate EVIDENCE
+
+- `../../contracts/`, `../../lib/canonical.mjs`, and
+  `../../lib/json-schema.mjs`
+- `../../scripts/verify-schema-subset.mjs` and
+  `../../scripts/verify-s2-target.mjs`
+- `../../test/schema-layer.test.mjs` and the frozen hostile fixture
+- `../../PORT-MANIFEST.json`, `../../MAP.md`, and `source-closure.json`
+- Direct npm, source-bound archive, SQLite, Git, and v1 status command outputs

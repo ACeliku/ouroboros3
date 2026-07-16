@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/repo-scout-output-ref-v1",
+  "title": "Repository scout output with controller evidence references V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task_status", "findings", "requested_escalation_reason"],
+  "properties": {
+    "task_status": { "const": "completed" },
+    "findings": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": { "$ref": "#/definitions/finding" }
+    },
+    "requested_escalation_reason": { "type": ["string", "null"], "maxLength": 500 }
+  },
+  "definitions": {
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["finding_id", "disposition", "claim", "evidence"],
+      "properties": {
+        "finding_id": { "type": "string", "pattern": "^F[0-9]{3}$" },
+        "disposition": { "enum": ["supported", "contradicted", "insufficient_evidence"] },
+        "claim": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^E-[a-f0-9]{16}$" }
+        }
+      }
+    }
+  }
+}

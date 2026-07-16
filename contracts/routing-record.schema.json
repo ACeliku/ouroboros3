@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/routing-record-candidate-v1",
+  "title": "Routing record candidate payload V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "action_set_record_id",
+    "action_set_payload_sha256",
+    "selected_action_id",
+    "predicted_cost",
+    "predicted_value",
+    "uncertainty",
+    "selection_propensity"
+  ],
+  "properties": {
+    "action_set_record_id": { "$ref": "#/definitions/id" },
+    "action_set_payload_sha256": { "$ref": "#/definitions/hash" },
+    "selected_action_id": { "$ref": "#/definitions/id" },
+    "predicted_cost": { "$ref": "#/definitions/cost_estimate" },
+    "predicted_value": { "$ref": "#/definitions/value_estimate" },
+    "uncertainty": { "$ref": "#/definitions/value_estimate" },
+    "selection_propensity": { "type": "number", "minimum": 0, "maximum": 1 }
+  },
+  "definitions": {
+    "id": { "type": "string", "minLength": 2, "maxLength": 180 },
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "cost_estimate": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value_usd", "basis_ref"],
+          "properties": {
+            "status": { "const": "unknown" },
+            "value_usd": { "const": null },
+            "basis_ref": { "const": null }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value_usd", "basis_ref"],
+          "properties": {
+            "status": { "const": "estimated" },
+            "value_usd": { "type": "number", "minimum": 0 },
+            "basis_ref": { "type": "string", "minLength": 2, "maxLength": 500 }
+          }
+        }
+      ]
+    },
+    "value_estimate": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value", "basis_ref"],
+          "properties": {
+            "status": { "const": "unknown" },
+            "value": { "const": null },
+            "basis_ref": { "const": null }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value", "basis_ref"],
+          "properties": {
+            "status": { "const": "estimated" },
+            "value": { "type": "number" },
+            "basis_ref": { "type": "string", "minLength": 2, "maxLength": 500 }
+          }
+        }
+      ]
+    }
+  }
+}

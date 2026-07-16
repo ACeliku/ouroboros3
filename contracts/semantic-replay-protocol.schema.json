@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/semantic-replay-protocol-v1",
+  "title": "Semantic replay protocol V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "experiment_id",
+    "model_requests",
+    "rubric",
+    "fixture",
+    "expected"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "experiment_id": { "const": "e1-013-semantic-witness-verifier" },
+    "model_requests": { "const": 0 },
+    "rubric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "sha256"],
+      "properties": {
+        "ref": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "sha256"],
+      "properties": {
+        "ref": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_count",
+        "atomic_properties_total",
+        "source_results",
+        "anchor_only_accuracy",
+        "complete_fixture_accuracy",
+        "missing_verifier_disposition",
+        "absent_verdict_disposition",
+        "historical_scores_mutated"
+      ],
+      "properties": {
+        "finding_count": { "const": 14 },
+        "atomic_properties_total": { "const": 7 },
+        "source_results": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source_id", "atomic_properties_passed", "nonzero_criterion", "closest_finding_id"],
+            "properties": {
+              "source_id": { "type": "string", "minLength": 8 },
+              "atomic_properties_passed": { "type": "integer", "minimum": 0, "maximum": 7 },
+              "nonzero_criterion": { "type": ["string", "null"] },
+              "closest_finding_id": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "anchor_only_accuracy": { "const": 0 },
+        "complete_fixture_accuracy": { "const": 1 },
+        "missing_verifier_disposition": { "const": "infra_excluded" },
+        "absent_verdict_disposition": { "const": "no_verdict" },
+        "historical_scores_mutated": { "const": false }
+      }
+    }
+  }
+}

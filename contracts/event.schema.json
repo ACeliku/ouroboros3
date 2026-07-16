@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/event-v1",
+  "title": "Append-only ledger event V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id", "schema_version", "event_kind", "run_id", "gate_type",
+    "timestamp", "repository_commit", "ledger_offset", "state_ref",
+    "parent_event_id", "policy_version", "payload", "previous_event_hash",
+    "event_hash"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 8, "maxLength": 100 },
+    "schema_version": { "const": 1 },
+    "event_kind": {
+      "enum": [
+        "gate_opened", "decision_recorded", "artifact_registered",
+        "atom_recorded", "context_compiled", "delegation_started",
+        "delegation_finished", "model_usage_recorded", "evaluation_recorded",
+        "human_correction_recorded", "run_finished"
+      ]
+    },
+    "run_id": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "gate_type": {
+      "enum": [
+        "problem_representation", "decomposition", "knowledge_retrieval",
+        "scouting_decision", "worker_selection", "context_compilation",
+        "execution", "acceptance_escalation", "verification",
+        "trajectory_review", "knowledge_consolidation"
+      ]
+    },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "repository_commit": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$" }
+      ]
+    },
+    "ledger_offset": { "type": "integer", "minimum": 0 },
+    "state_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ledger_offset", "event_hash"],
+      "properties": {
+        "ledger_offset": { "type": "integer", "minimum": -1 },
+        "event_hash": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+          ]
+        }
+      }
+    },
+    "parent_event_id": { "type": ["string", "null"] },
+    "policy_version": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "payload": { "type": "object" },
+    "previous_event_hash": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      ]
+    },
+    "event_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "$comment": "SHA-256 of RFC 8785 canonical JSON after removing event_hash."
+    }
+  }
+}

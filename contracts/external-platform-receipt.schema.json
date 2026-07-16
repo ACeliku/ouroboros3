@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/external-platform-probe-receipt-v1",
+  "title": "External platform probe receipt V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "probe_id",
+    "bindings",
+    "runtime",
+    "image",
+    "command",
+    "authority",
+    "lifecycle",
+    "platform",
+    "observations",
+    "receipt_hash"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "external-platform-probe-receipt-v1" },
+    "probe_id": { "type": "string", "minLength": 8, "maxLength": 120 },
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository_commit", "protocol_hash"],
+      "properties": {
+        "repository_commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "protocol_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["context", "client_version", "server_version", "server_os", "server_arch", "engine"],
+      "properties": {
+        "context": { "type": "string", "minLength": 1 },
+        "client_version": { "type": "string", "minLength": 1 },
+        "server_version": { "type": "string", "minLength": 1 },
+        "server_os": { "const": "linux" },
+        "server_arch": { "type": "string", "minLength": 1 },
+        "engine": { "type": "string", "minLength": 1 }
+      }
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requested_ref", "resolved_id", "resolved_digest"],
+      "properties": {
+        "requested_ref": { "type": "string", "minLength": 1 },
+        "resolved_id": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "resolved_digest": { "type": "string", "pattern": "^.+@sha256:[a-f0-9]{64}$" }
+      }
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["argv", "sha256"],
+      "properties": {
+        "argv": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": { "type": "string", "maxLength": 4000 }
+        },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["network_mode", "read_only_rootfs", "mounts", "environment", "credential_environment"],
+      "properties": {
+        "network_mode": { "const": "none" },
+        "read_only_rootfs": { "const": true },
+        "mounts": { "type": "array", "maxItems": 0 },
+        "environment": {
+          "type": "array",
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+        },
+        "credential_environment": { "type": "array", "maxItems": 0 }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["started_at", "finished_at", "elapsed_ms", "exit_code", "status"],
+      "properties": {
+        "started_at": { "type": "string", "format": "date-time" },
+        "finished_at": { "type": "string", "format": "date-time" },
+        "elapsed_ms": { "type": "integer", "minimum": 0 },
+        "exit_code": { "const": 0 },
+        "status": { "const": "completed" }
+      }
+    },
+    "platform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["container_id", "os", "arch", "uid", "credential_markers"],
+      "properties": {
+        "container_id": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "os": { "const": "linux" },
+        "arch": { "type": "string", "minLength": 1 },
+        "uid": { "type": "integer", "minimum": 0 },
+        "credential_markers": { "type": "array", "maxItems": 0 }
+      }
+    },
+    "observations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["context", "version", "image", "stdout", "stderr", "inspect", "stats"],
+      "properties": {
+        "context": { "$ref": "#/definitions/artifact" },
+        "version": { "$ref": "#/definitions/artifact" },
+        "image": { "$ref": "#/definitions/artifact" },
+        "stdout": { "$ref": "#/definitions/artifact" },
+        "stderr": { "$ref": "#/definitions/artifact" },
+        "inspect": { "$ref": "#/definitions/artifact" },
+        "stats": { "$ref": "#/definitions/artifact" }
+      }
+    },
+    "receipt_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  },
+  "definitions": {
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bytes", "sha256"],
+      "properties": {
+        "bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      }
+    }
+  }
+}

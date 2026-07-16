@@ -12,8 +12,52 @@ backtick-delimited path in the table is a required repository-relative path.
 | `AGENTS.md` | Agent operating rules | current |
 | `archive.json` | v1 archive binding | current |
 | `constitution.md` | Owner-ratified binding law | current |
+| `contracts/action-set-record.schema.json` | Byte-bound root telemetry contract | current |
+| `contracts/admission-trace.schema.json` | Byte-bound root telemetry contract | current |
+| `contracts/archive-ref.schema.json` | Ouroboros3 archive-binding contract | current |
+| `contracts/artifact-transfer-artifact.schema.json` | Byte-bound root artifact-transfer contract | current |
+| `contracts/artifact-transfer-observation.schema.json` | Byte-bound root artifact-transfer contract | current |
+| `contracts/atom.schema.json` | Adapted root atom contract | current |
+| `contracts/benchmark-adapter-observation.schema.json` | Byte-bound root benchmark contract | current |
+| `contracts/candidate-telemetry-envelope.schema.json` | Byte-bound root telemetry contract | current |
+| `contracts/complete-cost-vector.schema.json` | Byte-bound root complete-cost contract | current |
+| `contracts/context-manifest.schema.json` | Byte-bound root context contract | current |
+| `contracts/context-selection-record.schema.json` | Byte-bound root telemetry contract | current |
+| `contracts/contract-registry.schema.json` | Byte-bound root registry contract | current |
+| `contracts/contract-selection-record.schema.json` | Byte-bound root telemetry contract | current |
+| `contracts/controlled-egress-receipt.schema.json` | Byte-bound root egress contract | current |
+| `contracts/decomposition-record.schema.json` | Byte-bound root telemetry contract | current |
+| `contracts/disposition-record.schema.json` | Byte-bound root telemetry contract | current |
+| `contracts/event.schema.json` | Byte-bound root event contract | current |
+| `contracts/execution-receipt.schema.json` | Byte-bound root execution contract | current |
+| `contracts/experiment-record.schema.json` | Ouroboros3 experiment-record contract | current |
+| `contracts/external-platform-receipt.schema.json` | Byte-bound root platform contract | current |
+| `contracts/external-task-admission-receipt-v2.schema.json` | Byte-bound root admission contract | current |
+| `contracts/external-task-admission-receipt.schema.json` | Byte-bound root admission contract | current |
+| `contracts/frozen.schema.json` | Ouroboros3 freeze-ledger contract | current |
+| `contracts/human-attention-allocation.schema.json` | Byte-bound root human-cost contract | current |
+| `contracts/integration-record.schema.json` | Byte-bound root telemetry contract | current |
+| `contracts/measurement-lane.schema.json` | Ouroboros3 measurement-lane contract | current |
+| `contracts/pi-policy-artifact.schema.json` | Byte-bound root policy contract | current |
+| `contracts/policy-joint-registry.schema.json` | Byte-bound root joint-registry contract | current |
+| `contracts/repo-scout-output-ref.schema.json` | Byte-bound root scout contract | current |
+| `contracts/repo-scout-output.schema.json` | Byte-bound root scout contract | current |
+| `contracts/repo-scout-task.schema.json` | Byte-bound root scout contract | current |
+| `contracts/routes.schema.json` | Ouroboros3 route-registry contract | current |
+| `contracts/routing-record.schema.json` | Byte-bound root telemetry contract | current |
+| `contracts/semantic-replay-fixture.schema.json` | Byte-bound root semantic-replay contract | current |
+| `contracts/semantic-replay-protocol.schema.json` | Byte-bound root semantic-replay contract | current |
+| `contracts/semantic-rubric-v2.schema.json` | Byte-bound root semantic-rubric contract | current |
+| `contracts/semantic-rubric.schema.json` | Byte-bound root semantic-rubric contract | current |
+| `contracts/sqlite-v1.sql` | Byte-bound disposable projection DDL | current |
+| `contracts/state.schema.json` | Ouroboros3 current-state contract | current |
+| `contracts/task-feature-record.schema.json` | Byte-bound root telemetry contract | current |
+| `contracts/think-protocol.schema.json` | Byte-bound root THINK contract | current |
+| `contracts/worker-result.schema.json` | Byte-bound root worker-result contract | current |
 | `i-think-the-repository-typed-harbor.md` | Owner-approved build charter | current |
 | `LICENSE` | Project license | current |
+| `lib/canonical.mjs` | Byte-bound canonical JSON and hash helper | current |
+| `lib/json-schema.mjs` | Adapted exact-subset schema validator | current |
 | `MAP.md` | Canonical location map | current |
 | `package-lock.json` | Reproducible zero-dependency package lock | current |
 | `package.json` | Node engine and staged command surface | current |
@@ -28,11 +72,14 @@ backtick-delimited path in the table is a required repository-relative path.
 | `README.md` | Human entry point | current |
 | `scripts/verify-map.mjs` | MAP, STATE, and provenance verifier | current |
 | `scripts/verify-s2-freeze.mjs` | S2 source-closure and disconfirmation verifier | current |
+| `scripts/verify-s2-target.mjs` | S2 materialization, witness, provenance, and SQLite verifier | current |
+| `scripts/verify-schema-subset.mjs` | Fail-closed root schema subset guard | current |
 | `scripts/verify-vocabulary.mjs` | Governed vocabulary and source-binding verifier | current |
 | `SECURITY.md` | Security policy | current |
 | `STATE.json` | Current-state index | current |
 | `test/fixtures/schema-subset-hostile.json` | Frozen hostile schema assertion cases | current |
 | `test/fixtures/vocabulary-drift.json` | Required hostile vocabulary fixture | current |
 | `test/s2-freeze.test.mjs` | S2 closure-freeze tests | current |
+| `test/schema-layer.test.mjs` | Direct schema, hostile, witness, and target tests | current |
 | `test/verify-law.test.mjs` | S1 law and verifier tests | current |
 | `vocabulary.json` | Governed enum and hash-field source | current |

@@ -77,6 +77,310 @@
           "sha256": "8222c827efdee3ed5e553826b61b98350de135b9452fb090e7f733d0c98c0668"
         }
       ]
+    },
+    {
+      "target_path": "contracts/artifact-transfer-artifact.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/artifact-transfer-artifact.schema.json",
+      "v1_sha256": "b2ec1d4062830a2255a4750986e32cb22652b4b0b5c35c646d7c816eb94588f1",
+      "target_sha256": "b2ec1d4062830a2255a4750986e32cb22652b4b0b5c35c646d7c816eb94588f1",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/artifact-transfer-observation.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/artifact-transfer-observation.schema.json",
+      "v1_sha256": "5782b7a8b13f7808b6b814f2a06ccd7ef67755ea44b87bb8ce9fb4d87aabff99",
+      "target_sha256": "5782b7a8b13f7808b6b814f2a06ccd7ef67755ea44b87bb8ce9fb4d87aabff99",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/atom.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/atom.schema.json",
+      "v1_sha256": "fc319adb4233363ab3fcfddfe9b64594fd15bccf657f8eb2213dd6fe9a4bce83",
+      "target_sha256": "28eb7f2837cd1fd6d9fea2ba3adbb6a588c18406c544a66bbbf74df30310be84",
+      "class": "adapted",
+      "reason": "Extend the inherited relation enum only with measured_under and binds_evidence; supersedes is already inherited."
+    },
+    {
+      "target_path": "contracts/benchmark-adapter-observation.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/benchmark-adapter-observation.schema.json",
+      "v1_sha256": "4c4ebe88aafdac6f1219dadd1aaa977f1ba740ffb4512920e2f814938be42bc5",
+      "target_sha256": "4c4ebe88aafdac6f1219dadd1aaa977f1ba740ffb4512920e2f814938be42bc5",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/complete-cost-vector.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/complete-cost-vector.schema.json",
+      "v1_sha256": "78125c428e89a90fe5cb4763087b28e34bb110ad9c9003512783b1c3dfd92f2d",
+      "target_sha256": "78125c428e89a90fe5cb4763087b28e34bb110ad9c9003512783b1c3dfd92f2d",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/context-manifest.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/context-manifest.schema.json",
+      "v1_sha256": "0f617b1ada7f45731483945ce868f959addf3339c3bd7e592105f92fe9b27417",
+      "target_sha256": "0f617b1ada7f45731483945ce868f959addf3339c3bd7e592105f92fe9b27417",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/contract-registry.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/contract-registry.schema.json",
+      "v1_sha256": "1c84f0199fc847137a68871a3af96f34a5d1355e1275fb733436da976df4710b",
+      "target_sha256": "1c84f0199fc847137a68871a3af96f34a5d1355e1275fb733436da976df4710b",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/controlled-egress-receipt.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/controlled-egress-receipt.schema.json",
+      "v1_sha256": "b701d66e885a59ea8d561e4fce89c9692accc004b01b20ecdf8d6edb7e8e00cf",
+      "target_sha256": "b701d66e885a59ea8d561e4fce89c9692accc004b01b20ecdf8d6edb7e8e00cf",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/event.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/event.schema.json",
+      "v1_sha256": "2ad4116601c53f34d755a96d79f8f326e3676d70fb2cc5c202c213ff8480a415",
+      "target_sha256": "2ad4116601c53f34d755a96d79f8f326e3676d70fb2cc5c202c213ff8480a415",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/execution-receipt.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/execution-receipt.schema.json",
+      "v1_sha256": "f2eee549603582e500a21a24b60753fab8f5fd4bcad5995565c9ac696fc62fc6",
+      "target_sha256": "f2eee549603582e500a21a24b60753fab8f5fd4bcad5995565c9ac696fc62fc6",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/external-platform-receipt.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/external-platform-receipt.schema.json",
+      "v1_sha256": "d7b1bc2eae3f24cbc5ec9eec83544650cd7d2e54bbfc774be91c8c03f67de06a",
+      "target_sha256": "d7b1bc2eae3f24cbc5ec9eec83544650cd7d2e54bbfc774be91c8c03f67de06a",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/external-task-admission-receipt.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/external-task-admission-receipt.schema.json",
+      "v1_sha256": "9e4e178cf00bf61b42565f1c1244d676144a083dad24ea32fe16760077e7da18",
+      "target_sha256": "9e4e178cf00bf61b42565f1c1244d676144a083dad24ea32fe16760077e7da18",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/external-task-admission-receipt-v2.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/external-task-admission-receipt-v2.schema.json",
+      "v1_sha256": "d5594fafa6a98497149d534aa948158f22511731cd02221dc40f5b3c5e395916",
+      "target_sha256": "d5594fafa6a98497149d534aa948158f22511731cd02221dc40f5b3c5e395916",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/human-attention-allocation.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/human-attention-allocation.schema.json",
+      "v1_sha256": "d76e0575eeb968bf6e49defd9a13fd0aaec16cc560f5674710f595334939623c",
+      "target_sha256": "d76e0575eeb968bf6e49defd9a13fd0aaec16cc560f5674710f595334939623c",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/pi-policy-artifact.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/pi-policy-artifact.schema.json",
+      "v1_sha256": "e361e49e10ad37493ef3f74290afc36798eed3efc373ebee39193f40288b14aa",
+      "target_sha256": "e361e49e10ad37493ef3f74290afc36798eed3efc373ebee39193f40288b14aa",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/policy-joint-registry.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/policy-joint-registry.schema.json",
+      "v1_sha256": "29c2bcde882fac43ad2b0555209b1564dfa8edd720759aa9714b5de92b887532",
+      "target_sha256": "29c2bcde882fac43ad2b0555209b1564dfa8edd720759aa9714b5de92b887532",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/repo-scout-output.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/repo-scout-output.schema.json",
+      "v1_sha256": "94f1a03be4768e0d4da7f1dfcb50cceb7bd71b0b6f8b65cb6bf19667b94e07fd",
+      "target_sha256": "94f1a03be4768e0d4da7f1dfcb50cceb7bd71b0b6f8b65cb6bf19667b94e07fd",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/repo-scout-output-ref.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/repo-scout-output-ref.schema.json",
+      "v1_sha256": "90c1277f4042bc75f50ba9311d36e01932d837cfb45126591c8c9078c792417c",
+      "target_sha256": "90c1277f4042bc75f50ba9311d36e01932d837cfb45126591c8c9078c792417c",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/repo-scout-task.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/repo-scout-task.schema.json",
+      "v1_sha256": "ad393be43026c486043fbd1d04f98a594ee4c495969281073b11c30de48b2333",
+      "target_sha256": "ad393be43026c486043fbd1d04f98a594ee4c495969281073b11c30de48b2333",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/semantic-replay-fixture.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/semantic-replay-fixture.schema.json",
+      "v1_sha256": "57a1cb72cf3378ede7ee5ddf40e1d38e1f2724af8e6d31cf72f601240233fecc",
+      "target_sha256": "57a1cb72cf3378ede7ee5ddf40e1d38e1f2724af8e6d31cf72f601240233fecc",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/semantic-replay-protocol.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/semantic-replay-protocol.schema.json",
+      "v1_sha256": "1d5b13d6a6c3fd05261b3b8798d1e4e7950fc0bdefcf4c1cbe3bd68577ef074a",
+      "target_sha256": "1d5b13d6a6c3fd05261b3b8798d1e4e7950fc0bdefcf4c1cbe3bd68577ef074a",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/semantic-rubric.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/semantic-rubric.schema.json",
+      "v1_sha256": "a8315de1cf250370c934aef2bf41624cd0f1fbccf21e248859b25152013e34c1",
+      "target_sha256": "a8315de1cf250370c934aef2bf41624cd0f1fbccf21e248859b25152013e34c1",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/semantic-rubric-v2.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/semantic-rubric-v2.schema.json",
+      "v1_sha256": "2caaa2effba58f06c94ddf2ca2622552784152964aed621fc522dfe8ef9c2b50",
+      "target_sha256": "2caaa2effba58f06c94ddf2ca2622552784152964aed621fc522dfe8ef9c2b50",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/think-protocol.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/think-protocol.schema.json",
+      "v1_sha256": "e6907719b0c35bb22bec49c2ffbd1ab4febddc4bf93feb6acb429ee50b10d5fb",
+      "target_sha256": "e6907719b0c35bb22bec49c2ffbd1ab4febddc4bf93feb6acb429ee50b10d5fb",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/worker-result.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/worker-result.schema.json",
+      "v1_sha256": "4777a0f9a5baf6d0338d1597a13cf76c8171738ecaf28878e7eceff345a528ee",
+      "target_sha256": "4777a0f9a5baf6d0338d1597a13cf76c8171738ecaf28878e7eceff345a528ee",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/sqlite-v1.sql",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/sqlite-v1.sql",
+      "v1_sha256": "76c428c090ad0e22a2cd0b5316bcc67523cc39483eed23f9de91547d81a93acf",
+      "target_sha256": "76c428c090ad0e22a2cd0b5316bcc67523cc39483eed23f9de91547d81a93acf",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/action-set-record.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/action-set-record.schema.json",
+      "v1_sha256": "2671c32c6fd09f1b9d931c7f58b618c20a53631027ba0c411226a8aeed4256ab",
+      "target_sha256": "2671c32c6fd09f1b9d931c7f58b618c20a53631027ba0c411226a8aeed4256ab",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/admission-trace.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/admission-trace.schema.json",
+      "v1_sha256": "1f8dd8a1d84735e2129426390d2ad26d6b2740fee7e1a4c42f6058f819f31a91",
+      "target_sha256": "1f8dd8a1d84735e2129426390d2ad26d6b2740fee7e1a4c42f6058f819f31a91",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/candidate-telemetry-envelope.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/candidate-telemetry-envelope.schema.json",
+      "v1_sha256": "a07e7e7f3f29e5f7aff97b39877421112c29cacd94b8402f04a341938d0511cb",
+      "target_sha256": "a07e7e7f3f29e5f7aff97b39877421112c29cacd94b8402f04a341938d0511cb",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/context-selection-record.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/context-selection-record.schema.json",
+      "v1_sha256": "e366dcbd9a23480e1513cf580c7d50a247178dda761eab74ace74bc407196667",
+      "target_sha256": "e366dcbd9a23480e1513cf580c7d50a247178dda761eab74ace74bc407196667",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/contract-selection-record.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/contract-selection-record.schema.json",
+      "v1_sha256": "831331d1bcbd0c62f6d9ef8667b43b6256f24a3942243f1d76306083bf267c08",
+      "target_sha256": "831331d1bcbd0c62f6d9ef8667b43b6256f24a3942243f1d76306083bf267c08",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/decomposition-record.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/decomposition-record.schema.json",
+      "v1_sha256": "0454ea2c091c233583596fca3d0e69ca4b18a724895248704b914b235752b438",
+      "target_sha256": "0454ea2c091c233583596fca3d0e69ca4b18a724895248704b914b235752b438",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/disposition-record.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/disposition-record.schema.json",
+      "v1_sha256": "6d13a4f33024c70f9d04790fb3c44ec8afe73a4214545ddeaa675d658e19a8ab",
+      "target_sha256": "6d13a4f33024c70f9d04790fb3c44ec8afe73a4214545ddeaa675d658e19a8ab",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/integration-record.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/integration-record.schema.json",
+      "v1_sha256": "4baf9ca080ecacf618ecd82b3a65d421bc6729bc7de2f8196690ad71b7b5f482",
+      "target_sha256": "4baf9ca080ecacf618ecd82b3a65d421bc6729bc7de2f8196690ad71b7b5f482",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/routing-record.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/routing-record.schema.json",
+      "v1_sha256": "4ed78b63a55b02467fa3f972f665fb6ab5834e9ffd52cf03b3d8c80e90eb0234",
+      "target_sha256": "4ed78b63a55b02467fa3f972f665fb6ab5834e9ffd52cf03b3d8c80e90eb0234",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/task-feature-record.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/task-feature-record.schema.json",
+      "v1_sha256": "e4039d4aea6da68cfeac2b037c540caadb2aef453a84554a9da7ff192eedd192",
+      "target_sha256": "e4039d4aea6da68cfeac2b037c540caadb2aef453a84554a9da7ff192eedd192",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "lib/canonical.mjs",
+      "v1_path": "lib/canonical.mjs",
+      "v1_sha256": "d1a6b817793585745cbdb7012d74a053b983f3aebd387b99e361dca9ed2f3cec",
+      "target_sha256": "d1a6b817793585745cbdb7012d74a053b983f3aebd387b99e361dca9ed2f3cec",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "lib/json-schema.mjs",
+      "v1_path": "lib/json-schema.mjs",
+      "v1_sha256": "a58dc5d4595a91e400180c4461b5d101f3c1b5889f5c0924e037e89a4197dd04",
+      "target_sha256": "d66833ef97db7e0df2081c78593cc9b6bdee1040f85d49152e4cc8b2b49d1a42",
+      "class": "adapted",
+      "reason": "Implement only assertion keywords already present in the byte-admitted S2 schemas so D1 cannot silently fail open."
     }
   ]
 }

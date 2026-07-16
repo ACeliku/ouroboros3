@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/atom-v1",
+  "title": "Knowledge atom V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "atom_id", "schema_version", "logical_key", "type", "kp_id", "summary",
+    "body", "status", "confidence", "source_commit", "content_hash",
+    "provenance", "source_artifacts", "relations", "details"
+  ],
+  "properties": {
+    "atom_id": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*-[0-9]{3}-[0-9]{3}$" },
+    "schema_version": { "const": 1 },
+    "logical_key": { "type": "string", "minLength": 3, "maxLength": 200 },
+    "type": {
+      "enum": [
+        "goal", "constraint", "task", "assumption", "uncertainty", "claim",
+        "hypothesis", "prediction", "observation", "surprise", "decision",
+        "invariant", "procedure", "verifier_finding"
+      ]
+    },
+    "kp_id": { "type": "string", "pattern": "^kp-[0-9]{3}-[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "body": { "type": ["string", "null"] },
+    "status": {
+      "enum": ["proposed", "active", "suspect", "invalid", "superseded", "historical"]
+    },
+    "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "source_commit": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$" }
+      ]
+    },
+    "content_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "$comment": "SHA-256 of RFC 8785 canonical JSON after removing content_hash."
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "actor", "recorded_at", "source_ref"],
+      "properties": {
+        "kind": { "enum": ["owner", "repository", "execution", "model", "external"] },
+        "actor": { "type": "string", "minLength": 1 },
+        "recorded_at": { "type": "string", "format": "date-time" },
+        "source_ref": { "type": "string", "minLength": 1 }
+      }
+    },
+    "source_artifacts": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^ART-[0-9]{3}-[0-9]{3}$" }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "target"],
+        "properties": {
+          "type": {
+            "enum": [
+              "supports", "contradicts", "depends_on", "supersedes",
+              "derived_from", "evaluates", "part_of", "produced_by",
+              "selected_for", "invalidated_by", "measured_under",
+              "binds_evidence"
+            ]
+          },
+          "target": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*-[0-9]{3}-[0-9]{3}$" }
+        }
+      }
+    },
+    "details": { "type": "object" }
+  }
+}

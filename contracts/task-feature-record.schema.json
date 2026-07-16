@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/task-feature-record-candidate-v1",
+  "title": "Task feature record candidate payload V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "gate_state_sha256",
+    "task_risk",
+    "specialist_information_need",
+    "estimated_worker_cost",
+    "verifier_available",
+    "decomposability",
+    "sequential_dependence",
+    "tool_need",
+    "feature_source_refs"
+  ],
+  "properties": {
+    "gate_state_sha256": { "$ref": "#/definitions/hash" },
+    "task_risk": { "enum": ["low", "medium", "high", "unknown"] },
+    "specialist_information_need": { "enum": ["none", "possible", "likely", "unknown"] },
+    "estimated_worker_cost": { "$ref": "#/definitions/cost_estimate" },
+    "verifier_available": { "type": "boolean" },
+    "decomposability": { "enum": ["low", "medium", "high", "unknown"] },
+    "sequential_dependence": { "enum": ["low", "medium", "high", "unknown"] },
+    "tool_need": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 32,
+      "items": { "type": "string", "minLength": 1, "maxLength": 100 }
+    },
+    "feature_source_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 32,
+      "items": { "type": "string", "minLength": 2, "maxLength": 500 }
+    }
+  },
+  "definitions": {
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "cost_estimate": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value_usd", "basis_ref"],
+          "properties": {
+            "status": { "const": "unknown" },
+            "value_usd": { "const": null },
+            "basis_ref": { "const": null }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value_usd", "basis_ref"],
+          "properties": {
+            "status": { "const": "estimated" },
+            "value_usd": { "type": "number", "minimum": 0 },
+            "basis_ref": { "type": "string", "minLength": 2, "maxLength": 500 }
+          }
+        }
+      ]
+    }
+  }
+}

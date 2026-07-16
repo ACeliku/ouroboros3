@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/integration-record-candidate-v1",
+  "title": "Integration record candidate payload V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_id",
+    "artifact_sha256",
+    "disposition",
+    "direct_cost",
+    "attributable_downstream_cost",
+    "human_correction_ref",
+    "local_outcome_join",
+    "eventual_task_utility_join"
+  ],
+  "properties": {
+    "artifact_id": { "$ref": "#/definitions/id" },
+    "artifact_sha256": { "$ref": "#/definitions/hash" },
+    "disposition": { "enum": ["use", "partial_use", "reject", "repair", "escalate"] },
+    "direct_cost": { "$ref": "#/definitions/cost_observation" },
+    "attributable_downstream_cost": { "$ref": "#/definitions/cost_observation" },
+    "human_correction_ref": { "type": ["string", "null"], "maxLength": 500 },
+    "local_outcome_join": { "const": "append_only_event_later" },
+    "eventual_task_utility_join": { "const": "append_only_event_later" }
+  },
+  "definitions": {
+    "id": { "type": "string", "minLength": 2, "maxLength": 180 },
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "cost_observation": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value_usd", "source_ref"],
+          "properties": {
+            "status": { "const": "unknown" },
+            "value_usd": { "const": null },
+            "source_ref": { "const": null }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "value_usd", "source_ref"],
+          "properties": {
+            "status": { "const": "known" },
+            "value_usd": { "type": "number", "minimum": 0 },
+            "source_ref": { "type": "string", "minLength": 2, "maxLength": 500 }
+          }
+        }
+      ]
+    }
+  }
+}

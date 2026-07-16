@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/disposition-record-candidate-v1",
+  "title": "Artifact disposition record candidate payload V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_id",
+    "artifact_sha256",
+    "content_admitted",
+    "reason",
+    "review_duration_ms",
+    "reviewer",
+    "artifact_edited",
+    "protected_verifier_observed"
+  ],
+  "properties": {
+    "artifact_id": { "$ref": "#/definitions/id" },
+    "artifact_sha256": { "$ref": "#/definitions/hash" },
+    "content_admitted": { "type": "boolean" },
+    "reason": { "type": "string", "minLength": 1, "maxLength": 1000 },
+    "review_duration_ms": { "type": "integer", "minimum": 0 },
+    "reviewer": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "route", "human_ref"],
+          "properties": {
+            "kind": { "const": "model" },
+            "route": { "type": "string", "minLength": 2, "maxLength": 180 },
+            "human_ref": { "const": null }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "route", "human_ref"],
+          "properties": {
+            "kind": { "const": "human" },
+            "route": { "const": null },
+            "human_ref": { "type": "string", "minLength": 2, "maxLength": 500 }
+          }
+        }
+      ]
+    },
+    "artifact_edited": { "const": false },
+    "protected_verifier_observed": { "const": false }
+  },
+  "definitions": {
+    "id": { "type": "string", "minLength": 2, "maxLength": 180 },
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

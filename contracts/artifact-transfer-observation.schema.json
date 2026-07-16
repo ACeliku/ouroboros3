@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/artifact-transfer-observation-v1",
+  "title": "Artifact-transfer recipient observation V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "record_class",
+    "row_id",
+    "block_id",
+    "phase",
+    "task_binding",
+    "condition",
+    "artifact_assignment",
+    "treatment_binding",
+    "recipient_binding",
+    "verifier_binding",
+    "outcome",
+    "complete_cost",
+    "repository_commit",
+    "archive_replay",
+    "row_payload_sha256"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "artifact-transfer-observation-v1" },
+    "record_class": { "enum": ["canonical_evidence", "synthetic_disconfirmation"] },
+    "row_id": { "$ref": "#/definitions/id" },
+    "block_id": { "$ref": "#/definitions/id" },
+    "phase": { "enum": ["screen", "confirmation"] },
+    "task_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_id", "benchmark_id", "benchmark_stratum", "task_checkpoint_sha256"],
+      "properties": {
+        "task_id": { "$ref": "#/definitions/id" },
+        "benchmark_id": { "$ref": "#/definitions/id" },
+        "benchmark_stratum": { "type": ["string", "null"], "maxLength": 180 },
+        "task_checkpoint_sha256": { "$ref": "#/definitions/hash" }
+      }
+    },
+    "condition": { "enum": ["matched", "crossed", "null"] },
+    "artifact_assignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_id", "source_task_id", "content_sha256"],
+      "properties": {
+        "artifact_id": { "type": ["string", "null"], "maxLength": 180 },
+        "source_task_id": { "type": ["string", "null"], "maxLength": 180 },
+        "content_sha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "treatment_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stable_policy_id", "protocol_ref", "protocol_sha256"],
+      "properties": {
+        "stable_policy_id": { "$ref": "#/definitions/id" },
+        "protocol_ref": { "$ref": "#/definitions/ref" },
+        "protocol_sha256": { "$ref": "#/definitions/hash" }
+      }
+    },
+    "recipient_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_ref",
+        "contract_sha256",
+        "configured_provider",
+        "configured_model",
+        "configured_effort",
+        "actual_provider",
+        "actual_model",
+        "actual_effort",
+        "route_status",
+        "tools",
+        "delegation_disabled",
+        "budget_sha256",
+        "stopping_rule_id"
+      ],
+      "properties": {
+        "contract_ref": { "$ref": "#/definitions/ref" },
+        "contract_sha256": { "$ref": "#/definitions/hash" },
+        "configured_provider": { "const": "openai-codex" },
+        "configured_model": { "enum": ["gpt-5.6-luna", "gpt-5.6-terra", "gpt-5.6-sol"] },
+        "configured_effort": { "enum": ["low", "medium", "high", "xhigh"] },
+        "actual_provider": { "const": "openai-codex" },
+        "actual_model": { "enum": ["gpt-5.6-luna", "gpt-5.6-terra", "gpt-5.6-sol"] },
+        "actual_effort": { "enum": ["low", "medium", "high", "xhigh"] },
+        "route_status": { "enum": ["receipt_verified", "synthetic_fixture"] },
+        "tools": { "type": "array", "maxItems": 32, "items": { "type": "string", "minLength": 1, "maxLength": 100 } },
+        "delegation_disabled": { "const": true },
+        "budget_sha256": { "$ref": "#/definitions/hash" },
+        "stopping_rule_id": { "$ref": "#/definitions/id" }
+      }
+    },
+    "verifier_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verifier_id", "tests_sha256", "exposed_to_recipient"],
+      "properties": {
+        "verifier_id": { "$ref": "#/definitions/id" },
+        "tests_sha256": { "$ref": "#/definitions/hash" },
+        "exposed_to_recipient": { "const": false }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reward", "exclusion_class"],
+      "properties": {
+        "status": { "enum": ["verified", "infra_excluded"] },
+        "reward": { "type": ["integer", "null"], "minimum": 0, "maximum": 1 },
+        "exclusion_class": { "type": ["string", "null"], "maxLength": 180 }
+      }
+    },
+    "complete_cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "currency",
+        "recipient_provider_usd",
+        "artifact_generation_provider_usd",
+        "tool_execution_usd",
+        "verification_usd",
+        "human_attention_usd",
+        "information_value_total_usd",
+        "single_use_product_total_usd",
+        "actual_subscription_spend_status"
+      ],
+      "properties": {
+        "status": { "enum": ["complete", "unknown"] },
+        "currency": { "const": "USD" },
+        "recipient_provider_usd": { "$ref": "#/definitions/nullable_money" },
+        "artifact_generation_provider_usd": { "$ref": "#/definitions/nullable_money" },
+        "tool_execution_usd": { "$ref": "#/definitions/nullable_money" },
+        "verification_usd": { "$ref": "#/definitions/nullable_money" },
+        "human_attention_usd": { "$ref": "#/definitions/nullable_money" },
+        "information_value_total_usd": { "$ref": "#/definitions/nullable_money" },
+        "single_use_product_total_usd": { "$ref": "#/definitions/nullable_money" },
+        "actual_subscription_spend_status": { "const": "unknown" }
+      }
+    },
+    "repository_commit": { "$ref": "#/definitions/commit" },
+    "archive_replay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "archive_ref", "archive_sha256", "replay_sha256"],
+      "properties": {
+        "status": { "enum": ["independently_replayed", "synthetic_fixture"] },
+        "archive_ref": { "$ref": "#/definitions/ref" },
+        "archive_sha256": { "$ref": "#/definitions/hash" },
+        "replay_sha256": { "$ref": "#/definitions/hash" }
+      }
+    },
+    "row_payload_sha256": { "$ref": "#/definitions/hash" }
+  },
+  "definitions": {
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+    "id": { "type": "string", "minLength": 2, "maxLength": 180 },
+    "ref": { "type": "string", "minLength": 2, "maxLength": 500 },
+    "nullable_money": { "type": ["number", "null"], "minimum": 0 }
+  }
+}

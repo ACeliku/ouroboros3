@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/context-selection-record-candidate-v1",
+  "title": "Context selection record candidate payload V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eligible_context_ids",
+    "selected_manifest_id",
+    "selected_manifest_sha256",
+    "excluded_context_ids",
+    "selected_token_count"
+  ],
+  "properties": {
+    "eligible_context_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 128,
+      "items": { "$ref": "#/definitions/id" }
+    },
+    "selected_manifest_id": { "$ref": "#/definitions/id" },
+    "selected_manifest_sha256": { "$ref": "#/definitions/hash" },
+    "excluded_context_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 128,
+      "items": { "$ref": "#/definitions/id" }
+    },
+    "selected_token_count": { "type": "integer", "minimum": 0 }
+  },
+  "definitions": {
+    "id": { "type": "string", "minLength": 2, "maxLength": 180 },
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

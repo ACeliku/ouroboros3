@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/repo-scout-semantic-rubric-v2",
+  "title": "Repository scout semantic rubric V2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "rubric_id",
+    "task_id",
+    "evaluator_version",
+    "minimum_accuracy",
+    "witnesses",
+    "criteria"
+  ],
+  "properties": {
+    "schema_version": { "const": 2 },
+    "rubric_id": { "type": "string", "minLength": 8, "maxLength": 100 },
+    "task_id": { "type": "string", "minLength": 8, "maxLength": 60 },
+    "evaluator_version": { "const": "repo-scout-semantic-rubric-v2" },
+    "minimum_accuracy": { "type": "number", "minimum": 0, "maximum": 1 },
+    "witnesses": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["witness_id", "kind"],
+        "properties": {
+          "witness_id": { "type": "string", "pattern": "^W-[A-Z0-9-]{4,80}$" },
+          "kind": {
+            "enum": [
+              "phase2_unknown_kind_exclusion_v1",
+              "phase2_nested_audit_alias_v1",
+              "phase2_completion_alias_v1",
+              "phase2_cost_alias_v1",
+              "phase2_verified_outcome_coupling_v1",
+              "phase2_cost_vector_coupling_v1",
+              "phase2_maximum_task_nonmonotonicity_v1"
+            ]
+          }
+        }
+      }
+    },
+    "criteria": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterion_id",
+          "gold_claim",
+          "expected_disposition",
+          "evidence_anchors",
+          "properties"
+        ],
+        "properties": {
+          "criterion_id": { "type": "string", "pattern": "^C[0-9]{3}$" },
+          "gold_claim": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "expected_disposition": {
+            "enum": ["supported", "contradicted", "insufficient_evidence"]
+          },
+          "evidence_anchors": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "line"],
+              "properties": {
+                "path": { "type": "string", "minLength": 1 },
+                "line": { "type": "integer", "minimum": 1 }
+              }
+            }
+          },
+          "properties": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "property_id",
+                "description",
+                "accepted_claim_sha256",
+                "witness_ids"
+              ],
+              "properties": {
+                "property_id": { "type": "string", "pattern": "^C[0-9]{3}-P[0-9]{2}$" },
+                "description": { "type": "string", "minLength": 1, "maxLength": 300 },
+                "accepted_claim_sha256": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 24,
+                  "uniqueItems": true,
+                  "items": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                },
+                "witness_ids": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 8,
+                  "uniqueItems": true,
+                  "items": { "type": "string", "pattern": "^W-[A-Z0-9-]{4,80}$" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

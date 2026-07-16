@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/delegation-telemetry-candidate-envelope-v1",
+  "title": "Delegation telemetry candidate envelope V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "record_id",
+    "record_type",
+    "experiment_id",
+    "run_id",
+    "task_id",
+    "benchmark_id",
+    "recorded_at",
+    "timing",
+    "policy_version_id",
+    "repository_commit",
+    "payload",
+    "payload_sha256",
+    "record_sha256"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "delegation-telemetry-candidate-v1" },
+    "record_id": { "$ref": "#/definitions/id" },
+    "record_type": {
+      "enum": [
+        "task_feature_record",
+        "action_set_record",
+        "decomposition_record",
+        "contract_selection_record",
+        "context_selection_record",
+        "routing_record",
+        "disposition_record",
+        "admission_trace",
+        "integration_record"
+      ]
+    },
+    "experiment_id": { "$ref": "#/definitions/id" },
+    "run_id": { "$ref": "#/definitions/id" },
+    "task_id": { "$ref": "#/definitions/id" },
+    "benchmark_id": { "$ref": "#/definitions/id" },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phase", "sequence_index", "outcome_observed"],
+      "properties": {
+        "phase": { "enum": ["pre_selection", "post_return_pre_outcome"] },
+        "sequence_index": { "type": "integer", "minimum": 0 },
+        "outcome_observed": { "const": false }
+      }
+    },
+    "policy_version_id": { "$ref": "#/definitions/id" },
+    "repository_commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+    "payload": { "type": "object" },
+    "payload_sha256": { "$ref": "#/definitions/hash" },
+    "record_sha256": { "$ref": "#/definitions/hash" }
+  },
+  "definitions": {
+    "id": { "type": "string", "minLength": 2, "maxLength": 180 },
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

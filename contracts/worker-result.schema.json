@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/worker-result-v1",
+  "title": "Bounded worker result V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "delegation_id", "contract_hash", "context_hash",
+    "status", "summary", "outputs", "claims", "evidence", "uncertainties",
+    "requested_escalation"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "delegation_id": { "type": "string", "minLength": 1 },
+    "contract_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "context_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "status": { "enum": ["completed", "blocked", "failed"] },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 2000 },
+    "outputs": { "type": "array", "items": { "type": "object" } },
+    "claims": { "type": "array", "items": { "type": "object" } },
+    "evidence": { "type": "array", "items": { "type": "object" } },
+    "uncertainties": { "type": "array", "items": { "type": "string" } },
+    "requested_escalation": { "type": ["object", "null"] }
+  },
+  "$comment": "Usage is recorded by the trusted runtime ledger, not accepted from the worker result."
+}

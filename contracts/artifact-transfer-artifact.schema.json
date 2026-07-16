@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/artifact-transfer-artifact-v1",
+  "title": "Receipt-bound specialist artifact V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "record_class",
+    "artifact_id",
+    "task_binding",
+    "donor_binding",
+    "content",
+    "content_sha256",
+    "token_count",
+    "token_count_basis",
+    "receipt_binding",
+    "archive_binding",
+    "admission_disposition",
+    "artifact_payload_sha256"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "artifact-transfer-artifact-v1" },
+    "record_class": { "enum": ["canonical_evidence", "synthetic_disconfirmation"] },
+    "artifact_id": { "$ref": "#/definitions/id" },
+    "task_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_id", "benchmark_id", "phase", "task_checkpoint_sha256"],
+      "properties": {
+        "task_id": { "$ref": "#/definitions/id" },
+        "benchmark_id": { "$ref": "#/definitions/id" },
+        "phase": { "enum": ["screen", "confirmation"] },
+        "task_checkpoint_sha256": { "$ref": "#/definitions/hash" }
+      }
+    },
+    "donor_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stable_policy_id",
+        "protocol_ref",
+        "protocol_sha256",
+        "profile",
+        "provider",
+        "model",
+        "effort",
+        "contract_ref",
+        "contract_sha256",
+        "repository_commit"
+      ],
+      "properties": {
+        "stable_policy_id": { "$ref": "#/definitions/id" },
+        "protocol_ref": { "$ref": "#/definitions/ref" },
+        "protocol_sha256": { "$ref": "#/definitions/hash" },
+        "profile": { "const": "phoenix_scout" },
+        "provider": { "const": "openai-codex" },
+        "model": { "const": "gpt-5.6-luna" },
+        "effort": { "const": "medium" },
+        "contract_ref": { "$ref": "#/definitions/ref" },
+        "contract_sha256": { "$ref": "#/definitions/hash" },
+        "repository_commit": { "$ref": "#/definitions/commit" }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "diagnosis",
+        "facts",
+        "constraints",
+        "evidence_handles",
+        "hypotheses",
+        "suggested_checks",
+        "uncertainties",
+        "unresolved_gaps"
+      ],
+      "properties": {
+        "diagnosis": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "facts": { "$ref": "#/definitions/string_array" },
+        "constraints": { "$ref": "#/definitions/string_array" },
+        "evidence_handles": { "$ref": "#/definitions/string_array" },
+        "hypotheses": { "$ref": "#/definitions/string_array" },
+        "suggested_checks": { "$ref": "#/definitions/string_array" },
+        "uncertainties": { "$ref": "#/definitions/string_array" },
+        "unresolved_gaps": { "$ref": "#/definitions/string_array" }
+      }
+    },
+    "content_sha256": { "$ref": "#/definitions/hash" },
+    "token_count": { "type": "integer", "minimum": 1 },
+    "token_count_basis": { "enum": ["runtime_reported", "synthetic_utf8_quarter_ceil"] },
+    "receipt_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "ref", "sha256", "provider", "model", "effort"],
+      "properties": {
+        "status": { "enum": ["receipt_verified", "synthetic_fixture"] },
+        "ref": { "$ref": "#/definitions/ref" },
+        "sha256": { "$ref": "#/definitions/hash" },
+        "provider": { "const": "openai-codex" },
+        "model": { "const": "gpt-5.6-luna" },
+        "effort": { "const": "medium" }
+      }
+    },
+    "archive_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "ref", "sha256"],
+      "properties": {
+        "status": { "enum": ["independently_replayed", "synthetic_fixture"] },
+        "ref": { "$ref": "#/definitions/ref" },
+        "sha256": { "$ref": "#/definitions/hash" }
+      }
+    },
+    "admission_disposition": { "enum": ["admitted", "synthetic_fixture_only"] },
+    "artifact_payload_sha256": { "$ref": "#/definitions/hash" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "record_class": { "const": "canonical_evidence" } } },
+      "then": {
+        "properties": {
+          "receipt_binding": { "properties": { "status": { "const": "receipt_verified" } } },
+          "archive_binding": { "properties": { "status": { "const": "independently_replayed" } } },
+          "admission_disposition": { "const": "admitted" }
+        }
+      },
+      "else": {
+        "properties": {
+          "receipt_binding": { "properties": { "status": { "const": "synthetic_fixture" } } },
+          "archive_binding": { "properties": { "status": { "const": "synthetic_fixture" } } },
+          "admission_disposition": { "const": "synthetic_fixture_only" }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+    "id": { "type": "string", "minLength": 2, "maxLength": 180 },
+    "ref": { "type": "string", "minLength": 2, "maxLength": 500 },
+    "string_array": {
+      "type": "array",
+      "maxItems": 64,
+      "items": { "type": "string", "minLength": 1, "maxLength": 2000 }
+    }
+  }
+}

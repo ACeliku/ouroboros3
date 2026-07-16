@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/action-set-record-candidate-v1",
+  "title": "Action set record candidate payload V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["actions"],
+  "properties": {
+    "actions": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action_id",
+          "stable_treatment_policy_id",
+          "execution_mode",
+          "profile",
+          "model",
+          "effort",
+          "topology",
+          "authority_sha256",
+          "admitted"
+        ],
+        "properties": {
+          "action_id": { "$ref": "#/definitions/id" },
+          "stable_treatment_policy_id": { "$ref": "#/definitions/id" },
+          "execution_mode": { "enum": ["direct", "governed_worker"] },
+          "profile": {
+            "type": ["string", "null"],
+            "maxLength": 100
+          },
+          "model": {
+            "type": ["string", "null"],
+            "enum": [null, "gpt-5.6-luna", "gpt-5.6-terra", "gpt-5.6-sol"]
+          },
+          "effort": {
+            "type": ["string", "null"],
+            "enum": [null, "low", "medium", "high", "xhigh", "max"]
+          },
+          "topology": { "enum": ["direct", "single_worker", "sparse_graph"] },
+          "authority_sha256": { "$ref": "#/definitions/hash" },
+          "admitted": { "const": true }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "id": { "type": "string", "minLength": 2, "maxLength": 180 },
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

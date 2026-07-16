@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mythipi://schemas/phase2-complete-cost-vector-v1",
+  "title": "Phase 2 complete cost vector V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "vector_id",
+    "run_id",
+    "task_id",
+    "topology",
+    "bindings",
+    "boundary",
+    "components",
+    "totals",
+    "audit"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "phase2-complete-cost-vector-v1" },
+    "vector_id": { "type": "string", "minLength": 8, "maxLength": 160 },
+    "run_id": { "type": "string", "minLength": 8, "maxLength": 160 },
+    "task_id": { "type": "string", "minLength": 8, "maxLength": 80 },
+    "topology": { "enum": ["single_delegated", "paired"] },
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_hash", "repository_commit", "run_audit_hash", "cost_policy_hash"],
+      "properties": {
+        "task_hash": { "$ref": "#/definitions/hash" },
+        "repository_commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" },
+        "run_audit_hash": { "$ref": "#/definitions/hash" },
+        "cost_policy_hash": { "$ref": "#/definitions/hash" }
+      }
+    },
+    "boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_event_id", "end_event_id", "elapsed_ms"],
+      "properties": {
+        "start_event_id": { "type": "string", "minLength": 1 },
+        "end_event_id": { "type": "string", "minLength": 1 },
+        "elapsed_ms": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "components": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 12,
+      "items": { "$ref": "#/definitions/component" }
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shared_usd", "direct_usd", "delegated_usd"],
+      "properties": {
+        "shared_usd": { "$ref": "#/definitions/money" },
+        "direct_usd": { "type": ["number", "null"], "minimum": 0 },
+        "delegated_usd": { "$ref": "#/definitions/money" }
+      }
+    },
+    "audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "verifier", "vector_payload_hash"],
+      "properties": {
+        "status": { "const": "valid" },
+        "verifier": { "const": "independent-complete-cost-replay-v1" },
+        "vector_payload_hash": { "$ref": "#/definitions/hash" }
+      }
+    }
+  },
+  "definitions": {
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "money": { "type": "number", "minimum": 0 },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["component_id", "category", "branch", "source", "quantity", "monetary"],
+      "properties": {
+        "component_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": {
+          "enum": [
+            "direct_driver_inference",
+            "direct_controller_tools",
+            "direct_verification",
+            "delegated_worker_inference",
+            "delegated_driver_integration",
+            "delegated_controller_tools",
+            "delegated_verification",
+            "human_attention"
+          ]
+        },
+        "branch": { "enum": ["shared", "direct", "delegated"] },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "ref", "evidence", "evidence_sha256"],
+          "properties": {
+            "kind": { "enum": ["execution_receipt", "controller_measurement", "owner_input"] },
+            "ref": { "type": "string", "minLength": 1 },
+            "evidence": { "type": "object" },
+            "evidence_sha256": { "$ref": "#/definitions/hash" }
+          }
+        },
+        "quantity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["unit", "value"],
+          "properties": {
+            "unit": { "enum": ["reported_tokens", "milliseconds", "seconds"] },
+            "value": { "type": "number", "minimum": 0 }
+          }
+        },
+        "monetary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["currency", "amount", "derivation"],
+          "properties": {
+            "currency": { "const": "USD" },
+            "amount": { "$ref": "#/definitions/money" },
+            "derivation": { "enum": ["provider_reported_raw_events", "frozen_zero_marginal_policy", "human_wage_rate"] }
+          }
+        }
+      }
+    }
+  }
+}

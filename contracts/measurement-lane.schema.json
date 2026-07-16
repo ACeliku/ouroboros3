@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "phoenix://schemas/measurement-lane-v1",
+  "title": "Phoenix bounded measurement lane V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "lane_id",
+    "status",
+    "family",
+    "eligible_protocols",
+    "eligible_tasks",
+    "eligible_routes",
+    "spend_cap",
+    "stopping_boundary",
+    "verifier",
+    "owner_signature"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "phoenix-measurement-lane-v1" },
+    "lane_id": { "type": "string", "pattern": "^LANE-[A-Z0-9-]{3,80}$" },
+    "status": { "enum": ["draft", "signed"] },
+    "family": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "eligible_protocols": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "protocol_sha256"],
+        "properties": {
+          "ref": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "protocol_sha256": { "$ref": "#/definitions/hash" }
+        }
+      }
+    },
+    "eligible_tasks": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 200 }
+    },
+    "eligible_routes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1, "maxLength": 160 }
+    },
+    "spend_cap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "max_usd"],
+      "properties": {
+        "currency": { "const": "USD" },
+        "max_usd": { "type": "number", "minimum": 0 }
+      }
+    },
+    "stopping_boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "max_runs", "expires_at"],
+      "properties": {
+        "rule": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "max_runs": { "type": "integer", "minimum": 1 },
+        "expires_at": { "type": ["string", "null"], "format": "date-time" }
+      }
+    },
+    "verifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "verifier_sha256"],
+      "properties": {
+        "ref": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "verifier_sha256": { "$ref": "#/definitions/hash" }
+      }
+    },
+    "owner_signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "signed_at", "signature_ref"],
+      "properties": {
+        "owner": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "signed_at": { "type": ["string", "null"], "format": "date-time" },
+        "signature_ref": { "type": ["string", "null"], "maxLength": 500 }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "signed" } } },
+      "then": {
+        "properties": {
+          "owner_signature": {
+            "properties": {
+              "signed_at": { "type": "string", "format": "date-time" },
+              "signature_ref": { "type": "string", "minLength": 1, "maxLength": 500 }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "owner_signature": {
+            "properties": {
+              "signed_at": { "const": null },
+              "signature_ref": { "const": null }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  }
+}

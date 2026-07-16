@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "phoenix://schemas/frozen-v1",
+  "title": "Phoenix protocol and law freeze ledger V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "kind", "entries"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "kind": { "const": "phoenix-frozen-ledger-v1" },
+    "entries": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "freeze_id",
+          "artifact_class",
+          "artifact_ref",
+          "sha256",
+          "measurement_lane_id",
+          "frozen_at",
+          "owner_signature_ref",
+          "immutable"
+        ],
+        "properties": {
+          "freeze_id": { "type": "string", "pattern": "^FREEZE-[0-9]{3}$" },
+          "artifact_class": { "enum": ["protocol", "law"] },
+          "artifact_ref": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "measurement_lane_id": { "type": "string", "minLength": 1, "maxLength": 160 },
+          "frozen_at": { "type": "string", "format": "date-time" },
+          "owner_signature_ref": { "type": "string", "minLength": 1, "maxLength": 500 },
+          "immutable": { "const": true }
+        }
+      }
+    }
+  }
+}

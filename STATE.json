@@ -8,7 +8,7 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S2",
-  "slice_status": "verifier-frozen",
+  "slice_status": "implementation-candidate",
   "active_packet": "packets/kp-001-schema-layer",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
@@ -107,7 +107,38 @@
         "sha256": "fc319adb4233363ab3fcfddfe9b64594fd15bccf657f8eb2213dd6fe9a4bce83",
         "deviation_grade": "L1"
       },
-      "implementation_decision": "minimal-exact-keyword-validator-repair"
+      "implementation_decision": "minimal-exact-keyword-validator-repair",
+      "restart_reconciliation": {
+        "status": "pass",
+        "untracked_targets": 38,
+        "byte_targets_matched": 36,
+        "adapted_targets_checked": 2,
+        "rematerialized_targets": 0,
+        "tracked_baseline_tests": 14,
+        "tracked_baseline_verify": "pass",
+        "setup_retries": 2
+      },
+      "implementation_candidate": {
+        "status": "candidate-pass",
+        "source_targets": 38,
+        "source_schemas": 35,
+        "new_schemas": 6,
+        "target_schemas": 41,
+        "active_keywords": 32,
+        "supported_keywords": 32,
+        "local_refs": 64,
+        "external_refs": 0,
+        "valid_witnesses": 41,
+        "hostile_cases": 6,
+        "tests": 62,
+        "sqlite": {
+          "mode": "node:sqlite",
+          "tables": 16,
+          "views": 1,
+          "indexes": 8
+        },
+        "zero_model_provider_docker_requests": true
+      }
     }
   }
 }
