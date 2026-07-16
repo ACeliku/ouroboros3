@@ -95,6 +95,17 @@ five external-source dispositions, six adaptation seams, excluded families,
 source reconstruction result, and zero-request boundary. Runtime porting may
 begin only after the default and source-bound freeze checks pass.
 
+## Freeze Reconstruction
+
+Freeze commit `a9b3bf99de984cc200703fe3282a040218e1dc30` was reconstructed at
+`C:\Users\armir\AppData\Local\Temp\ouroboros3-s4b-freeze-706291c781894bfeb58671140a5e14a5`
+with `--no-local --no-hardlinks`. The clone had no alternates file, exact HEAD,
+and no setup retry. `npm ci` audited one package with zero vulnerabilities;
+129/129 tests, the complete default verifier, and the source-bound S4b verifier
+passed. The source-bound verifier observed 58 admitted local imports. Git LFS
+fsck and strict full Git fsck passed, no unreachable object was reported, and
+both the reconstructed target and immutable v1 source remained clean.
+
 ## CLAIMS
 
 - `CLAIM-S4B-FREEZE-001`: the exact S4b source, dependency, test, and
@@ -103,6 +114,8 @@ begin only after the default and source-bound freeze checks pass.
   and passes 46/46 selected source tests after one preserved setup retry.
 - `CLAIM-S4B-FREEZE-003`: excluded v1 evidence and Phase-2/product code remain
   outside the target boundary, and S4 remains unadmitted.
+- `CLAIM-S4B-FREEZE-004`: the committed freeze boundary reconstructs without
+  local object reuse and passes every frozen target and source-bound verifier.
 
 ## EVIDENCE
 
@@ -112,3 +125,6 @@ begin only after the default and source-bound freeze checks pass.
   alternates, clean status, and 46/46 selected source tests.
 - `EVIDENCE-S4B-FREEZE-003`: explicit deferred/excluded arrays, target-owned
   successor contracts, and all-zero project request counters.
+- `EVIDENCE-S4B-FREEZE-004`: exact no-local freeze reconstruction HEAD, absent
+  alternates, 129/129 TAP result, verifier outputs, Git/LFS integrity outputs,
+  and clean target/source status.

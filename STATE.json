@@ -347,6 +347,22 @@
           "tests": 46,
           "source_unchanged": true
         },
+        "freeze_commit": "a9b3bf99de984cc200703fe3282a040218e1dc30",
+        "freeze_reconstruction": {
+          "status": "pass",
+          "no_local_object_reuse": true,
+          "setup_retries": 0,
+          "npm_ci_packages": 1,
+          "npm_audit_vulnerabilities": 0,
+          "tests": 129,
+          "verify_chain": "pass",
+          "source_bound_verify": "pass",
+          "local_imports": 58,
+          "lfs_fsck": "pass",
+          "git_fsck_strict": "pass",
+          "reconstruction_unreachable_objects": 0,
+          "source_unchanged": true
+        },
         "whole_s4_admitted": false,
         "zero_model_provider_worker_docker_experiment_requests": true
       },
