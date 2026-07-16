@@ -372,8 +372,11 @@
       "closure": {
         "status": "pass",
         "candidate_commit": "59e1ef790ae77894e232249d18bf49005a422140",
+        "closure_transition_commit": "e6f0f048d453b2b669a9ce8bacfa1007516ea04e",
         "clean_reconstruction": "pass",
+        "closure_transition_reconstruction": "pass",
         "no_local_object_reuse": true,
+        "reconstruction_setup_retries": 0,
         "tests": 127,
         "focused_s4a_tests": 57,
         "verify_chain": "pass",
@@ -381,6 +384,8 @@
         "source_bound_target": "pass",
         "lfs_fsck": "pass",
         "git_fsck_strict": "pass",
+        "reconstruction_unreachable_objects": 0,
+        "whole_s4_admitted": false,
         "source_unchanged": true,
         "closed_on": "2026-07-16",
         "deviation_grade": "L2"

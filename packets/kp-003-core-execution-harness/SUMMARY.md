@@ -7,6 +7,8 @@ S4a is closed at candidate commit
 files: 28 byte-identical files and seven bounded adaptations. Two inherited S2
 foundations remain untouched. The focused harness suite passes 57/57 and the
 complete repository suite passes 127/127 in a no-local reconstruction.
+Closure transition `e6f0f048d453b2b669a9ce8bacfa1007516ea04e` independently
+reproduces the same result.
 
 This closes only S4a. `S4` is not admitted: S4b governance/cost/knowledge,
 S4c campaign/benchmark, and S4d verify-chain/OMP surface remain pending.

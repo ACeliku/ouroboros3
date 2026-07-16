@@ -264,6 +264,34 @@ slice or the active sub-slice, preventing a false whole-S4 completion claim.
 - `EVIDENCE-S4A-CLOSURE-003`: source-bound freeze and target replay plus clean
   v1 status.
 
+## Closure Transition Reconstruction
+
+Closure transition commit `e6f0f048d453b2b669a9ce8bacfa1007516ea04e`
+was reconstructed at
+`C:/Users/armir/AppData/Local/Temp/ouroboros3-s4a-closure-edbe6fc713974b179858c397dae64846`
+with `--no-local --no-hardlinks` and no alternates. It reproduced one package,
+zero vulnerabilities, 127/127 tests, all default verifier stages, both
+source-bound S4a replays, passing LFS fsck, strict Git fsck with no output, and
+clean target/source worktrees. There were zero reconstruction setup retries
+and zero reported unreachable objects.
+
+This evidence-only recording does not open S4b. Canonical state remains on
+closed S4a, `whole_s4_admitted` is false, and `admitted_slices` remains S2/S3.
+
+## CLAIMS
+
+- `CLAIM-S4A-TRANSITION-001`: the exact closure transition reconstructs
+  independently and preserves every candidate gate.
+- `CLAIM-S4A-TRANSITION-002`: S4a closure does not admit the whole S4 slice.
+
+## EVIDENCE
+
+- `EVIDENCE-S4A-TRANSITION-001`: exact closure transition commit and no-local
+  reconstruction path, HEAD, npm, TAP, verifier, source, LFS, Git, and clean
+  status outputs.
+- `EVIDENCE-S4A-TRANSITION-002`: `STATE.json`, closed packet metadata, and
+  sub-slice-aware map verifier output.
+
 ## CLAIMS
 
 - `CLAIM-S4A-CANDIDATE-001`: all 35 S4a donor targets retain exact provenance;
