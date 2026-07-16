@@ -51,6 +51,13 @@ export function verifyMapRepository(root = DEFAULT_ROOT) {
     const packet = readJson(packetFile);
     if (packet.kp_id !== path.basename(state.active_packet)) errors.push('active packet ID differs from its path');
     if (packet.active_slice !== state.current_slice) errors.push('packet and STATE active slices differ');
+    const summaryFile = path.join(packetRoot, packet.summary_ref || '');
+    const summaryRelative = path.relative(root, summaryFile).split(path.sep).join('/');
+    if (!packet.summary_ref || !existsSync(summaryFile)) errors.push('active packet summary is missing');
+    else if (!mapPaths.includes(summaryRelative)) errors.push('MAP omits active packet summary');
+    if (packet.status === 'closed' && !packet.completed_slices?.includes(state.current_slice)) {
+      errors.push('closed packet does not include the current slice');
+    }
   }
 
   const archivePath = path.join(root, state.source_archive?.binding || '');

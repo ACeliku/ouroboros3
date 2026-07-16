@@ -59,7 +59,7 @@
       "target_path": "constitution.md",
       "v1_path": "docs/constitution.md",
       "v1_sha256": "d6c860e1935eb07b23293ca08f2fbc21f7ac8640c1337b3ba079b7fb5f65566f",
-      "target_sha256": "b327b8284b99f19cc51accf5b611a8719700e6f9df3c7505d82fc3253a1407ef",
+      "target_sha256": "979117e3d864905665c36929d1d90f343afc58a9cb3b503b5b0f6120fc45724d",
       "class": "adapted",
       "reason": "Preserve v1's ten-section law in substance and add charter-authorized A1-A8, question, archive, dependency, CAS, and hash-regime boundaries."
     },
@@ -67,7 +67,7 @@
       "target_path": "QUESTIONS.md",
       "v1_path": "knowledge-packets/kp-006-delegation-function-space/design/delegation-function-space.md",
       "v1_sha256": "a3ca2ea173e1f6c396c5ca33dceda550dbd43d0df53bcb366d87ef33888fb636",
-      "target_sha256": "c914b93bb70c75c02d74510df5059d25ea358bc8fb874295bb51ec8af9c75420",
+      "target_sha256": "7090e0daf58d9c37af9d50a7a929554bfedd6f5d945ad23fe89cd57f4abbfc40",
       "class": "adapted",
       "reason": "Extract exact Q0-Q8 estimands into the D10 registry and normalize joint IDs, statuses, and evidence-reference fields.",
       "additional_sources": [

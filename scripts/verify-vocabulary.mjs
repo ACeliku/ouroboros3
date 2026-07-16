@@ -376,10 +376,26 @@ export function validateS1Authority(state, vocabulary, constitution) {
       errors.push('pending S1 authority requires candidate constitution status');
     }
   } else if (gate === 'approved') {
+    if (state.slice_status !== 'complete-owner-ratified'
+      || state.verification?.s1?.status !== 'pass-owner-ratified') {
+      errors.push('approved S1 authority requires completed ratified S1 state');
+    }
     if (vocabulary.status !== 'current') errors.push('approved S1 authority requires current vocabulary status');
     if (!/^Status: founding constitution ratified by explicit owner decision at the S1 gate\.$/m.test(constitution)
       || !/Ratification authority: owner\. Current status: ratified\./.test(constitution)) {
       errors.push('approved S1 authority requires ratified constitution status');
+    }
+    const marker = constitution.match(/Ratified candidate:\s+SHA-256\s+`([a-f0-9]{64})`\s+at repository commit `([a-f0-9]{40})`\./);
+    const ratification = state.verification?.s1?.ratification;
+    if (!marker || ratification?.artifact !== 'constitution.md'
+      || ratification.sha256 !== marker[1] || ratification.commit !== marker[2]) {
+      errors.push('approved S1 authority requires matching candidate hash and commit evidence');
+    }
+    const silence = state.owner_gate_policy?.handoff_silence;
+    if (silence?.unanswered_continuations_before_approval !== 2
+      || silence.result !== 'approved' || silence.status !== 'active'
+      || !silence.owner_decision_ref) {
+      errors.push('owner handoff silence policy differs from the recorded decision');
     }
   } else {
     errors.push(`unknown S1 constitution gate status: ${gate || '<missing>'}`);

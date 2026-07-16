@@ -11,7 +11,7 @@ backtick-delimited path in the table is a required repository-relative path.
 | `.github/workflows/ci.yml` | Hosted verification entry point | current |
 | `AGENTS.md` | Agent operating rules | current |
 | `archive.json` | v1 archive binding | current |
-| `constitution.md` | Candidate binding law pending owner ratification | current |
+| `constitution.md` | Owner-ratified binding law | current |
 | `i-think-the-repository-typed-harbor.md` | Owner-approved build charter | current |
 | `LICENSE` | Project license | current |
 | `MAP.md` | Canonical location map | current |
@@ -19,6 +19,7 @@ backtick-delimited path in the table is a required repository-relative path.
 | `package.json` | Node engine and staged command surface | current |
 | `packets/kp-000-ouroboros-foundation/checkpoint.md` | Active reasoning record | current |
 | `packets/kp-000-ouroboros-foundation/packet.json` | Active packet metadata | current |
+| `packets/kp-000-ouroboros-foundation/SUMMARY.md` | Closed foundation outcome | current |
 | `PORT-MANIFEST.json` | Per-file v1 provenance | current |
 | `QUESTIONS.md` | Q0-Q8 research-question registry | current |
 | `README.md` | Human entry point | current |

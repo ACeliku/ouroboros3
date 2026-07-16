@@ -86,7 +86,7 @@ test('question registry contains exact Q0-Q8 rows with evidence fields', () => {
   assert.ok(rows.every(row => row[4] === 'open' && row[5].length > 0));
 });
 
-test('candidate constitution preserves ten sections, A1-A8, and pending authority', () => {
+test('ratified constitution preserves ten sections, A1-A8, and owner authority', () => {
   assert.deepEqual(validateConstitution(constitution, vocabulary), []);
   const drifted = constitution.replace('`human_attention`', '`human_focus`');
   assert.match(validateConstitution(drifted, vocabulary).join('\n'), /complete-cost vector differs/);
@@ -96,13 +96,18 @@ test('candidate constitution preserves ten sections, A1-A8, and pending authorit
   assert.match(validateConstitution(lostInheritance, vocabulary).join('\n'), /missing inherited section 6 anchor/);
 });
 
-test('S1 authority state fails closed on partial ratification', () => {
+test('S1 authority state fails closed on split or unbound ratification', () => {
   assert.deepEqual(validateS1Authority(state, vocabulary, constitution), []);
   const splitState = structuredClone(state);
-  splitState.owner_gates.s1_constitution = 'approved';
+  splitState.owner_gates.s1_constitution = 'pending';
   const errors = validateS1Authority(splitState, vocabulary, constitution).join('\n');
-  assert.match(errors, /current vocabulary status/);
-  assert.match(errors, /ratified constitution status/);
+  assert.match(errors, /candidate S1 state/);
+  assert.match(errors, /candidate vocabulary status/);
+  assert.match(errors, /candidate constitution status/);
+
+  const unboundState = structuredClone(state);
+  unboundState.verification.s1.ratification.sha256 = '0'.repeat(64);
+  assert.match(validateS1Authority(unboundState, vocabulary, constitution).join('\n'), /matching candidate hash and commit evidence/);
 });
 
 test('repository vocabulary verifier proves positive tree and hostile self-test', () => {

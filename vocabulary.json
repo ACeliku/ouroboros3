@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "kind": "phoenix-vocabulary-v2",
-  "status": "candidate-pending-s1-ratification",
+  "status": "current",
   "source_bindings": {
     "constitution": {
       "path": "docs/constitution.md",

@@ -1,8 +1,12 @@
 # Phoenix Constitution v2
 
-Status: founding candidate pending explicit owner ratification at the S1 gate.
-Until ratified, the owner-approved build charter governs construction and this
-file is testable candidate law, not permission for live execution or spend.
+Status: founding constitution ratified by explicit owner decision at the S1 gate.
+Ratified candidate: SHA-256
+`b327b8284b99f19cc51accf5b611a8719700e6f9df3c7505d82fc3253a1407ef`
+at repository commit `0b1da0bb209c804d748fb8faaba3b12cc5e2dc74`.
+This constitution and the owner-approved build charter govern construction.
+Ratification does not authorize live execution or spend outside a signed
+measurement lane.
 
 The owner has founding authority while the ouroboros3 bootstrap remains
 incomplete. After bootstrap is declared complete, amendments require a frozen
@@ -219,6 +223,7 @@ atoms splits; generated summaries are projections, never a second store.
 
 ## Ratification and rollback
 
-Ratification authority: owner. Current status: pending. Before ratification,
-rollback is deletion or reversion of the S1 candidate commit. After
-ratification, section 10 governs every change.
+Ratification authority: owner. Current status: ratified. The owner ratified the
+candidate identity recorded above on 2026-07-16. This transition changes only
+administrative status and preserves the ratified candidate in Git history;
+section 10 now governs every change.

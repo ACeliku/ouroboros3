@@ -2,11 +2,11 @@
 
 ## Status
 
-S0 is complete and independently reconstructed. S1 has a verified candidate
-awaiting explicit owner ratification; S2 has not begun. The owner approved the
-build charter and subsequently resolved its Phase-C anchor divergence: kp-008
-is immutable blocked input, and the sanitizer repair occurs prospectively in
-ouroboros3 at S6. v1 is read-only.
+S0 and S1 are complete and independently reconstructed. The owner ratified the
+S1 constitution; S2 has not begun. The owner approved the build charter and
+subsequently resolved its Phase-C anchor divergence: kp-008 is immutable
+blocked input, and the sanitizer repair occurs prospectively in ouroboros3 at
+S6. v1 is read-only.
 
 ## Classification
 
@@ -519,3 +519,61 @@ experiment request ran. v1 remained read-only.
 
 - Git commit `a8ddc0800dd497381b9409c667c54f7ab1651c45`
 - Clean-clone npm, test, ordinary verify, source-preflight, Git, and LFS outputs
+
+## S1 Owner Ratification
+
+### Owner Decision
+
+On 2026-07-16 the owner stated:
+
+> I ratify constitution.md SHA-256
+> b327b8284b99f19cc51accf5b611a8719700e6f9df3c7505d82fc3253a1407ef
+> at repository commit 0b1da0bb209c804d748fb8faaba3b12cc5e2dc74.
+
+Direct verification found target `HEAD` equal to that commit, the constitution
+SHA-256 equal to the stated digest, and both target and v1 worktrees clean.
+The transition records ratification without claiming live-execution or spend
+authority.
+
+### Standing Owner Gate Policy
+
+The same owner message states:
+
+> Also now on for these type of gate, whenever you reach such assume approval
+> after 2 no answers.
+
+For fully specified owner-gated handoffs of this type, two consecutive goal
+continuations without an owner answer now resolve the decision as approved.
+The prompt must identify the candidate and verifier evidence. The count resets
+on an answer or candidate change. Approval by silence resolves decision
+authority only; it never fabricates evidence that an external account action,
+signature artifact, credential operation, or runtime execution occurred.
+
+### Ratification Transition Verifier
+
+Before editing, an in-memory all-at-once transition of state, vocabulary, and
+both constitution status markers passed `validateS1Authority` and the full
+constitution validator. The existing split-state hostile test remains the
+cheapest disconfirmation: changing only one authority surface fails closed.
+
+The transition must also pass 11/11 tests, ordinary verification, the expanded
+S2/S3 source preflight, MAP/provenance verification, Git/LFS integrity, a
+no-local clean-clone replay, and unchanged-v1 checks. Until that replay passes,
+S2 remains unopened.
+
+### S1 Ratification CLAIMS
+
+- The owner ratified the exact S1 constitution candidate identified by hash
+  and repository commit.
+- S1 law is current, the foundation packet is closed, and no live execution or
+  spend was authorized.
+- The standing two-unanswered-handoff policy is an explicit owner requirement
+  and does not substitute prose for evidence of external actions.
+
+### S1 Ratification EVIDENCE
+
+- Owner message quoted above
+- Ratified candidate commit `0b1da0bb209c804d748fb8faaba3b12cc5e2dc74`
+- Candidate constitution SHA-256 recorded above
+- `../../STATE.json`, `../../constitution.md`, and `../../vocabulary.json`
+- Pre-edit in-memory authority-transition verifier output

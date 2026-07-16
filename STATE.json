@@ -8,7 +8,7 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S1",
-  "slice_status": "candidate-awaiting-owner-ratification",
+  "slice_status": "complete-owner-ratified",
   "active_packet": "packets/kp-000-ouroboros-foundation",
   "next_experiment_id": "E1-064",
   "registry_hashes": {},
@@ -31,11 +31,20 @@
   "owner_gates": {
     "build_charter": "approved",
     "phase_c_blocked_port": "approved",
-    "s1_constitution": "pending",
+    "s1_constitution": "approved",
     "github_remote_and_first_push": "pending",
     "e1_064_measurement_lane": "pending",
     "v1_archive_notice": "pending",
     "cutover_declaration": "pending"
+  },
+  "owner_gate_policy": {
+    "handoff_silence": {
+      "scope": "fully-specified owner-gated handoffs of this type",
+      "unanswered_continuations_before_approval": 2,
+      "result": "approved",
+      "owner_decision_ref": "packets/kp-000-ouroboros-foundation/checkpoint.md#standing-owner-gate-policy",
+      "status": "active"
+    }
   },
   "verification": {
     "s0": {
@@ -45,7 +54,7 @@
       "source_unchanged": true
     },
     "s1": {
-      "status": "candidate-awaiting-owner-ratification",
+      "status": "pass-owner-ratified",
       "tests": {
         "status": "pass",
         "count": 11
@@ -61,7 +70,14 @@
         "s3_markdown": 2
       },
       "candidate_commit": "a8ddc0800dd497381b9409c667c54f7ab1651c45",
-      "clean_clone": "pass",
+      "ratification": {
+        "artifact": "constitution.md",
+        "sha256": "b327b8284b99f19cc51accf5b611a8719700e6f9df3c7505d82fc3253a1407ef",
+        "commit": "0b1da0bb209c804d748fb8faaba3b12cc5e2dc74",
+        "owner_decision_on": "2026-07-16",
+        "evidence_ref": "packets/kp-000-ouroboros-foundation/checkpoint.md#s1-owner-ratification"
+      },
+      "clean_clone": "pending-ratification-transition",
       "source_unchanged": true,
       "deviation_grade": "L1"
     }

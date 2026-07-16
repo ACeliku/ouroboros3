@@ -1,6 +1,6 @@
 # Phoenix Question Registry (Q0-Q8)
 
-Status: canonical S1 candidate pending constitution ratification.
+Status: canonical under the owner-ratified S1 constitution.
 
 Question estimands are copied exactly from the owner-supplied architect preview
 and are seeded from the sealed v1 note
