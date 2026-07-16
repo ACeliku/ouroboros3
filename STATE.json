@@ -324,6 +324,19 @@
         "broader_mixed_suite_tests": 62,
         "source_unchanged": true
       },
+      "freeze_commit": "0a94e36ea4218cc4a2535ee83e1e31a43c4a7588",
+      "freeze_reconstruction": {
+        "status": "pass",
+        "no_local_object_reuse": true,
+        "setup_retries": 1,
+        "tests": 68,
+        "verify_chain": "pass",
+        "source_bound_verify": "pass",
+        "local_imports": 44,
+        "lfs_fsck": "pass",
+        "git_fsck_strict": "pass",
+        "source_unchanged": true
+      },
       "dependency_corrections": {
         "bounded_repair_forward": "L2",
         "corpus_tests_deferred_to_s5": "L2"

@@ -145,6 +145,22 @@ identifies S4 and this open packet with status `verifier-frozen`.
 Implementation is not yet admitted. Harness target bytes enter only after this
 checkpoint is committed and reconstructed without local object reuse.
 
+## Freeze Commit Reconstruction
+
+Freeze commit `0a94e36ea4218cc4a2535ee83e1e31a43c4a7588` was reconstructed at
+`C:/Users/armir/AppData/Local/Temp/ouroboros3-s4a-freeze-bc608d7229c546d5942e98972be581c9`
+with `--no-local --no-hardlinks`; no alternates file exists. `npm ci` audited
+one package with zero vulnerabilities, 68/68 tests passed, every default
+verifier stage passed, source-bound replay checked 44 local import edges, Git
+LFS fsck passed, strict Git fsck emitted no output, and both target clone and
+v1 source were clean.
+
+The first reconstruction replay treated Node's expected experimental SQLite
+warning on stderr as a terminating PowerShell error. The corrected replay used
+explicit native exit-code checks in the same detached clone. The failed setup
+attempt is preserved and supplies no pass evidence; reconstruction setup
+retries equal one.
+
 ## CLAIMS
 
 - `CLAIM-S4A-FREEZE-001`: the S4a source and dependency boundary is exact and
@@ -154,6 +170,8 @@ checkpoint is committed and reconstructed without local object reuse.
 - `CLAIM-S4A-FREEZE-003`: bounded repair must move forward, while both
   corpus-bound integration files must remain deferred intact until S5.
 - `CLAIM-S4A-FREEZE-004`: implementation is not admitted by this checkpoint.
+- `CLAIM-S4A-FREEZE-005`: the committed freeze reconstructs without local Git
+  object reuse and passes all frozen gates.
 
 ## EVIDENCE
 
@@ -166,3 +184,5 @@ checkpoint is committed and reconstructed without local object reuse.
 - `EVIDENCE-S4A-FREEZE-004`: 68/68 local tests, the passing default verifier
   chain, passing source-bound replay with 44 local imports, open packet status,
   and `verifier-frozen` state.
+- `EVIDENCE-S4A-FREEZE-005`: exact freeze commit, no-local reconstruction path,
+  npm, test, verifier, source, LFS, strict Git, and clean-worktree outputs.
