@@ -290,8 +290,14 @@ export function validateS4bClosure(root = DEFAULT_ROOT, { sourceBound = false } 
   if (state.current_slice !== 'S4' || (!s4bActive && !s4bSucceeded)) {
     errors.push('STATE identifies neither active nor completed S4b');
   }
-  if (!state.verification?.s4?.completed_sub_slices?.includes('S4a') || state.admitted_slices?.includes('S4')) {
-    errors.push('STATE S4b boundary loses S4a or admits whole S4');
+  const wholeS4Closed = state.admitted_slices?.includes('S4')
+    && state.verification?.s4?.status === 'pass'
+    && state.verification?.s4?.completed_sub_slices?.includes('S4d')
+    && state.verification?.s4?.s4d?.whole_s4_admitted === true;
+  if (!state.verification?.s4?.completed_sub_slices?.includes('S4a')
+      || state.verification?.s4?.s4b?.whole_s4_admitted !== false
+      || (state.admitted_slices?.includes('S4') && !wholeS4Closed)) {
+    errors.push('STATE S4b boundary loses S4a or has an invalid whole-S4 successor');
   }
 
   let localImports = 0;

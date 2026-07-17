@@ -37,7 +37,7 @@ test('S4b target verifier rejects provenance, authority, extraction, and deferra
     value => { value.manifest.files.find(row => row.target_path === 'lib/direct-comparator.mjs').target_sha256 = '0'.repeat(64); },
     value => { value.deferredPresent.push('test/semantic-rubric.test.mjs'); },
     value => { value.targetFiles['test/s4b-think-pipeline.test.mjs'] = ''; },
-    value => { value.state.admitted_slices.push('S4'); },
+    value => { value.state.verification.s4.s4b.whole_s4_admitted = true; },
   ];
   for (const mutate of hostiles) {
     const hostile = structuredClone(documents);

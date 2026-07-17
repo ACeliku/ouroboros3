@@ -280,3 +280,56 @@ no-local/no-hardlink clone.
   absent deferred/excluded targets, pending owner gates, static-only workflow,
   clean immutable source, zero project request counters, and
   `whole_s4_admitted: false`.
+
+## Closure Transition
+
+Candidate commit `c117e2a29a06e8b9b5ac55ab98935618d4d5dbae` passed the governed
+`clean-clone:verify` command. The disposable clone used `--no-local` and
+`--no-hardlinks`, had exact candidate/clone HEAD, no alternates file, and
+passed npm install, admitted-source bootstrap and verification, the complete
+test and verifier commands, Git LFS fsck, strict Git fsck, zero-unreachable
+inspection, and final clean status. The verifier removed its disposable clone
+after completion. Its captured output did not expose npm vulnerability detail,
+source-bootstrap Git-attempt counts, or helper resource telemetry; those values
+remain unknown.
+
+That reconstruction satisfies the final missing causal gate for S4. The packet
+is closed, S4d is complete, S4a through S4d appear in the completed sub-slice
+set, and S4 is admitted. This admission does not change the pending S5, S6,
+S7, or remote owner gates.
+
+The first default-chain run against the transition failed because the S4b
+freeze verifier treated every later whole-S4 admission as premature. After an
+exact completed-S4d successor condition was added, the next focused probe found
+the analogous packet-lifecycle seam in the S4d freeze verifier: it still
+required an open packet's S4d successor after the packet had legitimately
+closed toward S5. Both failures remain visible; neither verifier was broadly
+relaxed. The corrected transition passes 57/57 S4d tests, 423/423 repository
+tests, the complete default chain, and source-bound manifest, S3, S4a, S4b,
+S4c, S4d-freeze, and S4d-target replay.
+
+No project model, provider, worker, Docker, experiment, benchmark, live OMP,
+or remote-Git request occurred during transition verification. Raw underlying
+HTTP and resource telemetry remains unknown.
+
+## CLAIMS
+
+- `CLAIM-S4D-CLOSURE-001`: the exact S4d candidate reconstructs without local
+  object reuse and closes every frozen S4d gate.
+- `CLAIM-S4D-CLOSURE-002`: S4a through S4d jointly satisfy the charter's
+  whole-S4 admission boundary.
+- `CLAIM-S4D-CLOSURE-003`: whole-S4 admission leaves S5 authoring/snapshot,
+  the S6 sanitizer repair, S7 live execution, historical v2 replays, and remote
+  CI unavailable.
+
+## EVIDENCE
+
+- `EVIDENCE-S4D-CLOSURE-001`: exact candidate/clone commit, no-local/no-hardlink
+  flags, absent alternates, passing npm/source/test/verify/LFS/Git checks, zero
+  unreachable objects, and clean final clone.
+- `EVIDENCE-S4D-CLOSURE-002`: closed packet and exact STATE transition, 57/57
+  focused tests, 423/423 full tests, passing default chain, and all passing
+  source-bound predecessor/current replays.
+- `EVIDENCE-S4D-CLOSURE-003`: preserved transition failures, unchanged pending
+  owner/downstream gates, zero project request counters, and explicit unknown
+  raw helper/resource fields.

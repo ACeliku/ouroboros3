@@ -6,7 +6,8 @@ import {
 } from '../scripts/verify-s4d-target.mjs';
 
 test('S4d target materializes the frozen verify-chain and OMP boundary', () => {
-  const result = validateS4dTargetDocuments(loadS4dTargetDocuments(process.cwd()));
+  const documents = loadS4dTargetDocuments(process.cwd());
+  const result = validateS4dTargetDocuments(documents);
   assert.deepEqual(result.errors, []);
   assert.deepEqual(result.counts, {
     source_targets: 34,
@@ -23,7 +24,7 @@ test('S4d target materializes the frozen verify-chain and OMP boundary', () => {
     omp_profiles: 6,
     deferred_targets: 0,
     excluded_targets: 0,
-    whole_s4_admitted: false,
+    whole_s4_admitted: documents.state.verification.s4.s4d.status === 'pass',
   });
 });
 
@@ -44,7 +45,7 @@ test('S4d target verifier rejects provenance, authority, replay, and admission d
     value => { value.excludedPresent.push('lib/adaptive-omp-calibration.mjs'); },
     value => { value.currentPresent.push('CURRENT'); },
     value => { value.targetFiles['.omp/skills/phoenix-think/SKILL.md'] += '\nmirror drift\n'; },
-    value => { value.state.admitted_slices.push('S4'); },
+    value => { value.state.verification.s4.s4d.whole_s4_admitted = !value.state.verification.s4.s4d.whole_s4_admitted; },
     value => { value.state.verification.s4.s4d.remote_ci_claimed = true; },
   ];
   for (const mutate of hostiles) {

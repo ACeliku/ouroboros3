@@ -421,7 +421,10 @@ export function validateS4dClosure(root = DEFAULT_ROOT, { sourceBound = false } 
   const packet = readJson(path.join(root, 'packets/kp-006-verify-chain-omp/packet.json'));
   const packetLifecycleValid = packet.status === 'open'
     || (packet.status === 'closed' && packet.completed_sub_slices?.includes('S4d'));
-  if (!packetLifecycleValid || packet.active_slice !== 'S4' || packet.next_sub_slice !== 'S4d'
+  const packetSuccessorValid = packet.status === 'open'
+    ? packet.next_slice === 'S4' && packet.next_sub_slice === 'S4d'
+    : packet.next_slice === 'S5' && packet.next_sub_slice === null;
+  if (!packetLifecycleValid || !packetSuccessorValid || packet.active_slice !== 'S4'
       || packet.source_closure_ref !== 'source-closure.json') errors.push('S4d packet state differs');
 
   const manifest = readJson(path.join(root, 'PORT-MANIFEST.json'));

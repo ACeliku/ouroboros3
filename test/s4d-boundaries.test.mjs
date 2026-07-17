@@ -67,8 +67,13 @@ test('S4d preserves zero requests, the S6 repair block, and unadmitted S4', () =
     'experiment_requests', 'benchmark_requests', 'live_omp_requests',
   ]) assert.equal(closure.request_boundary[name], 0);
   assert.equal(state.owner_gates.e1_064_measurement_lane, 'pending');
-  assert.equal(state.admitted_slices.includes('S4'), false);
-  assert.equal(state.verification.s4.s4d.whole_s4_admitted, false);
+  const s4Closed = state.verification.s4.s4d.status === 'pass';
+  assert.equal(state.admitted_slices.includes('S4'), s4Closed);
+  assert.equal(state.verification.s4.s4d.whole_s4_admitted, s4Closed);
+  if (s4Closed) {
+    assert.equal(state.verification.s4.status, 'pass');
+    assert.ok(state.verification.s4.completed_sub_slices.includes('S4d'));
+  }
   assert.deepEqual(state.blocked_repairs.find(row => row.id === 'phase-c-swe-workspace-sanitizer'), {
     id: 'phase-c-swe-workspace-sanitizer',
     source_packet: 'kp-008-task-substrate',

@@ -125,8 +125,9 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-005-campaign-benchmark/packet.json` | Closed S4c packet metadata | current |
 | `packets/kp-005-campaign-benchmark/SUMMARY.md` | Closed S4c campaign and benchmark outcome | current |
 | `packets/kp-005-campaign-benchmark/source-closure.json` | Frozen S4c source, exclusion, adaptation, config, and test boundary | current |
-| `packets/kp-006-verify-chain-omp/checkpoint.md` | Active S4d prior-art, failure, dependency, and verifier record | current |
-| `packets/kp-006-verify-chain-omp/packet.json` | Active S4d packet metadata | current |
+| `packets/kp-006-verify-chain-omp/checkpoint.md` | Closed S4d reasoning, failure, dependency, and verifier record | current |
+| `packets/kp-006-verify-chain-omp/packet.json` | Closed S4d packet metadata | current |
+| `packets/kp-006-verify-chain-omp/SUMMARY.md` | Closed S4d and whole-S4 outcome | current |
 | `packets/kp-006-verify-chain-omp/source-closure.json` | Frozen S4d verify-chain, OMP, deferral, and adaptation boundary | current |
 | `PORT-MANIFEST.json` | Per-file v1 provenance | current |
 | `QUESTIONS.md` | Q0-Q8 research-question registry | current |

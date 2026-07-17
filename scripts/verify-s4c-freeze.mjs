@@ -456,10 +456,15 @@ export function validateS4cClosure(root = DEFAULT_ROOT, { sourceBound = false } 
   if (state.current_slice !== 'S4' || (!s4cActive && !s4cSucceeded)) {
     errors.push('STATE identifies neither active nor completed S4c');
   }
+  const wholeS4Closed = state.admitted_slices?.includes('S4')
+    && state.verification?.s4?.status === 'pass'
+    && state.verification?.s4?.completed_sub_slices?.includes('S4d')
+    && state.verification?.s4?.s4d?.whole_s4_admitted === true;
   if (!state.verification?.s4?.completed_sub_slices?.includes('S4a')
       || !state.verification?.s4?.completed_sub_slices?.includes('S4b')
-      || state.admitted_slices?.includes('S4') || state.verification?.s4?.s4c?.whole_s4_admitted !== false) {
-    errors.push('STATE S4c boundary loses completed predecessors or admits whole S4');
+      || state.verification?.s4?.s4c?.whole_s4_admitted !== false
+      || (state.admitted_slices?.includes('S4') && !wholeS4Closed)) {
+    errors.push('STATE S4c boundary loses completed predecessors or has an invalid whole-S4 successor');
   }
   const blocked = state.blocked_repairs?.find(row => row.id === 'phase-c-swe-workspace-sanitizer');
   if (blocked?.earliest_slice !== 'S6' || blocked?.status !== 'blocked-until-s6') {

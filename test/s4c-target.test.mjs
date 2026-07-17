@@ -41,7 +41,7 @@ test('S4c target verifier rejects provenance, authority, deferral, policy, and e
     value => { value.deferredPresent.push('test/executable-think-pair.test.mjs'); },
     value => { value.targetFiles['test/s4c-artifact-transfer.test.mjs'] = ''; },
     value => { value.package.scripts['product:cohort:pair:live'] = 'node excluded.mjs'; },
-    value => { value.state.admitted_slices.push('S4'); },
+    value => { value.state.verification.s4.s4c.whole_s4_admitted = true; },
   ];
   for (const mutate of hostiles) {
     const hostile = structuredClone(documents);

@@ -285,7 +285,12 @@ export function validateS4bTargetDocuments(documents) {
     && s4?.active_sub_slice === 'S4b';
   const s4bClosed = s4?.completed_sub_slices?.includes('S4b') && s4?.s4b?.closure?.status === 'pass';
   if (!s4bCurrent && !s4bClosed) errors.push('STATE does not retain the S4b target');
-  if (state.admitted_slices?.includes('S4') || s4?.s4b?.whole_s4_admitted !== false) errors.push('STATE admits whole S4 during S4b');
+  const wholeS4Closed = state.admitted_slices?.includes('S4') && s4?.status === 'pass'
+    && s4?.completed_sub_slices?.includes('S4d') && s4?.s4d?.whole_s4_admitted === true;
+  if (s4?.s4b?.whole_s4_admitted !== false
+      || (state.admitted_slices?.includes('S4') && !wholeS4Closed)) {
+    errors.push('STATE has an invalid whole-S4 successor after S4b');
+  }
   const requests = closure.request_boundary;
   for (const key of ['model_requests', 'provider_requests', 'worker_requests', 'docker_requests', 'experiment_requests', 'live_omp_requests']) {
     if (requests[key] !== 0) errors.push(`S4b request boundary differs: ${key}`);
