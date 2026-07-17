@@ -403,7 +403,11 @@ export function validateS4dClosure(root = DEFAULT_ROOT, { sourceBound = false } 
   const s4dCandidate = state.active_packet === 'packets/kp-006-verify-chain-omp'
     && state.verification?.s4?.active_sub_slice === 'S4d' && s4d?.status === 'candidate-pass';
   const s4dSucceeded = s4d?.status === 'pass' && state.verification?.s4?.completed_sub_slices?.includes('S4d');
-  if (state.current_slice !== 'S4' || (!s4dActive && !s4dCandidate && !s4dSucceeded)) {
+  const s5Successor = state.current_slice === 'S5'
+    && state.active_packet === 'packets/kp-000-ouroboros-foundation'
+    && ['source-frozen', 'candidate-pass', 'pass'].includes(state.verification?.s5?.status)
+    && state.verification?.s4?.status === 'pass' && state.admitted_slices?.includes('S4');
+  if ((state.current_slice !== 'S4' && !s5Successor) || (!s4dActive && !s4dCandidate && !s4dSucceeded)) {
     errors.push('STATE identifies neither active, candidate, nor completed S4d');
   }
   const wholeS4Pending = !state.admitted_slices?.includes('S4') && s4d?.whole_s4_admitted === false;

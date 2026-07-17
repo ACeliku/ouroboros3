@@ -453,7 +453,11 @@ export function validateS4cClosure(root = DEFAULT_ROOT, { sourceBound = false } 
     && state.verification?.s4?.s4c?.status === 'source-frozen';
   const s4cSucceeded = state.verification?.s4?.s4c?.status === 'pass'
     && state.verification?.s4?.completed_sub_slices?.includes('S4c');
-  if (state.current_slice !== 'S4' || (!s4cActive && !s4cSucceeded)) {
+  const s5Successor = state.current_slice === 'S5'
+    && state.active_packet === 'packets/kp-000-ouroboros-foundation'
+    && ['source-frozen', 'candidate-pass', 'pass'].includes(state.verification?.s5?.status)
+    && state.verification?.s4?.status === 'pass' && state.admitted_slices?.includes('S4');
+  if ((state.current_slice !== 'S4' && !s5Successor) || (!s4cActive && !s4cSucceeded)) {
     errors.push('STATE identifies neither active nor completed S4c');
   }
   const wholeS4Closed = state.admitted_slices?.includes('S4')

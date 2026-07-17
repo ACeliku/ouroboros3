@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "kind": "s5-source-closure",
+  "archive_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+  "captured_on": "2026-07-17",
+  "counts": {
+    "admitted_files": 22,
+    "byte_targets": 18,
+    "adapted_targets": 4,
+    "design_documents": 4,
+    "omp_snapshot_files": 12,
+    "draft_papers": 3,
+    "restored_test_files": 3,
+    "restored_source_tests": 11,
+    "founding_atoms": 6,
+    "external_primary_sources": 5
+  },
+  "admitted_files": [
+    {
+      "target_path": "docs/design/delegation-function-space.md",
+      "v1_path": "knowledge-packets/kp-006-delegation-function-space/design/delegation-function-space.md",
+      "v1_sha256": "a3ca2ea173e1f6c396c5ca33dceda550dbd43d0df53bcb366d87ef33888fb636",
+      "v1_bytes": 20333,
+      "class": "byte",
+      "reason": "Byte-identical canonical delegation-function design note."
+    },
+    {
+      "target_path": "docs/design/artifact-transfer.md",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/design/artifact-transfer.md",
+      "v1_sha256": "640f7d007d3011ca56485d586bdf78edeac72a72cf05db8b9f6fcbe126120d9a",
+      "v1_bytes": 11308,
+      "class": "byte",
+      "reason": "Byte-identical v1 artifact-transfer design with its non-empirical claim boundary preserved."
+    },
+    {
+      "target_path": "docs/design/delegation-economics.md",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/design/delegation-economics.md",
+      "v1_sha256": "0cf684c91f2832847ac4ef2b8bdade548c6b1787f6c90b080c10900973a10ae3",
+      "v1_bytes": 15019,
+      "class": "byte",
+      "reason": "Byte-identical v1 economics design retained as archive-provenance planning input."
+    },
+    {
+      "target_path": "docs/roadmap.md",
+      "v1_path": "docs/roadmap.md",
+      "v1_sha256": "01d3a77af87733671fb33a1fcefde8e9f2f999ca39475a052b6f6334ae436b16",
+      "v1_bytes": 27245,
+      "class": "adapted",
+      "reason": "Distill the v1 E0-E4 trajectory into the owner-approved Ouroboros3 S5-S8 campaign and gate order."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/README.md",
+      "v1_path": "knowledge/omp-v16.4.6/README.md",
+      "v1_sha256": "e8ad30eabb828c84dc39c6bc6d2ce37d6e04eb0c7138658704cc66bc18ac7917",
+      "v1_bytes": 479,
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP documentation snapshot description."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/manifest.json",
+      "v1_path": "knowledge/omp-v16.4.6/manifest.json",
+      "v1_sha256": "9801b0ff9ccb3c8b998e9210cdb75c38b0cce50ed0856f2b1893c133eaff8a82",
+      "v1_bytes": 1653,
+      "class": "byte",
+      "reason": "Byte-identical OMP snapshot provenance and file manifest."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/auth-broker-gateway.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/auth-broker-gateway.md",
+      "v1_sha256": "8ecccc108f62370b90ed872f41859ed2b69dc791cb7c2b8d8917a252ca20f52d",
+      "v1_bytes": 20215,
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/config-usage.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/config-usage.md",
+      "v1_sha256": "6e5220848395a4ad562f0350ff036c18d8404e53cbb306100c29a817ec6aa013",
+      "v1_bytes": 13338,
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/context-files.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/context-files.md",
+      "v1_sha256": "e739003c446fadcdb7914e43291fb35c92b2590bf75cf452961ef4e8187ec7da",
+      "v1_bytes": 16886,
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/extension-loading.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/extension-loading.md",
+      "v1_sha256": "5b98c96c6bea7bb092c17fb5c3782c0aa57646512a076d552de90c8fc46f3096",
+      "v1_bytes": 8321,
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/extensions.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/extensions.md",
+      "v1_sha256": "47035081a74ac9905e397c332ccacc9a9a7a163029a8fc2518b7e9d2b14c8f58",
+      "v1_bytes": 15536,
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/models.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/models.md",
+      "v1_sha256": "ed538f7b4517c79a03083d9f39788bd0343a720e052687ef2251977bfba95ef4",
+      "v1_bytes": 32571,
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/rpc.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/rpc.md",
+      "v1_sha256": "53dea9a23aa49eaefb02f677ea33a3837931e7f09a821c9425bd635402295b75",
+      "v1_bytes": 19359,
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/settings.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/settings.md",
+      "v1_sha256": "6f79dff71d9c764d1b8540c61fe9b586bb1f0a7fa06f31c40932fd7b25e2ce44",
+      "v1_bytes": 39770,
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/system-prompt-customization.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/system-prompt-customization.md",
+      "v1_sha256": "34293a03da90ec4c92e6d9e3f12a767bddb4539f8f3343911541f12173dbd9ea",
+      "v1_bytes": 12832,
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/task-agent-discovery.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/task-agent-discovery.md",
+      "v1_sha256": "dc830dd3b51d85d2a91b2baec55652daa9eff12d4655484ef96345e42e79f680",
+      "v1_bytes": 8860,
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "draft papers/lift_tensor_methods.md",
+      "v1_path": "draft papers/lift_tensor_methods.md",
+      "v1_sha256": "b23d70ce6fda0c5039012252cbeef5da698d114768dae0635cf83d34f08f626b",
+      "v1_bytes": 25580,
+      "class": "byte",
+      "reason": "Byte-identical draft with its existing claim status preserved."
+    },
+    {
+      "target_path": "draft papers/paper_claim_audit.md",
+      "v1_path": "draft papers/paper_claim_audit.md",
+      "v1_sha256": "a4422ab79dbcb17fed87cbd6d56c2e949bf83fbf32f41f41a559421af43d61ec",
+      "v1_bytes": 19847,
+      "class": "byte",
+      "reason": "Byte-identical paper claim-audit record."
+    },
+    {
+      "target_path": "draft papers/transfer_signatures_v0_2.md",
+      "v1_path": "draft papers/transfer_signatures_v0_2.md",
+      "v1_sha256": "07ebf204458d0e8d14e73c4ed3561efa8e16b7d06d8c3b3d20c620acd1b696ae",
+      "v1_bytes": 23599,
+      "class": "byte",
+      "reason": "Byte-identical draft with its existing claim status preserved."
+    },
+    {
+      "target_path": "test/corpus-projection.test.mjs",
+      "v1_path": "test/corpus-projection.test.mjs",
+      "v1_sha256": "4feaefe617c73f1a97328f59e1fb63650a247dafa87d85e88fc15f7a8990ee0b",
+      "v1_bytes": 2890,
+      "class": "adapted",
+      "source_tests": 2,
+      "reason": "Retarget the deferred whole-corpus and invalidation tests from v1 knowledge-packets and packet-local DDL to the S5 root packet corpus and root DDL."
+    },
+    {
+      "target_path": "test/knowledge-authoring.test.mjs",
+      "v1_path": "test/knowledge-authoring.test.mjs",
+      "v1_sha256": "e8edcd46581ac91e18936c32c8db3851d160b8a35b5394ede3edfca3a610195d",
+      "v1_bytes": 4867,
+      "class": "adapted",
+      "source_tests": 2,
+      "reason": "Retarget donor authoring semantics to a copied S5 packet corpus without importing the complete v1 knowledge tree."
+    },
+    {
+      "target_path": "test/run-projection.test.mjs",
+      "v1_path": "test/run-projection.test.mjs",
+      "v1_sha256": "44be24c69c45b7701d40569614b1af62449f86caf1af1d74513c10e58ea2a12e",
+      "v1_bytes": 21669,
+      "class": "adapted",
+      "source_tests": 7,
+      "reason": "Retarget the deferred synthetic preserved-run projection tests to the S5 root packet corpus and root DDL while retaining zero live requests."
+    }
+  ],
+  "founding_atoms": [
+    {
+      "atom_id": "GOAL-000-001",
+      "type": "goal",
+      "logical_key": "goal.phoenix.verified-accuracy-per-complete-cost",
+      "archive_source_path": "knowledge-packets/kp-000-relational-foundation/atoms/GOAL-000-001.json",
+      "v1_sha256": "2e45f20b2bb1606d1226fa2d6451553185f9e1b864d769880d060a751af97fb2"
+    },
+    {
+      "atom_id": "DECISION-000-001",
+      "type": "decision",
+      "logical_key": "decision.restart.clean-typed-harbor",
+      "archive_source_path": "knowledge-packets/kp-000-relational-foundation/atoms/DECISION-000-001.json",
+      "v1_sha256": "8c9508ab33646048e281624e875833ac41e38ec7072a727e43b041161e827249"
+    },
+    {
+      "atom_id": "DECISION-000-002",
+      "type": "decision",
+      "logical_key": "decision.dependencies.zero-baseline",
+      "archive_source_path": "knowledge-packets/kp-000-relational-foundation/atoms/CONSTRAINT-000-002.json",
+      "v1_sha256": "3a67687f1bb45a4d1f171627a14e7537427886ca9a424d80cfebafc70bb6ee05"
+    },
+    {
+      "atom_id": "DECISION-000-003",
+      "type": "decision",
+      "logical_key": "decision.cutover.owner-gated",
+      "archive_source_path": "docs/roadmap.md",
+      "v1_sha256": "01d3a77af87733671fb33a1fcefde8e9f2f999ca39475a052b6f6334ae436b16"
+    },
+    {
+      "atom_id": "INVARIANT-000-001",
+      "type": "invariant",
+      "logical_key": "invariant.archive.read-only-volume",
+      "archive_source_path": "knowledge-packets/kp-000-relational-foundation/atoms/CONSTRAINT-000-001.json",
+      "v1_sha256": "bcbb173568d2232cc3677901458cfe1d61fe146a91e179fe2e75583a3a1bf53e"
+    },
+    {
+      "atom_id": "CONSTRAINT-000-001",
+      "type": "constraint",
+      "logical_key": "constraint.execution.zero-request-default",
+      "archive_source_path": "knowledge-packets/kp-006-delegation-function-space/design/delegation-function-space.md",
+      "v1_sha256": "a3ca2ea173e1f6c396c5ca33dceda550dbd43d0df53bcb366d87ef33888fb636"
+    }
+  ],
+  "adaptation_contract": {
+    "canonical_packet": "packets/kp-000-ouroboros-foundation",
+    "legacy_packet_migration": {
+      "from_status": "closed",
+      "freeze_status": "open",
+      "authoring_status": "active",
+      "sealed_status": "complete",
+      "allowed_packet": "kp-000-ouroboros-foundation",
+      "creates_second_packet": false,
+      "preserves_s0_s1_history": true
+    },
+    "atom_schema": {
+      "ref": "contracts/atom.schema.json",
+      "version": 1,
+      "sha256": "28eb7f2837cd1fd6d9fea2ba3adbb6a588c18406c544a66bbbf74df30310be84"
+    },
+    "archive_relation_policy": {
+      "binding_ref": "archive.json",
+      "cross_volume_relation_targets_allowed": false,
+      "archive_predecessors_in_provenance_and_details": true,
+      "ghost_atoms_allowed": false
+    },
+    "experiments": {
+      "readme": "experiments/README.md",
+      "next_experiment_id": "E1-064",
+      "experiment_records_created": 0
+    },
+    "vault_projection": {
+      "script": "C:/Users/armir/PhoenixVault/refresh-vault.ps1",
+      "source_record_sha256": "cd2f342085928c472808a0c1e9af149c95052b01eec7cdfb3b8705bdbc9440d7",
+      "default_repo_before_s8": "B:/MythiPiPhonenix",
+      "explicit_s5_repo": "B:/ouroboros3",
+      "target_packet_root": "packets",
+      "vault_is_projection": true,
+      "vault_is_canonical": false
+    },
+    "downstream_gates": {
+      "s6_sanitizer_repair": "blocked-until-s6",
+      "s7_measurement_lane": "pending",
+      "remote_ci": "pending",
+      "cutover": "pending"
+    }
+  },
+  "external_primary_sources": [
+    {
+      "source": "https://www.rfc-editor.org/info/rfc8785/",
+      "authority": "RFC Editor",
+      "disposition": "adopt",
+      "application": "Bind atom content hashes to deterministic canonical JSON bytes."
+    },
+    {
+      "source": "https://www.w3.org/TR/prov-dm/",
+      "authority": "W3C",
+      "disposition": "adapt",
+      "application": "Retain entity, activity, and agent provenance distinctions without importing a general ontology."
+    },
+    {
+      "source": "https://git-scm.com/docs/revisions.html",
+      "authority": "Git",
+      "disposition": "adopt",
+      "application": "Use immutable commit:path archive blob references for v1 provenance."
+    },
+    {
+      "source": "https://obsidian.md/help/data-storage",
+      "authority": "Obsidian",
+      "disposition": "adapt",
+      "application": "Render plain Markdown notes into an external disposable vault and reject the vault as canonical state."
+    },
+    {
+      "source": "https://github.com/can1357/oh-my-pi/tree/20c0a2e4101d8507e7cbbaf547baa4f9f2340b73/packages/coding-agent/docs",
+      "authority": "Oh My Pi upstream",
+      "disposition": "adopt",
+      "application": "Retain only the exact pinned v16.4.6 documentation snapshot; reject in-place update or execution claims."
+    }
+  ],
+  "request_boundary": {
+    "model_requests": 0,
+    "provider_requests": 0,
+    "worker_requests": 0,
+    "docker_requests": 0,
+    "experiment_requests": 0,
+    "benchmark_requests": 0,
+    "live_omp_requests": 0
+  }
+}

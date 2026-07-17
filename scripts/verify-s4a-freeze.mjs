@@ -256,7 +256,13 @@ export function validateS4aClosure(root = DEFAULT_ROOT, { sourceBound = false } 
   const s4aCurrent = state.active_packet === 'packets/kp-003-core-execution-harness';
   const s4aClosed = state.verification?.s4?.completed_sub_slices?.includes('S4a')
     && state.verification?.s4?.closure?.status === 'pass';
-  if (state.current_slice !== 'S4' || (!s4aCurrent && !s4aClosed)) errors.push('STATE does not retain closed S4a');
+  const s5Successor = state.current_slice === 'S5'
+    && state.active_packet === 'packets/kp-000-ouroboros-foundation'
+    && ['source-frozen', 'candidate-pass', 'pass'].includes(state.verification?.s5?.status)
+    && state.verification?.s4?.status === 'pass' && state.admitted_slices?.includes('S4');
+  if ((state.current_slice !== 'S4' && !s5Successor) || (!s4aCurrent && !s4aClosed)) {
+    errors.push('STATE does not retain closed S4a');
+  }
 
   const manifest = readJson(path.join(root, 'PORT-MANIFEST.json'));
   for (const inherited of closure.inherited_foundations || []) {

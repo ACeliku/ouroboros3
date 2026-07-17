@@ -3,16 +3,19 @@
   "kp_id": "kp-000-ouroboros-foundation",
   "title": "Ouroboros3 Foundation",
   "tier": "THINK",
-  "status": "closed",
+  "status": "open",
   "objective": "Build a clean Phoenix volume from the sealed v1 archive through typed, independently verifiable slices without importing historical or evidence-path debt.",
   "created_on": "2026-07-16",
   "authority_ref": "../../i-think-the-repository-typed-harbor.md",
-  "active_slice": "S1",
+  "active_slice": "S5",
   "completed_slices": [
     "S0",
     "S1"
   ],
-  "next_slice": "S2",
+  "next_slice": "S5",
+  "s5_previous_packet_ref": "../kp-006-verify-chain-omp/packet.json",
+  "s5_source_closure_ref": "s5-source-closure.json",
+  "s5_migration_status": "source-frozen",
   "atom_format": "atoms/*.json",
   "summary_ref": "SUMMARY.md"
 }

@@ -603,3 +603,163 @@ S2 remains unopened.
 
 - Git commit `f4dc8a01293ebf501afbcf981de3a2dfd26a08a7`
 - Clean-clone npm, test, verify, source-preflight, Git, and LFS outputs
+
+## S5 Knowledge Seed Freeze
+
+### Classification
+
+S5 is `THINK`, not `DIRECT`, because it crosses a legacy packet lifecycle,
+archive provenance, atom identity, restored corpus tests, immutable donor
+documents, an external disposable vault, and downstream owner gates. The
+owner-approved charter selects the content boundary; the frozen verifier below
+prevents implementation from redefining it.
+
+### Prior Art
+
+Checked 2026-07-17 against primary standards and official project sources:
+
+| Source | Disposition | Application |
+| --- | --- | --- |
+| https://www.rfc-editor.org/info/rfc8785/ | adopt | Bind atom content hashes to deterministic canonical JSON bytes. |
+| https://www.w3.org/TR/prov-dm/ | adapt | Retain entity, activity, and agent provenance distinctions without importing a general ontology. |
+| https://git-scm.com/docs/revisions.html | adopt | Use immutable commit:path archive blob references for v1 provenance. |
+| https://obsidian.md/help/data-storage | adapt | Render plain Markdown into an external disposable vault; reject the vault as canonical state. |
+| https://github.com/can1357/oh-my-pi/tree/20c0a2e4101d8507e7cbbaf547baa4f9f2340b73/packages/coding-agent/docs | adopt | Retain only the exact pinned v16.4.6 documentation snapshot; reject in-place update and execution claims. |
+
+Two web-tool calls issued six search queries to locate these sources. Raw
+underlying HTTP requests, CPU, memory, energy, and helper usage are unknown.
+No project model, provider, worker, Docker, experiment, benchmark, or live OMP
+request occurred.
+
+### Problem And Hypothesis
+
+The charter places six founding atoms in the existing
+`kp-000-ouroboros-foundation`, but that packet closed under the pre-S5 build
+lifecycle and has no atom manifest, artifact registry, schema binding, or seal.
+Creating a new packet would violate the chartered canonical location and create
+a second foundation truth. Reopening every closed packet would violate atomic
+packet law.
+
+The bounded hypothesis is that one explicit `kp-000` migration from legacy
+`closed` through build `open`, atomized `active`, and sealed `complete` can
+finish the same foundation milestone without creating another packet. The six
+current atoms bind exact v1 commit:path blobs through provenance and details.
+Cross-volume relation targets remain forbidden because the atom schema accepts
+only locally resolvable atom IDs; no ghost archive atoms or invalid relation
+shape will be invented.
+
+### Frozen Boundary
+
+- Source closure: 22 files at immutable v1 commit
+  `a2e4c1950aaf0a1f302c891ae292d18ef8d517f5`; 18 byte ports and 4 bounded
+  adaptations.
+- Content: four design/roadmap documents, twelve OMP snapshot files, three
+  draft papers, and three restored donor tests carrying eleven top-level cases.
+- Corpus: exactly six founding atoms with one goal, three decisions, one
+  invariant, and one constraint; no imported v1 corpus or evidence tree.
+- Projection: PhoenixVault remains external and disposable. Its default remains
+  v1 until S8, while explicit `-Repo B:\ouroboros3` must render `packets/`.
+- Experiments: only `experiments/README.md`; `next_experiment_id` remains
+  `E1-064`, with no experiment record or measurement lane.
+- Gates: kp-008 remains blocked until S6; S7 measurement, remote CI, and
+  cutover remain pending; every governed request counter remains zero.
+
+The cheapest disconfirmation is `npm run test:s5-freeze` followed by
+`npm run verify:s5-source`. It rejects file/hash/class/count drift, packet or
+atom identity drift, archive ghost relations, a canonical vault, experiment or
+gate advancement, and any request counter above zero before target materializes.
+
+### Localization Failures
+
+- A read of absent target `test/knowledge-authoring.test.mjs` failed before the
+  correct S4b synthetic replacement and deferred v1 donor path were inspected.
+- Four reads guessed nonexistent v1 packet `kp-000-phoenix-bootstrap`; listing
+  established the actual archive packet as `kp-000-relational-foundation`.
+- An over-broad whole-drive `refresh-vault.ps1` search was terminated; the
+  narrowed lookup found `C:\Users\armir\PhoenixVault\refresh-vault.ps1`.
+- The vault generator currently hardcodes `knowledge-packets/`, so explicit
+  target rendering is expected to fail until the frozen compatibility change.
+- The root README still says S0. Its correction is a bounded S5 successor
+  dependency, not evidence that S4 was incomplete.
+- The first combined predecessor-verifier patch was rejected atomically because
+  it looked for the packet-authoring test in `s4d-verify-chain.test.mjs`; the
+  test actually lives in `s4d-boundaries.test.mjs`. No partial edit occurred,
+  and the split patch used the observed locations.
+- The first inherited S4d suite passed 56/57. Its target verifier rejected the
+  newly frozen `verify:s5-freeze` stage because it still required the exact
+  pre-S5 default-chain array. The successor fix inserts only that one stage
+  after S4d freeze when exact completed-S4 and active-S5 state is present.
+- The first vocabulary run rejected two invented archive-source and pre-S5
+  script hash labels. They were replaced with existing canonical fields
+  `v1_sha256` and `source_record_sha256`; vocabulary was not expanded for S5
+  convenience. The second vocabulary run still rejected the Markdown failure
+  record because it repeated the invalid spellings; this wording preserves the
+  failure without reintroducing noncanonical field tokens.
+- The first full repository run passed 441/442 tests. S3 target verification
+  stopped recognizing the admitted S4d registry successors once
+  `current_slice` became S5, reporting five registry/policy provenance
+  mismatches. A failure-only rerun reproduced the same single failed test. The
+  existing S4d-successor predicate now also requires exact active-S5 and
+  completed-S4 state.
+
+### CLAIMS
+
+- `CLAIM-S5-FREEZE-001`: the exact 22-file donor and six-atom S5 boundary is
+  frozen before target materialization.
+- `CLAIM-S5-FREEZE-002`: only the canonical foundation packet may undergo the
+  one-time atomization migration; no second packet or ghost archive atom is
+  admitted.
+- `CLAIM-S5-FREEZE-003`: S6, S7, remote, cutover, and every live-request gate
+  remain unavailable.
+
+### EVIDENCE
+
+- `EVIDENCE-S5-FREEZE-001`: `s5-source-closure.json`, archive Git blobs, OMP
+  manifest bindings, restored-test census, and source-bound verifier.
+- `EVIDENCE-S5-FREEZE-002`: exact packet/state transition, root atom-schema
+  binding, hostile lifecycle/relation cases, and target-absence checks.
+- `EVIDENCE-S5-FREEZE-003`: five primary-source dispositions, preserved
+  localization failures, zero request counters, and explicit downstream gates.
+
+## S5 Freeze Candidate Observation
+
+The freeze candidate was evaluated from repository baseline
+`c12468b6d913428da6245ae4075f39d1e0b7bb1e` before any S5 target file, atom,
+manifest, seal, experiment record, or vault output was materialized.
+
+- `npm run test:s5-freeze` passed 19/19 tests, including sixteen hostile nested
+  cases.
+- The inherited S4d suite passed 57/57 after the exact successor seam was
+  repaired. The full repository suite then passed 442/442 tests across 366
+  top-level cases.
+- `npm run verify` passed the complete default chain, including vocabulary,
+  schema, MAP, 279-row port manifest, every S2-S4 verifier, S5 freeze, packet
+  lifecycle, empty pre-S5 corpus, deferred OMP snapshot, and repository census.
+- The fail-fast source replay passed the source-bound port manifest, S3, both
+  S4a/S4b/S4c/S4d freeze and target boundaries, and S5. S5 reported exactly 22
+  source files, 18 byte ports, 4 adaptations, 11 restored donor tests, 6
+  founding atoms, and 5 primary sources.
+- The disposable data projection passed with two imported fixture atoms,
+  identical rebuilds, and rebuild digest
+  `32ae470a3a32689ebf5c6bb5b29688f492ad47962f177ecae01a395889ece7f7`.
+- v1 remained clean at
+  `a2e4c1950aaf0a1f302c891ae292d18ef8d517f5`. No project model, provider,
+  worker, Docker, experiment, benchmark, or live OMP request occurred.
+
+The earlier 441/442 full-suite result and its reproduced S3 failure remain
+recorded above. The successful rerun does not erase that diagnostic history.
+
+### S5 Freeze Candidate CLAIMS
+
+- `CLAIM-S5-FREEZE-CANDIDATE-001`: the pre-materialization S5 freeze candidate
+  passes its focused, inherited, full, default, source-bound, and projection
+  verifiers.
+- `CLAIM-S5-FREEZE-CANDIDATE-002`: the candidate advances no S5 admission,
+  downstream owner gate, experiment counter, or live execution boundary.
+
+### S5 Freeze Candidate EVIDENCE
+
+- `EVIDENCE-S5-FREEZE-CANDIDATE-001`: 19/19 S5 freeze tests, 57/57 inherited
+  S4d tests, 442/442 repository tests, and passing default verification output.
+- `EVIDENCE-S5-FREEZE-CANDIDATE-002`: passing fail-fast source-bound replay,
+  disposable projection output, clean v1 status, and zero request counters.

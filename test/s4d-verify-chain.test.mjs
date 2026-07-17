@@ -26,6 +26,7 @@ test('S4d default verify chain has the frozen v2 order and exclusions', () => {
     'npm run verify:s4b-freeze',
     'npm run verify:s4c-freeze',
     'npm run verify:s4d-freeze',
+    'npm run verify:s5-freeze',
     'npm run verify:s2-target',
     'npm run verify:s3-target',
     'npm run verify:s4a-target',
@@ -44,8 +45,9 @@ test('S4d default verify chain has the frozen v2 order and exclusions', () => {
 
 test('S4d foundation verifier binds current packets, registries, and DDL', () => {
   const result = runJson('scripts/verify-foundation.mjs');
+  const state = JSON.parse(readFileSync('STATE.json', 'utf8'));
   assert.equal(result.status, 'pass');
-  assert.equal(result.active_packet, 'packets/kp-006-verify-chain-omp');
+  assert.equal(result.active_packet, state.active_packet);
   assert.equal(result.sql_tables, 16);
   assert.equal(result.sql_views, 1);
   assert.ok(result.registry_bindings >= 20);

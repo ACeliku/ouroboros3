@@ -102,9 +102,10 @@ backtick-delimited path in the table is a required repository-relative path.
 | `MAP.md` | Canonical location map | current |
 | `package-lock.json` | Reproducible zero-dependency package lock | current |
 | `package.json` | Node engine and staged command surface | current |
-| `packets/kp-000-ouroboros-foundation/checkpoint.md` | Closed foundation reasoning record | current |
-| `packets/kp-000-ouroboros-foundation/packet.json` | Closed foundation packet metadata | current |
-| `packets/kp-000-ouroboros-foundation/SUMMARY.md` | Closed foundation outcome | current |
+| `packets/kp-000-ouroboros-foundation/checkpoint.md` | Foundation reasoning record and S5 freeze | current |
+| `packets/kp-000-ouroboros-foundation/packet.json` | Foundation packet and one-time S5 migration metadata | current |
+| `packets/kp-000-ouroboros-foundation/s5-source-closure.json` | Frozen S5 source, corpus, projection, and request boundary | current |
+| `packets/kp-000-ouroboros-foundation/SUMMARY.md` | S0-S1 foundation outcome pending S5 extension | current |
 | `packets/kp-001-schema-layer/checkpoint.md` | Closed S2 reasoning and verifier record | current |
 | `packets/kp-001-schema-layer/packet.json` | Closed S2 packet metadata | current |
 | `packets/kp-001-schema-layer/SUMMARY.md` | Closed S2 schema-layer outcome | current |
@@ -159,6 +160,7 @@ backtick-delimited path in the table is a required repository-relative path.
 | `scripts/verify-s4b-freeze.mjs` | S4b source-closure, exclusion, adaptation, and request-boundary verifier | current |
 | `scripts/verify-s4c-freeze.mjs` | S4c source-closure, config, exclusion, adaptation, and request-boundary verifier | current |
 | `scripts/verify-s4d-freeze.mjs` | S4d source-closure, verify-chain, OMP, deferral, and request-boundary verifier | current |
+| `scripts/verify-s5-freeze.mjs` | S5 source, packet migration, corpus, projection, and gate verifier | current |
 | `scripts/verify-s4b-target.mjs` | S4b target provenance, D6, cost, semantic, and deferral verifier | current |
 | `scripts/verify-schema-subset.mjs` | Fail-closed root schema subset guard | current |
 | `scripts/verify-vocabulary.mjs` | Governed vocabulary and source-binding verifier | current |
@@ -173,6 +175,7 @@ backtick-delimited path in the table is a required repository-relative path.
 | `test/s4b-freeze.test.mjs` | S4b source-freeze and hostile-boundary tests | current |
 | `test/s4c-freeze.test.mjs` | S4c source-freeze and hostile-boundary tests | current |
 | `test/s4d-freeze.test.mjs` | S4d source-freeze and hostile-boundary tests | current |
+| `test/s5-freeze.test.mjs` | S5 source-freeze and hostile-boundary tests | current |
 | `test/audit-policy.test.mjs` | Byte-bound branch-audit tests | current |
 | `test/bounded-repair.test.mjs` | Byte-bound bounded-repair tests | current |
 | `test/complete-cost-vector.test.mjs` | Adapted complete-cost vector tests | current |

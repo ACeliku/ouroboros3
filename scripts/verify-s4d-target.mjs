@@ -42,6 +42,15 @@ const EXPECTED_DEFAULT_VERIFY = Object.freeze([
   'npm run repository:verify',
 ]);
 
+function hasS5Successor(state) {
+  const s4 = state.verification?.s4;
+  return state.current_slice === 'S5'
+    && state.active_packet === 'packets/kp-000-ouroboros-foundation'
+    && ['source-frozen', 'candidate-pass', 'pass'].includes(state.verification?.s5?.status)
+    && s4?.status === 'pass' && s4?.s4d?.status === 'pass'
+    && s4?.s4d?.whole_s4_admitted === true && state.admitted_slices?.includes('S4');
+}
+
 const INHERITED_SUCCESSORS = Object.freeze({
   '.github/workflows/ci.yml': 'Retain the Windows/Node pipeline and LFS checkout; add exact source verification before the v2 test and verifier chains.',
   'config/e1-swe-bench-model-calibration-061.json': 'Retarget the frozen controller extension reference to the S4d OMP tool-wall relocation without changing its bound hash.',
@@ -219,7 +228,11 @@ export function validateS4dTargetDocuments(documents) {
   }
 
   const scripts = documents.package.scripts || {};
-  if (scripts.verify !== EXPECTED_DEFAULT_VERIFY.join(' && ')) errors.push('S4d default verify chain differs');
+  const expectedDefaultVerify = [...EXPECTED_DEFAULT_VERIFY];
+  if (hasS5Successor(state)) {
+    expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s4d-freeze') + 1, 0, 'npm run verify:s5-freeze');
+  }
+  if (scripts.verify !== expectedDefaultVerify.join(' && ')) errors.push('S4d default verify chain differs');
   const requiredScripts = {
     'projection:verify': 'node --no-warnings scripts/verify-data-pipeline.mjs',
     'verify:s4d-target': 'node scripts/verify-s4d-target.mjs',
@@ -378,7 +391,10 @@ export function validateS4dTargetDocuments(documents) {
     && s4?.status === 'pass' && s4?.completed_sub_slices?.includes('S4d')
     && s4d?.status === 'pass' && s4d?.whole_s4_admitted === true
     && state.admitted_slices?.includes('S4');
-  if (state.current_slice !== 'S4' || (!candidate && !closed)) errors.push('STATE S4d candidate/closure transition differs');
+  const s5Successor = hasS5Successor(state) && closed;
+  if ((state.current_slice !== 'S4' && !s5Successor) || (!candidate && !closed)) {
+    errors.push('STATE S4d candidate/closure transition differs');
+  }
   if (state.owner_gates?.e1_064_measurement_lane !== 'pending' || s4d?.live_execution_admitted !== false) {
     errors.push('STATE S4d live-execution boundary differs');
   }

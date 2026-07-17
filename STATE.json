@@ -7,9 +7,9 @@
     "sha256": "362aba80be910eef9c3c89b6dc6d487965707fc56806c4f9474695bcae18d082",
     "owner_approved_on": "2026-07-16"
   },
-  "current_slice": "S4",
-  "slice_status": "pass",
-  "active_packet": "packets/kp-006-verify-chain-omp",
+  "current_slice": "S5",
+  "slice_status": "source-frozen",
+  "active_packet": "packets/kp-000-ouroboros-foundation",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
     "s2_source_closure": {
@@ -35,6 +35,10 @@
     "s4d_source_closure": {
       "path": "packets/kp-006-verify-chain-omp/source-closure.json",
       "sha256": "847596b9466533cc70137937d147158323b0c375afcac1076ac0155b15d2823f"
+    },
+    "s5_source_closure": {
+      "path": "packets/kp-000-ouroboros-foundation/s5-source-closure.json",
+      "sha256": "0b9cbc67be5a65da3d8f4d5c9acee7da852648c8be1da0d1959b142ea09cbafd"
     },
     "adaptive_driver_role": {
       "path": "registry/adaptive-driver-role.md",
@@ -734,6 +738,27 @@
       },
       "whole_s4_admitted": true,
       "zero_model_provider_worker_docker_experiment_requests": true
+    },
+    "s5": {
+      "status": "source-frozen",
+      "source_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+      "source_closure_ref": "packets/kp-000-ouroboros-foundation/s5-source-closure.json",
+      "canonical_packet": "packets/kp-000-ouroboros-foundation",
+      "admitted_files": 22,
+      "byte_targets": 18,
+      "adapted_targets": 4,
+      "design_documents": 4,
+      "omp_snapshot_files": 12,
+      "draft_papers": 3,
+      "restored_test_files": 3,
+      "restored_source_tests": 11,
+      "founding_atoms": 6,
+      "external_primary_sources": 5,
+      "legacy_packet_migration": "closed-to-open-to-active-to-complete",
+      "archive_relation_policy": "provenance-and-details-no-ghost-atoms",
+      "vault_projection": "pending-target-materialization",
+      "s5_admitted": false,
+      "zero_model_provider_worker_docker_experiment_benchmark_requests": true
     }
   }
 }

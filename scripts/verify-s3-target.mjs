@@ -102,7 +102,11 @@ function sourceRow(closure, targetPath) {
 
 function hasS4dSuccessor(state) {
   const s4 = state.verification?.s4;
-  return state.current_slice === 'S4' && (
+  const s5Successor = state.current_slice === 'S5'
+    && state.active_packet === 'packets/kp-000-ouroboros-foundation'
+    && ['source-frozen', 'candidate-pass', 'pass'].includes(state.verification?.s5?.status)
+    && s4?.status === 'pass' && state.admitted_slices?.includes('S4');
+  return (state.current_slice === 'S4' || s5Successor) && (
     (state.active_packet === 'packets/kp-006-verify-chain-omp'
       && s4?.active_sub_slice === 'S4d'
       && ['source-frozen', 'candidate-pass'].includes(s4?.s4d?.status))

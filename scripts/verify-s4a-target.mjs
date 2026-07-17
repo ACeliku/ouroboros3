@@ -54,7 +54,11 @@ function localImports(relative, source) {
 
 function hasS4dSuccessor(state) {
   const s4 = state.verification?.s4;
-  return state.current_slice === 'S4' && (
+  const s5Successor = state.current_slice === 'S5'
+    && state.active_packet === 'packets/kp-000-ouroboros-foundation'
+    && ['source-frozen', 'candidate-pass', 'pass'].includes(state.verification?.s5?.status)
+    && s4?.status === 'pass' && state.admitted_slices?.includes('S4');
+  return (state.current_slice === 'S4' || s5Successor) && (
     (state.active_packet === 'packets/kp-006-verify-chain-omp'
       && s4?.active_sub_slice === 'S4d'
       && ['source-frozen', 'candidate-pass'].includes(s4?.s4d?.status))
@@ -286,7 +290,13 @@ export function validateS4aTargetDocuments(documents) {
   const s4aCurrent = state.active_packet === 'packets/kp-003-core-execution-harness';
   const s4aClosed = state.verification?.s4?.completed_sub_slices?.includes('S4a')
     && state.verification?.s4?.closure?.status === 'pass';
-  if (state.current_slice !== 'S4' || (!s4aCurrent && !s4aClosed)) errors.push('STATE does not retain closed S4a target');
+  const s5Successor = state.current_slice === 'S5'
+    && state.active_packet === 'packets/kp-000-ouroboros-foundation'
+    && ['source-frozen', 'candidate-pass', 'pass'].includes(state.verification?.s5?.status)
+    && state.verification?.s4?.status === 'pass' && state.admitted_slices?.includes('S4');
+  if ((state.current_slice !== 'S4' && !s5Successor) || (!s4aCurrent && !s4aClosed)) {
+    errors.push('STATE does not retain closed S4a target');
+  }
   if (closure.request_boundary.model_requests !== 0
       || closure.request_boundary.provider_requests !== 0
       || closure.request_boundary.worker_requests !== 0

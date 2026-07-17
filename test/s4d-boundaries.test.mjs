@@ -30,10 +30,11 @@ test('S4d OMP reference snapshot and canonical projection remain deferred to S5'
 
 test('S4d packet verification reports pre-S5 authoring as unavailable', () => {
   const result = run('scripts/kp.mjs', ['verify']);
+  const state = JSON.parse(readFileSync('STATE.json', 'utf8'));
   assert.equal(result.status, 2);
   assert.deepEqual(JSON.parse(result.stdout), {
     status: 'unavailable',
-    kp_id: 'kp-006-verify-chain-omp',
+    kp_id: state.active_packet.split('/').at(-1),
     reason: 'S5 must establish atom manifests and active/complete lifecycle compatibility',
   });
 });
