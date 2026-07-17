@@ -161,6 +161,7 @@ backtick-delimited path in the table is a required repository-relative path.
 | `scripts/verify-s4c-freeze.mjs` | S4c source-closure, config, exclusion, adaptation, and request-boundary verifier | current |
 | `scripts/verify-s4d-freeze.mjs` | S4d source-closure, verify-chain, OMP, deferral, and request-boundary verifier | current |
 | `scripts/verify-s5-freeze.mjs` | S5 source, packet migration, corpus, projection, and gate verifier | current |
+| `scripts/verify-s5-target.mjs` | S5 target, atom corpus, packet seal, vault evidence, and gate verifier | current |
 | `scripts/verify-s4b-target.mjs` | S4b target provenance, D6, cost, semantic, and deferral verifier | current |
 | `scripts/verify-schema-subset.mjs` | Fail-closed root schema subset guard | current |
 | `scripts/verify-vocabulary.mjs` | Governed vocabulary and source-binding verifier | current |
@@ -176,6 +177,7 @@ backtick-delimited path in the table is a required repository-relative path.
 | `test/s4c-freeze.test.mjs` | S4c source-freeze and hostile-boundary tests | current |
 | `test/s4d-freeze.test.mjs` | S4d source-freeze and hostile-boundary tests | current |
 | `test/s5-freeze.test.mjs` | S5 source-freeze and hostile-boundary tests | current |
+| `test/s5-target.test.mjs` | S5 target and hostile-drift tests | current |
 | `test/audit-policy.test.mjs` | Byte-bound branch-audit tests | current |
 | `test/bounded-repair.test.mjs` | Byte-bound bounded-repair tests | current |
 | `test/complete-cost-vector.test.mjs` | Adapted complete-cost vector tests | current |

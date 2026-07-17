@@ -800,3 +800,58 @@ request.
 - `EVIDENCE-S5-FREEZE-RECONSTRUCTION-002`: passing clone-local npm setup,
   admitted-source, test, default verification, Git LFS fsck, and strict Git
   fsck stages; explicit unknown fields for unreported usage details.
+
+## S5 Target Verifier Freeze
+
+The materialization verifier is frozen before any donor target, atom index,
+artifact registry, experiment README, or seal is created. It binds the 22-file
+port manifest extension, all six atom semantics and archive predecessors,
+local-only relations, packet lifecycle, restored donor-test census, root
+roadmap and experiment boundary, vault evidence record, and unchanged S6-S8
+gates. External vault-script inspection remains an explicit on-demand stage so
+the default clean-clone chain does not depend on a user-local path.
+
+One localization read incorrectly guessed standalone packet-manifest,
+artifact-manifest, and packet-seal schema filenames. Those contracts do not
+exist. The observed implementation instead enforces packet metadata in
+`verify-foundation.mjs`, corpus indexes in `relational-foundation.mjs`, and the
+root atom-schema binding plus seal structure in `kp-seal.mjs`; no convenience
+schemas were invented.
+
+The cheapest implementation disconfirmation is `npm run test:s5-target`. Its
+first pre-target execution is expected to fail because the frozen target is
+absent. That failure must be retained before source transplantation begins.
+
+### S5 Target Verifier CLAIMS
+
+- `CLAIM-S5-TARGET-FREEZE-001`: target acceptance is executable and fixed
+  before S5 materialization.
+- `CLAIM-S5-TARGET-FREEZE-002`: the target verifier cannot authorize live
+  execution, S6 repair, a measurement lane, remote CI, or cutover.
+
+### S5 Target Verifier EVIDENCE
+
+- `EVIDENCE-S5-TARGET-FREEZE-001`: `scripts/verify-s5-target.mjs` and
+  `test/s5-target.test.mjs`, including fifteen hostile mutations.
+- `EVIDENCE-S5-TARGET-FREEZE-002`: exact root authoring, corpus, seal, state,
+  source closure, package, MAP, and owner-gate contracts read before editing.
+
+### Pre-Target Disconfirmation
+
+The first `npm run test:s5-target` invocation failed 0/2 as predicted. The
+primary case reported the absent 22 targets, 22 missing port rows, six missing
+atoms, absent packet indexes, absent experiment README, stale root README,
+unadvanced state, missing MAP entries, and empty living corpus. The hostile
+case separately stopped because no target manifest or goal atom existed. This
+is the expected Level 0 prediction match and is retained rather than converted
+into a skipped or passing placeholder.
+
+### Pre-Target Disconfirmation CLAIMS
+
+- `CLAIM-S5-TARGET-DISCONFIRMATION-001`: the frozen target verifier fails
+  closed against the pre-materialization repository.
+
+### Pre-Target Disconfirmation EVIDENCE
+
+- `EVIDENCE-S5-TARGET-DISCONFIRMATION-001`: first target test output, 0/2,
+  with explicit target, provenance, packet, corpus, MAP, and state failures.
