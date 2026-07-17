@@ -165,6 +165,23 @@ Frozen candidate identities:
 Prediction deviation: L1. The external-state and lifecycle model survived;
 only two record field names violated the existing canonical hash vocabulary.
 
+## Target Freeze Reconstruction
+
+Commit `9456c5534a61eec58c0366d3d7d3fdbc11cafe1a` freezes the S8 source
+closure, preflight, target verifier/test, control atoms, and predecessor
+lifecycle adaptations. The repository-owned clean-clone verifier reconstructed
+that exact commit in one 90.2-second invocation with zero setup retries.
+
+Source and clone commits matched. The clone used `--no-local --no-hardlinks`,
+had no alternates file, and reused no local objects. Clone-local `npm ci`,
+admitted-source bootstrap and verification, all 563 tests, the 27-stage default
+chain, Git LFS fsck, strict Git fsck, zero-unreachable inspection, and final
+clean status passed. The disposable clone was removed after completion.
+
+This receipt authorizes only the owner-approved S8 external actions against the
+frozen target. It does not sign a measurement lane, authorize live model spend,
+or make configured GitHub state evidence before creation and push execute.
+
 ## CLAIMS
 
 - `CLAIM-S8-FREEZE-001`: the observed environment can execute the owner-
