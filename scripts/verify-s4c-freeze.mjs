@@ -448,12 +448,16 @@ export function validateS4cClosure(root = DEFAULT_ROOT, { sourceBound = false } 
   const binding = state.registry_hashes?.s4c_source_closure;
   if (binding?.path !== CLOSURE_PATH) errors.push('STATE S4c closure path differs');
   else if (binding.sha256 !== hashFile(path.join(root, CLOSURE_PATH))) errors.push('STATE S4c closure hash differs');
-  if (state.current_slice !== 'S4' || state.active_packet !== 'packets/kp-005-campaign-benchmark'
-      || state.verification?.s4?.active_sub_slice !== 'S4c'
-      || state.verification?.s4?.s4c?.status !== 'source-frozen') {
-    errors.push('STATE does not identify the frozen S4c packet');
+  const s4cActive = state.active_packet === 'packets/kp-005-campaign-benchmark'
+    && state.verification?.s4?.active_sub_slice === 'S4c'
+    && state.verification?.s4?.s4c?.status === 'source-frozen';
+  const s4cSucceeded = state.verification?.s4?.s4c?.status === 'pass'
+    && state.verification?.s4?.completed_sub_slices?.includes('S4c');
+  if (state.current_slice !== 'S4' || (!s4cActive && !s4cSucceeded)) {
+    errors.push('STATE identifies neither active nor completed S4c');
   }
-  if (!sameStrings(state.verification?.s4?.completed_sub_slices || [], ['S4a', 'S4b'])
+  if (!state.verification?.s4?.completed_sub_slices?.includes('S4a')
+      || !state.verification?.s4?.completed_sub_slices?.includes('S4b')
       || state.admitted_slices?.includes('S4') || state.verification?.s4?.s4c?.whole_s4_admitted !== false) {
     errors.push('STATE S4c boundary loses completed predecessors or admits whole S4');
   }
@@ -462,7 +466,9 @@ export function validateS4cClosure(root = DEFAULT_ROOT, { sourceBound = false } 
     errors.push('STATE loses the S6 sanitizer repair boundary');
   }
   const packet = readJson(path.join(root, 'packets/kp-005-campaign-benchmark/packet.json'));
-  if (packet.status !== 'open' || packet.active_slice !== 'S4'
+  const packetLifecycleValid = packet.status === 'open'
+    || (packet.status === 'closed' && packet.completed_sub_slices?.includes('S4c'));
+  if (!packetLifecycleValid || packet.active_slice !== 'S4'
       || packet.next_sub_slice !== 'S4d' || packet.source_closure_ref !== 'source-closure.json') {
     errors.push('S4c packet state differs');
   }

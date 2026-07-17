@@ -8,7 +8,7 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S4",
-  "slice_status": "candidate-pass",
+  "slice_status": "s4c-pass",
   "active_packet": "packets/kp-005-campaign-benchmark",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
@@ -312,13 +312,14 @@
       "zero_model_provider_worker_docker_experiment_requests": true
     },
     "s4": {
-      "status": "candidate-pass",
+      "status": "s4c-pass",
       "active_sub_slice": "S4c",
       "completed_sub_slices": [
         "S4a",
-        "S4b"
+        "S4b",
+        "S4c"
       ],
-      "next_sub_slice": "S4c",
+      "next_sub_slice": "S4d",
       "source_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
       "source_closure_ref": "packets/kp-003-core-execution-harness/source-closure.json",
       "charter_modules": 15,
@@ -421,7 +422,7 @@
         "zero_model_provider_worker_docker_experiment_requests": true
       },
       "s4c": {
-        "status": "source-frozen",
+        "status": "pass",
         "source_closure_ref": "packets/kp-005-campaign-benchmark/source-closure.json",
         "charter_modules": 38,
         "inherited_files": 13,
@@ -465,6 +466,7 @@
         },
         "implementation_candidate": {
           "status": "candidate-pass",
+          "candidate_commit": "987f38237dd21260de71111474ec59bd776a512a",
           "source_targets": 123,
           "byte_targets": 101,
           "adapted_targets": 22,
@@ -492,6 +494,31 @@
           "source_bound_target": "pass",
           "whole_s4_admitted": false,
           "zero_model_provider_worker_docker_experiment_requests": true
+        },
+        "closure": {
+          "status": "pass",
+          "candidate_commit": "987f38237dd21260de71111474ec59bd776a512a",
+          "clean_reconstruction": "pass",
+          "no_local_object_reuse": true,
+          "reconstruction_setup_retries": 1,
+          "npm_ci_packages": 1,
+          "npm_audit_vulnerabilities": 0,
+          "source_bootstrap_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+          "source_bootstrap_git_attempts": 2,
+          "source_bootstrap_git_clones": 1,
+          "tests": 366,
+          "focused_s4c_tests": 185,
+          "verify_chain": "pass",
+          "source_bound_port_manifest": "pass",
+          "source_bound_freeze": "pass",
+          "source_bound_target": "pass",
+          "lfs_fsck": "pass",
+          "git_fsck_strict": "pass",
+          "reconstruction_unreachable_objects": 0,
+          "whole_s4_admitted": false,
+          "source_unchanged": true,
+          "closed_on": "2026-07-17",
+          "deviation_grade": "L2"
         },
         "whole_s4_admitted": false,
         "zero_model_provider_worker_docker_experiment_requests": true

@@ -161,6 +161,29 @@ source used by static verification. It made no benchmark request. No project
 model, provider, worker, Docker, experiment, or live OMP request occurred;
 underlying network and helper resource telemetry remains unknown, not zero.
 
+## Candidate Reconstruction
+
+Candidate commit `987f38237dd21260de71111474ec59bd776a512a` was cloned with
+`--no-local --no-hardlinks` at
+`C:\Users\armir\AppData\Local\Temp\ouroboros3-s4c-candidate-883b7573899b41cca5da813942789fad`.
+The clone had exact HEAD, no alternates file, and a clean initial tree. `npm ci`
+audited one package with zero vulnerabilities. The first external-source
+bootstrap attempt stopped before tests because GitHub port 443 was unreachable;
+it left no partial checkout. One retry cloned and verified exact detached
+Terminal-Bench commit `2fd12b88aafdd04a52c298e3940bcb189f9766d6`,
+its root tree, license blob, and ten-task manifest.
+
+The clone then passed 366/366 tests, the complete default verifier, source-bound
+port-manifest, S4c freeze, and S4c target verification, Git LFS fsck, and strict
+full and unreachable Git fsck. No unreachable object was reported. The
+reconstructed target, original target, and immutable v1 source worktrees
+remained clean. The two external Git attempts, one successful source clone, and
+one setup retry are recorded; underlying HTTP and helper resource usage remains
+unknown.
+
+This evidence closes only S4c. S4d verification and governed OMP runtime remain
+pending, so S4 is not admitted.
+
 ## CLAIMS
 
 - `CLAIM-S4C-FREEZE-001`: the exact S4c source, dependency, test, config, and
@@ -178,6 +201,10 @@ underlying network and helper resource telemetry remains unknown, not zero.
   the frozen and hostile target verifiers.
 - `CLAIM-S4C-CANDIDATE-003`: 366/366 tests and every ordinary and source-bound
   S4c verifier pass without a project execution request.
+- `CLAIM-S4C-CLOSURE-001`: the exact implementation candidate reconstructs
+  without local target-object reuse and passes every frozen closure gate.
+- `CLAIM-S4C-CLOSURE-002`: packet kp-005 and S4c close while S4d and whole-S4
+  admission remain pending.
 
 ## EVIDENCE
 
@@ -199,3 +226,8 @@ underlying network and helper resource telemetry remains unknown, not zero.
 - `EVIDENCE-S4C-CANDIDATE-003`: 366/366 TAP result, complete default verifier,
   source-bound port, freeze, and target outputs, zero project request counters,
   one source-bootstrap Git clone, and unknown helper resource telemetry.
+- `EVIDENCE-S4C-CLOSURE-001`: exact candidate clone path and HEAD, absent
+  alternates, clean install, verified source bootstrap, 366/366 tests, verifier
+  outputs, Git/LFS fsck, zero unreachable-object output, and clean worktrees.
+- `EVIDENCE-S4C-CLOSURE-002`: closed packet metadata, `SUMMARY.md`, S4c state
+  transition, preserved setup retry, and explicit `whole_s4_admitted: false`.

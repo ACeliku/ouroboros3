@@ -121,8 +121,9 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-004-governance-cost-knowledge/packet.json` | Closed S4b packet metadata | current |
 | `packets/kp-004-governance-cost-knowledge/SUMMARY.md` | Closed S4b governance, cost, and knowledge outcome | current |
 | `packets/kp-004-governance-cost-knowledge/source-closure.json` | Frozen S4b source, exclusion, adaptation, and test boundary | current |
-| `packets/kp-005-campaign-benchmark/checkpoint.md` | Open S4c reasoning, prior-art, failure, and verifier record | current |
-| `packets/kp-005-campaign-benchmark/packet.json` | Open S4c packet metadata | current |
+| `packets/kp-005-campaign-benchmark/checkpoint.md` | Closed S4c reasoning, prior-art, failure, and verifier record | current |
+| `packets/kp-005-campaign-benchmark/packet.json` | Closed S4c packet metadata | current |
+| `packets/kp-005-campaign-benchmark/SUMMARY.md` | Closed S4c campaign and benchmark outcome | current |
 | `packets/kp-005-campaign-benchmark/source-closure.json` | Frozen S4c source, exclusion, adaptation, config, and test boundary | current |
 | `PORT-MANIFEST.json` | Per-file v1 provenance | current |
 | `QUESTIONS.md` | Q0-Q8 research-question registry | current |
