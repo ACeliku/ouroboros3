@@ -231,3 +231,40 @@ pending, so S4 is not admitted.
   outputs, Git/LFS fsck, zero unreachable-object output, and clean worktrees.
 - `EVIDENCE-S4C-CLOSURE-002`: closed packet metadata, `SUMMARY.md`, S4c state
   transition, preserved setup retry, and explicit `whole_s4_admitted: false`.
+
+## Closure Transition Reconstruction
+
+Closure transition commit `dd15622b98ec807b2de904c9dd42f585c8636583`
+was reconstructed at
+`C:/Users/armir/AppData/Local/Temp/ouroboros3-s4c-closure-7a84e2e61b814e959b6e4f460a4310c4`
+with `--no-local --no-hardlinks`, exact HEAD, no alternates, and no setup retry.
+It reproduced one audited package, zero vulnerabilities, the exact detached
+Terminal-Bench source, 366/366 tests, the complete default verifier, all three
+source-bound S4c verifiers, passing LFS fsck, strict full and unreachable Git
+fsck with no output, zero reported unreachable objects, and clean reconstructed,
+original target, and immutable v1 source worktrees.
+
+One external Git attempt produced one verified source clone. No project model,
+provider, worker, Docker, experiment, benchmark, or live OMP request occurred;
+underlying HTTP and helper resource usage remains unknown. This evidence-only
+recording does not open S4d. Canonical state remains on closed S4c,
+`whole_s4_admitted` is false, and `admitted_slices` remains S2/S3.
+
+## CLAIMS
+
+- `CLAIM-S4C-TRANSITION-001`: the exact closure transition reconstructs
+  independently and preserves every candidate gate.
+- `CLAIM-S4C-TRANSITION-002`: closure-transition setup and external-source
+  bootstrap completed without retry or concealed verifier failure.
+- `CLAIM-S4C-TRANSITION-003`: S4c closure does not admit the whole S4 slice.
+
+## EVIDENCE
+
+- `EVIDENCE-S4C-TRANSITION-001`: exact closure transition commit and no-local
+  reconstruction path, HEAD, npm, TAP, verifier, source, LFS, Git, and clean
+  status outputs.
+- `EVIDENCE-S4C-TRANSITION-002`: zero setup retries, one external Git attempt,
+  one verified source clone, zero project request counters, and unknown helper
+  resource usage.
+- `EVIDENCE-S4C-TRANSITION-003`: `STATE.json`, closed packet metadata, and
+  explicit `whole_s4_admitted: false`.

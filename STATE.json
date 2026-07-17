@@ -498,7 +498,12 @@
         "closure": {
           "status": "pass",
           "candidate_commit": "987f38237dd21260de71111474ec59bd776a512a",
+          "closure_transition_commit": "dd15622b98ec807b2de904c9dd42f585c8636583",
           "clean_reconstruction": "pass",
+          "closure_transition_reconstruction": "pass",
+          "closure_transition_setup_retries": 0,
+          "closure_transition_source_bootstrap_git_attempts": 1,
+          "closure_transition_source_bootstrap_git_clones": 1,
           "no_local_object_reuse": true,
           "reconstruction_setup_retries": 1,
           "npm_ci_packages": 1,

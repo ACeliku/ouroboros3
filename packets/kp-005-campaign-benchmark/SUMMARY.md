@@ -7,6 +7,8 @@ S4c is closed at candidate commit
 frozen donor files as 101 byte-identical ports and 22 bounded adaptations.
 The focused donor, target-owned, and hostile-verifier surface passes 185/185,
 and the complete repository suite passes 366/366 in a no-local reconstruction.
+Closure transition `dd15622b98ec807b2de904c9dd42f585c8636583`
+independently reproduces the same result.
 
 This closes only S4c. S4d OMP and whole-harness verification remain pending;
 S4 is not admitted.
@@ -30,6 +32,8 @@ complete verifier chain, all three source-bound S4c verifiers, Git LFS fsck,
 strict full and unreachable Git fsck, zero unreachable-object output, and clean
 target/source worktrees. The first external-source bootstrap attempt could not
 connect to GitHub; one retry cloned and verified the exact detached source.
+The closure-transition reconstruction required no setup retry and independently
+cloned and verified that same external source.
 
 ## CLAIMS
 
@@ -39,6 +43,8 @@ connect to GitHub; one retry cloned and verified the exact detached source.
 - `CLAIM-S4C-SUMMARY-002`: deferred evidence, native/product families, S6
   sanitizer execution, and S4d remain outside this milestone.
 - `CLAIM-S4C-SUMMARY-003`: S4 remains unadmitted.
+- `CLAIM-S4C-SUMMARY-004`: the exact closure transition independently
+  reproduces every candidate gate without a setup retry.
 
 ## EVIDENCE
 
@@ -49,3 +55,8 @@ connect to GitHub; one retry cloned and verified the exact detached source.
 - `EVIDENCE-S4C-SUMMARY-003`: 185/185 focused cases, 366/366 complete tests,
   Git/LFS integrity results, zero project request counters, one preserved setup
   retry, and clean source status.
+- `EVIDENCE-S4C-SUMMARY-004`: closure transition and its no-local
+  reconstruction at
+  `C:/Users/armir/AppData/Local/Temp/ouroboros3-s4c-closure-7a84e2e61b814e959b6e4f460a4310c4`,
+  with zero setup retries and every ordinary, source-bound, and integrity gate
+  passing.
