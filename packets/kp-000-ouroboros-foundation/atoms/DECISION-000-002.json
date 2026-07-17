@@ -1,0 +1,40 @@
+{
+  "atom_id": "DECISION-000-002",
+  "schema_version": 1,
+  "logical_key": "decision.dependencies.zero-baseline",
+  "type": "decision",
+  "kp_id": "kp-000-ouroboros-foundation",
+  "summary": "Keep the Ouroboros3 runtime on a strict zero-third-party-dependency baseline.",
+  "body": "Use Node standard-library facilities for runtime and verification. Any future vendoring exception remains owner-gated, pure JavaScript, hash-recorded, and justified by an executable failure of the maintained subset.",
+  "status": "active",
+  "confidence": null,
+  "source_commit": "abea7740206c426ceef446aa7208f29999aa54f0",
+  "content_hash": "27261050365fe3a9f07c0b469e5b7286faeb3593197c6a698074fc85a138510f",
+  "provenance": {
+    "kind": "owner",
+    "actor": "Gatekeeper",
+    "recorded_at": "2026-07-17T04:57:49+02:00",
+    "source_ref": "i-think-the-repository-typed-harbor.md#2-decisions-log-owner-ratified-or-architect-recommended"
+  },
+  "source_artifacts": [],
+  "relations": [
+    {
+      "type": "depends_on",
+      "target": "DECISION-000-001"
+    },
+    {
+      "type": "derived_from",
+      "target": "GOAL-000-001"
+    }
+  ],
+  "details": {
+    "owner_requirement_ref": "i-think-the-repository-typed-harbor.md#2-decisions-log-owner-ratified-or-architect-recommended",
+    "archive_predecessor": {
+      "binding_ref": "archive.json",
+      "commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+      "path": "knowledge-packets/kp-000-relational-foundation/atoms/CONSTRAINT-000-002.json",
+      "sha256": "3a67687f1bb45a4d1f171627a14e7537427886ca9a424d80cfebafc70bb6ee05",
+      "relation": "supersedes"
+    }
+  }
+}

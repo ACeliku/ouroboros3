@@ -1,0 +1,36 @@
+{
+  "atom_id": "DECISION-000-001",
+  "schema_version": 1,
+  "logical_key": "decision.restart.clean-typed-harbor",
+  "type": "decision",
+  "kp_id": "kp-000-ouroboros-foundation",
+  "summary": "Restart Phoenix in a clean, typed, independently verifiable Ouroboros3 volume before Q0 spend.",
+  "body": "Port the proven harness through causally ordered slices instead of extending the structurally indebted v1 volume. Preserve v1 as a read-only archive and require each Ouroboros3 slice to pass its frozen executable verifier.",
+  "status": "active",
+  "confidence": null,
+  "source_commit": "abea7740206c426ceef446aa7208f29999aa54f0",
+  "content_hash": "29a5f69512898260e9a82a75e56c661b65e3cba831f98436b84436f1d4d627c2",
+  "provenance": {
+    "kind": "owner",
+    "actor": "Gatekeeper",
+    "recorded_at": "2026-07-17T04:57:49+02:00",
+    "source_ref": "i-think-the-repository-typed-harbor.md#0-context-and-mandate"
+  },
+  "source_artifacts": [],
+  "relations": [
+    {
+      "type": "derived_from",
+      "target": "GOAL-000-001"
+    }
+  ],
+  "details": {
+    "owner_requirement_ref": "i-think-the-repository-typed-harbor.md#0-context-and-mandate",
+    "archive_predecessor": {
+      "binding_ref": "archive.json",
+      "commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+      "path": "knowledge-packets/kp-000-relational-foundation/atoms/DECISION-000-001.json",
+      "sha256": "8c9508ab33646048e281624e875833ac41e38ec7072a727e43b041161e827249",
+      "relation": "supersedes"
+    }
+  }
+}

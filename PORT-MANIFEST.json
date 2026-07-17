@@ -656,6 +656,62 @@
       "reason": "Port byte-for-byte from the frozen S2 source closure."
     },
     {
+      "target_path": "docs/design/artifact-transfer.md",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/design/artifact-transfer.md",
+      "v1_sha256": "640f7d007d3011ca56485d586bdf78edeac72a72cf05db8b9f6fcbe126120d9a",
+      "target_sha256": "640f7d007d3011ca56485d586bdf78edeac72a72cf05db8b9f6fcbe126120d9a",
+      "class": "byte",
+      "reason": "Byte-identical v1 artifact-transfer design with its non-empirical claim boundary preserved."
+    },
+    {
+      "target_path": "docs/design/delegation-economics.md",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/design/delegation-economics.md",
+      "v1_sha256": "0cf684c91f2832847ac4ef2b8bdade548c6b1787f6c90b080c10900973a10ae3",
+      "target_sha256": "0cf684c91f2832847ac4ef2b8bdade548c6b1787f6c90b080c10900973a10ae3",
+      "class": "byte",
+      "reason": "Byte-identical v1 economics design retained as archive-provenance planning input."
+    },
+    {
+      "target_path": "docs/design/delegation-function-space.md",
+      "v1_path": "knowledge-packets/kp-006-delegation-function-space/design/delegation-function-space.md",
+      "v1_sha256": "a3ca2ea173e1f6c396c5ca33dceda550dbd43d0df53bcb366d87ef33888fb636",
+      "target_sha256": "a3ca2ea173e1f6c396c5ca33dceda550dbd43d0df53bcb366d87ef33888fb636",
+      "class": "byte",
+      "reason": "Byte-identical canonical delegation-function design note."
+    },
+    {
+      "target_path": "docs/roadmap.md",
+      "v1_path": "docs/roadmap.md",
+      "v1_sha256": "01d3a77af87733671fb33a1fcefde8e9f2f999ca39475a052b6f6334ae436b16",
+      "target_sha256": "2496ca9a47c1d2e44ef3e432183b62d36108732e4b414af72e30c77ae78117a2",
+      "class": "adapted",
+      "reason": "Distill the v1 E0-E4 trajectory into the owner-approved Ouroboros3 S5-S8 campaign and gate order."
+    },
+    {
+      "target_path": "draft papers/lift_tensor_methods.md",
+      "v1_path": "draft papers/lift_tensor_methods.md",
+      "v1_sha256": "b23d70ce6fda0c5039012252cbeef5da698d114768dae0635cf83d34f08f626b",
+      "target_sha256": "b23d70ce6fda0c5039012252cbeef5da698d114768dae0635cf83d34f08f626b",
+      "class": "byte",
+      "reason": "Byte-identical draft with its existing claim status preserved."
+    },
+    {
+      "target_path": "draft papers/paper_claim_audit.md",
+      "v1_path": "draft papers/paper_claim_audit.md",
+      "v1_sha256": "a4422ab79dbcb17fed87cbd6d56c2e949bf83fbf32f41f41a559421af43d61ec",
+      "target_sha256": "a4422ab79dbcb17fed87cbd6d56c2e949bf83fbf32f41f41a559421af43d61ec",
+      "class": "byte",
+      "reason": "Byte-identical paper claim-audit record."
+    },
+    {
+      "target_path": "draft papers/transfer_signatures_v0_2.md",
+      "v1_path": "draft papers/transfer_signatures_v0_2.md",
+      "v1_sha256": "07ebf204458d0e8d14e73c4ed3561efa8e16b7d06d8c3b3d20c620acd1b696ae",
+      "target_sha256": "07ebf204458d0e8d14e73c4ed3561efa8e16b7d06d8c3b3d20c620acd1b696ae",
+      "class": "byte",
+      "reason": "Byte-identical draft with its existing claim status preserved."
+    },
+    {
       "target_path": "fixtures/artifact-transfer-synthetic-v1.json",
       "v1_path": "fixtures/artifact-transfer-synthetic-v1.json",
       "v1_sha256": "4f2578e39561731b1eb70cc6843370ac8236308a9626e07299763a9e34c5799d",
@@ -758,6 +814,102 @@
       "target_sha256": "b8d6191b9d1a3db4b179a3c82140096e38dfcacfe1c753269f2ef14d338722fd",
       "class": "byte",
       "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/auth-broker-gateway.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/auth-broker-gateway.md",
+      "v1_sha256": "8ecccc108f62370b90ed872f41859ed2b69dc791cb7c2b8d8917a252ca20f52d",
+      "target_sha256": "8ecccc108f62370b90ed872f41859ed2b69dc791cb7c2b8d8917a252ca20f52d",
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/config-usage.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/config-usage.md",
+      "v1_sha256": "6e5220848395a4ad562f0350ff036c18d8404e53cbb306100c29a817ec6aa013",
+      "target_sha256": "6e5220848395a4ad562f0350ff036c18d8404e53cbb306100c29a817ec6aa013",
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/context-files.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/context-files.md",
+      "v1_sha256": "e739003c446fadcdb7914e43291fb35c92b2590bf75cf452961ef4e8187ec7da",
+      "target_sha256": "e739003c446fadcdb7914e43291fb35c92b2590bf75cf452961ef4e8187ec7da",
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/extension-loading.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/extension-loading.md",
+      "v1_sha256": "5b98c96c6bea7bb092c17fb5c3782c0aa57646512a076d552de90c8fc46f3096",
+      "target_sha256": "5b98c96c6bea7bb092c17fb5c3782c0aa57646512a076d552de90c8fc46f3096",
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/extensions.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/extensions.md",
+      "v1_sha256": "47035081a74ac9905e397c332ccacc9a9a7a163029a8fc2518b7e9d2b14c8f58",
+      "target_sha256": "47035081a74ac9905e397c332ccacc9a9a7a163029a8fc2518b7e9d2b14c8f58",
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/models.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/models.md",
+      "v1_sha256": "ed538f7b4517c79a03083d9f39788bd0343a720e052687ef2251977bfba95ef4",
+      "target_sha256": "ed538f7b4517c79a03083d9f39788bd0343a720e052687ef2251977bfba95ef4",
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/rpc.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/rpc.md",
+      "v1_sha256": "53dea9a23aa49eaefb02f677ea33a3837931e7f09a821c9425bd635402295b75",
+      "target_sha256": "53dea9a23aa49eaefb02f677ea33a3837931e7f09a821c9425bd635402295b75",
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/settings.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/settings.md",
+      "v1_sha256": "6f79dff71d9c764d1b8540c61fe9b586bb1f0a7fa06f31c40932fd7b25e2ce44",
+      "target_sha256": "6f79dff71d9c764d1b8540c61fe9b586bb1f0a7fa06f31c40932fd7b25e2ce44",
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/system-prompt-customization.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/system-prompt-customization.md",
+      "v1_sha256": "34293a03da90ec4c92e6d9e3f12a767bddb4539f8f3343911541f12173dbd9ea",
+      "target_sha256": "34293a03da90ec4c92e6d9e3f12a767bddb4539f8f3343911541f12173dbd9ea",
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/docs/task-agent-discovery.md",
+      "v1_path": "knowledge/omp-v16.4.6/docs/task-agent-discovery.md",
+      "v1_sha256": "dc830dd3b51d85d2a91b2baec55652daa9eff12d4655484ef96345e42e79f680",
+      "target_sha256": "dc830dd3b51d85d2a91b2baec55652daa9eff12d4655484ef96345e42e79f680",
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP reference."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/manifest.json",
+      "v1_path": "knowledge/omp-v16.4.6/manifest.json",
+      "v1_sha256": "9801b0ff9ccb3c8b998e9210cdb75c38b0cce50ed0856f2b1893c133eaff8a82",
+      "target_sha256": "9801b0ff9ccb3c8b998e9210cdb75c38b0cce50ed0856f2b1893c133eaff8a82",
+      "class": "byte",
+      "reason": "Byte-identical OMP snapshot provenance and file manifest."
+    },
+    {
+      "target_path": "knowledge/omp-v16.4.6/README.md",
+      "v1_path": "knowledge/omp-v16.4.6/README.md",
+      "v1_sha256": "e8ad30eabb828c84dc39c6bc6d2ce37d6e04eb0c7138658704cc66bc18ac7917",
+      "target_sha256": "e8ad30eabb828c84dc39c6bc6d2ce37d6e04eb0c7138658704cc66bc18ac7917",
+      "class": "byte",
+      "reason": "Byte-identical pinned OMP documentation snapshot description."
     },
     {
       "target_path": "lib/admitted-source-bootstrap.mjs",
@@ -1338,9 +1490,9 @@
       "target_path": "README.md",
       "v1_path": "README.md",
       "v1_sha256": "07a62a63cafbe6e6d73b8719c7a551f46c5b5bdbf41e115923d19acc7e2fa2f0",
-      "target_sha256": "5e394827bacd1f0536d52347e16e707269d5e65f3f69204e58b2a619769bda85",
+      "target_sha256": "c7250a1352e98c948c8650410a89d4ea5dca9a0fe7c3e85b68d68454cb324839",
       "class": "adapted",
-      "reason": "Replace v1 entry points with the staged ouroboros3 charter, archive, and blocked-Phase-C status."
+      "reason": "Retain the Ouroboros3 charter and archive entry points while replacing stale S0 status with the bounded S5 knowledge-seed and downstream-gate state."
     },
     {
       "target_path": "registry/adaptive-driver-role.md",
@@ -1991,6 +2143,14 @@
       "reason": "Port byte-for-byte from the frozen S4c source closure."
     },
     {
+      "target_path": "test/corpus-projection.test.mjs",
+      "v1_path": "test/corpus-projection.test.mjs",
+      "v1_sha256": "4feaefe617c73f1a97328f59e1fb63650a247dafa87d85e88fc15f7a8990ee0b",
+      "target_sha256": "b92edd1aad772920986630d05e2ee4078613fe093e87f3e38f21fd2dffa9dc06",
+      "class": "adapted",
+      "reason": "Retarget the deferred whole-corpus and invalidation tests from v1 knowledge-packets and packet-local DDL to the S5 root packet corpus and root DDL."
+    },
+    {
       "target_path": "test/delegation-campaign-simulation.test.mjs",
       "v1_path": "test/delegation-campaign-simulation.test.mjs",
       "v1_sha256": "cda8a07a73d4739f39997522dd01421e15c582c28d0b4e302c1790007492c5b4",
@@ -2111,6 +2271,14 @@
       "reason": "Port byte-for-byte from the frozen S4c source closure."
     },
     {
+      "target_path": "test/knowledge-authoring.test.mjs",
+      "v1_path": "test/knowledge-authoring.test.mjs",
+      "v1_sha256": "e8edcd46581ac91e18936c32c8db3851d160b8a35b5394ede3edfca3a610195d",
+      "target_sha256": "1c460841c479617425ef855f1917b433c85c0c171ace7ffe0c1fe9b76aedda65",
+      "class": "adapted",
+      "reason": "Retarget donor authoring semantics to a copied S5 packet corpus without importing the complete v1 knowledge tree."
+    },
+    {
       "target_path": "test/kp-seal.test.mjs",
       "v1_path": "test/kp-seal.test.mjs",
       "v1_sha256": "9015d3809f7416bbe5bf28d5be81adf3143615df64abbdbb115833614a406058",
@@ -2181,6 +2349,14 @@
       "target_sha256": "5398a48255fc178f99403a6de456988259a5ef9ea15ade5fde1586efa41b3b0c",
       "class": "adapted",
       "reason": "Assert the Ouroboros3 canonical root/packet/registry surface and reject the v1 knowledge-packets path."
+    },
+    {
+      "target_path": "test/run-projection.test.mjs",
+      "v1_path": "test/run-projection.test.mjs",
+      "v1_sha256": "44be24c69c45b7701d40569614b1af62449f86caf1af1d74513c10e58ea2a12e",
+      "target_sha256": "65c00cfeba752fe42ef5bb66ff32e6f15c5e4527c1aed3f27b0f27f8bf21b2f3",
+      "class": "adapted",
+      "reason": "Retarget the deferred synthetic preserved-run projection tests to the S5 root packet corpus and root DDL while retaining zero live requests."
     },
     {
       "target_path": "test/slice-orchestrator.test.mjs",

@@ -10,6 +10,7 @@ const DEFAULT_ROOT = path.resolve(path.dirname(SCRIPT_PATH), '..');
 const CLOSURE_PATH = 'packets/kp-005-campaign-benchmark/source-closure.json';
 const EXPECTED_PORT_ROWS = 245;
 const EXPECTED_S4D_PORT_ROWS = 279;
+const EXPECTED_S5_PORT_ROWS = 301;
 const EXPECTED_PORT_BYTE_ROWS = 189;
 const EXPECTED_PORT_ADAPTED_ROWS = 56;
 const EXPECTED_LOCAL_IMPORTS = 217;
@@ -36,6 +37,12 @@ function occurrences(source, value) {
 
 function sameStrings(left, right) {
   return JSON.stringify([...left].sort()) === JSON.stringify([...right].sort());
+}
+
+function hasS5KnowledgeTarget(state) {
+  return state.current_slice === 'S5'
+    && state.active_packet === 'packets/kp-000-ouroboros-foundation'
+    && ['candidate-pass', 'pass'].includes(state.verification?.s5?.status);
 }
 
 function canonicalJson(value) {
@@ -299,7 +306,9 @@ export function validateS4cTargetDocuments(documents) {
   const pinIdentifiers = new Set();
 
   if (new Set(manifestPaths).size !== manifestPaths.length) errors.push('PORT-MANIFEST has duplicate target paths');
-  const expectedManifestRows = s4dSuccessor ? EXPECTED_S4D_PORT_ROWS : EXPECTED_PORT_ROWS;
+  const expectedManifestRows = hasS5KnowledgeTarget(state)
+    ? EXPECTED_S5_PORT_ROWS
+    : s4dSuccessor ? EXPECTED_S4D_PORT_ROWS : EXPECTED_PORT_ROWS;
   if (manifest.files.length !== expectedManifestRows) errors.push('PORT-MANIFEST S4c row count differs');
   for (const row of closure.admitted_files) {
     const source = targetFiles[row.target_path];
@@ -497,7 +506,9 @@ export async function verifyS4cTarget(root = DEFAULT_ROOT, { sourceBound = false
   const errors = [...result.errors];
   const port = verifyPortManifest(root, { sourceBound });
   errors.push(...port.errors.map(error => `port manifest: ${error}`));
-  const expectedPortRows = hasS4dSuccessor(documents.state) ? EXPECTED_S4D_PORT_ROWS : EXPECTED_PORT_ROWS;
+  const expectedPortRows = hasS5KnowledgeTarget(documents.state)
+    ? EXPECTED_S5_PORT_ROWS
+    : hasS4dSuccessor(documents.state) ? EXPECTED_S4D_PORT_ROWS : EXPECTED_PORT_ROWS;
   if (port.counts.rows !== expectedPortRows) errors.push('S4c verified port row count differs');
 
   try {

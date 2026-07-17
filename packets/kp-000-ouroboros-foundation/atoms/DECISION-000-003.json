@@ -1,0 +1,40 @@
+{
+  "atom_id": "DECISION-000-003",
+  "schema_version": 1,
+  "logical_key": "decision.cutover.owner-gated",
+  "type": "decision",
+  "kp_id": "kp-000-ouroboros-foundation",
+  "summary": "Keep v1 active and read-only until the owner declares the S8 cutover.",
+  "body": "Ouroboros3 may become an independently verified candidate, but remote creation, archive notice, vault default switch, and active-volume declaration remain explicit owner actions at S8.",
+  "status": "active",
+  "confidence": null,
+  "source_commit": "abea7740206c426ceef446aa7208f29999aa54f0",
+  "content_hash": "92cbe9c7ad3f6047879e5e83287aaf9711f71fbb7d8818ba267dfc273685b4ab",
+  "provenance": {
+    "kind": "owner",
+    "actor": "Gatekeeper",
+    "recorded_at": "2026-07-17T04:57:49+02:00",
+    "source_ref": "i-think-the-repository-typed-harbor.md#s8-cutover"
+  },
+  "source_artifacts": [],
+  "relations": [
+    {
+      "type": "depends_on",
+      "target": "DECISION-000-001"
+    },
+    {
+      "type": "derived_from",
+      "target": "GOAL-000-001"
+    }
+  ],
+  "details": {
+    "owner_requirement_ref": "i-think-the-repository-typed-harbor.md#s8-cutover",
+    "archive_predecessor": {
+      "binding_ref": "archive.json",
+      "commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+      "path": "docs/roadmap.md",
+      "sha256": "01d3a77af87733671fb33a1fcefde8e9f2f999ca39475a052b6f6334ae436b16",
+      "relation": "supersedes"
+    }
+  }
+}

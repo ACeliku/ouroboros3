@@ -5,6 +5,9 @@ import test from 'node:test';
 
 const root = process.cwd();
 const closure = JSON.parse(readFileSync('packets/kp-006-verify-chain-omp/source-closure.json', 'utf8'));
+const state = JSON.parse(readFileSync('STATE.json', 'utf8'));
+const s5Status = state.verification?.s5?.status;
+const s5KnowledgeTarget = state.current_slice === 'S5' && ['candidate-pass', 'pass'].includes(s5Status);
 
 function run(relative, args = []) {
   return spawnSync(process.execPath, [relative, ...args], {
@@ -21,28 +24,38 @@ test('S4d historical semantic and cost replays remain deferred', () => {
   }
 });
 
-test('S4d OMP reference snapshot and canonical projection remain deferred to S5', () => {
-  assert.equal(existsSync('knowledge/omp-v16.4.6/manifest.json'), false);
+test('S4d OMP reference snapshot advances only at its exact S5 successor', () => {
+  assert.equal(existsSync('knowledge/omp-v16.4.6/manifest.json'), s5KnowledgeTarget);
   assert.equal(closure.adaptation_contract.omp_surface.s5_snapshot_available, false);
+  assert.equal(state.verification.s4.s4d.s5_snapshot_available, s5KnowledgeTarget);
   assert.equal(closure.adaptation_contract.projection.canonical_projection, false);
   assert.equal(closure.adaptation_contract.projection.in_default_verify, false);
 });
 
-test('S4d packet verification reports pre-S5 authoring as unavailable', () => {
+test('S4d packet verification advances only through the S5 atomized lifecycle', () => {
   const result = run('scripts/kp.mjs', ['verify']);
-  const state = JSON.parse(readFileSync('STATE.json', 'utf8'));
-  assert.equal(result.status, 2);
-  assert.deepEqual(JSON.parse(result.stdout), {
-    status: 'unavailable',
-    kp_id: state.active_packet.split('/').at(-1),
-    reason: 'S5 must establish atom manifests and active/complete lifecycle compatibility',
-  });
+  const observed = JSON.parse(result.stdout);
+  if (s5Status === 'candidate-pass') {
+    assert.equal(result.status, 0);
+    assert.deepEqual(observed, { status: 'active', kp_id: 'kp-000-ouroboros-foundation', sealed: false });
+  } else if (s5Status === 'pass') {
+    assert.equal(result.status, 0);
+    assert.deepEqual(observed, { status: 'pass', kp_id: 'kp-000-ouroboros-foundation', sealed: true, errors: [] });
+  } else {
+    assert.equal(result.status, 2);
+    assert.equal(observed.status, 'unavailable');
+  }
 });
 
-test('S4d atom authoring fails closed before reading an input fixture', () => {
+test('S4d atom authoring opens only for the active S5 packet and recloses with its seal', () => {
   const result = run('scripts/author-atom.mjs', ['not-read-before-s5.json']);
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /atom authoring is unavailable until S5 establishes an active atomized packet/);
+  if (s5Status === 'candidate-pass') {
+    assert.match(result.stderr, /ENOENT/);
+    assert.doesNotMatch(result.stderr, /atom authoring is unavailable until S5/);
+  } else {
+    assert.match(result.stderr, /atom authoring is unavailable until S5 establishes an active atomized packet/);
+  }
 });
 
 test('S4d CI is static and cannot be reported as remotely executed', () => {

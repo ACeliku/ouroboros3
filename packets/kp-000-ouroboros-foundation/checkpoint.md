@@ -855,3 +855,96 @@ into a skipped or passing placeholder.
 
 - `EVIDENCE-S5-TARGET-DISCONFIRMATION-001`: first target test output, 0/2,
   with explicit target, provenance, packet, corpus, MAP, and state failures.
+
+## S5 Materialization Candidate
+
+The frozen 22-file source closure was materialized from the exact v1 commit.
+Eighteen targets are byte-identical ports. The roadmap and three restored test
+files are bounded adaptations. The foundation packet now has six authored
+atoms, a manifest, an empty artifact registry, and an active candidate
+lifecycle; it is not sealed or admitted by this observation.
+
+The six atoms were produced through `npm run atom:author`, not hand-written.
+Their relations resolve only within the packet. Immutable archive predecessors
+remain in provenance and details, so no ghost v1 atom was created. The external
+PhoenixVault script retains v1 as its default and renders the target only when
+called with explicit `-Repo B:\ouroboros3`.
+
+### Materialization Observations
+
+- The first restored donor-suite run passed 5/11. Six synthetic
+  run-projection fixtures referenced the intentionally unported
+  `TASK-000-001`; adapting those two fixture references to the existing
+  founding goal preserved the tested projection behavior, and the rerun passed
+  11/11.
+- The first source-bound 301-row port-manifest run failed only because the
+  inherited adapted root README row retained its pre-edit target hash. The row
+  was refreshed to the observed S5 README bytes; the rerun passed with 220 byte
+  rows, 81 adapted rows, and 299 unique source blobs.
+- The first predecessor target replay exposed exact successor assumptions:
+  S4d passed 55/57 because it still expected deferred OMP and an empty corpus;
+  S4a, S4b, and S4c each passed 1/2 because their target verifiers retained
+  pre-S5 deferred or manifest counts. Each repair is conditional on the exact
+  active-S5 successor state. Reruns passed 57/57 for S4d and 2/2 for every
+  predecessor target pair.
+- The first full materialization suite passed 453/455. Vocabulary rejected an
+  invented vault script hash field, and packet-summary law accepted only the
+  legacy open/closed lifecycle. Canonical `v1_sha256` and
+  `source_record_sha256` evidence fields plus the exact S5 active/complete
+  lifecycle branch resolved both failures. The rerun passed 455/455 tests
+  across 379 top-level cases.
+- A guarded recursive cleanup command for temporary atom inputs was blocked by
+  command policy before execution. The six known temporary files were removed
+  explicitly instead. A package-script grep returned no matches before direct
+  `package.json` inspection established the command names. A first hash-pin
+  scan was case-insensitive and reported lower-case data fields; its
+  case-sensitive retry found zero new code-level uppercase pins. None of these
+  helper retries changed a verifier or project boundary.
+
+### Candidate Verification
+
+- `npm run test:s5-target` passed 2/2, including fifteen hostile mutations.
+- `npm test` passed 455/455. `npm run verify` passed vocabulary, all 41 schemas,
+  404 MAP paths, the 301-row port manifest, every S2-S5 verifier, the six-atom
+  foundation and corpus rebuild, OMP orchestration, and repository policy.
+- The source-bound replay passed the port manifest, S3, S4a-S4d freeze and
+  target verifiers, and both S5 freeze and target verifiers. S5 reported 22
+  targets, 18 byte ports, 4 adaptations, 11 restored tests, 6 atoms, and zero
+  deferred S4 targets.
+- `npm run projection:verify` rebuilt byte-identically with digest
+  `32ae470a3a32689ebf5c6bb5b29688f492ad47962f177ecae01a395889ece7f7`.
+  Explicit vault rendering produced 6 atom notes, 0 artifact notes, 2
+  shared-hash nodes, and 1 packet hub; `npm run verify:s5-vault` bound the
+  adapted script digest
+  `ab7a649b376753a93c9b52c8c6e6acbb3c1c7bab61028aff9bb9b435179f9871`.
+- `git diff --check` passed, and the case-sensitive new-code pin scan reported
+  zero. v1 remained clean at
+  `a2e4c1950aaf0a1f302c891ae292d18ef8d517f5`.
+- No project model, provider, worker, Docker, experiment, benchmark, or live
+  OMP request occurred. Raw CPU, memory, energy, network, Driver, and helper
+  usage are unavailable and remain `unknown`, never zero.
+
+Prediction deviation: L1. Every materialization failure localized to an
+expected successor seam, stale derived evidence, or canonical vocabulary
+boundary. The six-atom causal model and frozen acceptance criteria survived.
+
+### S5 Materialization Candidate CLAIMS
+
+- `CLAIM-S5-CANDIDATE-001`: the exact frozen S5 source boundary is materialized
+  as 22 target files and six locally closed founding atoms.
+- `CLAIM-S5-CANDIDATE-002`: focused, full, default, source-bound, projection,
+  vault, and unchanged-v1 checks pass without weakening the frozen verifier.
+- `CLAIM-S5-CANDIDATE-003`: this candidate remains unsealed and unadmitted;
+  S6 repair, measurement, remote, and cutover gates remain closed.
+
+### S5 Materialization Candidate EVIDENCE
+
+- `EVIDENCE-S5-CANDIDATE-001`: 2/2 focused target tests, 455/455 full tests,
+  passing default and source-bound verification outputs, and the 301-row port
+  manifest.
+- `EVIDENCE-S5-CANDIDATE-002`: six atom-author outputs and content hashes,
+  byte-identical corpus rebuild, explicit vault census and script binding, and
+  zero new code-level pins.
+- `EVIDENCE-S5-CANDIDATE-003`: retained failed-run diagnostics, candidate
+  packet/state lifecycle, clean v1 status, pending owner gates, and zero request
+  counters.

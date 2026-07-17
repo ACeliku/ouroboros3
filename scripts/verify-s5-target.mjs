@@ -212,7 +212,7 @@ export function validateS5TargetDocuments(documents, { sourceEvidence = null } =
   if (!candidate && !complete) errors.push('S5 target lifecycle differs');
   if (state?.current_slice !== 'S5' || state?.active_packet !== packetPath
       || state?.next_experiment_id !== 'E1-064') errors.push('STATE S5 target identity differs');
-  if (packet?.kp_id !== 'kp-000-ouroboros-foundation' || packet?.active_slice !== 'S5'
+  if (packet?.schema_version !== 1 || packet?.kp_id !== 'kp-000-ouroboros-foundation' || packet?.active_slice !== 'S5'
       || packet?.source_commit !== freezeCommit || packet?.artifact_registry !== 'artifacts.json'
       || packet?.atom_schema?.ref !== 'contracts/atom.schema.json' || packet?.atom_schema?.version !== 1
       || packet?.atom_schema?.sha256 !== closure.adaptation_contract.atom_schema.sha256) {
@@ -297,7 +297,9 @@ export function validateS5TargetDocuments(documents, { sourceEvidence = null } =
   if (s5?.founding_atoms !== 6 || s5?.restored_source_tests !== 11
       || s5?.vault_projection?.status !== 'pass' || vault?.default_repo !== 'B:/MythiPiPhonenix'
       || vault?.explicit_repo !== 'B:/ouroboros3' || vault?.rendered_atoms !== 6
-      || vault?.rendered_packet_hubs !== 1 || !/^[a-f0-9]{64}$/.test(vault?.script_sha256 || '')
+      || vault?.rendered_packet_hubs !== 1
+      || vault?.v1_sha256 !== closure.adaptation_contract.vault_projection.source_record_sha256
+      || !/^[a-f0-9]{64}$/.test(vault?.source_record_sha256 || '')
       || s5?.zero_model_provider_worker_docker_experiment_benchmark_requests !== true) {
     errors.push('STATE S5 target evidence differs');
   }
@@ -385,7 +387,7 @@ export function verifyS5Vault(root) {
     : null;
   const script = scriptPath ? readBytesMaybe(scriptPath) : null;
   const errors = [];
-  if (!script || sha256(script) !== record?.script_sha256) errors.push('S5 vault script evidence differs');
+  if (!script || sha256(script) !== record?.source_record_sha256) errors.push('S5 vault script evidence differs');
   const source = script?.toString('utf8') || '';
   for (const required of [
     "[string]$Repo = 'B:\\MythiPiPhonenix'",
@@ -396,7 +398,7 @@ export function verifyS5Vault(root) {
   if (source.includes("Join-Path $Repo 'knowledge-packets\\*\\atoms\\*.json'")) {
     errors.push('S5 vault script retains a hardcoded packet root');
   }
-  return { errors: [...new Set(errors)], script_sha256: script ? sha256(script) : null };
+  return { errors: [...new Set(errors)], source_record_sha256: script ? sha256(script) : null };
 }
 
 const direct = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

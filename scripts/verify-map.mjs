@@ -53,9 +53,13 @@ export function verifyMapRepository(root = DEFAULT_ROOT) {
     if (packet.active_slice !== state.current_slice) errors.push('packet and STATE active slices differ');
     const summaryFile = path.join(packetRoot, packet.summary_ref || '');
     const summaryRelative = path.relative(root, summaryFile).split(path.sep).join('/');
-    if (!['open', 'closed'].includes(packet.status)) errors.push('active packet status is invalid');
+    const s5Atomized = state.current_slice === 'S5'
+      && state.active_packet === 'packets/kp-000-ouroboros-foundation'
+      && ((packet.status === 'active' && state.verification?.s5?.status === 'candidate-pass')
+        || (packet.status === 'complete' && state.verification?.s5?.status === 'pass'));
+    if (!['open', 'closed'].includes(packet.status) && !s5Atomized) errors.push('active packet status is invalid');
     if (!packet.summary_ref) errors.push('active packet summary reference is missing');
-    else if (packet.status === 'closed' && !existsSync(summaryFile)) errors.push('active packet summary is missing');
+    else if (['closed', 'complete'].includes(packet.status) && !existsSync(summaryFile)) errors.push('active packet summary is missing');
     else if (existsSync(summaryFile) && !mapPaths.includes(summaryRelative)) errors.push('MAP omits active packet summary');
     const activeSubSlice = state.verification?.[state.current_slice.toLowerCase()]?.active_sub_slice;
     const closesSlice = packet.completed_slices?.includes(state.current_slice);
@@ -63,6 +67,7 @@ export function verifyMapRepository(root = DEFAULT_ROOT) {
     if (packet.status === 'closed' && !closesSlice && !closesSubSlice) {
       errors.push('closed packet does not include the current slice or active sub-slice');
     }
+    if (packet.status === 'complete' && !closesSlice) errors.push('complete packet does not include the current slice');
   }
 
   const archivePath = path.join(root, state.source_archive?.binding || '');

@@ -269,7 +269,13 @@ export function validateS4aTargetDocuments(documents) {
   if (occurrences(executionTest, "command: process.execPath, args: [path.resolve('test/fixtures/fake-omp-rpc.mjs')") !== 12) {
     errors.push('S4a execution tests do not use exactly 12 local fake RPC launches');
   }
-  if (documents.deferredPresent.length !== 0) errors.push(`S4a deferred tests materialized early: ${documents.deferredPresent.join(', ')}`);
+  const s5KnowledgeTarget = state.current_slice === 'S5'
+    && state.active_packet === 'packets/kp-000-ouroboros-foundation'
+    && ['candidate-pass', 'pass'].includes(state.verification?.s5?.status);
+  const expectedDeferred = s5KnowledgeTarget ? closure.deferred_tests.map(row => row.v1_path) : [];
+  if (!sameStrings(documents.deferredPresent, expectedDeferred)) {
+    errors.push(`S4a deferred-test successor differs: ${documents.deferredPresent.join(', ')}`);
+  }
   if (documents.knowledgeRootPresent) errors.push('S4a materialized the S5 knowledge root early');
 
   const targetOwned = targetFiles[closure.target_owned_verifier.path] || '';
@@ -318,7 +324,7 @@ export function validateS4aTargetDocuments(documents) {
       port_rows: 98,
       local_imports: localImportCount,
       fake_rpc_launches: 12,
-      deferred_targets: documents.deferredPresent.length,
+      deferred_targets: s5KnowledgeTarget ? 0 : documents.deferredPresent.length,
       code_hash_pins: codeHashPins,
     },
   };

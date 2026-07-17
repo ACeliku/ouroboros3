@@ -55,6 +55,14 @@ backtick-delimited path in the table is a required repository-relative path.
 | `contracts/task-feature-record.schema.json` | Byte-bound root telemetry contract | current |
 | `contracts/think-protocol.schema.json` | Byte-bound root THINK contract | current |
 | `contracts/worker-result.schema.json` | Byte-bound root worker-result contract | current |
+| `docs/design/artifact-transfer.md` | Byte-bound v1 artifact-transfer design with archive provenance | current |
+| `docs/design/delegation-economics.md` | Byte-bound v1 delegation-economics design with archive provenance | current |
+| `docs/design/delegation-function-space.md` | Byte-bound delegation-function design and question source | current |
+| `docs/roadmap.md` | Adapted Ouroboros3 S5-S8 and E0-E4 roadmap | current |
+| `draft papers/lift_tensor_methods.md` | Byte-bound draft with claim status preserved | current |
+| `draft papers/paper_claim_audit.md` | Byte-bound paper claim-audit record | current |
+| `draft papers/transfer_signatures_v0_2.md` | Byte-bound draft with claim status preserved | current |
+| `experiments/README.md` | Append-only experiment ledger boundary and E1-064 reservation | current |
 | `fixtures/kp-000-closure-integrity/expected.json` | Byte-bound closure-integrity expected outcome | current |
 | `fixtures/kp-000-closure-integrity/manifest.json` | Byte-bound closure-integrity fixture manifest | current |
 | `fixtures/kp-000-closure-integrity/source/claims.json` | Byte-bound closure-integrity claim source | current |
@@ -103,6 +111,14 @@ backtick-delimited path in the table is a required repository-relative path.
 | `package-lock.json` | Reproducible zero-dependency package lock | current |
 | `package.json` | Node engine and staged command surface | current |
 | `packets/kp-000-ouroboros-foundation/checkpoint.md` | Foundation reasoning record and S5 freeze | current |
+| `packets/kp-000-ouroboros-foundation/artifacts.json` | Empty founding artifact registry | current |
+| `packets/kp-000-ouroboros-foundation/atoms/CONSTRAINT-000-001.json` | Zero-request founding constraint | current |
+| `packets/kp-000-ouroboros-foundation/atoms/DECISION-000-001.json` | Clean-restart founding decision | current |
+| `packets/kp-000-ouroboros-foundation/atoms/DECISION-000-002.json` | Zero-dependency founding decision | current |
+| `packets/kp-000-ouroboros-foundation/atoms/DECISION-000-003.json` | Owner-gated cutover founding decision | current |
+| `packets/kp-000-ouroboros-foundation/atoms/GOAL-000-001.json` | Two-owner-goal founding atom | current |
+| `packets/kp-000-ouroboros-foundation/atoms/INVARIANT-000-001.json` | Read-only archive founding invariant | current |
+| `packets/kp-000-ouroboros-foundation/manifest.json` | Six-atom founding packet manifest | current |
 | `packets/kp-000-ouroboros-foundation/packet.json` | Foundation packet and one-time S5 migration metadata | current |
 | `packets/kp-000-ouroboros-foundation/s5-source-closure.json` | Frozen S5 source, corpus, projection, and request boundary | current |
 | `packets/kp-000-ouroboros-foundation/SUMMARY.md` | S0-S1 foundation outcome pending S5 extension | current |
@@ -131,6 +147,18 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-006-verify-chain-omp/SUMMARY.md` | Closed S4d and whole-S4 outcome | current |
 | `packets/kp-006-verify-chain-omp/source-closure.json` | Frozen S4d verify-chain, OMP, deferral, and adaptation boundary | current |
 | `PORT-MANIFEST.json` | Per-file v1 provenance | current |
+| `knowledge/omp-v16.4.6/README.md` | Byte-bound pinned OMP snapshot description | current |
+| `knowledge/omp-v16.4.6/manifest.json` | Byte-bound pinned OMP snapshot manifest | current |
+| `knowledge/omp-v16.4.6/docs/auth-broker-gateway.md` | Byte-bound pinned OMP reference | current |
+| `knowledge/omp-v16.4.6/docs/config-usage.md` | Byte-bound pinned OMP reference | current |
+| `knowledge/omp-v16.4.6/docs/context-files.md` | Byte-bound pinned OMP reference | current |
+| `knowledge/omp-v16.4.6/docs/extension-loading.md` | Byte-bound pinned OMP reference | current |
+| `knowledge/omp-v16.4.6/docs/extensions.md` | Byte-bound pinned OMP reference | current |
+| `knowledge/omp-v16.4.6/docs/models.md` | Byte-bound pinned OMP reference | current |
+| `knowledge/omp-v16.4.6/docs/rpc.md` | Byte-bound pinned OMP reference | current |
+| `knowledge/omp-v16.4.6/docs/settings.md` | Byte-bound pinned OMP reference | current |
+| `knowledge/omp-v16.4.6/docs/system-prompt-customization.md` | Byte-bound pinned OMP reference | current |
+| `knowledge/omp-v16.4.6/docs/task-agent-discovery.md` | Byte-bound pinned OMP reference | current |
 | `QUESTIONS.md` | Q0-Q8 research-question registry | current |
 | `registry/adaptive-driver-role.md` | Byte-bound adaptive Driver role law | current |
 | `registry/artifact-transfer-environment-lock-v1.json` | Byte-bound artifact-transfer environment lock | current |
@@ -182,6 +210,7 @@ backtick-delimited path in the table is a required repository-relative path.
 | `test/bounded-repair.test.mjs` | Byte-bound bounded-repair tests | current |
 | `test/complete-cost-vector.test.mjs` | Adapted complete-cost vector tests | current |
 | `test/context-authority.test.mjs` | Byte-bound context-authority tests | current |
+| `test/corpus-projection.test.mjs` | Adapted whole-corpus rebuild and invalidation tests | current |
 | `test/contract-registry.test.mjs` | Byte-bound contract-registry test | current |
 | `test/delegation-policy.test.mjs` | Byte-bound delegation-policy tests | current |
 | `test/direct-comparator.test.mjs` | Byte-bound direct-comparator tests | current |
@@ -192,11 +221,13 @@ backtick-delimited path in the table is a required repository-relative path.
 | `test/execution-runtime.test.mjs` | Byte-bound local fake-RPC runtime tests | current |
 | `test/fixtures/fake-omp-rpc.mjs` | Byte-bound local RPC lifecycle fixture | current |
 | `test/kp-seal.test.mjs` | Adapted D6 packet-seal test | current |
+| `test/knowledge-authoring.test.mjs` | Adapted current-corpus authoring tests | current |
 | `test/omp-capacity.test.mjs` | Byte-bound OMP capacity tests | current |
 | `test/paired-driver.test.mjs` | Byte-bound paired Driver test | current |
 | `test/replay.test.mjs` | Byte-bound replay tests | current |
 | `test/repo-scout-runner.test.mjs` | Byte-bound repository scout controller tests | current |
 | `test/repo-scout-verifier.test.mjs` | Byte-bound repository excerpt verifier test | current |
+| `test/run-projection.test.mjs` | Adapted preserved-run projection tests | current |
 | `test/s4a-run-projection.test.mjs` | Target-owned closure-fixture and run-projection tests | current |
 | `test/s4a-target.test.mjs` | S4a target and hostile-drift tests | current |
 | `test/s4b-knowledge-authoring.test.mjs` | Target-owned D6 knowledge-authoring tests | current |

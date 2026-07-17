@@ -5,6 +5,7 @@ import test from 'node:test';
 import { ADMITTED_AGENTS, validateDelegation } from '../lib/delegation-policy.mjs';
 
 const root = process.cwd();
+const state = JSON.parse(readFileSync('STATE.json', 'utf8'));
 const profiles = [
   'phoenix_falsifier',
   'phoenix_implementer',
@@ -23,7 +24,8 @@ test('S4d OMP verifier reports the static six-profile surface', () => {
   assert.equal(result.status, 'pass');
   assert.deepEqual(result.registered_agent_profiles.sort(), profiles);
   assert.equal(result.skill_mirror, 'byte-identical');
-  assert.equal(result.reference_snapshot, 'deferred-s5');
+  assert.equal(result.reference_snapshot,
+    ['candidate-pass', 'pass'].includes(state.verification?.s5?.status) ? 'verified-s5' : 'deferred-s5');
   assert.equal(result.live_requests, 0);
 });
 

@@ -1,0 +1,31 @@
+{
+  "atom_id": "GOAL-000-001",
+  "schema_version": 1,
+  "logical_key": "goal.phoenix.verified-accuracy-per-complete-cost",
+  "type": "goal",
+  "kp_id": "kp-000-ouroboros-foundation",
+  "summary": "Build a scientifically governed OMP daily-driver while producing clean evidence for papers and possible training.",
+  "body": "Serve both owner goals: an OMP daily-driver harness optimized on scientific principle, and clean data and tables for the paper and possible chain-of-thought distillation. The governing objective remains verified task accuracy divided by complete task cost, subject to the accuracy floor, integrity, privacy, and no critical regression.",
+  "status": "active",
+  "confidence": null,
+  "source_commit": "abea7740206c426ceef446aa7208f29999aa54f0",
+  "content_hash": "7f0cc099349f2077ee9f09121910ae81e59ba2e50c94e1188752b92844948e2d",
+  "provenance": {
+    "kind": "owner",
+    "actor": "Gatekeeper",
+    "recorded_at": "2026-07-17T04:57:49+02:00",
+    "source_ref": "i-think-the-repository-typed-harbor.md#0-context-and-mandate"
+  },
+  "source_artifacts": [],
+  "relations": [],
+  "details": {
+    "owner_requirement_ref": "i-think-the-repository-typed-harbor.md#0-context-and-mandate",
+    "archive_predecessor": {
+      "binding_ref": "archive.json",
+      "commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+      "path": "knowledge-packets/kp-000-relational-foundation/atoms/GOAL-000-001.json",
+      "sha256": "2e45f20b2bb1606d1226fa2d6451553185f9e1b864d769880d060a751af97fb2",
+      "relation": "supersedes"
+    }
+  }
+}

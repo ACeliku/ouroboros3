@@ -14,6 +14,9 @@ const CLOSURE_PATH = 'packets/kp-006-verify-chain-omp/source-closure.json';
 const EXPECTED_PORT_ROWS = 279;
 const EXPECTED_PORT_BYTE_ROWS = 202;
 const EXPECTED_PORT_ADAPTED_ROWS = 77;
+const EXPECTED_S5_PORT_ROWS = 301;
+const EXPECTED_S5_PORT_BYTE_ROWS = 220;
+const EXPECTED_S5_PORT_ADAPTED_ROWS = 81;
 const EXPECTED_LOCAL_IMPORTS = 90;
 const EXPECTED_UNIQUE_IMPORTS = 32;
 
@@ -49,6 +52,12 @@ function hasS5Successor(state) {
     && ['source-frozen', 'candidate-pass', 'pass'].includes(state.verification?.s5?.status)
     && s4?.status === 'pass' && s4?.s4d?.status === 'pass'
     && s4?.s4d?.whole_s4_admitted === true && state.admitted_slices?.includes('S4');
+}
+
+function hasS5KnowledgeTarget(state) {
+  return hasS5Successor(state)
+    && ['candidate-pass', 'pass'].includes(state.verification?.s5?.status)
+    && state.verification?.s4?.s4d?.s5_snapshot_available === true;
 }
 
 const INHERITED_SUCCESSORS = Object.freeze({
@@ -170,7 +179,9 @@ export function validateS4dTargetDocuments(documents) {
   const pinIdentifiers = new Set();
 
   if (new Set(manifestPaths).size !== manifestPaths.length) errors.push('PORT-MANIFEST has duplicate target paths');
-  if (manifest.files.length !== EXPECTED_PORT_ROWS) errors.push('PORT-MANIFEST S4d row count differs');
+  const s5KnowledgeTarget = hasS5KnowledgeTarget(state);
+  const expectedPortRows = s5KnowledgeTarget ? EXPECTED_S5_PORT_ROWS : EXPECTED_PORT_ROWS;
+  if (manifest.files.length !== expectedPortRows) errors.push('PORT-MANIFEST S4d row count differs');
   for (const row of closure.admitted_files) {
     const source = targetFiles[row.target_path];
     if (source === null) {
@@ -223,7 +234,9 @@ export function validateS4dTargetDocuments(documents) {
   }
   const byteRows = manifest.files.filter(row => row.class === 'byte').length;
   const adaptedRows = manifest.files.filter(row => row.class === 'adapted').length;
-  if (byteRows !== EXPECTED_PORT_BYTE_ROWS || adaptedRows !== EXPECTED_PORT_ADAPTED_ROWS) {
+  const expectedByteRows = s5KnowledgeTarget ? EXPECTED_S5_PORT_BYTE_ROWS : EXPECTED_PORT_BYTE_ROWS;
+  const expectedAdaptedRows = s5KnowledgeTarget ? EXPECTED_S5_PORT_ADAPTED_ROWS : EXPECTED_PORT_ADAPTED_ROWS;
+  if (byteRows !== expectedByteRows || adaptedRows !== expectedAdaptedRows) {
     errors.push('PORT-MANIFEST S4d class totals differ');
   }
 
@@ -231,6 +244,9 @@ export function validateS4dTargetDocuments(documents) {
   const expectedDefaultVerify = [...EXPECTED_DEFAULT_VERIFY];
   if (hasS5Successor(state)) {
     expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s4d-freeze') + 1, 0, 'npm run verify:s5-freeze');
+    if (s5KnowledgeTarget) {
+      expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s5-freeze') + 1, 0, 'npm run verify:s5-target');
+    }
   }
   if (scripts.verify !== expectedDefaultVerify.join(' && ')) errors.push('S4d default verify chain differs');
   const requiredScripts = {
@@ -359,7 +375,12 @@ export function validateS4dTargetDocuments(documents) {
     if (cases !== contract.cases) errors.push(`S4d target-owned test count differs: ${contract.path}`);
   }
   if (documents.deferredPresent.length > 0) errors.push(`S4d deferred replays materialized: ${documents.deferredPresent.join(', ')}`);
-  if (documents.snapshotPresent.length > 0) errors.push(`S4d S5 snapshot materialized early: ${documents.snapshotPresent.join(', ')}`);
+  const expectedSnapshot = s5KnowledgeTarget
+    ? closure.deferred_s5_snapshot.map(row => row.target_path || row.v1_path)
+    : [];
+  if (!sameStrings(documents.snapshotPresent, expectedSnapshot)) {
+    errors.push(`S4d S5 snapshot successor differs: ${documents.snapshotPresent.join(', ')}`);
+  }
   if (documents.archiveOnlyPresent.length > 0) errors.push(`S4d archive-only protocols materialized: ${documents.archiveOnlyPresent.join(', ')}`);
   if (documents.excludedPresent.length > 0) errors.push(`S4d excluded sources materialized: ${documents.excludedPresent.join(', ')}`);
 
@@ -421,7 +442,9 @@ export function validateS4dTargetDocuments(documents) {
       unique_local_imports: observedImports.size,
       code_hash_pins: pinOccurrences,
       omp_profiles: documents.ompAgentFiles.length,
-      deferred_targets: documents.deferredPresent.length + documents.snapshotPresent.length + documents.archiveOnlyPresent.length,
+      deferred_targets: documents.deferredPresent.length
+        + (s5KnowledgeTarget ? 0 : documents.snapshotPresent.length)
+        + documents.archiveOnlyPresent.length,
       excluded_targets: documents.excludedPresent.length,
       whole_s4_admitted: state.admitted_slices?.includes('S4') || false,
     },

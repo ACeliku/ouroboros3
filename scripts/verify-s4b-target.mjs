@@ -37,6 +37,12 @@ function localImports(relative, source) {
   return imports;
 }
 
+function hasS5KnowledgeTarget(state) {
+  return state.current_slice === 'S5'
+    && state.active_packet === 'packets/kp-000-ouroboros-foundation'
+    && ['candidate-pass', 'pass'].includes(state.verification?.s5?.status);
+}
+
 function exactReplace(source, from, to, label) {
   if (occurrences(source, from) !== 1) throw new Error(`${label} source occurrence count differs`);
   return source.replace(from, to);
@@ -268,7 +274,10 @@ export function validateS4bTargetDocuments(documents) {
     const cases = (source.match(/\btest\s*\(/g) || []).length;
     if (cases !== contract.cases) errors.push(`S4b target-owned test count differs: ${contract.path}`);
   }
-  if (documents.deferredPresent.length !== 0) errors.push(`S4b deferred sources materialized early: ${documents.deferredPresent.join(', ')}`);
+  const expectedDeferred = hasS5KnowledgeTarget(state) ? ['test/knowledge-authoring.test.mjs'] : [];
+  if (JSON.stringify(documents.deferredPresent) !== JSON.stringify(expectedDeferred)) {
+    errors.push(`S4b deferred-source successor differs: ${documents.deferredPresent.join(', ')}`);
+  }
   if (documents.excludedPresent.length !== 0) errors.push(`S4b excluded targets materialized: ${documents.excludedPresent.join(', ')}`);
 
   const mapped = mapPaths(documents.map);
@@ -309,7 +318,7 @@ export function validateS4bTargetDocuments(documents) {
       fixture_files: 1,
       port_rows: BASE_PORT_ROWS,
       local_imports: localImportCount,
-      deferred_targets: documents.deferredPresent.length,
+      deferred_targets: hasS5KnowledgeTarget(state) ? 0 : documents.deferredPresent.length,
       excluded_targets: documents.excludedPresent.length,
       code_hash_pins: codeHashPins,
       semantic_witnesses: closure.adaptation_contract.semantic_witness_classifier.differential_witnesses,

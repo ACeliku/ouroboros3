@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kp_id": "kp-000-ouroboros-foundation",
+  "atoms": [
+    {
+      "atom_id": "CONSTRAINT-000-001",
+      "path": "atoms/CONSTRAINT-000-001.json",
+      "content_hash": "30b2d0802aa419ddc56c3f804a0f004e71f78610b28fbcd0c4e3cba6f1d00d77"
+    },
+    {
+      "atom_id": "DECISION-000-001",
+      "path": "atoms/DECISION-000-001.json",
+      "content_hash": "29a5f69512898260e9a82a75e56c661b65e3cba831f98436b84436f1d4d627c2"
+    },
+    {
+      "atom_id": "DECISION-000-002",
+      "path": "atoms/DECISION-000-002.json",
+      "content_hash": "27261050365fe3a9f07c0b469e5b7286faeb3593197c6a698074fc85a138510f"
+    },
+    {
+      "atom_id": "DECISION-000-003",
+      "path": "atoms/DECISION-000-003.json",
+      "content_hash": "92cbe9c7ad3f6047879e5e83287aaf9711f71fbb7d8818ba267dfc273685b4ab"
+    },
+    {
+      "atom_id": "GOAL-000-001",
+      "path": "atoms/GOAL-000-001.json",
+      "content_hash": "7f0cc099349f2077ee9f09121910ae81e59ba2e50c94e1188752b92844948e2d"
+    },
+    {
+      "atom_id": "INVARIANT-000-001",
+      "path": "atoms/INVARIANT-000-001.json",
+      "content_hash": "f62f37307df54e550538f0c0619da22a7708d5c21913e43b2776abdf53fe0570"
+    }
+  ]
+}

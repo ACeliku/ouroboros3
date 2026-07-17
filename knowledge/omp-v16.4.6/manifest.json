@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "runtime": "oh-my-pi",
+  "version": "16.4.6",
+  "tag": "v16.4.6",
+  "source_commit": "20c0a2e4101d8507e7cbbaf547baa4f9f2340b73",
+  "license": "MIT",
+  "update_policy": "Replace only through an explicit version-admission change; never git pull in place.",
+  "files": [
+    { "path": "docs/auth-broker-gateway.md", "sha256": "8ecccc108f62370b90ed872f41859ed2b69dc791cb7c2b8d8917a252ca20f52d", "bytes": 20215 },
+    { "path": "docs/config-usage.md", "sha256": "6e5220848395a4ad562f0350ff036c18d8404e53cbb306100c29a817ec6aa013", "bytes": 13338 },
+    { "path": "docs/context-files.md", "sha256": "e739003c446fadcdb7914e43291fb35c92b2590bf75cf452961ef4e8187ec7da", "bytes": 16886 },
+    { "path": "docs/extension-loading.md", "sha256": "5b98c96c6bea7bb092c17fb5c3782c0aa57646512a076d552de90c8fc46f3096", "bytes": 8321 },
+    { "path": "docs/extensions.md", "sha256": "47035081a74ac9905e397c332ccacc9a9a7a163029a8fc2518b7e9d2b14c8f58", "bytes": 15536 },
+    { "path": "docs/models.md", "sha256": "ed538f7b4517c79a03083d9f39788bd0343a720e052687ef2251977bfba95ef4", "bytes": 32571 },
+    { "path": "docs/rpc.md", "sha256": "53dea9a23aa49eaefb02f677ea33a3837931e7f09a821c9425bd635402295b75", "bytes": 19359 },
+    { "path": "docs/settings.md", "sha256": "6f79dff71d9c764d1b8540c61fe9b586bb1f0a7fa06f31c40932fd7b25e2ce44", "bytes": 39770 },
+    { "path": "docs/system-prompt-customization.md", "sha256": "34293a03da90ec4c92e6d9e3f12a767bddb4539f8f3343911541f12173dbd9ea", "bytes": 12832 },
+    { "path": "docs/task-agent-discovery.md", "sha256": "dc830dd3b51d85d2a91b2baec55652daa9eff12d4655484ef96345e42e79f680", "bytes": 8860 }
+  ]
+}

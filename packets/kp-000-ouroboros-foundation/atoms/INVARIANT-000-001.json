@@ -1,0 +1,40 @@
+{
+  "atom_id": "INVARIANT-000-001",
+  "schema_version": 1,
+  "logical_key": "invariant.archive.read-only-volume",
+  "type": "invariant",
+  "kp_id": "kp-000-ouroboros-foundation",
+  "summary": "Treat v1 as an immutable archive input bound only through archive.json.",
+  "body": "No current decision, atom, projection, or execution may turn the v1 working tree into writable current state. Archive provenance uses the exact commit, path, and SHA-256 binding; current relations resolve only within the current atom corpus.",
+  "status": "active",
+  "confidence": null,
+  "source_commit": "abea7740206c426ceef446aa7208f29999aa54f0",
+  "content_hash": "f62f37307df54e550538f0c0619da22a7708d5c21913e43b2776abdf53fe0570",
+  "provenance": {
+    "kind": "owner",
+    "actor": "Gatekeeper",
+    "recorded_at": "2026-07-17T04:57:49+02:00",
+    "source_ref": "constitution.md#founding-amendments"
+  },
+  "source_artifacts": [],
+  "relations": [
+    {
+      "type": "depends_on",
+      "target": "DECISION-000-001"
+    },
+    {
+      "type": "derived_from",
+      "target": "GOAL-000-001"
+    }
+  ],
+  "details": {
+    "owner_requirement_ref": "constitution.md#founding-amendments",
+    "archive_predecessor": {
+      "binding_ref": "archive.json",
+      "commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+      "path": "knowledge-packets/kp-000-relational-foundation/atoms/CONSTRAINT-000-001.json",
+      "sha256": "bcbb173568d2232cc3677901458cfe1d61fe146a91e179fe2e75583a3a1bf53e",
+      "relation": "supersedes"
+    }
+  }
+}

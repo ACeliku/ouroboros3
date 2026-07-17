@@ -147,9 +147,13 @@ test('MAP parser and repository verifier fail closed on structural drift', () =>
   assert.deepEqual(verifyMapRepository(process.cwd()).errors, []);
 });
 
-test('an open packet may defer its summary but a closed packet may not', () => {
+test('packet summary law recognizes only the exact S5 atomized lifecycle extension', () => {
   const packet = JSON.parse(readFileSync(path.join(state.active_packet, 'packet.json'), 'utf8'));
-  assert.ok(['open', 'closed'].includes(packet.status));
+  const s5Atomized = state.current_slice === 'S5'
+    && state.active_packet === 'packets/kp-000-ouroboros-foundation'
+    && ((packet.status === 'active' && state.verification?.s5?.status === 'candidate-pass')
+      || (packet.status === 'complete' && state.verification?.s5?.status === 'pass'));
+  assert.ok(['open', 'closed'].includes(packet.status) || s5Atomized);
   if (packet.status === 'closed') {
     const activeSubSlice = state.verification?.[state.current_slice.toLowerCase()]?.active_sub_slice;
     assert.ok(packet.completed_slices.includes(state.current_slice)

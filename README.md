@@ -17,10 +17,14 @@ Phase C is intentionally retained as a sealed blocked result. Its workspace
 sanitizer repair will be implemented and reverified prospectively in this
 repository before any Phase D model request.
 
-The repository is currently in S0 bootstrap. The package scripts are explicit
-stage placeholders until executable verification is introduced in S1 and the
-harness enters in S4. Passing a placeholder is not scientific evidence; the
-frozen S0 verifier is recorded in the active foundation packet.
+The repository is currently materializing the S5 knowledge seed after S2-S4
+admission. The harness, governed verification chain, and packet authoring seam
+are executable; S5 adds the six founding atoms, pinned documentation, restored
+corpus tests, and an external disposable vault projection.
+
+S5 knowledge seed work does not authorize live execution. Phase C remains
+blocked until prospective S6 repair, E1-064 remains unopened, and remote,
+measurement-lane, archive-notice, and cutover gates remain owner-controlled.
 
 ```powershell
 npm.cmd ci

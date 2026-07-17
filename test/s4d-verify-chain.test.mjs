@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const root = process.cwd();
+const state = JSON.parse(readFileSync('STATE.json', 'utf8'));
 
 function runJson(relative, args = []) {
   const output = execFileSync(process.execPath, [relative, ...args], {
@@ -27,6 +28,7 @@ test('S4d default verify chain has the frozen v2 order and exclusions', () => {
     'npm run verify:s4c-freeze',
     'npm run verify:s4d-freeze',
     'npm run verify:s5-freeze',
+    'npm run verify:s5-target',
     'npm run verify:s2-target',
     'npm run verify:s3-target',
     'npm run verify:s4a-target',
@@ -53,10 +55,13 @@ test('S4d foundation verifier binds current packets, registries, and DDL', () =>
   assert.ok(result.registry_bindings >= 20);
 });
 
-test('S4d living corpus verifier makes no pre-S5 atom or run claim', () => {
+test('S4d living corpus verifier advances only at the exact S5 atom successor', () => {
   const result = runJson('scripts/verify-living-corpus.mjs');
   assert.equal(result.status, 'pass');
-  assert.deepEqual(result.corpus, { atomized_packets: 0, atoms: 0, artifacts: 0 });
+  const expectedCorpus = ['candidate-pass', 'pass'].includes(state.verification?.s5?.status)
+    ? { atomized_packets: 1, atoms: 6, artifacts: 0 }
+    : { atomized_packets: 0, atoms: 0, artifacts: 0 };
+  assert.deepEqual(result.corpus, expectedCorpus);
   assert.equal(result.clean_rebuild.byte_identical, true);
   assert.deepEqual(result.preserved_runs, {
     required: false,

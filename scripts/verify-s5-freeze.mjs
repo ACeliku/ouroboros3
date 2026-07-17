@@ -247,33 +247,48 @@ export function verifyS5Freeze(root, { sourceBound = false } = {}) {
     errors.push('STATE S5 source closure binding differs');
   }
   const s5 = state.verification?.s5;
-  if (state.current_slice !== 'S5' || state.slice_status !== 'source-frozen'
-      || state.active_packet !== 'packets/kp-000-ouroboros-foundation'
-      || s5?.status !== 'source-frozen' || s5?.source_closure_ref !== CLOSURE_PATH
-      || !state.admitted_slices?.includes('S4') || state.admitted_slices?.includes('S5')) {
+  const sourceFrozen = state.slice_status === 'source-frozen' && s5?.status === 'source-frozen'
+    && !state.admitted_slices?.includes('S5');
+  const candidate = state.slice_status === 'candidate-pass' && s5?.status === 'candidate-pass'
+    && !state.admitted_slices?.includes('S5');
+  const complete = state.slice_status === 'pass' && s5?.status === 'pass'
+    && state.admitted_slices?.includes('S5');
+  if (state.current_slice !== 'S5' || state.active_packet !== 'packets/kp-000-ouroboros-foundation'
+      || s5?.source_closure_ref !== CLOSURE_PATH || !state.admitted_slices?.includes('S4')
+      || (!sourceFrozen && !candidate && !complete)) {
     errors.push('STATE S5 freeze lifecycle differs');
   }
   if (s5?.founding_atoms !== 6 || s5?.admitted_files !== 22 || s5?.byte_targets !== 18
       || s5?.adapted_targets !== 4 || s5?.restored_source_tests !== 11
-      || s5?.s5_admitted !== false) errors.push('STATE S5 freeze counts differ');
+      || s5?.s5_admitted !== complete) errors.push('STATE S5 freeze counts differ');
   if (s5?.zero_model_provider_worker_docker_experiment_benchmark_requests !== true) {
     errors.push('STATE S5 zero-request record differs');
   }
 
   const packet = readJson(path.join(root, PACKET_PATH));
-  if (packet.kp_id !== 'kp-000-ouroboros-foundation' || packet.status !== 'open'
-      || packet.active_slice !== 'S5' || !same(packet.completed_slices, ['S0', 'S1'])
-      || packet.next_slice !== 'S5' || packet.s5_source_closure_ref !== 's5-source-closure.json'
-      || packet.s5_migration_status !== 'source-frozen') errors.push('S5 packet freeze lifecycle differs');
-  for (const relative of [...rowsFrom(closure), 'experiments/README.md']) {
-    if (existsSync(path.join(root, relative))) errors.push(`S5 target materialized before freeze reconstruction: ${relative}`);
-  }
-  for (const relative of ['manifest.json', 'artifacts.json', 'SEAL.json', 'atoms']) {
-    if (existsSync(path.join(root, 'packets/kp-000-ouroboros-foundation', relative))) {
-      errors.push(`S5 atomized packet materialized before freeze reconstruction: ${relative}`);
+  const frozenPacket = sourceFrozen && packet.status === 'open'
+    && same(packet.completed_slices, ['S0', 'S1']) && packet.next_slice === 'S5'
+    && packet.s5_migration_status === 'source-frozen';
+  const candidatePacket = candidate && packet.status === 'active'
+    && same(packet.completed_slices, ['S0', 'S1']) && packet.next_slice === 'S5'
+    && packet.s5_migration_status === 'candidate-pass';
+  const completePacket = complete && packet.status === 'complete'
+    && same(packet.completed_slices, ['S0', 'S1', 'S5']) && packet.next_slice === 'S6'
+    && packet.s5_migration_status === 'pass';
+  if (packet.kp_id !== 'kp-000-ouroboros-foundation' || packet.active_slice !== 'S5'
+      || packet.s5_source_closure_ref !== 's5-source-closure.json'
+      || (!frozenPacket && !candidatePacket && !completePacket)) errors.push('S5 packet freeze lifecycle differs');
+  if (sourceFrozen) {
+    for (const relative of [...rowsFrom(closure), 'experiments/README.md']) {
+      if (existsSync(path.join(root, relative))) errors.push(`S5 target materialized before freeze reconstruction: ${relative}`);
+    }
+    for (const relative of ['manifest.json', 'artifacts.json', 'SEAL.json', 'atoms']) {
+      if (existsSync(path.join(root, 'packets/kp-000-ouroboros-foundation', relative))) {
+        errors.push(`S5 atomized packet materialized before freeze reconstruction: ${relative}`);
+      }
     }
   }
-  if (state.verification?.s4?.s4d?.s5_snapshot_available !== false
+  if (state.verification?.s4?.s4d?.s5_snapshot_available !== !sourceFrozen
       || state.owner_gates?.e1_064_measurement_lane !== 'pending'
       || state.owner_gates?.github_remote_and_first_push !== 'pending'
       || state.owner_gates?.cutover_declaration !== 'pending') errors.push('S5 pending owner gates differ');

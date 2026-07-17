@@ -1,0 +1,40 @@
+{
+  "atom_id": "CONSTRAINT-000-001",
+  "schema_version": 1,
+  "logical_key": "constraint.execution.zero-request-default",
+  "type": "constraint",
+  "kp_id": "kp-000-ouroboros-foundation",
+  "summary": "Keep build execution at zero live requests until an owner-signed measurement lane opens.",
+  "body": "S0 through S7 issue no model, provider, worker, Docker, benchmark, experiment, or live OMP request by default. A signed measurement lane must bind the protocol family, spend cap, stopping boundary, verifier, and owner signature before any exception.",
+  "status": "active",
+  "confidence": null,
+  "source_commit": "abea7740206c426ceef446aa7208f29999aa54f0",
+  "content_hash": "30b2d0802aa419ddc56c3f804a0f004e71f78610b28fbcd0c4e3cba6f1d00d77",
+  "provenance": {
+    "kind": "owner",
+    "actor": "Gatekeeper",
+    "recorded_at": "2026-07-17T04:57:49+02:00",
+    "source_ref": "i-think-the-repository-typed-harbor.md#s5-knowledge-seed"
+  },
+  "source_artifacts": [],
+  "relations": [
+    {
+      "type": "depends_on",
+      "target": "DECISION-000-001"
+    },
+    {
+      "type": "derived_from",
+      "target": "GOAL-000-001"
+    }
+  ],
+  "details": {
+    "owner_requirement_ref": "i-think-the-repository-typed-harbor.md#s5-knowledge-seed",
+    "archive_predecessor": {
+      "binding_ref": "archive.json",
+      "commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+      "path": "knowledge-packets/kp-006-delegation-function-space/design/delegation-function-space.md",
+      "sha256": "a3ca2ea173e1f6c396c5ca33dceda550dbd43d0df53bcb366d87ef33888fb636",
+      "relation": "supersedes"
+    }
+  }
+}

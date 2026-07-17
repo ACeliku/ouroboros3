@@ -60,6 +60,6 @@ test('S5 freeze rejects provenance, lifecycle, corpus, projection, gate, and req
   }
 });
 
-test('S5 repository freeze preserves target absence and downstream gates', () => {
+test('S5 repository preserves the frozen source boundary through its exact target successor', () => {
   assert.deepEqual(verifyS5Freeze(process.cwd(), { sourceBound: true }).errors, []);
 });
