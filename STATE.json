@@ -8,7 +8,7 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S8",
-  "slice_status": "candidate-pass",
+  "slice_status": "pass",
   "active_packet": "packets/kp-009-cutover",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
@@ -140,7 +140,8 @@
     "S4",
     "S5",
     "S6",
-    "S7"
+    "S7",
+    "S8"
   ],
   "source_archive": {
     "binding": "archive.json",
@@ -1154,15 +1155,6 @@
         "reconstruction_git_fsck_strict": "pass",
         "reconstruction_unreachable_objects": 0,
         "reconstruction_clone_clean": true,
-        "hosted_validation": {
-          "attempts": 1,
-          "failures": 1,
-          "latest_run_database_id": 29579401064,
-          "latest_head": "bdd6f61ffaca26b0b3e4752ebdf36b2b0c267f87",
-          "latest_conclusion": "failure",
-          "failure_stage": "npm test",
-          "failed_tests": 5
-        },
         "model_requests": 0,
         "provider_requests": 0,
         "worker_requests": 0,
@@ -1227,7 +1219,7 @@
       "zero_model_provider_worker_docker_experiment_benchmark_live_omp_requests": true
     },
     "s8": {
-      "status": "candidate-pass",
+      "status": "pass",
       "source_commit": "8c6eebc0d2bee1c1242c5796f628552a1e296d02",
       "source_closure_ref": "packets/kp-009-cutover/source-closure.json",
       "canonical_packet": "packets/kp-009-cutover",
@@ -1278,6 +1270,7 @@
         "status": "candidate-pass",
         "candidate_commit": "9adc59cadcb53c64d0c53867d3dd38fa373760e6",
         "superseded_candidate_commit": "aeee8af77578b6b935c8c18bc2edab06f970492e",
+        "candidate_reconstruction_record_commit": "7b5107a0897b371e59f39d5e8094fd225581327f",
         "first_push_commit": "018040c3bec41c6486024263ad19756121e2c941",
         "first_push_ci_database_id": 29576202530,
         "first_push_ci_attempt": 2,
@@ -1320,6 +1313,26 @@
         "reconstruction_git_fsck_strict": "pass",
         "reconstruction_unreachable_objects": 0,
         "reconstruction_clone_clean": true,
+        "hosted_validation": {
+          "attempts": 2,
+          "successes": 1,
+          "failures": 1,
+          "failed_run": {
+            "database_id": 29579401064,
+            "head": "bdd6f61ffaca26b0b3e4752ebdf36b2b0c267f87",
+            "conclusion": "failure",
+            "failure_stage": "npm test",
+            "failed_tests": 5
+          },
+          "successful_run": {
+            "database_id": 29580110458,
+            "head": "7b5107a0897b371e59f39d5e8094fd225581327f",
+            "conclusion": "success",
+            "npm_test": "pass",
+            "npm_verify": "pass"
+          }
+        },
+        "live_verifier": "pass",
         "model_requests": 0,
         "provider_requests": 0,
         "worker_requests": 0,
@@ -1330,9 +1343,50 @@
         "raw_http_requests": "unknown",
         "source_unchanged": true
       },
+      "closure": {
+        "status": "pass",
+        "candidate_commit": "9adc59cadcb53c64d0c53867d3dd38fa373760e6",
+        "candidate_reconstruction_record_commit": "7b5107a0897b371e59f39d5e8094fd225581327f",
+        "candidate_clean_reconstruction": "pass",
+        "no_local_object_reuse": true,
+        "alternates_file_absent": true,
+        "reconstruction_setup_retries": 0,
+        "tests": 563,
+        "current_tree_tests": 495,
+        "historical_target_tests": 68,
+        "verify_chain": "pass",
+        "verify_stages": 25,
+        "hosted_ci": "pass",
+        "hosted_ci_database_id": 29580110458,
+        "hosted_ci_head": "7b5107a0897b371e59f39d5e8094fd225581327f",
+        "live_verifier": "pass",
+        "document_bindings": "pass",
+        "corpus_rebuild": "byte-identical",
+        "packet_seal": "pass",
+        "closure_sha256": "4521126cd57eeb368980339e649b92e03598211823109d0045dabe1ad7b41318",
+        "map_paths": 522,
+        "atomized_packets": 4,
+        "atoms": 24,
+        "artifacts": 11,
+        "preserved_failed_ci_runs": 3,
+        "lfs_fsck": "pass",
+        "git_fsck_strict": "pass",
+        "reconstruction_unreachable_objects": 0,
+        "model_requests": 0,
+        "provider_requests": 0,
+        "worker_requests": 0,
+        "docker_requests": 0,
+        "experiment_requests": 0,
+        "benchmark_requests": 0,
+        "live_omp_requests": 0,
+        "raw_http_requests": "unknown",
+        "source_unchanged": true,
+        "closed_on": "2026-07-17",
+        "deviation_grade": "L2"
+      },
       "measurement_lane_signed": false,
       "live_spend_authorized": false,
-      "s8_admitted": false,
+      "s8_admitted": true,
       "request_boundary": {
         "model_requests": 0,
         "provider_requests": 0,
@@ -1342,7 +1396,8 @@
         "benchmark_requests": 0,
         "live_omp_requests": 0,
         "raw_http_requests": "unknown"
-      }
+      },
+      "zero_model_provider_worker_docker_experiment_benchmark_live_omp_requests": true
     }
   }
 }

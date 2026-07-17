@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "kind": "knowledge-packet-seal",
+  "kp_id": "kp-009-cutover",
+  "sealed_at": "2026-07-17T12:32:56.022Z",
+  "schema_binding": {
+    "version": 1,
+    "ref": "contracts/atom.schema.json",
+    "sha256": "28eb7f2837cd1fd6d9fea2ba3adbb6a588c18406c544a66bbbf74df30310be84"
+  },
+  "entries": [
+    {
+      "path": "artifacts.json",
+      "sha256": "8952cd2660562ad243b5e6681df9b32569c1d7d3cd82f299f90d44d2b5ee9451",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/CONSTRAINT-009-001.json",
+      "sha256": "2b87aac8630be979f5362aa2fb4ad769815bd207da95a7dc13cf48746c3e3384",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/DECISION-009-001.json",
+      "sha256": "3a9a22eab7c9f63dd2806ad839709fb83a0d3300ea707026a7020dcf61bc167f",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/GOAL-009-001.json",
+      "sha256": "dd6eedc12f9d1b4ba2e8922427e14668a3b1529cf4f69a3e9a3eed8e59d72901",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/INVARIANT-009-001.json",
+      "sha256": "2ac8e23903a3be6bb7e2b67da7d4ad191bb318c5334fdcd41c3093f2d2889c52",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/OBSERVATION-009-001.json",
+      "sha256": "4cbc7c413acde8212901faabfbfd85dc71efc54df0307c238a281ab2c30fde50",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/VERIFIER_FINDING-009-001.json",
+      "sha256": "c6e4bdaabfaeb8e98e2a932bebc61efb04c9eb62966467acd65f76027ca7ca88",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "checkpoint.md",
+      "sha256": "30416773dcc2bd4664f0dbc108b76baf9453f6f47ed554a7ebe2f71c7b85b092",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/cutover-receipt.json",
+      "sha256": "f047880f85cf946b93f4e1af0b348a60d260d7dd070c100c7d303b2a10f22741",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/document-bindings/archive-binding.json",
+      "sha256": "aaefb2532f37198450c0bc75de9799839400a450f990484839b336ac42ac21ed",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/document-bindings/cutover-declaration.json",
+      "sha256": "53eb6173f6ff4f912aeb7bea1e4a0be1f0e73a12c4c0c9163669484bb8fa9e94",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/preflight.json",
+      "sha256": "4a9649e4f3c75cf2abfac6aa5e2d08f883c7aa1910d9b6365f2b3ace394524ae",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "5e5b83576f018b61be5497908fdc7b9ff3bf125f307a693d030ea76696f6498f",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "packet.json",
+      "sha256": "86ec69463da0d7596dcd0f4ee2456004ca2d7ee09be94227da0b1befb8442fc2",
+      "transform": "canonical-json-with-null-closure_sha256"
+    },
+    {
+      "path": "source-closure.json",
+      "sha256": "f6735323226325fc9ea165eaf8a7ba0097284855592895404aa814e71e5d0dbb",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "SUMMARY.md",
+      "sha256": "739567e7e8540ec0a5bc5970fb9b642b7a338f0cfd32cdc22630a9f2a9701abc",
+      "transform": "raw-bytes"
+    }
+  ],
+  "root_hash": "4521126cd57eeb368980339e649b92e03598211823109d0045dabe1ad7b41318"
+}

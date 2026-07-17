@@ -525,4 +525,6 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-009-cutover/evidence/cutover-receipt.json` | S8 external-action and zero-request receipt | current |
 | `packets/kp-009-cutover/evidence/document-bindings/archive-binding.json` | S8 final archive document binding | current |
 | `packets/kp-009-cutover/evidence/document-bindings/cutover-declaration.json` | S8 cutover declaration binding | current |
+| `packets/kp-009-cutover/SEAL.json` | S8 repository-owned packet closure seal | current |
+| `packets/kp-009-cutover/SUMMARY.md` | S8 closed-milestone CLAIMS/EVIDENCE summary | current |
 | `scripts/run-s8-tests.mjs` | Current tests plus historical frozen lifecycle suites | current |

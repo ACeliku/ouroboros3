@@ -3,15 +3,17 @@
   "kp_id": "kp-009-cutover",
   "title": "Phoenix Ouroboros3 Cutover",
   "tier": "THINK",
-  "status": "active",
+  "status": "complete",
   "objective": "Complete the owner-approved S8 cutover with private remote, green CI, executable v1 archival, switched PhoenixVault projection, and a canonical active-volume declaration without opening model-spend authority.",
   "created_at": "2026-07-17T12:36:31+02:00",
-  "updated_at": "2026-07-17T12:36:31+02:00",
+  "updated_at": "2026-07-17T12:32:01.943Z",
   "source_commit": "8c6eebc0d2bee1c1242c5796f628552a1e296d02",
   "authority_ref": "../../i-think-the-repository-typed-harbor.md#s8--cutover",
   "active_slice": "S8",
-  "completed_slices": [],
-  "next_slice": "S8",
+  "completed_slices": [
+    "S8"
+  ],
+  "next_slice": null,
   "previous_packet_ref": "../kp-008-e1-064-campaign-rebind/packet.json",
   "source_closure_ref": "source-closure.json",
   "activation_mode": "owner-approved-cutover",
@@ -22,6 +24,6 @@
     "ref": "contracts/atom.schema.json",
     "sha256": "28eb7f2837cd1fd6d9fea2ba3adbb6a588c18406c544a66bbbf74df30310be84"
   },
-  "closure_sha256": null,
-  "summary_ref": "checkpoint.md"
+  "closure_sha256": "4521126cd57eeb368980339e649b92e03598211823109d0045dabe1ad7b41318",
+  "summary_ref": "SUMMARY.md"
 }

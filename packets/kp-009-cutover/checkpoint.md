@@ -458,3 +458,74 @@ the live verifier.
 - Clean-clone receipt fields: exact source/clone identity, no alternates, zero
   unreachable objects, and passing install, source, tests, verify, LFS, fsck,
   and clean-status checks.
+
+## Closure Disposition
+
+Independently reconstructed replacement candidate
+`9adc59cadcb53c64d0c53867d3dd38fa373760e6`, recorded by commit
+`7b5107a0897b371e59f39d5e8094fd225581327f`, is admitted as the S8 cutover
+milestone. Exact-head GitHub Actions run `29580110458` passed the hosted
+imported-source mount, all 563 tests, and the 25-stage default chain. The
+frozen live verifier then passed against current Ouroboros3, archived v1, and
+PhoenixVault state.
+
+The packet closes with six atoms, four artifact bindings, its source closure,
+the cutover receipt, this reasoning record, and `SUMMARY.md` under a
+repository-owned seal. The canonical active volume remains `B:/ouroboros3`;
+v1 remains private, archived, and write-frozen at its notice anchor.
+
+S8 admission does not sign the E1-064 measurement lane or authorize live
+freeze, spend, model, provider, worker, Docker, experiment, benchmark, or live
+OMP execution. Raw HTTP usage remains `unknown`. The closure transition must
+retain the packet seal, frozen S6-S8 hashes, successful hosted run, live
+external checks, byte-identical corpus rebuild, and Git/LFS integrity. A
+separate no-local reconstruction of the closure commit remains required.
+
+Prediction deviation remains L2. Three CI failures are preserved: the first
+bootstrap repository lacked v1, canonical first-push attempt 1 could not reach
+the v1 source commit, and candidate run `29579401064` exposed the dual-head
+source-bound gap. None changed authority or weakened the frozen S8 target.
+
+## CLAIMS
+
+- `CLAIM-S8-CLOSURE-001`: independently reconstructed candidate
+  `9adc59cadcb53c64d0c53867d3dd38fa373760e6` is admitted as the verified S8
+  cutover milestone.
+- `CLAIM-S8-CLOSURE-002`: the canonical S8 packet is complete and seal-bound
+  with six valid atoms and four immutable artifacts.
+- `CLAIM-S8-CLOSURE-003`: cutover completion preserves the unsigned E1-064
+  lane, pending live-spend gate, zero governed requests, and all failed runs.
+
+## EVIDENCE
+
+- Candidate and reconstruction commits `9adc59c...` and `7b5107a...`;
+  no-local reconstruction receipt; 563/563 tests; 25-stage verifier pass.
+- GitHub Actions runs `29575450145`, `29576202530`, `29579401064`, and
+  successful exact-head run `29580110458`.
+- Frozen `npm run verify:s8-live` pass; `packet.json`, `manifest.json`,
+  `artifacts.json`, six atoms, source closure, receipt, bindings, and summary.
+
+## Closure Staging Record Correction
+
+The pre-commit closure audit found that the `hosted_validation` record for S8
+run `29579401064` had been inserted under the S7 implementation-candidate
+object in commits `9adc59c...` and `7b5107a...`. The packet checkpoint and
+GitHub evidence had always attributed the run to S8; only the structured state
+location was wrong. Canonical state was corrected before S8 admission, and the
+packet was resealed after this correction record was added.
+
+Prediction deviation: L1. The defect affected record placement only, changed
+no executable behavior or authority, and was caught before the closure commit.
+
+## CLAIMS
+
+- `CLAIM-S8-RECORD-001`: hosted validation run `29579401064` belongs to S8,
+  not S7, and canonical closure state records it only under S8.
+- `CLAIM-S8-RECORD-002`: the correction occurred before admission and changed
+  no verifier, request boundary, external state, or frozen target bytes.
+
+## EVIDENCE
+
+- Pre-closure `STATE.json` audit and Git history at `9adc59c...` and
+  `7b5107a...`.
+- Corrected S8 hosted-validation object and regenerated packet seal.
