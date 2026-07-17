@@ -317,3 +317,35 @@ did not reproduce in isolation or the final suite.
 - 499-path MAP, 29 registry bindings, unchanged 312/226/86 port totals, clean
   v1 status, passing secrets/LFS/strict-fsck checks, and disclosed local
   unreachable-object census.
+
+## Candidate Reconstruction
+
+Candidate commit `c120908e5d20bbf74475f98938cfa14cb7ac24c7` was reconstructed by
+the repository-owned clean-clone verifier in one 92.8-second invocation with
+zero setup retries. The disposable clone used `--no-local --no-hardlinks`,
+matched the exact source commit, reused no local objects, and had no alternates
+file.
+
+Clone-local `npm ci`, admitted-source bootstrap and verification, all 536
+tests, the 27-stage default chain, Git LFS fsck, strict Git fsck,
+zero-unreachable inspection, and final clean status passed. The verifier
+removed the clone after completion.
+
+This receipt admits candidate reconstruction only. S7 remains active and
+unsealed until a separate closure transition binds the packet summary, six
+atoms, three artifacts, state admission, and packet seal. It does not sign a
+lane, authorize a request or spend, or advance any S8 external-action gate.
+
+## CLAIMS
+
+- `CLAIM-S7-RECONSTRUCTION-001`: exact candidate
+  `c120908e5d20bbf74475f98938cfa14cb7ac24c7` is reconstructable from
+  reachable Git and LFS history without local object reuse.
+- `CLAIM-S7-RECONSTRUCTION-002`: reconstruction preserves the unsigned,
+  zero-request boundary and does not itself admit S7 or advance S8.
+
+## EVIDENCE
+
+- Structured clean-clone receipt with matching source and clone commit, absent
+  alternates, passing npm/source/test/verify/LFS/strict-fsck stages, zero
+  unreachable objects, and clean final status.
