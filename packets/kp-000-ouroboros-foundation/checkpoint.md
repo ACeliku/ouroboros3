@@ -948,3 +948,38 @@ boundary. The six-atom causal model and frozen acceptance criteria survived.
 - `EVIDENCE-S5-CANDIDATE-003`: retained failed-run diagnostics, candidate
   packet/state lifecycle, clean v1 status, pending owner gates, and zero request
   counters.
+
+## S5 Materialization Reconstruction
+
+Commit `2eeda84757438dcfe5ef03d22dbc652ac5b5cbaa` records the 51-file S5
+materialization candidate. The repository-owned clean-clone verifier rebuilt
+that exact commit with no-local and no-hardlink semantics. It reported no local
+object reuse, no alternates file, zero unreachable objects, and a clean clone.
+
+Clone-local npm setup, admitted-source verification, all tests, the default
+verification chain, Git LFS fsck, and strict Git fsck passed. The structured
+receipt does not expose package count, audit vulnerability count, source
+bootstrap attempt count, CPU, memory, energy, network, or helper usage; those
+values remain `unknown`. Setup retries were zero because the single verifier
+invocation completed successfully. v1 remained clean at
+`a2e4c1950aaf0a1f302c891ae292d18ef8d517f5`.
+
+This receipt admits reconstruction of the candidate only. S5 remains active,
+unsealed, and unadmitted until the packet closure transition and its verifier
+both pass.
+
+### S5 Materialization Reconstruction CLAIMS
+
+- `CLAIM-S5-RECONSTRUCTION-001`: the exact S5 materialization candidate is
+  independently reconstructable from reachable Git history.
+- `CLAIM-S5-RECONSTRUCTION-002`: reconstruction does not open S6 or any live,
+  measurement, remote, or cutover gate.
+
+### S5 Materialization Reconstruction EVIDENCE
+
+- `EVIDENCE-S5-RECONSTRUCTION-001`: structured clean-clone receipt binding
+  source and clone commit `2eeda84757438dcfe5ef03d22dbc652ac5b5cbaa`, no
+  local object reuse, no alternates, zero unreachable objects, and clean status.
+- `EVIDENCE-S5-RECONSTRUCTION-002`: passing clone-local npm, admitted-source,
+  test, default verification, Git LFS fsck, and strict Git fsck stages; clean v1
+  status and explicit unknown usage fields.
