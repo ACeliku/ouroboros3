@@ -1,8 +1,9 @@
 # Phoenix Ouroboros3 Roadmap
 
-Status: S5 candidate implementation. This roadmap distills the v1 E0-E4
-trajectory into the owner-approved Ouroboros3 slice order. The build charter
-remains authoritative when this summary omits detail.
+Status: S5 knowledge seed complete; prospective S6 repair has not begun. This
+roadmap distills the v1 E0-E4 trajectory into the owner-approved Ouroboros3
+slice order. The build charter remains authoritative when this summary omits
+detail.
 
 ## Operating Objective
 

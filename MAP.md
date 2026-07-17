@@ -110,7 +110,7 @@ backtick-delimited path in the table is a required repository-relative path.
 | `MAP.md` | Canonical location map | current |
 | `package-lock.json` | Reproducible zero-dependency package lock | current |
 | `package.json` | Node engine and staged command surface | current |
-| `packets/kp-000-ouroboros-foundation/checkpoint.md` | Foundation reasoning record and S5 freeze | current |
+| `packets/kp-000-ouroboros-foundation/checkpoint.md` | Foundation reasoning, S5 freeze, and closure record | current |
 | `packets/kp-000-ouroboros-foundation/artifacts.json` | Empty founding artifact registry | current |
 | `packets/kp-000-ouroboros-foundation/atoms/CONSTRAINT-000-001.json` | Zero-request founding constraint | current |
 | `packets/kp-000-ouroboros-foundation/atoms/DECISION-000-001.json` | Clean-restart founding decision | current |
@@ -121,7 +121,8 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-000-ouroboros-foundation/manifest.json` | Six-atom founding packet manifest | current |
 | `packets/kp-000-ouroboros-foundation/packet.json` | Foundation packet and one-time S5 migration metadata | current |
 | `packets/kp-000-ouroboros-foundation/s5-source-closure.json` | Frozen S5 source, corpus, projection, and request boundary | current |
-| `packets/kp-000-ouroboros-foundation/SUMMARY.md` | S0-S1 foundation outcome pending S5 extension | current |
+| `packets/kp-000-ouroboros-foundation/SEAL.json` | Verified S5 foundation packet closure seal | current |
+| `packets/kp-000-ouroboros-foundation/SUMMARY.md` | Closed S0-S1 and S5 foundation outcome | current |
 | `packets/kp-001-schema-layer/checkpoint.md` | Closed S2 reasoning and verifier record | current |
 | `packets/kp-001-schema-layer/packet.json` | Closed S2 packet metadata | current |
 | `packets/kp-001-schema-layer/SUMMARY.md` | Closed S2 schema-layer outcome | current |

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "kind": "knowledge-packet-seal",
+  "kp_id": "kp-000-ouroboros-foundation",
+  "sealed_at": "2026-07-17T03:37:20.841Z",
+  "schema_binding": {
+    "version": 1,
+    "ref": "contracts/atom.schema.json",
+    "sha256": "28eb7f2837cd1fd6d9fea2ba3adbb6a588c18406c544a66bbbf74df30310be84"
+  },
+  "entries": [
+    {
+      "path": "artifacts.json",
+      "sha256": "d8dd519c558be370625c91caac0eca6abb8ba9bb096033f973bd90c9fd18c36f",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/CONSTRAINT-000-001.json",
+      "sha256": "591dc554c8a39fc25666a942c8b26544db8a56e04ce9db077b9d7a5e7a67ea66",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/DECISION-000-001.json",
+      "sha256": "527504995d47bdee056157b2e368ddddf13522104e63efbcbf6166e6ca89ce37",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/DECISION-000-002.json",
+      "sha256": "3351ce700d7de9068ecfcbd6ecb7de53fa56bd785cafcbac6f73e749fbc76cda",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/DECISION-000-003.json",
+      "sha256": "e8e7f253c8f5a2f9de773a7e0a6abad44168af825fabaa9ae2842e02247db8f5",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/GOAL-000-001.json",
+      "sha256": "e02bd0c0b3b958362e4971649c59df1da59b1637664ec3daeed0016182042918",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/INVARIANT-000-001.json",
+      "sha256": "44711730339f939a3205974faad672313d44375ce7d6a37be3d7872b2da303d2",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "checkpoint.md",
+      "sha256": "1606d59e4addd251866c43a0a1d1023bd945dbb99642e706952234583a49fb4b",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "58ea5b6eae54f79dce2f845f61b40407fc8f17b90fff498efd0ecc7b00544828",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "packet.json",
+      "sha256": "1a14af494c1fe6485c895518c5266bcc28a97845103fc605e1c45d72da506862",
+      "transform": "canonical-json-with-null-closure_sha256"
+    },
+    {
+      "path": "s5-source-closure.json",
+      "sha256": "0b9cbc67be5a65da3d8f4d5c9acee7da852648c8be1da0d1959b142ea09cbafd",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "SUMMARY.md",
+      "sha256": "f9df0d113a867d3ec9d16323d17c0dd910b344056d6e101c8ed1a47652711a37",
+      "transform": "raw-bytes"
+    }
+  ],
+  "root_hash": "a1294203677f40865626b78696f494c45dc544d76dbd4c47313b575d06f86fad"
+}

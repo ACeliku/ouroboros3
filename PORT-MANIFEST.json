@@ -683,7 +683,7 @@
       "target_path": "docs/roadmap.md",
       "v1_path": "docs/roadmap.md",
       "v1_sha256": "01d3a77af87733671fb33a1fcefde8e9f2f999ca39475a052b6f6334ae436b16",
-      "target_sha256": "2496ca9a47c1d2e44ef3e432183b62d36108732e4b414af72e30c77ae78117a2",
+      "target_sha256": "194ae55611f313fe5452cc7f6fd5b9769f588d18e9e03645073d975e610a1834",
       "class": "adapted",
       "reason": "Distill the v1 E0-E4 trajectory into the owner-approved Ouroboros3 S5-S8 campaign and gate order."
     },
@@ -1490,7 +1490,7 @@
       "target_path": "README.md",
       "v1_path": "README.md",
       "v1_sha256": "07a62a63cafbe6e6d73b8719c7a551f46c5b5bdbf41e115923d19acc7e2fa2f0",
-      "target_sha256": "c7250a1352e98c948c8650410a89d4ea5dca9a0fe7c3e85b68d68454cb324839",
+      "target_sha256": "146c42b0b980d7eb170ef12cf460dbc151ad1d9a61960cc8739df8784a4b121c",
       "class": "adapted",
       "reason": "Retain the Ouroboros3 charter and archive entry points while replacing stale S0 status with the bounded S5 knowledge-seed and downstream-gate state."
     },

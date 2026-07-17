@@ -983,3 +983,50 @@ both pass.
 - `EVIDENCE-S5-RECONSTRUCTION-002`: passing clone-local npm, admitted-source,
   test, default verification, Git LFS fsck, and strict Git fsck stages; clean v1
   status and explicit unknown usage fields.
+
+## S5 Closure Disposition
+
+The independently reconstructed candidate is admitted as the S5 knowledge
+seed. The one-time foundation migration reaches atomized `complete`; its six
+atoms, manifest, empty artifact registry, source closure, reasoning record, and
+summary are bound by `SEAL.json`. Canonical state records S5 as admitted and
+leaves `current_slice` at S5 until a separately frozen S6 packet opens.
+
+The final transition requires the same 455-test suite, default verifier,
+source-bound S3-S5 replay, byte-identical corpus rebuild, explicit external
+vault verifier, packet-seal verifier, Git/LFS integrity, clean v1 status, and a
+no-local reconstruction of the committed transition. The closure transition
+does not sign a measurement lane, repair Phase C, create E1-064, configure a
+remote, switch the vault default, or declare cutover.
+
+The README and roadmap status lines advance from materializing to complete in
+this transition. Their adapted port rows remain source-bound and carry the
+resulting target digests; no donor byte-class target changes.
+
+Prediction deviation remains L1. Closure introduces no new causal deviation
+beyond the retained materialization seams. Raw CPU, memory, energy, network,
+Driver, and helper usage remain `unknown`; all governed project request
+counters remain zero.
+
+### S5 Closure CLAIMS
+
+- `CLAIM-S5-CLOSURE-001`: candidate commit
+  `2eeda84757438dcfe5ef03d22dbc652ac5b5cbaa` is independently reconstructable
+  and admitted as the six-atom S5 knowledge seed.
+- `CLAIM-S5-CLOSURE-002`: the canonical foundation packet is complete and its
+  contents are bound by a verified packet seal without creating a second
+  foundation packet or ghost archive atoms.
+- `CLAIM-S5-CLOSURE-003`: v1 remains read-only, S6 has not begun, and all live,
+  measurement, remote, archive-notice, and cutover gates remain closed.
+
+### S5 Closure EVIDENCE
+
+- `EVIDENCE-S5-CLOSURE-001`: candidate clean-clone receipt, 455/455 tests,
+  default and source-bound verifier outputs, corpus and vault outputs, and
+  unchanged-v1 status.
+- `EVIDENCE-S5-CLOSURE-002`: `packet.json`, `manifest.json`, `artifacts.json`,
+  six authored atom files, `s5-source-closure.json`, `SUMMARY.md`, and
+  `SEAL.json`.
+- `EVIDENCE-S5-CLOSURE-003`: `STATE.json`, pending owner gates, blocked S6
+  repair record, zero request counters, and the committed closure-transition
+  reconstruction receipt.

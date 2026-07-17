@@ -17,13 +17,13 @@ Phase C is intentionally retained as a sealed blocked result. Its workspace
 sanitizer repair will be implemented and reverified prospectively in this
 repository before any Phase D model request.
 
-The repository is currently materializing the S5 knowledge seed after S2-S4
-admission. The harness, governed verification chain, and packet authoring seam
-are executable; S5 adds the six founding atoms, pinned documentation, restored
-corpus tests, and an external disposable vault projection.
+The repository has completed the S5 knowledge seed after S2-S4 admission. The
+harness, governed verification chain, and packet authoring seam are executable;
+S5 adds the six founding atoms, pinned documentation, restored corpus tests,
+and an external disposable vault projection.
 
-S5 knowledge seed work does not authorize live execution. Phase C remains
-blocked until prospective S6 repair, E1-064 remains unopened, and remote,
+S5 admission does not authorize live execution. S6 has not begun: Phase C
+remains blocked until prospective repair, E1-064 remains unopened, and remote,
 measurement-lane, archive-notice, and cutover gates remain owner-controlled.
 
 ```powershell

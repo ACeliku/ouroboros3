@@ -8,7 +8,7 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S5",
-  "slice_status": "candidate-pass",
+  "slice_status": "pass",
   "active_packet": "packets/kp-000-ouroboros-foundation",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
@@ -117,7 +117,8 @@
   "admitted_slices": [
     "S2",
     "S3",
-    "S4"
+    "S4",
+    "S5"
   ],
   "source_archive": {
     "binding": "archive.json",
@@ -253,6 +254,9 @@
         "source_bound_verify": "pass",
         "lfs_fsck": "pass",
         "git_fsck_strict": "pass",
+        "local_unreachable_objects": 7,
+        "local_dangling_blobs": 6,
+        "local_dangling_commits": 1,
         "reconstruction_unreachable_objects": 0,
         "source_unchanged": true,
         "closed_on": "2026-07-16",
@@ -741,7 +745,7 @@
       "zero_model_provider_worker_docker_experiment_requests": true
     },
     "s5": {
-      "status": "candidate-pass",
+      "status": "pass",
       "source_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
       "source_closure_ref": "packets/kp-000-ouroboros-foundation/s5-source-closure.json",
       "canonical_packet": "packets/kp-000-ouroboros-foundation",
@@ -829,7 +833,31 @@
         "clone_clean": true,
         "source_unchanged": true
       },
-      "s5_admitted": false,
+      "closure": {
+        "status": "pass",
+        "candidate_commit": "2eeda84757438dcfe5ef03d22dbc652ac5b5cbaa",
+        "clean_reconstruction": "pass",
+        "no_local_object_reuse": true,
+        "alternates_file_absent": true,
+        "reconstruction_setup_retries": 0,
+        "tests": 455,
+        "focused_s5_target_tests": 2,
+        "verify_chain": "pass",
+        "source_bound_port_manifest": "pass",
+        "source_bound_freeze": "pass",
+        "source_bound_target": "pass",
+        "projection_verify": "pass",
+        "vault_projection": "pass",
+        "packet_seal": "pass",
+        "closure_sha256": "a1294203677f40865626b78696f494c45dc544d76dbd4c47313b575d06f86fad",
+        "lfs_fsck": "pass",
+        "git_fsck_strict": "pass",
+        "reconstruction_unreachable_objects": 0,
+        "source_unchanged": true,
+        "closed_on": "2026-07-17",
+        "deviation_grade": "L1"
+      },
+      "s5_admitted": true,
       "zero_model_provider_worker_docker_experiment_benchmark_requests": true
     }
   }
