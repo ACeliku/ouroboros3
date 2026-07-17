@@ -53,8 +53,12 @@ test('structured worker extraction exports only the two admitted helper function
   assert.doesNotMatch(source, /native-codex|adaptive-omp-calibration|\.omp\/agents/);
 });
 
-test('sanitizer code is present while the prospective S6 repair remains blocked', () => {
+test('sanitizer code preserves the prospective S6 repair lifecycle', () => {
   const state = JSON.parse(readFileSync('STATE.json', 'utf8'));
+  const s6Status = state.current_slice === 'S6' ? state.verification?.s6?.status : null;
+  const blockerStatus = s6Status === 'target-frozen' ? 'repair-in-progress'
+    : s6Status === 'candidate-pass' ? 'candidate-pass'
+      : s6Status === 'pass' ? 'pass' : 'blocked-until-s6';
   assert.equal(existsSync('lib/swe-workspace-sanitization.mjs'), true);
   assert.equal(existsSync('scripts/run-swe-workspace-sanitization.mjs'), true);
   assert.equal(existsSync('test/swe-workspace-sanitization.test.mjs'), true);
@@ -63,7 +67,7 @@ test('sanitizer code is present while the prospective S6 repair remains blocked'
     source_packet: 'kp-008-task-substrate',
     repair_volume: 'ouroboros3',
     earliest_slice: 'S6',
-    status: 'blocked-until-s6',
+    status: blockerStatus,
   });
   assert.equal(closure.adaptation_contract.sanitizer_boundary.docker_runs, 0);
   assert.equal(closure.adaptation_contract.sanitizer_boundary.fresh_sanitization_evidence, false);

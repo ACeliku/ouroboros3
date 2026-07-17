@@ -147,13 +147,18 @@ test('MAP parser and repository verifier fail closed on structural drift', () =>
   assert.deepEqual(verifyMapRepository(process.cwd()).errors, []);
 });
 
-test('packet summary law recognizes only the exact S5 atomized lifecycle extension', () => {
+test('packet summary law recognizes only exact atomized lifecycle extensions', () => {
   const packet = JSON.parse(readFileSync(path.join(state.active_packet, 'packet.json'), 'utf8'));
   const s5Atomized = state.current_slice === 'S5'
     && state.active_packet === 'packets/kp-000-ouroboros-foundation'
     && ((packet.status === 'active' && state.verification?.s5?.status === 'candidate-pass')
       || (packet.status === 'complete' && state.verification?.s5?.status === 'pass'));
-  assert.ok(['open', 'closed'].includes(packet.status) || s5Atomized);
+  const s6Atomized = state.current_slice === 'S6'
+    && state.active_packet === 'packets/kp-007-phase-c-sanitizer-repair'
+    && ((packet.status === 'active'
+      && ['target-frozen', 'candidate-pass'].includes(state.verification?.s6?.status))
+      || (packet.status === 'complete' && state.verification?.s6?.status === 'pass'));
+  assert.ok(['open', 'closed'].includes(packet.status) || s5Atomized || s6Atomized);
   if (packet.status === 'closed') {
     const activeSubSlice = state.verification?.[state.current_slice.toLowerCase()]?.active_sub_slice;
     assert.ok(packet.completed_slices.includes(state.current_slice)

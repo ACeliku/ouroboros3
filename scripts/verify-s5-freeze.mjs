@@ -77,6 +77,25 @@ function readJson(file) {
   return JSON.parse(readFileSync(file, 'utf8'));
 }
 
+function hasS6Successor(state) {
+  const s6 = state.verification?.s6;
+  const blocker = state.blocked_repairs?.find(row => row.id === 'phase-c-swe-workspace-sanitizer');
+  const expectedBlocker = s6?.status === 'target-frozen' ? 'repair-in-progress'
+    : s6?.status === 'candidate-pass' ? 'candidate-pass'
+      : s6?.status === 'pass' ? 'pass' : null;
+  const admitted = s6?.status === 'pass';
+  return state.current_slice === 'S6' && state.slice_status === s6?.status
+    && state.active_packet === 'packets/kp-007-phase-c-sanitizer-repair'
+    && s6?.canonical_packet === 'packets/kp-007-phase-c-sanitizer-repair'
+    && s6?.source_closure_ref === 'packets/kp-007-phase-c-sanitizer-repair/source-closure.json'
+    && expectedBlocker !== null && s6?.s6_admitted === admitted
+    && state.admitted_slices?.includes('S6') === admitted
+    && state.verification?.s5?.status === 'pass' && state.verification?.s5?.s5_admitted === true
+    && state.admitted_slices?.includes('S4') && state.admitted_slices?.includes('S5')
+    && state.owner_gates?.phase_c_blocked_port === 'approved'
+    && blocker?.earliest_slice === 'S6' && blocker?.status === expectedBlocker;
+}
+
 function testCount(bytes) {
   return (bytes.toString('utf8').match(/(?:^|\n)test\s*\(/g) || []).length;
 }
@@ -251,9 +270,12 @@ export function verifyS5Freeze(root, { sourceBound = false } = {}) {
     && !state.admitted_slices?.includes('S5');
   const candidate = state.slice_status === 'candidate-pass' && s5?.status === 'candidate-pass'
     && !state.admitted_slices?.includes('S5');
-  const complete = state.slice_status === 'pass' && s5?.status === 'pass'
-    && state.admitted_slices?.includes('S5');
-  if (state.current_slice !== 'S5' || state.active_packet !== 'packets/kp-000-ouroboros-foundation'
+  const s6Successor = hasS6Successor(state);
+  const complete = s5?.status === 'pass' && state.admitted_slices?.includes('S5')
+    && ((state.current_slice === 'S5' && state.slice_status === 'pass') || s6Successor);
+  const s5Current = state.current_slice === 'S5'
+    && state.active_packet === 'packets/kp-000-ouroboros-foundation';
+  if ((!s5Current && !s6Successor)
       || s5?.source_closure_ref !== CLOSURE_PATH || !state.admitted_slices?.includes('S4')
       || (!sourceFrozen && !candidate && !complete)) {
     errors.push('STATE S5 freeze lifecycle differs');
@@ -293,7 +315,11 @@ export function verifyS5Freeze(root, { sourceBound = false } = {}) {
       || state.owner_gates?.github_remote_and_first_push !== 'pending'
       || state.owner_gates?.cutover_declaration !== 'pending') errors.push('S5 pending owner gates differ');
   const blocker = state.blocked_repairs?.find(row => row.id === 'phase-c-swe-workspace-sanitizer');
-  if (blocker?.earliest_slice !== 'S6' || blocker?.status !== 'blocked-until-s6') {
+  const blockerStatus = s6Successor
+    ? (state.verification.s6.status === 'target-frozen' ? 'repair-in-progress'
+      : state.verification.s6.status === 'candidate-pass' ? 'candidate-pass' : 'pass')
+    : 'blocked-until-s6';
+  if (blocker?.earliest_slice !== 'S6' || blocker?.status !== blockerStatus) {
     errors.push('S5 loses the S6 sanitizer boundary');
   }
   if (closure.adaptation_contract.atom_schema.sha256 !== sha256(readFileSync(path.join(root, 'contracts/atom.schema.json')))) {

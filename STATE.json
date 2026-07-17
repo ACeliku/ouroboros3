@@ -7,9 +7,9 @@
     "sha256": "362aba80be910eef9c3c89b6dc6d487965707fc56806c4f9474695bcae18d082",
     "owner_approved_on": "2026-07-16"
   },
-  "current_slice": "S5",
-  "slice_status": "pass",
-  "active_packet": "packets/kp-000-ouroboros-foundation",
+  "current_slice": "S6",
+  "slice_status": "target-frozen",
+  "active_packet": "packets/kp-007-phase-c-sanitizer-repair",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
     "s2_source_closure": {
@@ -135,7 +135,7 @@
       "source_packet": "kp-008-task-substrate",
       "repair_volume": "ouroboros3",
       "earliest_slice": "S6",
-      "status": "blocked-until-s6"
+      "status": "repair-in-progress"
     }
   ],
   "owner_gates": {
@@ -879,7 +879,7 @@
       "zero_model_provider_worker_docker_experiment_benchmark_requests": true
     },
     "s6": {
-      "status": "source-frozen",
+      "status": "target-frozen",
       "source_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
       "source_closure_ref": "packets/kp-007-phase-c-sanitizer-repair/source-closure.json",
       "canonical_packet": "packets/kp-007-phase-c-sanitizer-repair",
@@ -895,6 +895,30 @@
       "archive_packet": "kp-008-task-substrate",
       "closure_sha256": "e8f34820b6647a8ed34d10d4a681a9f9a739e57b77c7db188955185e44c590a5",
       "target_sanitizer_version": "swe-workspace-sanitizer-v2",
+      "freeze_commit": "3c8b94da0ee818391fbddad29489d9ca61d73479",
+      "freeze_reconstruction": {
+        "status": "pass",
+        "no_local_object_reuse": true,
+        "alternates_file_absent": true,
+        "setup_retries": 0,
+        "npm_ci": "pass",
+        "admitted_source": "pass",
+        "npm_test": "pass",
+        "npm_verify": "pass",
+        "lfs_fsck": "pass",
+        "git_fsck_strict": "pass",
+        "unreachable_objects": 0,
+        "clone_clean": true,
+        "source_unchanged": true
+      },
+      "target_verifier": {
+        "path": "scripts/verify-s6-target.mjs",
+        "sha256": "b73ef2f0b3692792f4e54bd9c9102a83aaff252599646b70d02afb77ece32f06"
+      },
+      "target_test": {
+        "path": "test/s6-target.test.mjs",
+        "sha256": "4dadb58386a41ab3a1d3bd644882e8a1a5c0ece2fa9b3d6199e8a1477866a609"
+      },
       "s6_admitted": false,
       "zero_model_provider_worker_experiment_benchmark_live_omp_requests": true
     }

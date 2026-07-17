@@ -150,14 +150,98 @@ Prediction deviation: L1. The archive and repair causal model survived. The
 only deviations were a Markdown whitespace comparison and two exact successor
 contract seams; all failed runs remain recorded above.
 
+## Source Freeze Reconstruction
+
+Commit `3c8b94da0ee818391fbddad29489d9ca61d73479` records the pre-open S6
+source boundary. A direct `node scripts/verify-clean-clone.mjs --help` setup
+probe failed because the verifier intentionally requires npm's bound CLI path.
+The required `npm run clean-clone:verify` entry point then completed on its
+first invocation.
+
+The repository-owned verifier cloned with `--no-local --no-hardlinks` and
+bound source and clone to the exact commit. Clone-local npm setup, admitted
+source verification, 480 tests, the default chain, Git LFS fsck, and strict
+Git fsck passed. The clone had no alternates file, zero unreachable objects,
+and clean status. Setup retries were zero; the failed direct entry-point probe
+did not create a clone. Unreported package, audit, CPU, memory, energy,
+network, Driver, and helper usage remain `unknown`.
+
+This reconstruction authorizes packet activation only. It does not admit a
+port target, sanitizer receipt, measurement lane, remote, archive notice, or
+cutover.
+
+## Target Verifier Freeze
+
+After source reconstruction, S6 was activated as the exact
+`kp-007-phase-c-sanitizer-repair` packet. Four control atoms were authored
+through `npm run atom:author`; the packet manifest now binds those four atoms,
+and its artifact registry remains empty. The acceptance verifier and hostile
+test are bound in `STATE.json` at SHA-256
+`b73ef2f0b3692792f4e54bd9c9102a83aaff252599646b70d02afb77ece32f06`
+and `4dadb58386a41ab3a1d3bd644882e8a1a5c0ece2fa9b3d6199e8a1477866a609`.
+
+The frozen target verifier failed before materialization as required. Its
+final checked disconfirmation reported all 11 port targets missing, all four
+existing sanitizer surfaces still at their predecessor adaptations, old
+301/220/81 PORT totals, a write-capable generator, v1 sanitizer identity, and
+zero fresh receipt evidence. The 11 frozen targets, fresh v2 evidence root,
+two result atoms, four artifacts, packet seal, S6 admission, and downstream
+gates therefore remained absent or closed.
+
+### Retained Failures And Repairs
+
+- The first activated full suite reproduced 465/482 passing tests and 17
+  failures. The failures were exact predecessor lifecycle assumptions: S3-S5
+  verifiers recognized S4 or S5 as the newest successor, while S4c/S4d tests
+  expected the sanitizer blocker to remain `blocked-until-s6` after S6 had
+  opened. The focused predecessor and freeze subsets initially passed 39/49
+  and 47/49 respectively.
+- The predecessor checks were repaired only for the exact active S6 packet,
+  admitted S4 and S5, approved blocked-port gate, matching S6 admission state,
+  and phase-specific blocker status. No generic later-slice comparison was
+  added. Ten direct predecessor verifiers and the first two focused test files
+  then passed; the complete suite exposed five further stale assertions.
+- One full-suite invocation was terminated after about five seconds by an
+  accidentally undersized command timeout and yielded no test claim. Three
+  completed diagnostic reruns passed 477/482 while the five assertions were
+  localized. The two exact boundary test files then passed 12/12, and the
+  final suite passed 482/482 tests across 384 top-level cases.
+- The first restarted default chain failed at `verify:s4c-freeze`, which was
+  not exercised as a current-state CLI by the full suite. Its exact lifecycle
+  and blocker seam was repaired under the same S6 predicate. The restarted
+  26-stage default chain then passed, followed by all 13 source-bound S2-S6
+  checks.
+- Two output-condensation wrappers failed after the target verifier itself
+  returned its required exit 1: the first expected older error wording, and
+  the second used a PowerShell match that did not recognize the emitted text.
+  A Node child-process wrapper then verified exit 1 and all six intended
+  disconfirmation classes. Neither wrapper changed repository files.
+
+`git diff --check` passed, and both frozen target hashes remained byte-exact
+after the predecessor repairs. No port target or fresh receipt was created.
+No model, provider, worker, Docker task, Docker registry, experiment,
+benchmark, or live OMP request occurred; raw browser HTTP, CPU, memory,
+energy, Driver, and helper usage remain `unknown` where unavailable.
+
+Prediction deviation: L1. The frozen implementation hypothesis and target
+boundary survived. The deviations were additional exact successor seams and
+two non-admissible output-wrapper assumptions, not sanitizer behavior.
+
 ## CLAIMS
 
 - `CLAIM-S6-FREEZE-001`: the exact sealed blocked archive input and 11-file S6
   admission boundary are frozen before any target materialization.
 - `CLAIM-S6-FREEZE-002`: kp-008 remains a valid immutable blocked result;
   static admission and archived failures cannot count as fresh v2 receipts.
-- `CLAIM-S6-FREEZE-003`: S6 is not active or admitted, and no model,
-  measurement, remote, archive-notice, or cutover gate is opened.
+- `CLAIM-S6-FREEZE-003`: at source-freeze commit
+  `3c8b94da0ee818391fbddad29489d9ca61d73479`, S6 was not active or admitted
+  and no downstream gate was opened.
+- `CLAIM-S6-TARGET-FREEZE-001`: S6 is now active but unmaterialized and
+  unadmitted, with its target verifier frozen before implementation.
+- `CLAIM-S6-TARGET-FREEZE-002`: inherited S2-S5 behavior and all source-bound
+  archive evidence remain verified under the exact S6 successor lifecycle.
+- `CLAIM-S6-TARGET-FREEZE-003`: no model, measurement, Docker task, remote,
+  archive-notice, or cutover gate has been opened by target freeze.
 
 ## EVIDENCE
 
@@ -169,3 +253,10 @@ contract seams; all failed runs remain recorded above.
 - `EVIDENCE-S6-FREEZE-003`: five primary-source dispositions, retained Docker
   localization failure, clean v1 status, explicit unknown raw HTTP usage, and
   pending downstream gates.
+- `EVIDENCE-S6-TARGET-FREEZE-001`: bound target verifier/test hashes, four
+  canonical control atoms, empty artifact registry, and the required
+  pre-materialization target failure.
+- `EVIDENCE-S6-TARGET-FREEZE-002`: final 482/482 suite, 26-stage default chain,
+  13 source-bound commands, focused boundary tests, and `git diff --check`.
+- `EVIDENCE-S6-TARGET-FREEZE-003`: retained timeout, 465/482 and 477/482
+  failures, default-chain seam, wrapper failures, and zero fresh receipts.

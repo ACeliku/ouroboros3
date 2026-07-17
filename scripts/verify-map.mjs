@@ -57,7 +57,14 @@ export function verifyMapRepository(root = DEFAULT_ROOT) {
       && state.active_packet === 'packets/kp-000-ouroboros-foundation'
       && ((packet.status === 'active' && state.verification?.s5?.status === 'candidate-pass')
         || (packet.status === 'complete' && state.verification?.s5?.status === 'pass'));
-    if (!['open', 'closed'].includes(packet.status) && !s5Atomized) errors.push('active packet status is invalid');
+    const s6Atomized = state.current_slice === 'S6'
+      && state.active_packet === 'packets/kp-007-phase-c-sanitizer-repair'
+      && ((packet.status === 'active'
+        && ['target-frozen', 'candidate-pass'].includes(state.verification?.s6?.status))
+        || (packet.status === 'complete' && state.verification?.s6?.status === 'pass'));
+    if (!['open', 'closed'].includes(packet.status) && !s5Atomized && !s6Atomized) {
+      errors.push('active packet status is invalid');
+    }
     if (!packet.summary_ref) errors.push('active packet summary reference is missing');
     else if (['closed', 'complete'].includes(packet.status) && !existsSync(summaryFile)) errors.push('active packet summary is missing');
     else if (existsSync(summaryFile) && !mapPaths.includes(summaryRelative)) errors.push('MAP omits active packet summary');

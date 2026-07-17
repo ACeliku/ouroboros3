@@ -18,6 +18,9 @@ const recordedAt = '2026-07-17T04:57:49+02:00';
 const expectedPortRows = 301;
 const expectedPortByteRows = 220;
 const expectedPortAdaptedRows = 81;
+const expectedS6PortRows = 312;
+const expectedS6PortByteRows = 226;
+const expectedS6PortAdaptedRows = 86;
 
 export const expectedS5Atoms = Object.freeze([
   {
@@ -125,6 +128,25 @@ function mapPaths(markdown) {
   return markdown.split(/\r?\n/).map(line => line.match(/^\| `([^`]+)` \|/)?.[1]).filter(Boolean);
 }
 
+function hasS6Successor(state) {
+  const s6 = state?.verification?.s6;
+  const blocker = state?.blocked_repairs?.find(row => row.id === 'phase-c-swe-workspace-sanitizer');
+  const expectedBlocker = s6?.status === 'target-frozen' ? 'repair-in-progress'
+    : s6?.status === 'candidate-pass' ? 'candidate-pass'
+      : s6?.status === 'pass' ? 'pass' : null;
+  const admitted = s6?.status === 'pass';
+  return state?.current_slice === 'S6' && state?.slice_status === s6?.status
+    && state?.active_packet === 'packets/kp-007-phase-c-sanitizer-repair'
+    && s6?.canonical_packet === 'packets/kp-007-phase-c-sanitizer-repair'
+    && s6?.source_closure_ref === 'packets/kp-007-phase-c-sanitizer-repair/source-closure.json'
+    && expectedBlocker !== null && s6?.s6_admitted === admitted
+    && state?.admitted_slices?.includes('S6') === admitted
+    && state?.verification?.s5?.status === 'pass' && state?.verification?.s5?.s5_admitted === true
+    && state?.admitted_slices?.includes('S4') && state?.admitted_slices?.includes('S5')
+    && state?.owner_gates?.phase_c_blocked_port === 'approved'
+    && blocker?.earliest_slice === 'S6' && blocker?.status === expectedBlocker;
+}
+
 function testCount(bytes) {
   return bytes ? (bytes.toString('utf8').match(/(?:^|\n)test\s*\(/g) || []).length : 0;
 }
@@ -176,10 +198,15 @@ export function validateS5TargetDocuments(documents, { sourceEvidence = null } =
   if (!archive || !closure) return { errors: ['S5 source closure is unavailable'], counts: {} };
   errors.push(...validateS5ClosureDocument(archive, closure, { sourceEvidence }).errors);
 
+  const s6Successor = hasS6Successor(state);
+  const s6Materialized = s6Successor && ['candidate-pass', 'pass'].includes(state.verification.s6.status);
+  const portRows = s6Materialized ? expectedS6PortRows : expectedPortRows;
+  const portByteRows = s6Materialized ? expectedS6PortByteRows : expectedPortByteRows;
+  const portAdaptedRows = s6Materialized ? expectedS6PortAdaptedRows : expectedPortAdaptedRows;
   const ports = portManifest?.files || [];
-  if (ports.length !== expectedPortRows) errors.push('PORT-MANIFEST S5 row count differs');
-  if (ports.filter(row => row.class === 'byte').length !== expectedPortByteRows
-      || ports.filter(row => row.class === 'adapted').length !== expectedPortAdaptedRows) {
+  if (ports.length !== portRows) errors.push('PORT-MANIFEST S5 row count differs');
+  if (ports.filter(row => row.class === 'byte').length !== portByteRows
+      || ports.filter(row => row.class === 'adapted').length !== portAdaptedRows) {
     errors.push('PORT-MANIFEST S5 class totals differ');
   }
   for (const row of closure.admitted_files || []) {
@@ -206,11 +233,13 @@ export function validateS5TargetDocuments(documents, { sourceEvidence = null } =
   const candidate = packet?.status === 'active' && state?.slice_status === 'candidate-pass'
     && state?.verification?.s5?.status === 'candidate-pass' && state?.verification?.s5?.s5_admitted === false
     && !state?.admitted_slices?.includes('S5');
-  const complete = packet?.status === 'complete' && state?.slice_status === 'pass'
+  const complete = packet?.status === 'complete'
     && state?.verification?.s5?.status === 'pass' && state?.verification?.s5?.s5_admitted === true
-    && state?.admitted_slices?.includes('S5');
+    && state?.admitted_slices?.includes('S5')
+    && ((state?.current_slice === 'S5' && state?.slice_status === 'pass') || s6Successor);
   if (!candidate && !complete) errors.push('S5 target lifecycle differs');
-  if (state?.current_slice !== 'S5' || state?.active_packet !== packetPath
+  const s5Current = state?.current_slice === 'S5' && state?.active_packet === packetPath;
+  if ((!s5Current && !s6Successor)
       || state?.next_experiment_id !== 'E1-064') errors.push('STATE S5 target identity differs');
   if (packet?.schema_version !== 1 || packet?.kp_id !== 'kp-000-ouroboros-foundation' || packet?.active_slice !== 'S5'
       || packet?.source_commit !== freezeCommit || packet?.artifact_registry !== 'artifacts.json'
@@ -312,7 +341,11 @@ export function validateS5TargetDocuments(documents, { sourceEvidence = null } =
       || state?.owner_gates?.github_remote_and_first_push !== 'pending'
       || state?.owner_gates?.cutover_declaration !== 'pending') errors.push('S5 downstream owner gates differ');
   const blocker = state?.blocked_repairs?.find(row => row.id === 'phase-c-swe-workspace-sanitizer');
-  if (blocker?.earliest_slice !== 'S6' || blocker?.status !== 'blocked-until-s6') {
+  const blockerStatus = s6Successor
+    ? (state.verification.s6.status === 'target-frozen' ? 'repair-in-progress'
+      : state.verification.s6.status === 'candidate-pass' ? 'candidate-pass' : 'pass')
+    : 'blocked-until-s6';
+  if (blocker?.earliest_slice !== 'S6' || blocker?.status !== blockerStatus) {
     errors.push('S5 loses the S6 sanitizer boundary');
   }
 
@@ -365,7 +398,14 @@ export async function verifyS5Target(root, { sourceBound = false } = {}) {
   result.errors.push(...evidenceErrors);
   try {
     const corpus = await loadKnowledgeCorpus(path.join(root, 'packets'));
-    if (corpus.packets.length !== 1 || corpus.atoms.length !== 6 || corpus.artifacts.length !== 0) {
+    const s6Successor = hasS6Successor(documents.state);
+    const s6Materialized = s6Successor
+      && ['candidate-pass', 'pass'].includes(documents.state.verification.s6.status);
+    const expectedCorpus = s6Successor
+      ? { packets: 2, atoms: s6Materialized ? 12 : 10, artifacts: s6Materialized ? 4 : 0 }
+      : { packets: 1, atoms: 6, artifacts: 0 };
+    if (corpus.packets.length !== expectedCorpus.packets || corpus.atoms.length !== expectedCorpus.atoms
+        || corpus.artifacts.length !== expectedCorpus.artifacts) {
       result.errors.push('S5 living corpus count differs');
     }
   } catch (error) {

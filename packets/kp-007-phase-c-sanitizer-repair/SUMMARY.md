@@ -1,6 +1,6 @@
 # Prospective Phase-C Sanitizer Repair Summary
 
-Status: source boundary frozen; S6 is not active or admitted.
+Status: target verifier frozen; S6 is active, unmaterialized, and unadmitted.
 
 ## Outcome
 

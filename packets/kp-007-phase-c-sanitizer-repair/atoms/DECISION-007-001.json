@@ -1,0 +1,36 @@
+{
+  "atom_id": "DECISION-007-001",
+  "schema_version": 1,
+  "logical_key": "decision.phase-c.prospective-only-repair",
+  "type": "decision",
+  "kp_id": "kp-007-phase-c-sanitizer-repair",
+  "summary": "Keep sealed kp-008 blocked and execute its sanitizer repair prospectively only in ouroboros3.",
+  "body": "The archived seven-attempt result remains valid blocked evidence with zero admitted receipts. Static admission and archived attempts cannot be reclassified or counted toward S6 success.",
+  "status": "active",
+  "confidence": null,
+  "source_commit": "3c8b94da0ee818391fbddad29489d9ca61d73479",
+  "content_hash": "09d11c75aebaef33484b45880a4fca28509ad2ebaa0c098fe56aa24f9d10cb84",
+  "provenance": {
+    "kind": "owner",
+    "actor": "Gatekeeper",
+    "recorded_at": "2026-07-17T06:37:01+02:00",
+    "source_ref": "archive.json#owner_disposition"
+  },
+  "source_artifacts": [],
+  "relations": [
+    {
+      "type": "part_of",
+      "target": "GOAL-007-001"
+    }
+  ],
+  "details": {
+    "archive_input": {
+      "binding_ref": "archive.json",
+      "commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+      "path": "knowledge-packets/kp-008-task-substrate",
+      "closure_sha256": "e8f34820b6647a8ed34d10d4a681a9f9a739e57b77c7db188955185e44c590a5",
+      "disposition": "blocked_before_candidate_seal"
+    },
+    "retroactive_success_allowed": false
+  }
+}

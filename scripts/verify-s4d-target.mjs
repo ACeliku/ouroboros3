@@ -17,6 +17,9 @@ const EXPECTED_PORT_ADAPTED_ROWS = 77;
 const EXPECTED_S5_PORT_ROWS = 301;
 const EXPECTED_S5_PORT_BYTE_ROWS = 220;
 const EXPECTED_S5_PORT_ADAPTED_ROWS = 81;
+const EXPECTED_S6_PORT_ROWS = 312;
+const EXPECTED_S6_PORT_BYTE_ROWS = 226;
+const EXPECTED_S6_PORT_ADAPTED_ROWS = 86;
 const EXPECTED_LOCAL_IMPORTS = 90;
 const EXPECTED_UNIQUE_IMPORTS = 32;
 
@@ -54,8 +57,27 @@ function hasS5Successor(state) {
     && s4?.s4d?.whole_s4_admitted === true && state.admitted_slices?.includes('S4');
 }
 
+function hasS6Successor(state) {
+  const s6 = state.verification?.s6;
+  const blocker = state.blocked_repairs?.find(row => row.id === 'phase-c-swe-workspace-sanitizer');
+  const expectedBlocker = s6?.status === 'target-frozen' ? 'repair-in-progress'
+    : s6?.status === 'candidate-pass' ? 'candidate-pass'
+      : s6?.status === 'pass' ? 'pass' : null;
+  const admitted = s6?.status === 'pass';
+  return state.current_slice === 'S6' && state.slice_status === s6?.status
+    && state.active_packet === 'packets/kp-007-phase-c-sanitizer-repair'
+    && s6?.canonical_packet === 'packets/kp-007-phase-c-sanitizer-repair'
+    && s6?.source_closure_ref === 'packets/kp-007-phase-c-sanitizer-repair/source-closure.json'
+    && expectedBlocker !== null && s6?.s6_admitted === admitted
+    && state.admitted_slices?.includes('S6') === admitted
+    && state.verification?.s5?.status === 'pass' && state.verification?.s5?.s5_admitted === true
+    && state.admitted_slices?.includes('S4') && state.admitted_slices?.includes('S5')
+    && state.owner_gates?.phase_c_blocked_port === 'approved'
+    && blocker?.earliest_slice === 'S6' && blocker?.status === expectedBlocker;
+}
+
 function hasS5KnowledgeTarget(state) {
-  return hasS5Successor(state)
+  return (hasS5Successor(state) || hasS6Successor(state))
     && ['candidate-pass', 'pass'].includes(state.verification?.s5?.status)
     && state.verification?.s4?.s4d?.s5_snapshot_available === true;
 }
@@ -191,7 +213,10 @@ export function validateS4dTargetDocuments(documents) {
 
   if (new Set(manifestPaths).size !== manifestPaths.length) errors.push('PORT-MANIFEST has duplicate target paths');
   const s5KnowledgeTarget = hasS5KnowledgeTarget(state);
-  const expectedPortRows = s5KnowledgeTarget ? EXPECTED_S5_PORT_ROWS : EXPECTED_PORT_ROWS;
+  const s6Materialized = hasS6Successor(state)
+    && ['candidate-pass', 'pass'].includes(state.verification?.s6?.status);
+  const expectedPortRows = s6Materialized ? EXPECTED_S6_PORT_ROWS
+    : s5KnowledgeTarget ? EXPECTED_S5_PORT_ROWS : EXPECTED_PORT_ROWS;
   if (manifest.files.length !== expectedPortRows) errors.push('PORT-MANIFEST S4d row count differs');
   for (const row of closure.admitted_files) {
     const source = targetFiles[row.target_path];
@@ -245,21 +270,26 @@ export function validateS4dTargetDocuments(documents) {
   }
   const byteRows = manifest.files.filter(row => row.class === 'byte').length;
   const adaptedRows = manifest.files.filter(row => row.class === 'adapted').length;
-  const expectedByteRows = s5KnowledgeTarget ? EXPECTED_S5_PORT_BYTE_ROWS : EXPECTED_PORT_BYTE_ROWS;
-  const expectedAdaptedRows = s5KnowledgeTarget ? EXPECTED_S5_PORT_ADAPTED_ROWS : EXPECTED_PORT_ADAPTED_ROWS;
+  const expectedByteRows = s6Materialized ? EXPECTED_S6_PORT_BYTE_ROWS
+    : s5KnowledgeTarget ? EXPECTED_S5_PORT_BYTE_ROWS : EXPECTED_PORT_BYTE_ROWS;
+  const expectedAdaptedRows = s6Materialized ? EXPECTED_S6_PORT_ADAPTED_ROWS
+    : s5KnowledgeTarget ? EXPECTED_S5_PORT_ADAPTED_ROWS : EXPECTED_PORT_ADAPTED_ROWS;
   if (byteRows !== expectedByteRows || adaptedRows !== expectedAdaptedRows) {
     errors.push('PORT-MANIFEST S4d class totals differ');
   }
 
   const scripts = documents.package.scripts || {};
   const expectedDefaultVerify = [...EXPECTED_DEFAULT_VERIFY];
-  if (hasS5Successor(state)) {
+  if (hasS5Successor(state) || hasS6Successor(state)) {
     expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s4d-freeze') + 1, 0, 'npm run verify:s5-freeze');
     if (s5KnowledgeTarget) {
       expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s5-freeze') + 1, 0, 'npm run verify:s5-target');
     }
-    if (hasS6PreopenSuccessor(state)) {
+    if (hasS6PreopenSuccessor(state) || hasS6Successor(state)) {
       expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s5-target') + 1, 0, 'npm run verify:s6-freeze');
+    }
+    if (s6Materialized) {
+      expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s6-freeze') + 1, 0, 'npm run verify:s6-target');
     }
   }
   if (scripts.verify !== expectedDefaultVerify.join(' && ')) errors.push('S4d default verify chain differs');
@@ -426,8 +456,8 @@ export function validateS4dTargetDocuments(documents) {
     && s4?.status === 'pass' && s4?.completed_sub_slices?.includes('S4d')
     && s4d?.status === 'pass' && s4d?.whole_s4_admitted === true
     && state.admitted_slices?.includes('S4');
-  const s5Successor = hasS5Successor(state) && closed;
-  if ((state.current_slice !== 'S4' && !s5Successor) || (!candidate && !closed)) {
+  const successor = (hasS5Successor(state) || hasS6Successor(state)) && closed;
+  if ((state.current_slice !== 'S4' && !successor) || (!candidate && !closed)) {
     errors.push('STATE S4d candidate/closure transition differs');
   }
   if (state.owner_gates?.e1_064_measurement_lane !== 'pending' || s4d?.live_execution_admitted !== false) {
@@ -437,7 +467,11 @@ export function validateS4dTargetDocuments(documents) {
     errors.push('STATE S4d remote-CI boundary differs');
   }
   const blocker = state.blocked_repairs?.find(row => row.id === 'phase-c-swe-workspace-sanitizer');
-  if (blocker?.earliest_slice !== 'S6' || blocker?.status !== 'blocked-until-s6') {
+  const blockerStatus = hasS6Successor(state)
+    ? (state.verification.s6.status === 'target-frozen' ? 'repair-in-progress'
+      : state.verification.s6.status === 'candidate-pass' ? 'candidate-pass' : 'pass')
+    : 'blocked-until-s6';
+  if (blocker?.earliest_slice !== 'S6' || blocker?.status !== blockerStatus) {
     errors.push('STATE S4d loses the S6 sanitizer boundary');
   }
 

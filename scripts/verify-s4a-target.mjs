@@ -52,13 +52,32 @@ function localImports(relative, source) {
   return imports;
 }
 
+function hasS6Successor(state) {
+  const s6 = state.verification?.s6;
+  const blocker = state.blocked_repairs?.find(row => row.id === 'phase-c-swe-workspace-sanitizer');
+  const expectedBlocker = s6?.status === 'target-frozen' ? 'repair-in-progress'
+    : s6?.status === 'candidate-pass' ? 'candidate-pass'
+      : s6?.status === 'pass' ? 'pass' : null;
+  const admitted = s6?.status === 'pass';
+  return state.current_slice === 'S6' && state.slice_status === s6?.status
+    && state.active_packet === 'packets/kp-007-phase-c-sanitizer-repair'
+    && s6?.canonical_packet === 'packets/kp-007-phase-c-sanitizer-repair'
+    && s6?.source_closure_ref === 'packets/kp-007-phase-c-sanitizer-repair/source-closure.json'
+    && expectedBlocker !== null && s6?.s6_admitted === admitted
+    && state.admitted_slices?.includes('S6') === admitted
+    && state.verification?.s5?.status === 'pass' && state.verification?.s5?.s5_admitted === true
+    && state.admitted_slices?.includes('S4') && state.admitted_slices?.includes('S5')
+    && state.owner_gates?.phase_c_blocked_port === 'approved'
+    && blocker?.earliest_slice === 'S6' && blocker?.status === expectedBlocker;
+}
+
 function hasS4dSuccessor(state) {
   const s4 = state.verification?.s4;
   const s5Successor = state.current_slice === 'S5'
     && state.active_packet === 'packets/kp-000-ouroboros-foundation'
     && ['source-frozen', 'candidate-pass', 'pass'].includes(state.verification?.s5?.status)
     && s4?.status === 'pass' && state.admitted_slices?.includes('S4');
-  return (state.current_slice === 'S4' || s5Successor) && (
+  return (state.current_slice === 'S4' || s5Successor || hasS6Successor(state)) && (
     (state.active_packet === 'packets/kp-006-verify-chain-omp'
       && s4?.active_sub_slice === 'S4d'
       && ['source-frozen', 'candidate-pass'].includes(s4?.s4d?.status))
@@ -269,9 +288,10 @@ export function validateS4aTargetDocuments(documents) {
   if (occurrences(executionTest, "command: process.execPath, args: [path.resolve('test/fixtures/fake-omp-rpc.mjs')") !== 12) {
     errors.push('S4a execution tests do not use exactly 12 local fake RPC launches');
   }
-  const s5KnowledgeTarget = state.current_slice === 'S5'
+  const s5KnowledgeTarget = (state.current_slice === 'S5'
     && state.active_packet === 'packets/kp-000-ouroboros-foundation'
-    && ['candidate-pass', 'pass'].includes(state.verification?.s5?.status);
+    && ['candidate-pass', 'pass'].includes(state.verification?.s5?.status))
+    || hasS6Successor(state);
   const expectedDeferred = s5KnowledgeTarget ? closure.deferred_tests.map(row => row.v1_path) : [];
   if (!sameStrings(documents.deferredPresent, expectedDeferred)) {
     errors.push(`S4a deferred-test successor differs: ${documents.deferredPresent.join(', ')}`);
@@ -300,7 +320,7 @@ export function validateS4aTargetDocuments(documents) {
     && state.active_packet === 'packets/kp-000-ouroboros-foundation'
     && ['source-frozen', 'candidate-pass', 'pass'].includes(state.verification?.s5?.status)
     && state.verification?.s4?.status === 'pass' && state.admitted_slices?.includes('S4');
-  if ((state.current_slice !== 'S4' && !s5Successor) || (!s4aCurrent && !s4aClosed)) {
+  if ((state.current_slice !== 'S4' && !s5Successor && !hasS6Successor(state)) || (!s4aCurrent && !s4aClosed)) {
     errors.push('STATE does not retain closed S4a target');
   }
   if (closure.request_boundary.model_requests !== 0

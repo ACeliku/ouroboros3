@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kp_id": "kp-007-phase-c-sanitizer-repair",
+  "atoms": [
+    {
+      "atom_id": "CONSTRAINT-007-001",
+      "path": "atoms/CONSTRAINT-007-001.json",
+      "content_hash": "90813ef63e273eeb940583a14c783a8af05ff94238b3e852fbbfe34e70148118"
+    },
+    {
+      "atom_id": "DECISION-007-001",
+      "path": "atoms/DECISION-007-001.json",
+      "content_hash": "09d11c75aebaef33484b45880a4fca28509ad2ebaa0c098fe56aa24f9d10cb84"
+    },
+    {
+      "atom_id": "GOAL-007-001",
+      "path": "atoms/GOAL-007-001.json",
+      "content_hash": "1dd4f9e9305b2fe2285a50f571e905236cc3c32fb19fe5a49d864d8352edfead"
+    },
+    {
+      "atom_id": "INVARIANT-007-001",
+      "path": "atoms/INVARIANT-007-001.json",
+      "content_hash": "454f18bcbfc28027271be27203c9e1ec63d4968eee126828396d9333d539c597"
+    }
+  ]
+}

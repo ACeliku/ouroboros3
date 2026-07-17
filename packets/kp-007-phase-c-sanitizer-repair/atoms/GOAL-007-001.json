@@ -1,0 +1,26 @@
+{
+  "atom_id": "GOAL-007-001",
+  "schema_version": 1,
+  "logical_key": "goal.phase-c.fresh-sanitizer-repair",
+  "type": "goal",
+  "kp_id": "kp-007-phase-c-sanitizer-repair",
+  "summary": "Produce ten fresh zero-model S6 sanitizer receipts against the unchanged reward-blind SWE substrate.",
+  "body": "Repair the archived linked-worktree symbolic-ref defect prospectively in ouroboros3, disconfirm on the first frozen task, and admit S6 only after ten fresh receipts pass the same isolated sanitizer and verifier boundary.",
+  "status": "active",
+  "confidence": null,
+  "source_commit": "3c8b94da0ee818391fbddad29489d9ca61d73479",
+  "content_hash": "1dd4f9e9305b2fe2285a50f571e905236cc3c32fb19fe5a49d864d8352edfead",
+  "provenance": {
+    "kind": "owner",
+    "actor": "Gatekeeper",
+    "recorded_at": "2026-07-17T06:37:00+02:00",
+    "source_ref": "packets/kp-007-phase-c-sanitizer-repair/source-closure.json#owner_amendment"
+  },
+  "source_artifacts": [],
+  "relations": [],
+  "details": {
+    "source_closure_ref": "packets/kp-007-phase-c-sanitizer-repair/source-closure.json",
+    "required_admitted_receipts": 10,
+    "one_task_disconfirmation_first": true
+  }
+}

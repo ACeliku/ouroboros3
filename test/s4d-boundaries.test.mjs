@@ -7,7 +7,13 @@ const root = process.cwd();
 const closure = JSON.parse(readFileSync('packets/kp-006-verify-chain-omp/source-closure.json', 'utf8'));
 const state = JSON.parse(readFileSync('STATE.json', 'utf8'));
 const s5Status = state.verification?.s5?.status;
-const s5KnowledgeTarget = state.current_slice === 'S5' && ['candidate-pass', 'pass'].includes(s5Status);
+const s6Status = state.verification?.s6?.status;
+const s6Successor = state.current_slice === 'S6'
+  && state.active_packet === 'packets/kp-007-phase-c-sanitizer-repair'
+  && ['target-frozen', 'candidate-pass', 'pass'].includes(s6Status)
+  && state.slice_status === s6Status;
+const s5KnowledgeTarget = (state.current_slice === 'S5' && ['candidate-pass', 'pass'].includes(s5Status))
+  || s6Successor;
 
 function run(relative, args = []) {
   return spawnSync(process.execPath, [relative, ...args], {
@@ -24,7 +30,7 @@ test('S4d historical semantic and cost replays remain deferred', () => {
   }
 });
 
-test('S4d OMP reference snapshot advances only at its exact S5 successor', () => {
+test('S4d OMP reference snapshot persists through exact successors', () => {
   assert.equal(existsSync('knowledge/omp-v16.4.6/manifest.json'), s5KnowledgeTarget);
   assert.equal(closure.adaptation_contract.omp_surface.s5_snapshot_available, false);
   assert.equal(state.verification.s4.s4d.s5_snapshot_available, s5KnowledgeTarget);
@@ -32,10 +38,16 @@ test('S4d OMP reference snapshot advances only at its exact S5 successor', () =>
   assert.equal(closure.adaptation_contract.projection.in_default_verify, false);
 });
 
-test('S4d packet verification advances only through the S5 atomized lifecycle', () => {
+test('S4d packet verification follows the active atomized lifecycle', () => {
   const result = run('scripts/kp.mjs', ['verify']);
   const observed = JSON.parse(result.stdout);
-  if (s5Status === 'candidate-pass') {
+  if (s6Successor && ['target-frozen', 'candidate-pass'].includes(s6Status)) {
+    assert.equal(result.status, 0);
+    assert.deepEqual(observed, { status: 'active', kp_id: 'kp-007-phase-c-sanitizer-repair', sealed: false });
+  } else if (s6Successor && s6Status === 'pass') {
+    assert.equal(result.status, 0);
+    assert.deepEqual(observed, { status: 'pass', kp_id: 'kp-007-phase-c-sanitizer-repair', sealed: true, errors: [] });
+  } else if (s5Status === 'candidate-pass') {
     assert.equal(result.status, 0);
     assert.deepEqual(observed, { status: 'active', kp_id: 'kp-000-ouroboros-foundation', sealed: false });
   } else if (s5Status === 'pass') {
@@ -47,10 +59,12 @@ test('S4d packet verification advances only through the S5 atomized lifecycle', 
   }
 });
 
-test('S4d atom authoring opens only for the active S5 packet and recloses with its seal', () => {
+test('S4d atom authoring opens only for an active atomized packet', () => {
   const result = run('scripts/author-atom.mjs', ['not-read-before-s5.json']);
   assert.equal(result.status, 1);
-  if (s5Status === 'candidate-pass') {
+  const activeAtomized = s5Status === 'candidate-pass'
+    || (s6Successor && ['target-frozen', 'candidate-pass'].includes(s6Status));
+  if (activeAtomized) {
     assert.match(result.stderr, /ENOENT/);
     assert.doesNotMatch(result.stderr, /atom authoring is unavailable until S5/);
   } else {
@@ -88,11 +102,14 @@ test('S4d preserves zero requests, the S6 repair block, and exact S4 admission',
     assert.equal(state.verification.s4.status, 'pass');
     assert.ok(state.verification.s4.completed_sub_slices.includes('S4d'));
   }
+  const blockerStatus = s6Status === 'target-frozen' ? 'repair-in-progress'
+    : s6Status === 'candidate-pass' ? 'candidate-pass'
+      : s6Status === 'pass' ? 'pass' : 'blocked-until-s6';
   assert.deepEqual(state.blocked_repairs.find(row => row.id === 'phase-c-swe-workspace-sanitizer'), {
     id: 'phase-c-swe-workspace-sanitizer',
     source_packet: 'kp-008-task-substrate',
     repair_volume: 'ouroboros3',
     earliest_slice: 'S6',
-    status: 'blocked-until-s6',
+    status: blockerStatus,
   });
 });

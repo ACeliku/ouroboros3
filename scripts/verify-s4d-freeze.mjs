@@ -169,6 +169,25 @@ function hashFile(file) {
   return digest(readFileSync(file));
 }
 
+function hasS6Successor(state) {
+  const s6 = state.verification?.s6;
+  const blocker = state.blocked_repairs?.find(row => row.id === 'phase-c-swe-workspace-sanitizer');
+  const expectedBlocker = s6?.status === 'target-frozen' ? 'repair-in-progress'
+    : s6?.status === 'candidate-pass' ? 'candidate-pass'
+      : s6?.status === 'pass' ? 'pass' : null;
+  const admitted = s6?.status === 'pass';
+  return state.current_slice === 'S6' && state.slice_status === s6?.status
+    && state.active_packet === 'packets/kp-007-phase-c-sanitizer-repair'
+    && s6?.canonical_packet === 'packets/kp-007-phase-c-sanitizer-repair'
+    && s6?.source_closure_ref === 'packets/kp-007-phase-c-sanitizer-repair/source-closure.json'
+    && expectedBlocker !== null && s6?.s6_admitted === admitted
+    && state.admitted_slices?.includes('S6') === admitted
+    && state.verification?.s5?.status === 'pass' && state.verification?.s5?.s5_admitted === true
+    && state.admitted_slices?.includes('S4') && state.admitted_slices?.includes('S5')
+    && state.owner_gates?.phase_c_blocked_port === 'approved'
+    && blocker?.earliest_slice === 'S6' && blocker?.status === expectedBlocker;
+}
+
 function sorted(values) {
   return [...values].sort((left, right) => left.localeCompare(right));
 }
@@ -407,7 +426,8 @@ export function validateS4dClosure(root = DEFAULT_ROOT, { sourceBound = false } 
     && state.active_packet === 'packets/kp-000-ouroboros-foundation'
     && ['source-frozen', 'candidate-pass', 'pass'].includes(state.verification?.s5?.status)
     && state.verification?.s4?.status === 'pass' && state.admitted_slices?.includes('S4');
-  if ((state.current_slice !== 'S4' && !s5Successor) || (!s4dActive && !s4dCandidate && !s4dSucceeded)) {
+  if ((state.current_slice !== 'S4' && !s5Successor && !hasS6Successor(state))
+      || (!s4dActive && !s4dCandidate && !s4dSucceeded)) {
     errors.push('STATE identifies neither active, candidate, nor completed S4d');
   }
   const wholeS4Pending = !state.admitted_slices?.includes('S4') && s4d?.whole_s4_admitted === false;
@@ -418,7 +438,11 @@ export function validateS4dClosure(root = DEFAULT_ROOT, { sourceBound = false } 
     errors.push('STATE S4d boundary loses completed predecessors or has an invalid whole-S4 transition');
   }
   const blocked = state.blocked_repairs?.find(row => row.id === 'phase-c-swe-workspace-sanitizer');
-  if (blocked?.earliest_slice !== 'S6' || blocked?.status !== 'blocked-until-s6') {
+  const blockedStatus = hasS6Successor(state)
+    ? (state.verification.s6.status === 'target-frozen' ? 'repair-in-progress'
+      : state.verification.s6.status === 'candidate-pass' ? 'candidate-pass' : 'pass')
+    : 'blocked-until-s6';
+  if (blocked?.earliest_slice !== 'S6' || blocked?.status !== blockedStatus) {
     errors.push('STATE loses the S6 sanitizer repair boundary');
   }
 

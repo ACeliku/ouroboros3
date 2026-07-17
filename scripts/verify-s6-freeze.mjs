@@ -8,6 +8,7 @@ const CLOSURE_PATH = 'packets/kp-007-phase-c-sanitizer-repair/source-closure.jso
 const PACKET_PATH = 'packets/kp-007-phase-c-sanitizer-repair/packet.json';
 const PACKET_ROOT = 'packets/kp-007-phase-c-sanitizer-repair';
 const PREDECESSOR_COMMIT = 'bd41d890a6a035c1d04dac19a501a21fba2fa6d3';
+const FREEZE_COMMIT = '3c8b94da0ee818391fbddad29489d9ca61d73479';
 
 const EXPECTED_FILES = [
   ['packets/kp-007-phase-c-sanitizer-repair/evidence/archive-kp-008/failure-manifest.json', 'knowledge-packets/kp-008-task-substrate/evidence/swe-sanitization-v1/failure-manifest.json', 'byte', 0],
@@ -413,17 +414,22 @@ export function verifyS6Freeze(root, { sourceBound = false } = {}) {
   }
 
   const packet = readJson(path.join(root, PACKET_PATH));
-  const packetOpen = packet.status === 'open' && same(packet.completed_slices, [])
+  const packetPreopen = packet.status === 'open' && same(packet.completed_slices, [])
     && packet.next_slice === 'S6' && packet.closure_sha256 === null;
-  const packetClosed = packet.status === 'closed' && same(packet.completed_slices, ['S6'])
+  const packetActive = packet.status === 'active' && same(packet.completed_slices, [])
+    && packet.next_slice === 'S6' && packet.closure_sha256 === null;
+  const packetComplete = packet.status === 'complete' && same(packet.completed_slices, ['S6'])
     && packet.next_slice === 'S7' && validHash(packet.closure_sha256);
+  const expectedPacketSource = preopen ? PREDECESSOR_COMMIT : FREEZE_COMMIT;
   if (packet.kp_id !== 'kp-007-phase-c-sanitizer-repair' || packet.tier !== 'THINK'
-      || packet.active_slice !== 'S6' || packet.source_commit !== PREDECESSOR_COMMIT
+      || packet.active_slice !== 'S6' || packet.source_commit !== expectedPacketSource
       || !validCommit(packet.source_commit) || packet.previous_packet_ref !== '../kp-000-ouroboros-foundation/packet.json'
       || packet.source_closure_ref !== 'source-closure.json'
       || packet.atom_schema?.ref !== 'contracts/atom.schema.json' || packet.atom_schema?.version !== 1
       || !validHash(packet.atom_schema?.sha256)
-      || ((!complete && !packetOpen) || (complete && !packetClosed))) {
+      || (preopen && !packetPreopen)
+      || ((activeSource || targetFrozen || candidate) && !packetActive)
+      || (complete && !packetComplete)) {
     errors.push('S6 packet freeze lifecycle differs');
   }
   if (packet.atom_schema?.sha256 !== sha256(readFileSync(path.join(root, 'contracts/atom.schema.json')))) {

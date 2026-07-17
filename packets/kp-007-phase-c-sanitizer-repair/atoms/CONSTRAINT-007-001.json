@@ -1,0 +1,38 @@
+{
+  "atom_id": "CONSTRAINT-007-001",
+  "schema_version": 1,
+  "logical_key": "constraint.phase-c.isolated-zero-model-execution",
+  "type": "constraint",
+  "kp_id": "kp-007-phase-c-sanitizer-repair",
+  "summary": "S6 sanitizer execution is serial, network-none, digest-bound, zero-model, and protected-material preserving.",
+  "body": "Run one task before the ten-task gate. Each task uses one container at a time, linux/amd64 digest identity, no protected verifier material before candidate seal, no global Docker prune, and zero model or provider requests.",
+  "status": "active",
+  "confidence": 1,
+  "source_commit": "3c8b94da0ee818391fbddad29489d9ca61d73479",
+  "content_hash": "90813ef63e273eeb940583a14c783a8af05ff94238b3e852fbbfe34e70148118",
+  "provenance": {
+    "kind": "repository",
+    "actor": "Sol",
+    "recorded_at": "2026-07-17T06:37:03+02:00",
+    "source_ref": "packets/kp-007-phase-c-sanitizer-repair/source-closure.json#adaptation_contract"
+  },
+  "source_artifacts": [],
+  "relations": [
+    {
+      "type": "depends_on",
+      "target": "DECISION-007-001"
+    },
+    {
+      "type": "supports",
+      "target": "GOAL-007-001"
+    }
+  ],
+  "details": {
+    "container_concurrency": 1,
+    "container_network": "none",
+    "image_identity": "linux-amd64-digest",
+    "global_docker_prune": false,
+    "model_requests": 0,
+    "provider_requests": 0
+  }
+}

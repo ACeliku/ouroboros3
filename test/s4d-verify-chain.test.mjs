@@ -14,6 +14,22 @@ function runJson(relative, args = []) {
   return JSON.parse(output.trim().split(/\r?\n/).at(-1));
 }
 
+function hasS6Successor() {
+  const s6 = state.verification?.s6;
+  const blocker = state.blocked_repairs?.find(row => row.id === 'phase-c-swe-workspace-sanitizer');
+  const expectedBlocker = s6?.status === 'target-frozen' ? 'repair-in-progress'
+    : s6?.status === 'candidate-pass' ? 'candidate-pass'
+      : s6?.status === 'pass' ? 'pass' : null;
+  const admitted = s6?.status === 'pass';
+  return state.current_slice === 'S6' && state.slice_status === s6?.status
+    && state.active_packet === 'packets/kp-007-phase-c-sanitizer-repair'
+    && expectedBlocker !== null && s6?.s6_admitted === admitted
+    && state.admitted_slices?.includes('S6') === admitted
+    && state.verification?.s5?.status === 'pass' && state.verification?.s5?.s5_admitted === true
+    && state.admitted_slices?.includes('S4') && state.admitted_slices?.includes('S5')
+    && blocker?.earliest_slice === 'S6' && blocker?.status === expectedBlocker;
+}
+
 test('S4d default verify chain has the frozen v2 order and exclusions', () => {
   const scripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts;
   const expected = [
@@ -49,7 +65,13 @@ test('S4d default verify chain has the frozen v2 order and exclusions', () => {
     && state.verification?.s6?.status === 'source-frozen'
     && state.verification?.s6?.s6_admitted === false && !state.admitted_slices?.includes('S6')
     && blocker?.earliest_slice === 'S6' && blocker?.status === 'blocked-until-s6';
-  if (s6Preopen) expected.splice(expected.indexOf('npm run verify:s5-target') + 1, 0, 'npm run verify:s6-freeze');
+  const s6Successor = hasS6Successor();
+  if (s6Preopen || s6Successor) {
+    expected.splice(expected.indexOf('npm run verify:s5-target') + 1, 0, 'npm run verify:s6-freeze');
+  }
+  if (s6Successor && ['candidate-pass', 'pass'].includes(state.verification.s6.status)) {
+    expected.splice(expected.indexOf('npm run verify:s6-freeze') + 1, 0, 'npm run verify:s6-target');
+  }
   assert.deepEqual(scripts.verify.split(' && '), expected);
   assert.doesNotMatch(scripts.verify, /replay-(?:semantic-rubric|complete-cost)|projection:verify|verify-data-pipeline/);
 });
@@ -64,12 +86,17 @@ test('S4d foundation verifier binds current packets, registries, and DDL', () =>
   assert.ok(result.registry_bindings >= 20);
 });
 
-test('S4d living corpus verifier advances only at the exact S5 atom successor', () => {
+test('S4d living corpus verifier advances only at exact atomized successors', () => {
   const result = runJson('scripts/verify-living-corpus.mjs');
   assert.equal(result.status, 'pass');
-  const expectedCorpus = ['candidate-pass', 'pass'].includes(state.verification?.s5?.status)
-    ? { atomized_packets: 1, atoms: 6, artifacts: 0 }
-    : { atomized_packets: 0, atoms: 0, artifacts: 0 };
+  const s6Successor = hasS6Successor();
+  const s6Materialized = s6Successor
+    && ['candidate-pass', 'pass'].includes(state.verification.s6.status);
+  const expectedCorpus = s6Successor
+    ? { atomized_packets: 2, atoms: s6Materialized ? 12 : 10, artifacts: s6Materialized ? 4 : 0 }
+    : ['candidate-pass', 'pass'].includes(state.verification?.s5?.status)
+      ? { atomized_packets: 1, atoms: 6, artifacts: 0 }
+      : { atomized_packets: 0, atoms: 0, artifacts: 0 };
   assert.deepEqual(result.corpus, expectedCorpus);
   assert.equal(result.clean_rebuild.byte_identical, true);
   assert.deepEqual(result.preserved_runs, {

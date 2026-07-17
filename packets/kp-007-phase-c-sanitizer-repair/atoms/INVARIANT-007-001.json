@@ -1,0 +1,36 @@
+{
+  "atom_id": "INVARIANT-007-001",
+  "schema_version": 1,
+  "logical_key": "invariant.phase-c.substrate-and-failure-immutability",
+  "type": "invariant",
+  "kp_id": "kp-007-phase-c-sanitizer-repair",
+  "summary": "The sealed archive failure, selection seed, frames, and two-domain slices remain immutable inputs to S6.",
+  "body": "Every admitted port row binds the kp-008 closure. The builder verifies both existing slice hashes from the ported frames and may not regenerate a seed or edit selected task content.",
+  "status": "active",
+  "confidence": 1,
+  "source_commit": "3c8b94da0ee818391fbddad29489d9ca61d73479",
+  "content_hash": "454f18bcbfc28027271be27203c9e1ec63d4968eee126828396d9333d539c597",
+  "provenance": {
+    "kind": "repository",
+    "actor": "Sol",
+    "recorded_at": "2026-07-17T06:37:02+02:00",
+    "source_ref": "packets/kp-007-phase-c-sanitizer-repair/source-closure.json#admitted_files"
+  },
+  "source_artifacts": [],
+  "relations": [
+    {
+      "type": "depends_on",
+      "target": "DECISION-007-001"
+    },
+    {
+      "type": "supports",
+      "target": "GOAL-007-001"
+    }
+  ],
+  "details": {
+    "selection_seed": "phoenix-e1-064-two-domain-task-substrate-v1",
+    "byte_targets": 10,
+    "adapted_targets": 1,
+    "regenerates_seed_or_slice_content": false
+  }
+}
