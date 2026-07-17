@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-sanitization-network-diagnostic-v1",
+  "task_id": "sphinx-doc__sphinx-7985",
+  "task_digest": "7a12fa2fa36da2382864abacb9d77e2a815ea9c41432168b5f7e11223e4e3de1",
+  "image_digest": "sha256:a93c500e95a4498183960974e94e802b755c91e97701711d8d8e2c23c9d4e225",
+  "network": "none",
+  "protected_material_copied": false,
+  "outcome": "host_wrapper_failed",
+  "observations": {
+    "pre_docker_parse_failures": 1,
+    "pre_pull_image_probe_failures": 1,
+    "resource_attempt_stage": "sanitizer_host_transport",
+    "resource_attempt_message": "PowerShell promoted normal Git sanitizer stderr beginning with HEAD is now at to a terminating NativeCommandError",
+    "inspection_completed": false,
+    "pull_log_sha256": "a533d775dac24359cae8fd1ae28dbd18226a95d70d91d787620b93fcaf9e2362",
+    "cleanup_log_sha256": "1a3249cf1f9c238f4639b3b8d8859c058eed3e0f61d7b1f1d8d81e0efb6412a3"
+  },
+  "resources": {
+    "docker_container_runs": 1,
+    "docker_registry_tool_calls": 1,
+    "raw_http_requests": "unknown"
+  },
+  "cleanup": {
+    "container_removed": true,
+    "image_removed": true,
+    "global_prune": false
+  },
+  "model_requests": 0,
+  "provider_requests": 0
+}

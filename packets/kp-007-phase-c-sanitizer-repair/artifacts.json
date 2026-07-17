@@ -1,5 +1,34 @@
 {
   "schema_version": 1,
   "kp_id": "kp-007-phase-c-sanitizer-repair",
-  "artifacts": []
+  "artifacts": [
+    {
+      "artifact_id": "ART-007-001",
+      "kind": "qualified_run",
+      "path": "evidence/swe-sanitization-v2/manifest.json",
+      "sha256": "f2fdb28dadd0603f8e29c922921bfdaa177eae24761a93e205dfa009b270884f",
+      "immutable": true
+    },
+    {
+      "artifact_id": "ART-007-002",
+      "kind": "qualified_run",
+      "path": "evidence/swe-sanitization-v2/execution-sequence.json",
+      "sha256": "bce0d5aac4ad2afa551048f4e7be32aa378a91160d3bdc7a7288d23e4859e26e",
+      "immutable": true
+    },
+    {
+      "artifact_id": "ART-007-003",
+      "kind": "qualified_run",
+      "path": "evidence/swe-sanitization-v2/admitted-slice.json",
+      "sha256": "c05efc11ae7e0fb53d86e9420a44fd0e8149b5298de1114b41d84b382d71451b",
+      "immutable": true
+    },
+    {
+      "artifact_id": "ART-007-004",
+      "kind": "source",
+      "path": "evidence/archive-kp-008/failure-manifest.json",
+      "sha256": "bda0850739bed7a6201ad10e6070bdf644f01be71158d36d84a1b46eb8ed2080",
+      "immutable": true
+    }
+  ]
 }

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-sanitization-dependency-diagnostic-v1",
+  "task_id": "astropy__astropy-14539",
+  "task_digest": "00abcd4f790c70154c9c04356333d13dd41ac38f01b326e10f58b861d41ac7d7",
+  "image": {
+    "immutable_ref": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14539@sha256:a8d0f9829ec24dfb23a2f0097a245ee60faf1b396b33b3af5c22d7ac5f3c00ab",
+    "digest": "sha256:a8d0f9829ec24dfb23a2f0097a245ee60faf1b396b33b3af5c22d7ac5f3c00ab",
+    "platform": "linux/amd64"
+  },
+  "boundary": {
+    "network": "none",
+    "protected_material_copied": false,
+    "workspace_modified": false
+  },
+  "observations": {
+    "build_requirements": [
+      "setuptools==68.0.0",
+      "setuptools_scm>=6.2",
+      "wheel",
+      "cython==0.29.30",
+      "oldest-supported-numpy",
+      "extension-helpers"
+    ],
+    "extension_helpers_filesystem_candidates": 0,
+    "locally_built_pip_wheels": 0,
+    "testbed_astropy_version": "5.3.dev756+gc0a24c1dc.d20250910",
+    "testbed_numpy_version": "1.25.2",
+    "testbed_setuptools_version": "68.0.0",
+    "testbed_wheel_version": "0.44.0",
+    "interpreter_import_probe_valid": false,
+    "interpreter_import_probe_error": "shell quoting removed string literals and produced NameError"
+  },
+  "resources": {
+    "docker_container_runs": 1,
+    "docker_registry_tool_calls": 1,
+    "raw_http_requests": "unknown"
+  },
+  "cleanup": {
+    "container_removed": true,
+    "image_removed": true,
+    "global_prune": false
+  },
+  "model_requests": 0,
+  "provider_requests": 0
+}

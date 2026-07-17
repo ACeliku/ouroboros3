@@ -8,7 +8,7 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S6",
-  "slice_status": "target-frozen",
+  "slice_status": "candidate-pass",
   "active_packet": "packets/kp-007-phase-c-sanitizer-repair",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
@@ -47,6 +47,14 @@
     "adaptive_driver_role": {
       "path": "registry/adaptive-driver-role.md",
       "sha256": "432bdb329bef87d47ed96d0fdeef1735fd0625c9e012060524b2e4ebad925a69"
+    },
+    "artifact_recipient_role_v1": {
+      "path": "registry/artifact-recipient-role-v1.md",
+      "sha256": "579b1f4b90267a9f79384ab673abe501f6f40f01ab2963335c9fad2aba18cec1"
+    },
+    "artifact_recipient_runtime_policy_v1": {
+      "path": "registry/artifact-recipient-runtime-policy-v1.json",
+      "sha256": "8cf546cb37fee1a7d7c79354e99a3bc9d032200c16ad5f2d205bdfd8713d1485"
     },
     "artifact_transfer_environment_lock_v1": {
       "path": "registry/artifact-transfer-environment-lock-v1.json",
@@ -135,7 +143,7 @@
       "source_packet": "kp-008-task-substrate",
       "repair_volume": "ouroboros3",
       "earliest_slice": "S6",
-      "status": "repair-in-progress"
+      "status": "candidate-pass"
     }
   ],
   "owner_gates": {
@@ -879,7 +887,7 @@
       "zero_model_provider_worker_docker_experiment_benchmark_requests": true
     },
     "s6": {
-      "status": "target-frozen",
+      "status": "candidate-pass",
       "source_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
       "source_closure_ref": "packets/kp-007-phase-c-sanitizer-repair/source-closure.json",
       "canonical_packet": "packets/kp-007-phase-c-sanitizer-repair",
@@ -918,6 +926,71 @@
       "target_test": {
         "path": "test/s6-target.test.mjs",
         "sha256": "4dadb58386a41ab3a1d3bd644882e8a1a5c0ece2fa9b3d6199e8a1477866a609"
+      },
+      "target_freeze_commit": "58df484c8bdb37181a41e7a375bcbc84df0c143c",
+      "target_freeze_reconstruction": {
+        "status": "pass",
+        "no_local_object_reuse": true,
+        "alternates_file_absent": true,
+        "setup_retries": 1,
+        "npm_ci": "pass",
+        "admitted_source": "pass",
+        "npm_test": "pass",
+        "npm_verify": "pass",
+        "lfs_fsck": "pass",
+        "git_fsck_strict": "pass",
+        "unreachable_objects": 0,
+        "clone_clean": true,
+        "source_unchanged": true
+      },
+      "implementation_candidate": {
+        "status": "candidate-pass",
+        "source_targets": 11,
+        "byte_targets": 10,
+        "adapted_targets": 1,
+        "successor_adaptations": 4,
+        "fresh_receipts": 10,
+        "admitted_receipts": 10,
+        "rejected_receipts": 0,
+        "sequence_hash": "3a7695c178ecd204ca76246c8bff1bceaad37da8af668415a1a41357a0b71fca",
+        "admitted_slice_hash": "ebc81eaf480c4f50b2d0c38722a677f3f148a47f38ceeda8ef78d3fe2345d1cf",
+        "manifest_hash": "d562dcc68f7a5c4992f925e82c96ae6c84f171a8a897e748f3188f89fddb27e2",
+        "port_rows": 312,
+        "port_byte_rows": 226,
+        "port_adapted_rows": 86,
+        "focused_tests": 28,
+        "focused_s6_target_tests": 11,
+        "tests": 506,
+        "verify_chain": "pass",
+        "verify_stages": 26,
+        "source_bound_commands": 13,
+        "source_bound_port_manifest": "pass",
+        "source_bound_predecessors": "pass",
+        "source_bound_s6_freeze": "pass",
+        "map_paths": 479,
+        "registry_bindings": 27,
+        "vocabulary_hash_fields_added": 30,
+        "code_hash_pins": 0,
+        "frozen_target_verifier_unchanged": true,
+        "lfs_fsck": "pass",
+        "git_fsck_strict": "pass",
+        "local_unreachable_objects": 7,
+        "local_dangling_blobs": 6,
+        "local_dangling_commits": 1,
+        "docker_task_runs": 10,
+        "docker_container_runs": 20,
+        "docker_registry_tool_calls": 20,
+        "cumulative_task_attempts": 19,
+        "cumulative_docker_container_runs": 40,
+        "cumulative_docker_registry_tool_calls": 45,
+        "model_requests": 0,
+        "provider_requests": 0,
+        "worker_requests": 0,
+        "experiment_requests": 0,
+        "benchmark_requests": 0,
+        "live_omp_requests": 0,
+        "raw_http_requests": "unknown",
+        "source_unchanged": true
       },
       "s6_admitted": false,
       "zero_model_provider_worker_experiment_benchmark_live_omp_requests": true

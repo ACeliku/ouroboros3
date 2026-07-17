@@ -1,0 +1,949 @@
+{
+  "schema_version": 1,
+  "kind": "delegation-campaign-reward-blind-slice-v1",
+  "benchmark_id": "swe-bench-verified-pinned",
+  "source_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+  "seed": "phoenix-e1-064-two-domain-task-substrate-v1",
+  "algorithm": "sha256-rank-without-replacement-v1",
+  "preimage": "seed NUL benchmark_id NUL frame_hash NUL task_id NUL task_digest",
+  "frame_hash": "2cb8d7a4cce302cd47b691276640eda1d7bf8829bf4a96b953c8007d239acb67",
+  "frame_task_count": 500,
+  "excluded_outcome_exposed_task_ids": [
+    "django__django-14631"
+  ],
+  "eligible_after_exclusion": 499,
+  "main_size": 10,
+  "reserve_size": 10,
+  "selected": [
+    {
+      "ordinal": 1,
+      "disposition": "main",
+      "task_id": "django__django-16612",
+      "task_digest": "2e5ce07338f23d3f193bb94a2c37aedfc0a109d9ec3bc0cd5d3624e2d3b10847",
+      "rank_hash": "011cae6b09893543795bc06a9a1d466a9ad924520ae93ede92211cd515b4c675",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "django/django",
+        "version": "5.0",
+        "base_commit": "55bcbd8d172b689811fae17cde2f09218dd74e9c",
+        "environment_setup_commit": "4a72da71001f154ea60906a2f74898d32b7322a7",
+        "image_tag": "swebench/sweb.eval.x86_64.django_1776_django-16612:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 725,
+            "sha256": "0ebbfb466acde194a27084d670d53c6baf7587a43da3169380cae76ecbb2f902"
+          },
+          "patch": {
+            "bytes": 630,
+            "sha256": "96c38d39b936d0271ed29270715629a22efa238c6ed10e2b693e6c602cbaa516"
+          },
+          "problem_statement": {
+            "bytes": 731,
+            "sha256": "360343632af96cb566321012a292dbc7e00e3201c90017aa1d73e9f8f01979d9"
+          },
+          "test_patch": {
+            "bytes": 4140,
+            "sha256": "eb74739ed078752f7789f0853b7df76dc57872296345c450124e786c8b9ef79b"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 340,
+            "count": 2,
+            "sha256": "d86491ce5f2abc9a265d68cfb5e9185e46da69ce4842579a758b686fe02483bc"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 30117,
+            "count": 335,
+            "sha256": "951557312ead72f6ba74494b2f4856e054c40f7b913074e7b5ebf92af3abc621"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 2,
+      "disposition": "main",
+      "task_id": "django__django-16485",
+      "task_digest": "19a54266bbd5556a73dfabcd4c1922846fd3361ec788cada082d750d777ea967",
+      "rank_hash": "0131b3f6c668ad88fbd01e49879c697b2de325cc7f9cb9d484825a35845b2609",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "django/django",
+        "version": "5.0",
+        "base_commit": "39f83765e12b0e5d260b7939fc3fe281d879b279",
+        "environment_setup_commit": "4a72da71001f154ea60906a2f74898d32b7322a7",
+        "image_tag": "swebench/sweb.eval.x86_64.django_1776_django-16485:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 116,
+            "sha256": "d5561118a2e0357edd282f5cf76bbe8fd9978f34a560a15bd9ad80ea368a07de"
+          },
+          "patch": {
+            "bytes": 449,
+            "sha256": "0a273714573dd7033b3126ca3227096ff786db8d990ac0558c0ee99d0d2b4149"
+          },
+          "problem_statement": {
+            "bytes": 246,
+            "sha256": "b4fa6712d6e1d39bf9c121043248a2ba7faecb8c92f65be12459ab0f7d32b4e0"
+          },
+          "test_patch": {
+            "bytes": 591,
+            "sha256": "e60cf24fba9350be85f26a9bcfc640c49ac18e3f3fbcb5f79d9a7cad1c80ef6e"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 98,
+            "count": 1,
+            "sha256": "139d5f28710d27eefef25ce1ffbbfc4361e612387220cbcb4a0a65401832032e"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 830,
+            "count": 9,
+            "sha256": "f80f42bfe6aaf5ef1d3937c97fa8d3bc910a764bb57ded35b4acaa18c64551c5"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 3,
+      "disposition": "main",
+      "task_id": "django__django-16100",
+      "task_digest": "4672f306e874d9d5cb62891d46d4e38aaad2fedf0754475f059268c592d7e416",
+      "rank_hash": "025e2b64ace103b267fbd78a6abb649a45373e819f29cc8eb2679b84cfd3fa6d",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "django/django",
+        "version": "4.2",
+        "base_commit": "c6350d594c359151ee17b0c4f354bb44f28ff69e",
+        "environment_setup_commit": "0fbdb9784da915fce5dcc1fe82bac9b4785749e5",
+        "image_tag": "swebench/sweb.eval.x86_64.django_1776_django-16100:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 236,
+            "sha256": "20a9acbb64ef5adbb22adb978ec1fdb6032bc31f81e384e5763317d5a4e8d26a"
+          },
+          "patch": {
+            "bytes": 1677,
+            "sha256": "138d0f4718704c149e0d700931a1996a1c9f8ac11801f6241e9015d47695a49b"
+          },
+          "problem_statement": {
+            "bytes": 281,
+            "sha256": "1348b1dd6ab1cb64b3178fe8cf3fa0b9998eaa9eb0a7c522fb5eed67f62254ba"
+          },
+          "test_patch": {
+            "bytes": 3201,
+            "sha256": "388f920416c5982cc2af549b8771b6ac8e0d2b26cd35f496ba1e58fcd401f3a5"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 73,
+            "count": 1,
+            "sha256": "8a374d77a82982de6c2ccd3d3aaefad48bc31a5bee658b4966eeca341eaf2d32"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 4298,
+            "count": 59,
+            "sha256": "9bec1ed9f81faf0fccf27efdd89525ca98df5a0c044c2444d496ba73f2ac296f"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 4,
+      "disposition": "main",
+      "task_id": "astropy__astropy-14539",
+      "task_digest": "00abcd4f790c70154c9c04356333d13dd41ac38f01b326e10f58b861d41ac7d7",
+      "rank_hash": "029e068c24f725762d5234505ff72f7e629996679f669513c49c6379b1eadc8d",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "astropy/astropy",
+        "version": "5.1",
+        "base_commit": "c0a24c1dc957a3b565294213f435fefb2ec99714",
+        "environment_setup_commit": "5f74eacbcc7fff707a44d8eb58adaa514cb7dcb5",
+        "image_tag": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14539:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 676,
+            "sha256": "141fc0a9ebd69f17158947f09c9387dbf3abe4403915cbe4fa8cfa678e831fcf"
+          },
+          "patch": {
+            "bytes": 481,
+            "sha256": "6df2a31458ccb6444253ea103006830eeb96f9a89eb9db2959f46060a28fe691"
+          },
+          "problem_statement": {
+            "bytes": 1463,
+            "sha256": "deeb8ddb329b19eb6de7602db7ffbfb94a0887bedebd68ce49594609b6f4cf1a"
+          },
+          "test_patch": {
+            "bytes": 3599,
+            "sha256": "1e6bf14ee6274a207269ed53d5869cec552d83c1300b82bd450392f87322d586"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 146,
+            "count": 2,
+            "sha256": "a42df4d8aa708fdf6f65772daf18619e36f37af08b857b9f3f28f50035ccd909"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 3562,
+            "count": 46,
+            "sha256": "2911a508b86954489335aaeeea082d274d1aae922e45278e8fb6daadea99f7d6"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 5,
+      "disposition": "main",
+      "task_id": "django__django-12308",
+      "task_digest": "53cd6eb321baf7a1fb6a85c5ef7b50648b2ebd02287159751be2cbdc5a8b5148",
+      "rank_hash": "02d42033eae75d5a107b3a8f7388c397cff54814eb09a73e6e0212e531881167",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "django/django",
+        "version": "3.1",
+        "base_commit": "2e0f04507b17362239ba49830d26fec504d46978",
+        "environment_setup_commit": "0668164b4ac93a5be79f5b87fae83c657124d9ab",
+        "image_tag": "swebench/sweb.eval.x86_64.django_1776_django-12308:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 370,
+            "sha256": "b48c4db5a80463855c41679153e9c3db1343b63656b89c183cfd95ee296ad510"
+          },
+          "patch": {
+            "bytes": 684,
+            "sha256": "5b01ba6570e402108145db119391aed9bf82b0030d8ba41b6e4a56bd3b9446d2"
+          },
+          "problem_statement": {
+            "bytes": 459,
+            "sha256": "3a5c42ef1352e5d34855a9b6efc54b08f2e6122a861306f8f47e323775851784"
+          },
+          "test_patch": {
+            "bytes": 1230,
+            "sha256": "9a617028004b9c64a3642113b1fb22c454112107820925ac39cfa5172c07780f"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 117,
+            "count": 2,
+            "sha256": "1ff529bb04a7ec5beff75752cef04cfac043e7958f34d05e025192351cc547a8"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 1247,
+            "count": 20,
+            "sha256": "5f47bb963620f5fbf0f488d5a8fa24fbd1512f4fa550a0618b19a9e687201f8d"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 6,
+      "disposition": "main",
+      "task_id": "sympy__sympy-13647",
+      "task_digest": "eb8e1578cfc56da8f024cf49e705e0e0f88c02e52675025e12b64dbb5a7193ea",
+      "rank_hash": "02e9c4871c5cbc824c4a962a5f05ecca9d64fd76f004f2ca530e7b32207cbd24",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "sympy/sympy",
+        "version": "1.1",
+        "base_commit": "67e3c956083d0128a621f65ee86a7dacd4f9f19f",
+        "environment_setup_commit": "ec9e3c0436fbff934fa84e22bf07f1b3ef5bfac3",
+        "image_tag": "swebench/sweb.eval.x86_64.sympy_1776_sympy-13647:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 113,
+            "sha256": "bf6b433ad6d67b960e0eb4a99b3d7ceb7d526a5ef73e26f504bc128bf167a12f"
+          },
+          "patch": {
+            "bytes": 495,
+            "sha256": "7ad953b9784cbd87a0f59281f614cb94e8ff7c37d3d0ddb09827b0431ed811c0"
+          },
+          "problem_statement": {
+            "bytes": 1220,
+            "sha256": "33fdeac33e13d08385f780f3d2aa6f907906d209c24070b75ce407a059c19411"
+          },
+          "test_patch": {
+            "bytes": 845,
+            "sha256": "8fc94872962267de4826cc19525f02b4b35f60425545428d83a6ef0797366a7a"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 19,
+            "count": 1,
+            "sha256": "994491be954c3d47f7822f9626c239485384848736db3f736a64e31f57f4e2b7"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 1333,
+            "count": 76,
+            "sha256": "a6a9b98560dda94a339baa91807249779be8cdb8c828be0494108b4a565bf8f8"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 7,
+      "disposition": "main",
+      "task_id": "django__django-11532",
+      "task_digest": "061e6d910c6f1708ec70398eec05071580a6efd90db4f658931d3dca1b424d48",
+      "rank_hash": "050a1c03aa6f8ae2229853984f53c9e01f2374fe2bfda033026b0fdb0a4ea3be",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "django/django",
+        "version": "3.0",
+        "base_commit": "a5308514fb4bc5086c9a16a8a24a945eeebb073c",
+        "environment_setup_commit": "419a78300f7cd27611196e1e464d50fd0385ff27",
+        "image_tag": "swebench/sweb.eval.x86_64.django_1776_django-11532:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 725,
+            "sha256": "2188dd21c61e8c849b8dc9e0f4ea2e03b7fb6099a7f529eee9faecf8d40a79f6"
+          },
+          "patch": {
+            "bytes": 4525,
+            "sha256": "7cc347f6cafe297ddfe4f7401b4b78cfa1b3500c998448afd58c6dea4f0c8a73"
+          },
+          "problem_statement": {
+            "bytes": 2682,
+            "sha256": "55f341608fd38b10a968d018743892b2ae8828db032984dc7c105f6679eb65c7"
+          },
+          "test_patch": {
+            "bytes": 1235,
+            "sha256": "7aab19e6d0e93d23ca7eb1b4ceca4f499b65317fee721a233c984aff448773fe"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 63,
+            "count": 1,
+            "sha256": "39d22e518b45a3dc1cf6b0e273eec657f378c37fd949147656500f53074e7b3e"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 8246,
+            "count": 148,
+            "sha256": "2c2afd16fb5d945212d669fe8557b4c1845ee5466196100a5054bc7fa149b2bf"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 8,
+      "disposition": "main",
+      "task_id": "scikit-learn__scikit-learn-14983",
+      "task_digest": "a6fb10dc38899304ac7ae155d2cc0b6938868ab5397ed28c8258c945d5ec9570",
+      "rank_hash": "057f60b2a969fb0e18348d813e83678be8e402ae1b4fe2bfc2cc20288bbdaca0",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "scikit-learn/scikit-learn",
+        "version": "0.22",
+        "base_commit": "06632c0d185128a53c57ccc73b25b6408e90bb89",
+        "environment_setup_commit": "7e85a6d1f038bbb932b36f18d75df6be937ed00d",
+        "image_tag": "swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-14983:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 1384,
+            "sha256": "bec58e044fdff17ac0e39a4ce4a2b068c49f4203edac9cdce150cfeb918b21eb"
+          },
+          "patch": {
+            "bytes": 927,
+            "sha256": "9a17eca77986b88c0f8d8b428ca5a3ec8fb6ac367ab4f0c3fe6257082645e749"
+          },
+          "problem_statement": {
+            "bytes": 1297,
+            "sha256": "ca3d0c700c131e4b74bc7b9370f8e9c38093b25298dc682251e7c5185877f222"
+          },
+          "test_patch": {
+            "bytes": 873,
+            "sha256": "88b767c3d76590f69c38817dc1481fea402bfa7f505240f259478065c3bfcd7f"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 180,
+            "count": 2,
+            "sha256": "50521507a890abce82c28412862f88a650294e90c89db03705023628d2998f0f"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 9156,
+            "count": 105,
+            "sha256": "baf93b0cfadba41e37f80d2f11eabaa17b8279d9861f408603fa4493921f85ea"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 9,
+      "disposition": "main",
+      "task_id": "django__django-14765",
+      "task_digest": "fa2ab8acd350fd19ceed992f38613518faf7e32bdd0952e91e09911b9d1bbcfa",
+      "rank_hash": "05a6a9079086a4f20d578fd195398671aeb975952701ff7fa77cba280191db4b",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "django/django",
+        "version": "4.0",
+        "base_commit": "4e8121e8e42a24acc3565851c9ef50ca8322b15c",
+        "environment_setup_commit": "475cffd1d64c690cdad16ede4d5e81985738ceb4",
+        "image_tag": "swebench/sweb.eval.x86_64.django_1776_django-14765:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 257,
+            "sha256": "a2123b91dae9bdfecd1ed63fe743e87de1ce0af2f5074afd6ebc2b8ef1c4a73c"
+          },
+          "patch": {
+            "bytes": 787,
+            "sha256": "67f6a80384f255931186b6ff6c79727b0e8edae3fb7d0e4850b8fba931a910f7"
+          },
+          "problem_statement": {
+            "bytes": 562,
+            "sha256": "9fc69efed0cf0027e31a1ce26ac09b72d66e7d3e2125a055188e2ac870ff4d90"
+          },
+          "test_patch": {
+            "bytes": 478,
+            "sha256": "c1b001cb1e0814a8fe73789f26e544976546ffd643e3a02d74e8616c0e2ecfd1"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 61,
+            "count": 1,
+            "sha256": "537fc28cf62d4ff88617186b8da1849680ee64b587f398b0a93c19267fa0528a"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 4207,
+            "count": 64,
+            "sha256": "12c86165a6ad765fa52f9537a0d0cb5a74a52d7b9c1e0d713c4ed8564d53ef5b"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 10,
+      "disposition": "main",
+      "task_id": "sphinx-doc__sphinx-7985",
+      "task_digest": "7a12fa2fa36da2382864abacb9d77e2a815ea9c41432168b5f7e11223e4e3de1",
+      "rank_hash": "06c2733d64a85b4f063cc6ab7f0dec1676c7c75f21bc6c3333e4714e7df7794c",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "sphinx-doc/sphinx",
+        "version": "3.2",
+        "base_commit": "f30284ef926ebaf04b176f21b421e2dffc679792",
+        "environment_setup_commit": "f92fa6443fe6f457ab0c26d41eb229e825fda5e1",
+        "image_tag": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-7985:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 455,
+            "sha256": "7db55497b10eb8a1fe28c3a84dee2e60a3b59d17b1102d440ec7a9f5958c4fd4"
+          },
+          "patch": {
+            "bytes": 1472,
+            "sha256": "c5e48b316c65a3fee14df4302e045d5b6b89f2201c4ba7e812e7b9fc497ab0ba"
+          },
+          "problem_statement": {
+            "bytes": 1776,
+            "sha256": "388fe0c5ce4e1358bcc58e7e4314ba618c2bb432bc814c80f0855adcc3659ec4"
+          },
+          "test_patch": {
+            "bytes": 2588,
+            "sha256": "a7838eb1fc35e0604d8cf83187b1005c5cc3c8b3323341fd8b52cf7b278d34d7"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 103,
+            "count": 2,
+            "sha256": "5044d175f330f4621f4d81b7677656889624f2dbec3e7e5f1ad30ce5f471d102"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 162,
+            "count": 3,
+            "sha256": "8879f919c035ad4b1ca2d30bbc870db3d5a2ca94dc747e2245ffddff324358c3"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 11,
+      "disposition": "ordered_reserve",
+      "task_id": "pallets__flask-5014",
+      "task_digest": "4f146e3351b5b0fe2faf0b40858193bfbdce20af3c0c5441168366f5f12b161b",
+      "rank_hash": "06e48ff8df0f67d9f88730e0990576c2b92e8a35925dc6d58d7cadd4b83ec8a9",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "pallets/flask",
+        "version": "2.3",
+        "base_commit": "7ee9ceb71e868944a46e1ff00b506772a53a4f1d",
+        "environment_setup_commit": "182ce3dd15dfa3537391c3efaf9c3ff407d134d4",
+        "image_tag": "swebench/sweb.eval.x86_64.pallets_1776_flask-5014:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "patch": {
+            "bytes": 390,
+            "sha256": "087d51d66413bfa35111ac0eca31f1db1636572702cfd967c428049b453f451d"
+          },
+          "problem_statement": {
+            "bytes": 195,
+            "sha256": "f77d8eab7dd608172aa78b3b50dfa7e0e9b3a6a1c52d14a1cb02417eb5a0ab00"
+          },
+          "test_patch": {
+            "bytes": 465,
+            "sha256": "e16f06b260b5169a49397e9d571b5af70317cd23792e1437232fabf718fe8871"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 57,
+            "count": 1,
+            "sha256": "150b3141b2078a6377f59bffb1fdd367451e95623cd6e2aedb66f90ac143cc4b"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 3767,
+            "count": 59,
+            "sha256": "2dbfd4c965bc27c7e9fff8fd0c625207ae007224664dad043bf44e19ce619e49"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 12,
+      "disposition": "ordered_reserve",
+      "task_id": "django__django-16136",
+      "task_digest": "9602542e8810a789a812c626954a7b1d39d90553d78a4810116f3925a0555d17",
+      "rank_hash": "071c934814e7a76e0f5553bc3a7413a95d6104de33ddf594700debf9532268ca",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "django/django",
+        "version": "4.2",
+        "base_commit": "19e6efa50b603af325e7f62058364f278596758f",
+        "environment_setup_commit": "0fbdb9784da915fce5dcc1fe82bac9b4785749e5",
+        "image_tag": "swebench/sweb.eval.x86_64.django_1776_django-16136:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 1940,
+            "sha256": "d2fdfad1167cde3d716f0eae440a8f47aecbb2c00d14846f1d937100a339725b"
+          },
+          "patch": {
+            "bytes": 753,
+            "sha256": "11df4bc8da7d1c195e5ab096b09ef2507a9cd9a8c7bac87ea6e0ee919b1ba677"
+          },
+          "problem_statement": {
+            "bytes": 2089,
+            "sha256": "94dcebd6197a6b892e97650b984227b233cb75312d624d939ff1a2956850c3bc"
+          },
+          "test_patch": {
+            "bytes": 1590,
+            "sha256": "8fd2c7b8f0ee1b72d4d8f8ff22255364ed1e6c618fcc933cc0c6fd008fe10a8a"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 131,
+            "count": 2,
+            "sha256": "5fa807a4597a555b88e2d9e9826983cfee15be91c1d67499936117c6bb3a3d7f"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 436,
+            "count": 7,
+            "sha256": "5c016448e76a6b0982df0ae79361d2e69557d68e5722533105632d28f31348ac"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 13,
+      "disposition": "ordered_reserve",
+      "task_id": "psf__requests-5414",
+      "task_digest": "701b80084a97a80d125864c96e594914c610fa6d78188ccd599071fb27365bc4",
+      "rank_hash": "07741f133f6124eb091b96fc52486987dd40470ed62fa2f84e3ccc4b587953fa",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "psf/requests",
+        "version": "2.26",
+        "base_commit": "39d0fdd9096f7dceccbc8f82e1eda7dd64717a8e",
+        "environment_setup_commit": "a1a6a549a0143d9b32717dbe3d75cd543ae5a4f6",
+        "image_tag": "swebench/sweb.eval.x86_64.psf_1776_requests-5414:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "patch": {
+            "bytes": 511,
+            "sha256": "41e9433ac5e2cdb17a3972bec818a1118ea4a3f2b7485cd11fff7e27f6f3f680"
+          },
+          "problem_statement": {
+            "bytes": 1428,
+            "sha256": "08faa0ea47836476b5f4b3709c06a00569996ccc654011299f9c8587cd7007ba"
+          },
+          "test_patch": {
+            "bytes": 516,
+            "sha256": "46e0fcf881a426fb44dcd64c29be1f1d81113fcbfffe658404fc6298bc028a53"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 90,
+            "count": 1,
+            "sha256": "47397575d3b6c60d166af4ce17700f5d7bef0de788ceba6ae9ba2218b3953db4"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 11771,
+            "count": 130,
+            "sha256": "13f6b34dcb55ea86cff1331f42704355bac4c5366c1c4e5bfbd5cbeceabde893"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 14,
+      "disposition": "ordered_reserve",
+      "task_id": "django__django-15252",
+      "task_digest": "464ac0875a6da9b8419ce48c0bbdf5f09729d078dc21851f0589323144ec3584",
+      "rank_hash": "07753b52c8e1afdb399769fdfa04aa6e0d9b4a63ee230eeb9ca05e7b1b6b7a3e",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "django/django",
+        "version": "4.1",
+        "base_commit": "361bb8f786f112ee275be136795c0b1ecefff928",
+        "environment_setup_commit": "647480166bfe7532e8c471fef0146e3a17e6c0c9",
+        "image_tag": "swebench/sweb.eval.x86_64.django_1776_django-15252:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 9064,
+            "sha256": "5e12b194664cc21f04eec7383214c93e70b1a24ac0c1da403e219b15208921b8"
+          },
+          "patch": {
+            "bytes": 850,
+            "sha256": "2d3a111f45a543ce10f1055d8fa14679bd19902ff850a0a163281360a95f7f9e"
+          },
+          "problem_statement": {
+            "bytes": 1681,
+            "sha256": "ac94dfb5dfb9903b30502daafec445b4d52b5549b1ab13215baf510048fc3e7d"
+          },
+          "test_patch": {
+            "bytes": 4447,
+            "sha256": "2d06e254f403f64367f1207891a44a9b7ceb80f2d1ad0b69df924403ce0368b5"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 172,
+            "count": 2,
+            "sha256": "db478793cb483b9808af71ae824db62bd51f44f6e3064f3ba9eda267326638d1"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 2433,
+            "count": 34,
+            "sha256": "ff5e9985b7c2dd882762bc105b764684373daaca102167d7157ea0fd18c0c912"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 15,
+      "disposition": "ordered_reserve",
+      "task_id": "scikit-learn__scikit-learn-26323",
+      "task_digest": "f7e518b06ae7d9a891d66017fe24a8f5a12390818adf315cb2f7aec52ebecf6d",
+      "rank_hash": "0bd199546c9bdf4e2c58f0f537132bcd44282d9c294323ed8efb8798ddbbcb92",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "scikit-learn/scikit-learn",
+        "version": "1.3",
+        "base_commit": "586f4318ffcdfbd9a1093f35ad43e81983740b66",
+        "environment_setup_commit": "1e8a5b833d1b58f3ab84099c4582239af854b23a",
+        "image_tag": "swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-26323:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "patch": {
+            "bytes": 771,
+            "sha256": "a3f339619e90ad5029b1444eaaead5289c97ec9bd0a1c51f2d3635eab39f104f"
+          },
+          "problem_statement": {
+            "bytes": 2812,
+            "sha256": "19e2010f847d286d34c737a7ff679d95087e38af917b4b0e43a595f9d64b0536"
+          },
+          "test_patch": {
+            "bytes": 1362,
+            "sha256": "1643461a13bc4cc3f6337533b3fc01d310ea1608f4348fec9e85c291a76cbd77"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 79,
+            "count": 1,
+            "sha256": "23b6a613ff48779e4f6e6540d21d73118f76a726f5b19d90a5922b377051c3fc"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 21175,
+            "count": 188,
+            "sha256": "bf9b77431cbcfbdfb7a891859a5ef33a692aadce04bfb5e67f92847c6a6ab6a2"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 16,
+      "disposition": "ordered_reserve",
+      "task_id": "psf__requests-1142",
+      "task_digest": "10e0d98f946aeccfefb1080b460b7ef298c31c8246a140bc179afd50e7c9c7c8",
+      "rank_hash": "0bf812ec06d596c1788588b9c07358ebae6f1d7ae77a13be4f75b35627c37de1",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "psf/requests",
+        "version": "1.1",
+        "base_commit": "22623bd8c265b78b161542663ee980738441c307",
+        "environment_setup_commit": "ba25184ed5f0bf9b876dea3cf4312fa35b539a7c",
+        "image_tag": "swebench/sweb.eval.x86_64.psf_1776_requests-1142:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 5450,
+            "sha256": "909bf3ebbf100a0bf4be415c383c5fdeab87536028a8d87f7dcaffceda38765f"
+          },
+          "patch": {
+            "bytes": 743,
+            "sha256": "c25c1f930edaf8514d3a5f2bc5631a8e8080ecb2511c789ec171f37d14e627a6"
+          },
+          "problem_statement": {
+            "bytes": 381,
+            "sha256": "0192533ff2ef0c53a600b3ef02cb9dc20bf0998d56eeaee80ca1a76c46758eec"
+          },
+          "test_patch": {
+            "bytes": 638,
+            "sha256": "6671e023a6f6ed84969327ccee025cb8ab81e79c9477a7d635640c0b03836769"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 62,
+            "count": 1,
+            "sha256": "1a0e89b948595c2f916c00ca458e846e4768f0d43e20986c57849709dcff7c1c"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 320,
+            "count": 5,
+            "sha256": "af503ee59cd5ddd3f11535bdcab989f635448aac6fcf060f772cc1ffc74ac77e"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 17,
+      "disposition": "ordered_reserve",
+      "task_id": "django__django-13821",
+      "task_digest": "54f838870cffe0bcfb923ba960c2259a527e27519858361feef2a1636d480900",
+      "rank_hash": "0c6679360fbb1e2cbab118f1ce8751b8fe178150feec1ea5cbb4833b1b376ea4",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "django/django",
+        "version": "3.2",
+        "base_commit": "e64c1d8055a3e476122633da141f16b50f0c4a2d",
+        "environment_setup_commit": "65dfb06a1ab56c238cc80f5e1c31f61210c4577d",
+        "image_tag": "swebench/sweb.eval.x86_64.django_1776_django-13821:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "patch": {
+            "bytes": 623,
+            "sha256": "48c30978a5ac44b9e49d08fe05b8a582d4228362411185ab769bb3bb337f9ef7"
+          },
+          "problem_statement": {
+            "bytes": 540,
+            "sha256": "265686648c416aaf4879d6757538e5d9ee13c00496288e6fbd5fbdb9901cf3ec"
+          },
+          "test_patch": {
+            "bytes": 810,
+            "sha256": "8e12fbbb9efda7d0e63af414bb83c0fa056e085a40205d63d69926d2a3908261"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 59,
+            "count": 1,
+            "sha256": "292d639436166fef3e3bde176ef75bc0fdb82e021c4fa6ac19518a568ec9252a"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 962,
+            "count": 14,
+            "sha256": "37c3c1c3727889ae569a6f9ddbcc3ee3904c225cf1685fdde03e7950fae76e0f"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 18,
+      "disposition": "ordered_reserve",
+      "task_id": "sympy__sympy-23413",
+      "task_digest": "ccdbe8ac2b9c5109a02274041fe20c12f343358455d80e3daae6f0ff6a5990b0",
+      "rank_hash": "0d259bffc5160631faf0fdc4275c4d8c87730b4c6c20db04e5bd160bdad95721",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "sympy/sympy",
+        "version": "1.11",
+        "base_commit": "10de1a18a0efac0b19b611e40c928250dda688bf",
+        "environment_setup_commit": "9a6104eab0ea7ac191a09c24f3e2d79dcd66bda5",
+        "image_tag": "swebench/sweb.eval.x86_64.sympy_1776_sympy-23413:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 745,
+            "sha256": "6e42113ec3b0f5a3d4c7b29af4b17f4b4aeedaf0bc308cf16a71c05af099c0f2"
+          },
+          "patch": {
+            "bytes": 1296,
+            "sha256": "fb2076f93a6f3c846ad01c5ed6016131b16d192d3d03b4e4e03b3183e15eeb0e"
+          },
+          "problem_statement": {
+            "bytes": 353,
+            "sha256": "ab4fff5ca11234b934a212b8d896ccf0c1aaa53e998524f54bff44dc41daa64d"
+          },
+          "test_patch": {
+            "bytes": 1074,
+            "sha256": "b9d06681718200bac5fca23916e07681baaf16addd2394dd8f44599b41df6a84"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 23,
+            "count": 1,
+            "sha256": "23ffa3a5efe1a3be72d8d72314e9f0128f94a9417dbf52704b78020b8db0e82e"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 53,
+            "count": 2,
+            "sha256": "35d90410cb6442bf4238c122e76212da1517d4689869ff32b932d1f06e01d597"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 19,
+      "disposition": "ordered_reserve",
+      "task_id": "django__django-11477",
+      "task_digest": "9e5d5f7262b363f850976d6f463fa910d318f7c997736cd4906af09dcfbaa2be",
+      "rank_hash": "0e95d589ccb0b947ea37026904700dfdd064b7eba705cb7008467a02600cad32",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "django/django",
+        "version": "3.0",
+        "base_commit": "e28671187903e6aca2428374fdd504fca3032aee",
+        "environment_setup_commit": "419a78300f7cd27611196e1e464d50fd0385ff27",
+        "image_tag": "swebench/sweb.eval.x86_64.django_1776_django-11477:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 1621,
+            "sha256": "8b71c250e3b1bb0e7c4506b2df7a583b313e774a8cec470c63547ff648c412f8"
+          },
+          "patch": {
+            "bytes": 610,
+            "sha256": "cba46df40568af2ead931ad6cae5686321100e5193ee8fdc732227d034ac3ae2"
+          },
+          "problem_statement": {
+            "bytes": 225,
+            "sha256": "e6f1734b2127e19740523521d8c2a947f81cb3b7f7bbe51fd8550374fd580d9b"
+          },
+          "test_patch": {
+            "bytes": 3941,
+            "sha256": "5cdddeaaf9a9ad272653e713e88aef9ce5df685636ad4b36845dda8d0626f6ca"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 236,
+            "count": 3,
+            "sha256": "bda465ed39821beddc4eb0d4227bc9db634231e735e485a38a574a383b46f49f"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 10667,
+            "count": 151,
+            "sha256": "80ce5f0c5d0f691f78fd67b75810a13d3d7568d6d1bde2b2167f92b7bae1b867"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    },
+    {
+      "ordinal": 20,
+      "disposition": "ordered_reserve",
+      "task_id": "django__django-17087",
+      "task_digest": "14b67ca592e0826b38f0e0aa52340d1d27787d7f8645b9a79905c304bc3ace5f",
+      "rank_hash": "0edd1731fc2f6447a84172d52fa933ad0bc23d1caf79dd69b3c41a36db92a699",
+      "source_binding": {
+        "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+        "repo": "django/django",
+        "version": "5.0",
+        "base_commit": "4a72da71001f154ea60906a2f74898d32b7322a7",
+        "environment_setup_commit": "4a72da71001f154ea60906a2f74898d32b7322a7",
+        "image_tag": "swebench/sweb.eval.x86_64.django_1776_django-17087:latest",
+        "content": {
+          "hints_text": {
+            "bytes": 2056,
+            "sha256": "37783e245dfc5f275f901e96ff1782285ccd4bd7f4b7a5e48cd18bda14f27ca1"
+          },
+          "patch": {
+            "bytes": 555,
+            "sha256": "02155d1bb6d521768355a166eeb616618853cebbd62bfd9f8deb360e5818f19f"
+          },
+          "problem_statement": {
+            "bytes": 1135,
+            "sha256": "70cad331a2b095ca612c98e2d2d81a549fb32f91f6ac261196d30d4a77bdb2fb"
+          },
+          "test_patch": {
+            "bytes": 974,
+            "sha256": "1c4ed4ea17f28d2e76ffbd45bf26ff23cd51c86a1f8164d6ba0584ea3a121fec"
+          }
+        },
+        "tests": {
+          "FAIL_TO_PASS": {
+            "bytes": 110,
+            "count": 1,
+            "sha256": "59ab5a64cdb176314f241a71279093c9e964cb16ab1af3f32d83ab6750e071d6"
+          },
+          "PASS_TO_PASS": {
+            "bytes": 4591,
+            "count": 53,
+            "sha256": "a56f3b20a8c71ea047921e1405a37b9710135363e9a90e2d9fee4fbfae4d5567"
+          }
+        }
+      },
+      "zero_model_quality_status": "pending_uniform_gate"
+    }
+  ],
+  "selection_inputs": [
+    "seed",
+    "benchmark_id",
+    "frame_hash",
+    "task_id",
+    "task_digest"
+  ],
+  "outcome_fields_read": false,
+  "difficulty_fields_read": false,
+  "sample_hash": "1d80ebf5ebd45e86767d8e5da0a06d42c42238547538030262c828af1a920a7a"
+}

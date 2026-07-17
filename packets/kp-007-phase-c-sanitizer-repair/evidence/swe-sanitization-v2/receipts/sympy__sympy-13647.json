@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-zero-model-sanitization-receipt-v2",
+  "sanitizer_version": "swe-workspace-sanitizer-v2",
+  "task_id": "sympy__sympy-13647",
+  "task_digest": "eb8e1578cfc56da8f024cf49e705e0e0f88c02e52675025e12b64dbb5a7193ea",
+  "image": {
+    "tag": "swebench/sweb.eval.x86_64.sympy_1776_sympy-13647:latest",
+    "immutable_ref": "swebench/sweb.eval.x86_64.sympy_1776_sympy-13647@sha256:5c118610b8de63b3afe89a9ff5ab26a50cd65451240521ad716f85e918c573b9",
+    "digest": "sha256:5c118610b8de63b3afe89a9ff5ab26a50cd65451240521ad716f85e918c573b9",
+    "platform": "linux/amd64",
+    "preexisting": false
+  },
+  "git": {
+    "base_commit": "67e3c956083d0128a621f65ee86a7dacd4f9f19f",
+    "base_tree": "4d8642b3d8abec92171afa4d539257e6f9cd7239",
+    "original_head": "19f1e16e74cd9b1beac4dba397fec98b988ee4ac",
+    "sanitized_head": "67e3c956083d0128a621f65ee86a7dacd4f9f19f",
+    "sanitized_tree": "4d8642b3d8abec92171afa4d539257e6f9cd7239",
+    "reachable_commit_count": 30229,
+    "reachable_commits_sha256": "f5e43f54360d4f6aa075ae46628d4d3d1b4afda7a8bdcacbe0f9df6e742f1d23",
+    "show_ref_empty": true,
+    "remotes_empty": true,
+    "reflogs_absent": true,
+    "unreachable_objects_empty": true,
+    "post_base_head_inaccessible": true
+  },
+  "protected_material": {
+    "absent_before_verification": true,
+    "gold_patch_copied_only_to_gold_arm": true,
+    "eval_script_copied_after_candidate_seal": true
+  },
+  "verification": {
+    "base": {
+      "resolved": false,
+      "replay_agrees": true
+    },
+    "gold": {
+      "resolved": true,
+      "replay_agrees": true
+    }
+  },
+  "resources": {
+    "container_concurrency": 1,
+    "network": "none"
+  },
+  "cleanup": {
+    "containers_removed": true,
+    "image_removed_or_preexisting": true,
+    "global_prune": false
+  },
+  "model_requests": 0,
+  "provider_requests": 0,
+  "disposition": "admitted",
+  "admission_failures": [],
+  "failure": null,
+  "receipt_hash": "6e99d39d82a357a5522c411c736844422d049927232e4d85e38ba7f347d4c442"
+}

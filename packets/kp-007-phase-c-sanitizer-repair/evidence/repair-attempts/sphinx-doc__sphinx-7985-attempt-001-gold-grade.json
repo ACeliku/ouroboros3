@@ -1,0 +1,19 @@
+{
+  "arm": "gold",
+  "fail_to_pass": {
+    "failure": 2,
+    "success": 0
+  },
+  "kind": "swe-task-zero-model-grade-v1",
+  "pass_to_pass": {
+    "failure": 3,
+    "success": 0
+  },
+  "patch_successfully_applied": true,
+  "raw_test_names_retained": false,
+  "resolved": false,
+  "schema_version": 1,
+  "task_digest": "7a12fa2fa36da2382864abacb9d77e2a815ea9c41432168b5f7e11223e4e3de1",
+  "task_id": "sphinx-doc__sphinx-7985",
+  "test_log_sha256": "0526b858cb4a60e1a7a0aba0f9bb7ed758c208ecef4a8747e66e8e512de888b3"
+}

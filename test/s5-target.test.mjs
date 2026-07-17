@@ -17,9 +17,9 @@ test('S5 target materializes the frozen knowledge seed and packet lifecycle', as
     restored_test_files: 3,
     restored_source_tests: 11,
     founding_atoms: 6,
-    port_rows: 301,
-    port_byte_rows: 220,
-    port_adapted_rows: 81,
+    port_rows: 312,
+    port_byte_rows: 226,
+    port_adapted_rows: 86,
     packet_complete: true,
   });
 });

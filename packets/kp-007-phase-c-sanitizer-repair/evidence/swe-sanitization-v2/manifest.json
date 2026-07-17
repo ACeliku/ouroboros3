@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-sanitization-manifest-v2",
+  "sanitizer_version": "swe-workspace-sanitizer-v2",
+  "candidate_sample_hash": "1d80ebf5ebd45e86767d8e5da0a06d42c42238547538030262c828af1a920a7a",
+  "admitted_slice_hash": "ebc81eaf480c4f50b2d0c38722a677f3f148a47f38ceeda8ef78d3fe2345d1cf",
+  "sequence_hash": "3a7695c178ecd204ca76246c8bff1bceaad37da8af668415a1a41357a0b71fca",
+  "receipt_count": 10,
+  "admitted_count": 10,
+  "rejected_count": 0,
+  "docker_task_runs": 10,
+  "docker_container_runs": 20,
+  "docker_registry_tool_calls": 20,
+  "raw_http_requests": "unknown",
+  "receipts": [
+    {
+      "task_id": "django__django-16612",
+      "disposition": "admitted",
+      "receipt_ref": "receipts/django__django-16612.json",
+      "receipt_hash": "f5aa1dfd4ebb275700e09280d1233a1a0f3daf1bdf63bf1867a130cfeee798a6",
+      "image_digest": "sha256:137a786fa5c144b030bad6340482edd74c902c5e7569d6f6bdced3fffd6fbe3a",
+      "image_preexisting": false
+    },
+    {
+      "task_id": "django__django-16485",
+      "disposition": "admitted",
+      "receipt_ref": "receipts/django__django-16485.json",
+      "receipt_hash": "79ffb52ff15c0e80cbbe11d5eba808f32dcc415e7bced85aba6a52a83ef1e0b1",
+      "image_digest": "sha256:7358fe43aa4b8fb07a9f43920419583e1dfcfc99e5cffc1e87e7ea709c877bb4",
+      "image_preexisting": false
+    },
+    {
+      "task_id": "django__django-16100",
+      "disposition": "admitted",
+      "receipt_ref": "receipts/django__django-16100.json",
+      "receipt_hash": "330b1db3fe98efef65f06abc8fa3e66c78cd134161f06b46474554c9a1c6e4cc",
+      "image_digest": "sha256:3802774fcae6c00354fab30c4bab07058fae6affe1f1646ad944622034a45a67",
+      "image_preexisting": false
+    },
+    {
+      "task_id": "astropy__astropy-14539",
+      "disposition": "admitted",
+      "receipt_ref": "receipts/astropy__astropy-14539.json",
+      "receipt_hash": "8e4ee9dfc3681b20d64e6aabf2a3d51a4dc93806cc91476ddea12086ad9b0711",
+      "image_digest": "sha256:a8d0f9829ec24dfb23a2f0097a245ee60faf1b396b33b3af5c22d7ac5f3c00ab",
+      "image_preexisting": false
+    },
+    {
+      "task_id": "django__django-12308",
+      "disposition": "admitted",
+      "receipt_ref": "receipts/django__django-12308.json",
+      "receipt_hash": "787e5130c90796f68ef22a2d15e47b22753ba62ecf9f6116769bd597a63a2ee0",
+      "image_digest": "sha256:9d48228e9ffa0643375777320db0727de3bb40f8b2a1f432c306387eda923f2d",
+      "image_preexisting": false
+    },
+    {
+      "task_id": "sympy__sympy-13647",
+      "disposition": "admitted",
+      "receipt_ref": "receipts/sympy__sympy-13647.json",
+      "receipt_hash": "6e99d39d82a357a5522c411c736844422d049927232e4d85e38ba7f347d4c442",
+      "image_digest": "sha256:5c118610b8de63b3afe89a9ff5ab26a50cd65451240521ad716f85e918c573b9",
+      "image_preexisting": false
+    },
+    {
+      "task_id": "django__django-11532",
+      "disposition": "admitted",
+      "receipt_ref": "receipts/django__django-11532.json",
+      "receipt_hash": "eacabfec531238947e6d0c025fcd505e421716e52a54e687736699860d2fb7ac",
+      "image_digest": "sha256:71cca6e07b2f4a6b86822259c7a99061b0a57d12b3714c390098f9b9c461c660",
+      "image_preexisting": false
+    },
+    {
+      "task_id": "scikit-learn__scikit-learn-14983",
+      "disposition": "admitted",
+      "receipt_ref": "receipts/scikit-learn__scikit-learn-14983.json",
+      "receipt_hash": "d6854c892b66718d3c47947d6ce3c191c1c2b0150e0009d52e310e7a529d0c35",
+      "image_digest": "sha256:e04b76cc951cc03b49bc2bca2a1a9f691618bd5e8cdb6d26b440dd6bd50b6a39",
+      "image_preexisting": false
+    },
+    {
+      "task_id": "django__django-14765",
+      "disposition": "admitted",
+      "receipt_ref": "receipts/django__django-14765.json",
+      "receipt_hash": "d8c508ffc5d4c60db73d998407f9afd3962d5778c35ace1cce7e965820a13276",
+      "image_digest": "sha256:0d58b66783ed9bea377491ae8d88610f0ffba7cd9fceff3d23ebdd773669dfd1",
+      "image_preexisting": false
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-7985",
+      "disposition": "admitted",
+      "receipt_ref": "receipts/sphinx-doc__sphinx-7985.json",
+      "receipt_hash": "8504a8fde84ea1c08384111d0fc872a7b9b7dc582e55f6cbfa1302b9d0339285",
+      "image_digest": "sha256:a93c500e95a4498183960974e94e802b755c91e97701711d8d8e2c23c9d4e225",
+      "image_preexisting": false
+    }
+  ],
+  "model_requests": 0,
+  "provider_requests": 0,
+  "worker_requests": 0,
+  "experiment_requests": 0,
+  "benchmark_requests": 0,
+  "live_omp_requests": 0,
+  "manifest_hash": "d562dcc68f7a5c4992f925e82c96ae6c84f171a8a897e748f3188f89fddb27e2"
+}

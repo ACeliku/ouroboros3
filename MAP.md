@@ -153,6 +153,8 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-007-phase-c-sanitizer-repair/atoms/DECISION-007-001.json` | S6 prospective-only repair decision | current |
 | `packets/kp-007-phase-c-sanitizer-repair/atoms/GOAL-007-001.json` | S6 fresh sanitizer repair goal | current |
 | `packets/kp-007-phase-c-sanitizer-repair/atoms/INVARIANT-007-001.json` | S6 substrate and archive immutability invariant | current |
+| `packets/kp-007-phase-c-sanitizer-repair/atoms/OBSERVATION-007-001.json` | S6 fresh sanitizer execution observation | current |
+| `packets/kp-007-phase-c-sanitizer-repair/atoms/VERIFIER_FINDING-007-001.json` | S6 frozen target-verifier finding | current |
 | `packets/kp-007-phase-c-sanitizer-repair/manifest.json` | S6 atom manifest | current |
 | `packets/kp-007-phase-c-sanitizer-repair/packet.json` | Pre-open S6 prospective sanitizer repair metadata | current |
 | `packets/kp-007-phase-c-sanitizer-repair/source-closure.json` | Frozen S6 sealed-blocked archive, substrate, execution, and request boundary | current |
@@ -425,3 +427,61 @@ backtick-delimited path in the table is a required repository-relative path.
 | `test/s4d-omp-surface.test.mjs` | S4d OMP config, profile, gate, wall, and mirror tests | current |
 | `test/s4d-target.test.mjs` | S4d target and hostile-drift tests | current |
 | `test/s4d-verify-chain.test.mjs` | S4d default-chain and on-demand projection tests | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/archive-kp-008/failure-manifest.json` | S6 immutable blocked kp-008 failure archive | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/archive-kp-008/static-admission.json` | S6 immutable blocked kp-008 static preflight archive | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/task-substrate-v1/manifest.json` | S6 immutable task-substrate manifest | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/task-substrate-v1/recipient-route-census.json` | S6 static artifact-recipient route census | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/task-substrate-v1/swe-eligible-frame.json` | S6 complete solution-free SWE eligible frame | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/task-substrate-v1/swe-slice.json` | S6 fixed SWE task slice | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/task-substrate-v1/tb-eligible-frame.json` | S6 complete Terminal-Bench eligible frame | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/task-substrate-v1/tb-slice.json` | S6 fixed Terminal-Bench task slice | current |
+| `registry/artifact-recipient-role-v1.md` | S6 canonical static artifact-recipient role contract | current |
+| `registry/artifact-recipient-runtime-policy-v1.json` | S6 canonical static artifact-recipient runtime policy | current |
+| `test/delegation-task-substrate.test.mjs` | S6 adapted immutable substrate and recipient-census tests | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/django__django-16612-attempt-001.json` | S6 retained prospective sanitizer infrastructure exclusion | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/django__django-16612-attempt-002-receipt.json` | S6 retained first-task rejected receipt | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/django__django-16612-attempt-002-sequence.json` | S6 retained first-task rejected sequence | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/django__django-16612-attempt-002-base-grade-replay.json` | S6 redacted base stderr grade replay | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/django__django-16612-attempt-002-gold-grade-replay.json` | S6 redacted gold stderr grade replay | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/astropy__astropy-14539-attempt-001-receipt.json` | S6 retained offline-install rejected Astropy receipt | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/astropy__astropy-14539-attempt-001-sequence.json` | S6 retained four-entry rejected sequence snapshot | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/astropy__astropy-14539-attempt-001-base-grade.json` | S6 redacted Astropy base offline-install grade | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/astropy__astropy-14539-attempt-001-gold-grade.json` | S6 redacted Astropy gold offline-install grade | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/astropy__astropy-14539-attempt-002-receipt.json` | S6 retained pip-boolean rejected Astropy receipt | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/astropy__astropy-14539-attempt-002-base-grade.json` | S6 redacted Astropy base pip-boolean grade | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/astropy__astropy-14539-attempt-002-gold-grade.json` | S6 redacted Astropy gold pip-boolean grade | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/astropy__astropy-14539-attempt-003-receipt.json` | S6 retained missing-build-helper rejected Astropy receipt | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/astropy__astropy-14539-attempt-003-base-grade.json` | S6 redacted Astropy base missing-build-helper grade | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/astropy__astropy-14539-attempt-003-gold-grade.json` | S6 redacted Astropy gold missing-build-helper grade | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/astropy__astropy-14539-dependency-diagnostic-001.json` | S6 bounded network-none Astropy dependency inventory | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/astropy__astropy-14539-attempt-004-aborted.json` | S6 retained pre-container Astropy runner abort | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/astropy__astropy-14539-collection-diagnostic-002.json` | S6 protected-material-free sanitized Astropy collection diagnostic | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/astropy__astropy-14539-offline-build-diagnostic-003.json` | S6 retained offline-build probe assertion failure | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/astropy__astropy-14539-offline-build-diagnostic-004.json` | S6 retained offline-build probe transport failure | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/astropy__astropy-14539-offline-build-diagnostic-005.json` | S6 successful network-none sanitized-base Astropy rebuild diagnostic | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/offline-build-tools-v1/manifest.json` | S6 hash-bound Astropy offline build-tool bundle manifest | current |
+| `cas/sha256/acb72e0b42079862cf2f894964b41f261e941e75677e902c5f4304b3eb00af33` | S6 Cython 0.29.30 offline build wheel | current |
+| `cas/sha256/7e361038cf7f6f42a821a5e55828d526890b65b35da3ac159c96d3bc18fde7b0` | S6 extension-helpers 1.0.0 offline build wheel | current |
+| `cas/sha256/73988b6d848709e2af142aa48c986ea29592bbcfca5375678064708205253d8e` | S6 setuptools-scm 7.1.0 offline build wheel | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/scikit-learn__scikit-learn-14983-attempt-001.json` | S6 retained scikit-learn reachable-tree fsck-warning exclusion | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/scikit-learn__scikit-learn-14983-attempt-002.json` | S6 retained scikit-learn fsck-filter ERR-trap exclusion | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/sphinx-doc__sphinx-7985-attempt-001-receipt.json` | S6 retained network-none Sphinx rejected receipt | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/sphinx-doc__sphinx-7985-attempt-001-sequence.json` | S6 retained ten-entry rejected sequence snapshot | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/sphinx-doc__sphinx-7985-attempt-001-base-grade.json` | S6 redacted Sphinx base network-none grade | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/sphinx-doc__sphinx-7985-attempt-001-gold-grade.json` | S6 redacted Sphinx gold network-none grade | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/sphinx-doc__sphinx-7985-network-diagnostic-001.json` | S6 retained Sphinx host-wrapper diagnostic failure | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/repair-attempts/sphinx-doc__sphinx-7985-network-diagnostic-002.json` | S6 successful network-none Sphinx replay diagnostic | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2/static-admission.json` | S6 fresh zero-task static admission | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2/execution-sequence.json` | S6 fresh one-first ordered execution sequence | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2/admitted-slice.json` | S6 ten-task admitted sanitizer slice | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2/manifest.json` | S6 fresh sanitizer execution manifest | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2/receipts/astropy__astropy-14539.json` | S6 admitted Astropy sanitizer receipt | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2/receipts/django__django-11532.json` | S6 admitted Django 11532 sanitizer receipt | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2/receipts/django__django-12308.json` | S6 admitted Django 12308 sanitizer receipt | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2/receipts/django__django-14765.json` | S6 admitted Django 14765 sanitizer receipt | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2/receipts/django__django-16100.json` | S6 admitted Django 16100 sanitizer receipt | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2/receipts/django__django-16485.json` | S6 admitted Django 16485 sanitizer receipt | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2/receipts/django__django-16612.json` | S6 admitted Django 16612 sanitizer receipt | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2/receipts/scikit-learn__scikit-learn-14983.json` | S6 admitted scikit-learn sanitizer receipt | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2/receipts/sphinx-doc__sphinx-7985.json` | S6 admitted Sphinx sanitizer receipt | current |
+| `packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2/receipts/sympy__sympy-13647.json` | S6 admitted SymPy sanitizer receipt | current |

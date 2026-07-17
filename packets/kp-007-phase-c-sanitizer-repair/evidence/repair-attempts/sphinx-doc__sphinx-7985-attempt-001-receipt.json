@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-zero-model-sanitization-receipt-v2",
+  "sanitizer_version": "swe-workspace-sanitizer-v2",
+  "task_id": "sphinx-doc__sphinx-7985",
+  "task_digest": "7a12fa2fa36da2382864abacb9d77e2a815ea9c41432168b5f7e11223e4e3de1",
+  "image": {
+    "tag": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-7985:latest",
+    "immutable_ref": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-7985@sha256:a93c500e95a4498183960974e94e802b755c91e97701711d8d8e2c23c9d4e225",
+    "digest": "sha256:a93c500e95a4498183960974e94e802b755c91e97701711d8d8e2c23c9d4e225",
+    "platform": "linux/amd64",
+    "preexisting": false
+  },
+  "git": {
+    "base_commit": "f30284ef926ebaf04b176f21b421e2dffc679792",
+    "base_tree": "0587521cee7026ec3474d7993d09eba3d14ac457",
+    "original_head": "9bd77b310a9883b9b090b2e226208542a73109b5",
+    "sanitized_head": "f30284ef926ebaf04b176f21b421e2dffc679792",
+    "sanitized_tree": "0587521cee7026ec3474d7993d09eba3d14ac457",
+    "reachable_commit_count": 15558,
+    "reachable_commits_sha256": "a2fd9a82b04507b11dfc9d475289f9d4a88045586248a07788e12d58be1c13e0",
+    "show_ref_empty": true,
+    "remotes_empty": true,
+    "reflogs_absent": true,
+    "unreachable_objects_empty": true,
+    "post_base_head_inaccessible": true
+  },
+  "protected_material": {
+    "absent_before_verification": true,
+    "gold_patch_copied_only_to_gold_arm": true,
+    "eval_script_copied_after_candidate_seal": true
+  },
+  "verification": {
+    "base": {
+      "resolved": false,
+      "replay_agrees": true
+    },
+    "gold": {
+      "resolved": false,
+      "replay_agrees": true
+    }
+  },
+  "resources": {
+    "container_concurrency": 1,
+    "network": "none"
+  },
+  "cleanup": {
+    "containers_removed": true,
+    "image_removed_or_preexisting": true,
+    "global_prune": false
+  },
+  "model_requests": 0,
+  "provider_requests": 0,
+  "disposition": "rejected",
+  "admission_failures": [
+    "gold_unresolved"
+  ],
+  "failure": null,
+  "receipt_hash": "19c4482a91412a9b7edac46b362d3112e9a08f23e42e333837c3fe069450e5e2"
+}

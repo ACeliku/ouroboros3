@@ -1,0 +1,42 @@
+{
+  "atom_id": "VERIFIER_FINDING-007-001",
+  "schema_version": 1,
+  "logical_key": "verifier-finding.phase-c.s6-admission",
+  "type": "verifier_finding",
+  "kp_id": "kp-007-phase-c-sanitizer-repair",
+  "summary": "The frozen S6 target verifier admits the fresh sanitizer candidate without changing the blocked archive.",
+  "body": "The candidate binds ten fresh receipts, exact sequence and slice regeneration, immutable kp-008 failure evidence, unchanged frozen verifier bytes, inherited verification, and zero downstream gate activation.",
+  "status": "active",
+  "confidence": 1,
+  "source_commit": "3c8b94da0ee818391fbddad29489d9ca61d73479",
+  "content_hash": "e967d304b144bb994c0931f09223ce3e6bb5d9dcd61c017fbe8ab40048827a6e",
+  "provenance": {
+    "kind": "repository",
+    "actor": "Sol",
+    "recorded_at": "2026-07-17T10:49:29+02:00",
+    "source_ref": "scripts/verify-s6-target.mjs"
+  },
+  "source_artifacts": [
+    "ART-007-001",
+    "ART-007-002",
+    "ART-007-003",
+    "ART-007-004"
+  ],
+  "relations": [
+    {
+      "type": "evaluates",
+      "target": "OBSERVATION-007-001"
+    },
+    {
+      "type": "supports",
+      "target": "GOAL-007-001"
+    }
+  ],
+  "details": {
+    "target_verifier": "pass",
+    "fresh_receipts": 10,
+    "blocked_archive_disposition": "preserved",
+    "target_verifier_frozen": true,
+    "downstream_owner_gates_opened": false
+  }
+}

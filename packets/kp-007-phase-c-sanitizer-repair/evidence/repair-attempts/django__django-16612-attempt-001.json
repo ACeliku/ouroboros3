@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-sanitization-infrastructure-exclusion-v2",
+  "sanitizer_version": "swe-workspace-sanitizer-v2",
+  "task_id": "django__django-16612",
+  "task_digest": "2e5ce07338f23d3f193bb94a2c37aedfc0a109d9ec3bc0cd5d3624e2d3b10847",
+  "attempt": 1,
+  "stage": "base_arm",
+  "error_class": "Error",
+  "message": "docker exec --user root --workdir /testbed 15e52538fa3fc7a4e0dd6d7f61ccc06eef464a873040da2261113743b81d8d33 /bin/bash /tmp/s6-sanitize.sh failed (1): HEAD is now at 55bcbd8d17 Fixed #34378 -- Made QuerySet.in_bulk() not clear odering when id_list is passed.\nerror: refs/remotes/origin/HEAD: invalid sha1 pointer 0000000000000000000000000000000000000000\n",
+  "external_attempt_root": "runtime/s6-swe-sanitization/tasks/django__django-16612/attempt-001",
+  "model_requests": 0,
+  "provider_requests": 0,
+  "exclusion_hash": "60d7ea5676a7314a962b48389b06cc5547eefdae8ba8cce7ff25116c06d0ae35"
+}

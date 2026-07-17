@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-sanitization-static-admission-v1",
+  "sanitizer_version": "swe-workspace-sanitizer-v1",
+  "candidate_sample_hash": "1d80ebf5ebd45e86767d8e5da0a06d42c42238547538030262c828af1a920a7a",
+  "candidate_task_count": 20,
+  "harness": {
+    "head": "726c5461e2ef52d83cf1ea2107870a8bb3328d57",
+    "tree": "f178530b37202c549b1b2b3300db2da90da648db",
+    "clean": true
+  },
+  "parquet_sha256": "a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd",
+  "pyarrow": "22.0.0",
+  "docker": {
+    "context": "desktop-linux",
+    "server_version": "29.2.0",
+    "server_os": "linux",
+    "server_architecture": "amd64",
+    "labeled_container_count": 0
+  },
+  "storage": {
+    "volume": "B:",
+    "total_bytes": 244629901312,
+    "available_bytes": 114049015808
+  },
+  "model_requests": 0,
+  "provider_requests": 0,
+  "docker_registry_requests": 0,
+  "docker_runs": 0,
+  "errors": [],
+  "admitted": true,
+  "admission_hash": "5f3fb6e65bb84feda8ffe9909fe1297fbd233a838e8da4782d32554dccbffaf0"
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "policy_version": "artifact-recipient-runtime-v1",
+  "status": "static_launch_candidate_pending_live_receipts",
+  "runtime": "omp",
+  "runtime_version": "16.4.6",
+  "receipt_profile": "artifact_recipient",
+  "controller_owned": true,
+  "omp_task_profile": false,
+  "constitutional_driver_policy_ref": "config/driver-runtime-policy.json",
+  "constitutional_driver_unchanged": true,
+  "role_contract_ref": "config/artifact-recipient-role-v1.md",
+  "role_contract_sha256": "579b1f4b90267a9f79384ab673abe501f6f40f01ab2963335c9fad2aba18cec1",
+  "authority": {
+    "host_tools": [
+      "candidate_exec"
+    ],
+    "delegation": false,
+    "web": false,
+    "ambient_repository": false,
+    "session_persistence": false,
+    "credentials": false,
+    "model_fallback": false,
+    "auto_retry": false,
+    "protected_verifier_visible": false,
+    "tool_call_limit": 96,
+    "output_target_chars": 4000,
+    "output_budget_chars": 8192
+  },
+  "routes": [
+    {
+      "provider": "openai-codex",
+      "model": "gpt-5.6-luna",
+      "effort": "medium",
+      "live_receipt_required": true,
+      "fallback_allowed": false
+    },
+    {
+      "provider": "openai-codex",
+      "model": "gpt-5.6-sol",
+      "effort": "medium",
+      "live_receipt_required": true,
+      "fallback_allowed": false
+    }
+  ],
+  "stopping_rule": {
+    "outcome_retries": 0,
+    "integrity_failure": "stop_and_preserve",
+    "continuation_basis": "integrity_only",
+    "reward_driven_continuation": false
+  }
+}

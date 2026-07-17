@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-offline-build-tool-bundle-v1",
+  "bundle_id": "astropy-5.1-build-tools",
+  "applicable_task_ids": [
+    "astropy__astropy-14539"
+  ],
+  "acquisition": {
+    "command": "python -m pip download --disable-pip-version-check --no-deps --only-binary=:all:",
+    "source": "PyPI",
+    "raw_http_requests": "unknown"
+  },
+  "tools": [
+    {
+      "package": "Cython",
+      "version": "0.29.30",
+      "filename": "Cython-0.29.30-py2.py3-none-any.whl",
+      "bytes": 985128,
+      "sha256": "acb72e0b42079862cf2f894964b41f261e941e75677e902c5f4304b3eb00af33",
+      "cas_ref": "cas/sha256/acb72e0b42079862cf2f894964b41f261e941e75677e902c5f4304b3eb00af33",
+      "source_metadata_ref": "https://pypi.org/pypi/Cython/0.29.30/json",
+      "license": "Apache-2.0"
+    },
+    {
+      "package": "extension-helpers",
+      "version": "1.0.0",
+      "filename": "extension_helpers-1.0.0-py3-none-any.whl",
+      "bytes": 20682,
+      "sha256": "7e361038cf7f6f42a821a5e55828d526890b65b35da3ac159c96d3bc18fde7b0",
+      "cas_ref": "cas/sha256/7e361038cf7f6f42a821a5e55828d526890b65b35da3ac159c96d3bc18fde7b0",
+      "source_metadata_ref": "https://pypi.org/pypi/extension-helpers/1.0.0/json",
+      "license": "BSD-3-Clause"
+    },
+    {
+      "package": "setuptools-scm",
+      "version": "7.1.0",
+      "filename": "setuptools_scm-7.1.0-py3-none-any.whl",
+      "bytes": 43829,
+      "sha256": "73988b6d848709e2af142aa48c986ea29592bbcfca5375678064708205253d8e",
+      "cas_ref": "cas/sha256/73988b6d848709e2af142aa48c986ea29592bbcfca5375678064708205253d8e",
+      "source_metadata_ref": "https://pypi.org/pypi/setuptools-scm/7.1.0/json",
+      "license": "MIT"
+    }
+  ],
+  "model_requests": 0,
+  "provider_requests": 0,
+  "bundle_hash": "89467746028129768c1378407673afe8578d4b97b6a489460617adcde9901ac3"
+}

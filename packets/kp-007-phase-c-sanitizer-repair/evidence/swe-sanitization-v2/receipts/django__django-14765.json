@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-zero-model-sanitization-receipt-v2",
+  "sanitizer_version": "swe-workspace-sanitizer-v2",
+  "task_id": "django__django-14765",
+  "task_digest": "fa2ab8acd350fd19ceed992f38613518faf7e32bdd0952e91e09911b9d1bbcfa",
+  "image": {
+    "tag": "swebench/sweb.eval.x86_64.django_1776_django-14765:latest",
+    "immutable_ref": "swebench/sweb.eval.x86_64.django_1776_django-14765@sha256:0d58b66783ed9bea377491ae8d88610f0ffba7cd9fceff3d23ebdd773669dfd1",
+    "digest": "sha256:0d58b66783ed9bea377491ae8d88610f0ffba7cd9fceff3d23ebdd773669dfd1",
+    "platform": "linux/amd64",
+    "preexisting": false
+  },
+  "git": {
+    "base_commit": "4e8121e8e42a24acc3565851c9ef50ca8322b15c",
+    "base_tree": "db8c78ba7536e1305b7228dc288f9c30da42a733",
+    "original_head": "ce5f0aeca2debff022d3fa6b946414250e64f885",
+    "sanitized_head": "4e8121e8e42a24acc3565851c9ef50ca8322b15c",
+    "sanitized_tree": "db8c78ba7536e1305b7228dc288f9c30da42a733",
+    "reachable_commit_count": 29920,
+    "reachable_commits_sha256": "3b0f105091a2ba7eaed831965859605f113335a7ee02e361292a4603382cb00b",
+    "show_ref_empty": true,
+    "remotes_empty": true,
+    "reflogs_absent": true,
+    "unreachable_objects_empty": true,
+    "post_base_head_inaccessible": true
+  },
+  "protected_material": {
+    "absent_before_verification": true,
+    "gold_patch_copied_only_to_gold_arm": true,
+    "eval_script_copied_after_candidate_seal": true
+  },
+  "verification": {
+    "base": {
+      "resolved": false,
+      "replay_agrees": true
+    },
+    "gold": {
+      "resolved": true,
+      "replay_agrees": true
+    }
+  },
+  "resources": {
+    "container_concurrency": 1,
+    "network": "none"
+  },
+  "cleanup": {
+    "containers_removed": true,
+    "image_removed_or_preexisting": true,
+    "global_prune": false
+  },
+  "model_requests": 0,
+  "provider_requests": 0,
+  "disposition": "admitted",
+  "admission_failures": [],
+  "failure": null,
+  "receipt_hash": "d8c508ffc5d4c60db73d998407f9afd3962d5778c35ace1cce7e965820a13276"
+}

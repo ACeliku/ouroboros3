@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-sanitization-infrastructure-exclusion-v2",
+  "sanitizer_version": "swe-workspace-sanitizer-v2",
+  "task_id": "scikit-learn__scikit-learn-14983",
+  "task_digest": "a6fb10dc38899304ac7ae155d2cc0b6938868ab5397ed28c8258c945d5ec9570",
+  "attempt": 1,
+  "stage": "base_arm",
+  "error_class": "Error",
+  "message": "docker exec --user root --workdir /testbed 6232cc98e7e413ebc06f5211e7997052e9056dc0590f972ff598e469d66a51a3 /bin/bash /tmp/s6-sanitize.sh failed (1): HEAD is now at 06632c0d1 DOC add missing attributes to OneVsRestClassifier (#14783)\nsanitizer_fsck_nonempty lines=1\nwarning in tree 5475d108765c5591003210e70fc01bf2a77fca55: zeroPaddedFilemode: contains zero-padded file modes\n",
+  "external_attempt_root": "runtime/s6-swe-sanitization/tasks/scikit-learn__scikit-learn-14983/attempt-001",
+  "model_requests": 0,
+  "provider_requests": 0,
+  "exclusion_hash": "a39b3655a8d1837b42d80d2433cb6dbb77ef6e821c15cac84bded37ee47a1cf4"
+}

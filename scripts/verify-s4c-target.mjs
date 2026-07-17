@@ -11,6 +11,7 @@ const CLOSURE_PATH = 'packets/kp-005-campaign-benchmark/source-closure.json';
 const EXPECTED_PORT_ROWS = 245;
 const EXPECTED_S4D_PORT_ROWS = 279;
 const EXPECTED_S5_PORT_ROWS = 301;
+const EXPECTED_S6_PORT_ROWS = 312;
 const EXPECTED_PORT_BYTE_ROWS = 189;
 const EXPECTED_PORT_ADAPTED_ROWS = 56;
 const EXPECTED_LOCAL_IMPORTS = 217;
@@ -21,6 +22,12 @@ const S4D_SUCCESSOR_REASONS = Object.freeze({
   'lib/benchmark-readiness-omp.mjs': 'Retain the S4c registry adaptation and retarget tool-wall evidence to the S4d OMP extension.',
   'lib/benchmark-readiness-policy.mjs': 'Refresh the S4c canonical Driver-policy binding after the S4d Driver role-contract relocation.',
   'scripts/run-executable-think-task.mjs': 'Retarget the executable THINK controller extension to the S4d OMP tool-wall relocation.',
+});
+const S6_SUCCESSOR_REASONS = Object.freeze({
+  'lib/swe-workspace-sanitization.mjs': 'Advance the sealed prospective symbolic-ref sanitizer to S6 v2 identity while preserving its fail-closed receipt and cleanup boundaries.',
+  'scripts/build-delegation-task-substrate.mjs': 'Replace the v1 generator with an S6 verify-only replay over byte-bound frames, slices, and root recipient registry.',
+  'scripts/run-swe-workspace-sanitization.mjs': 'Retarget the prospective sanitizer to the S6 packet, runtime, v2 evidence, first-task sequence, and fresh 10/10 gate.',
+  'test/swe-workspace-sanitization.test.mjs': 'Advance the sanitizer receipt fixtures to v2 while retaining the symbolic-ref and hostile boundary cases.',
 });
 
 function readJson(file) {
@@ -321,13 +328,18 @@ export function validateS4cTargetDocuments(documents) {
   ]);
   const manifestPaths = manifest.files.map(row => row.target_path);
   const s4dSuccessor = hasS4dSuccessor(state);
+  const s6Successor = hasS6Successor(state);
+  const unexpectedDeferredPresent = documents.deferredPresent.filter(relative => (
+    !s6Successor || relative !== 'test/delegation-task-substrate.test.mjs'
+  ));
   let localImportCount = 0;
   let pinOccurrences = 0;
   const pinIdentifiers = new Set();
 
   if (new Set(manifestPaths).size !== manifestPaths.length) errors.push('PORT-MANIFEST has duplicate target paths');
-  const expectedManifestRows = hasS5KnowledgeTarget(state)
-    ? EXPECTED_S5_PORT_ROWS
+  const expectedManifestRows = s6Successor
+    ? EXPECTED_S6_PORT_ROWS
+    : hasS5KnowledgeTarget(state) ? EXPECTED_S5_PORT_ROWS
     : s4dSuccessor ? EXPECTED_S4D_PORT_ROWS : EXPECTED_PORT_ROWS;
   if (manifest.files.length !== expectedManifestRows) errors.push('PORT-MANIFEST S4c row count differs');
   for (const row of closure.admitted_files) {
@@ -343,7 +355,8 @@ export function validateS4cTargetDocuments(documents) {
     }
     const port = rows[0];
     const targetHash = sha256(Buffer.from(source, 'utf8'));
-    const successorReason = s4dSuccessor ? S4D_SUCCESSOR_REASONS[row.target_path] : null;
+    const successorReason = (s6Successor ? S6_SUCCESSOR_REASONS[row.target_path] : null)
+      || (s4dSuccessor ? S4D_SUCCESSOR_REASONS[row.target_path] : null);
     const expectedClass = successorReason ? 'adapted' : row.class;
     if (port.v1_path !== row.v1_path || port.v1_sha256 !== row.v1_sha256 || port.class !== expectedClass) {
       errors.push(`PORT-MANIFEST S4c provenance differs: ${row.target_path}`);
@@ -439,7 +452,7 @@ export function validateS4cTargetDocuments(documents) {
     const cases = (source.match(/(?:^|\n)test\s*\(/g) || []).length;
     if (cases !== contract.cases) errors.push(`S4c target-owned test count differs: ${contract.path}`);
   }
-  if (documents.deferredPresent.length !== 0) errors.push(`S4c deferred sources materialized early: ${documents.deferredPresent.join(', ')}`);
+  if (unexpectedDeferredPresent.length !== 0) errors.push(`S4c deferred sources materialized early: ${unexpectedDeferredPresent.join(', ')}`);
   if (documents.excludedPresent.length !== 0) errors.push(`S4c excluded targets materialized: ${documents.excludedPresent.join(', ')}`);
   if (documents.excludedFamilyPresent.length !== 0) errors.push(`S4c excluded family materialized: ${documents.excludedFamilyPresent.join(', ')}`);
 
@@ -516,7 +529,7 @@ export function validateS4cTargetDocuments(documents) {
       fixture_files: closure.counts.admitted_fixtures,
       port_rows: EXPECTED_PORT_ROWS,
       local_imports: localImportCount,
-      deferred_targets: documents.deferredPresent.length,
+      deferred_targets: unexpectedDeferredPresent.length,
       excluded_targets: documents.excludedPresent.length + documents.excludedFamilyPresent.length,
       source_pin_identifiers: pinIdentifiers.size,
       source_pin_occurrences: pinOccurrences,
@@ -530,8 +543,9 @@ export async function verifyS4cTarget(root = DEFAULT_ROOT, { sourceBound = false
   const errors = [...result.errors];
   const port = verifyPortManifest(root, { sourceBound });
   errors.push(...port.errors.map(error => `port manifest: ${error}`));
-  const expectedPortRows = hasS5KnowledgeTarget(documents.state)
-    ? EXPECTED_S5_PORT_ROWS
+  const expectedPortRows = hasS6Successor(documents.state)
+    ? EXPECTED_S6_PORT_ROWS
+    : hasS5KnowledgeTarget(documents.state) ? EXPECTED_S5_PORT_ROWS
     : hasS4dSuccessor(documents.state) ? EXPECTED_S4D_PORT_ROWS : EXPECTED_PORT_ROWS;
   if (port.counts.rows !== expectedPortRows) errors.push('S4c verified port row count differs');
 
@@ -586,13 +600,15 @@ export async function verifyS4cTarget(root = DEFAULT_ROOT, { sourceBound = false
         errors.push(`S4c source provenance differs: ${row.v1_path}`);
         continue;
       }
+      const s6Reason = hasS6Successor(documents.state) ? S6_SUCCESSOR_REASONS[row.target_path] : null;
       const s4dReason = hasS4dSuccessor(documents.state) ? S4D_SUCCESSOR_REASONS[row.target_path] : null;
-      if (row.class === 'byte' && !s4dReason) {
+      if (row.class === 'byte' && !s6Reason && !s4dReason) {
         if (bytes.toString('utf8') !== documents.targetFiles[row.target_path]) {
           errors.push(`S4c source-bound byte target differs: ${row.target_path}`);
         }
         continue;
       }
+      if (s6Reason) continue;
       let expected = null;
       try {
         expected = row.class === 'byte'

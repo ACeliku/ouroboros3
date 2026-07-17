@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-sanitization-sequence-v2",
+  "sanitizer_version": "swe-workspace-sanitizer-v2",
+  "required_first_task": "django__django-16612",
+  "entries": [
+    {
+      "ordinal": 1,
+      "command_mode": "one",
+      "task_id": "django__django-16612",
+      "disposition": "rejected",
+      "receipt_hash": "e43eba31a74fe7a4c4c35b182e6e97bda4076c5603519429ffa9b83f3daddf05"
+    }
+  ],
+  "model_requests": 0,
+  "provider_requests": 0,
+  "sequence_hash": "c3b3d1f0375b4d528b2c07c4145c8cb683319e3833529dfb566b085cb5c63647"
+}

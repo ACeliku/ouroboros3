@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-sanitization-infrastructure-exclusion-v2",
+  "sanitizer_version": "swe-workspace-sanitizer-v2",
+  "task_id": "scikit-learn__scikit-learn-14983",
+  "task_digest": "a6fb10dc38899304ac7ae155d2cc0b6938868ab5397ed28c8258c945d5ec9570",
+  "attempt": 1,
+  "stage": "base_arm",
+  "error_class": "Error",
+  "message": "docker exec --user root --workdir /testbed dec21057ed7fd471ae28b38436f9cdcd7d129521ce33e73e355b594246a4b247 /bin/bash /tmp/s6-sanitize.sh failed (1): HEAD is now at 06632c0d1 DOC add missing attributes to OneVsRestClassifier (#14783)\nsanitizer_failed_line=65 status=1\n",
+  "external_attempt_root": "runtime/s6-swe-sanitization/tasks/scikit-learn__scikit-learn-14983/attempt-002",
+  "model_requests": 0,
+  "provider_requests": 0,
+  "exclusion_hash": "40cc28301b482d1311dcf42ba416a8462144a83cdc08b1ec0fe78cbd1364db7e"
+}

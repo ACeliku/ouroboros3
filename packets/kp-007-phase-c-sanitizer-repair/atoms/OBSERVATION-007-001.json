@@ -1,0 +1,45 @@
+{
+  "atom_id": "OBSERVATION-007-001",
+  "schema_version": 1,
+  "logical_key": "observation.phase-c.fresh-sanitizer-result",
+  "type": "observation",
+  "kp_id": "kp-007-phase-c-sanitizer-repair",
+  "summary": "Ten fresh S6 sanitizer receipts admit the frozen reward-blind SWE task prefix.",
+  "body": "The first task ran alone, the remaining nine ran in frozen order, and every base/gold pair passed the same network-none sanitizer, protected-material lifecycle, pinned grader replay, and cleanup gate.",
+  "status": "active",
+  "confidence": 1,
+  "source_commit": "3c8b94da0ee818391fbddad29489d9ca61d73479",
+  "content_hash": "ebf0ce1124842be8ea99c4ce0595761c1c0a5bc0c46a49f24a780e23f732f495",
+  "provenance": {
+    "kind": "execution",
+    "actor": "Sol",
+    "recorded_at": "2026-07-17T10:49:28+02:00",
+    "source_ref": "packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2/manifest.json"
+  },
+  "source_artifacts": [
+    "ART-007-001",
+    "ART-007-002",
+    "ART-007-003"
+  ],
+  "relations": [
+    {
+      "type": "depends_on",
+      "target": "CONSTRAINT-007-001"
+    },
+    {
+      "type": "supports",
+      "target": "GOAL-007-001"
+    }
+  ],
+  "details": {
+    "admitted_receipts": 10,
+    "rejected_receipts": 0,
+    "sequence_hash": "3a7695c178ecd204ca76246c8bff1bceaad37da8af668415a1a41357a0b71fca",
+    "admitted_slice_hash": "ebc81eaf480c4f50b2d0c38722a677f3f148a47f38ceeda8ef78d3fe2345d1cf",
+    "manifest_hash": "d562dcc68f7a5c4992f925e82c96ae6c84f171a8a897e748f3188f89fddb27e2",
+    "container_network": "none",
+    "model_requests": 0,
+    "provider_requests": 0,
+    "raw_http_requests": "unknown"
+  }
+}

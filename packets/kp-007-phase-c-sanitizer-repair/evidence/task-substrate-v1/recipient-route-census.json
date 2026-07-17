@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "kind": "delegation-campaign-recipient-route-census-v1",
+  "policy_version": "artifact-recipient-runtime-v1",
+  "role_contract_ref": "config/artifact-recipient-role-v1.md",
+  "role_contract_sha256": "579b1f4b90267a9f79384ab673abe501f6f40f01ab2963335c9fad2aba18cec1",
+  "row_count": 12,
+  "rows": [
+    {
+      "cell_id": "gpt-5.6-luna|low",
+      "model": "gpt-5.6-luna",
+      "effort": "low",
+      "common_recipient_contract_admitted": false,
+      "admission_scope": "not_admitted",
+      "live_route_probe_performed": false,
+      "receipt_verified_execution_count": 0,
+      "actual_route_status": "unknown_until_live_receipt"
+    },
+    {
+      "cell_id": "gpt-5.6-luna|medium",
+      "model": "gpt-5.6-luna",
+      "effort": "medium",
+      "common_recipient_contract_admitted": true,
+      "admission_scope": "static_launch_candidate_pending_live_receipt",
+      "live_route_probe_performed": false,
+      "receipt_verified_execution_count": 0,
+      "actual_route_status": "unknown_until_live_receipt"
+    },
+    {
+      "cell_id": "gpt-5.6-luna|high",
+      "model": "gpt-5.6-luna",
+      "effort": "high",
+      "common_recipient_contract_admitted": false,
+      "admission_scope": "not_admitted",
+      "live_route_probe_performed": false,
+      "receipt_verified_execution_count": 0,
+      "actual_route_status": "unknown_until_live_receipt"
+    },
+    {
+      "cell_id": "gpt-5.6-luna|xhigh",
+      "model": "gpt-5.6-luna",
+      "effort": "xhigh",
+      "common_recipient_contract_admitted": false,
+      "admission_scope": "not_admitted",
+      "live_route_probe_performed": false,
+      "receipt_verified_execution_count": 0,
+      "actual_route_status": "unknown_until_live_receipt"
+    },
+    {
+      "cell_id": "gpt-5.6-terra|low",
+      "model": "gpt-5.6-terra",
+      "effort": "low",
+      "common_recipient_contract_admitted": false,
+      "admission_scope": "not_admitted",
+      "live_route_probe_performed": false,
+      "receipt_verified_execution_count": 0,
+      "actual_route_status": "unknown_until_live_receipt"
+    },
+    {
+      "cell_id": "gpt-5.6-terra|medium",
+      "model": "gpt-5.6-terra",
+      "effort": "medium",
+      "common_recipient_contract_admitted": false,
+      "admission_scope": "not_admitted",
+      "live_route_probe_performed": false,
+      "receipt_verified_execution_count": 0,
+      "actual_route_status": "unknown_until_live_receipt"
+    },
+    {
+      "cell_id": "gpt-5.6-terra|high",
+      "model": "gpt-5.6-terra",
+      "effort": "high",
+      "common_recipient_contract_admitted": false,
+      "admission_scope": "not_admitted",
+      "live_route_probe_performed": false,
+      "receipt_verified_execution_count": 0,
+      "actual_route_status": "unknown_until_live_receipt"
+    },
+    {
+      "cell_id": "gpt-5.6-terra|xhigh",
+      "model": "gpt-5.6-terra",
+      "effort": "xhigh",
+      "common_recipient_contract_admitted": false,
+      "admission_scope": "not_admitted",
+      "live_route_probe_performed": false,
+      "receipt_verified_execution_count": 0,
+      "actual_route_status": "unknown_until_live_receipt"
+    },
+    {
+      "cell_id": "gpt-5.6-sol|low",
+      "model": "gpt-5.6-sol",
+      "effort": "low",
+      "common_recipient_contract_admitted": false,
+      "admission_scope": "not_admitted",
+      "live_route_probe_performed": false,
+      "receipt_verified_execution_count": 0,
+      "actual_route_status": "unknown_until_live_receipt"
+    },
+    {
+      "cell_id": "gpt-5.6-sol|medium",
+      "model": "gpt-5.6-sol",
+      "effort": "medium",
+      "common_recipient_contract_admitted": true,
+      "admission_scope": "static_launch_candidate_pending_live_receipt",
+      "live_route_probe_performed": false,
+      "receipt_verified_execution_count": 0,
+      "actual_route_status": "unknown_until_live_receipt"
+    },
+    {
+      "cell_id": "gpt-5.6-sol|high",
+      "model": "gpt-5.6-sol",
+      "effort": "high",
+      "common_recipient_contract_admitted": false,
+      "admission_scope": "not_admitted",
+      "live_route_probe_performed": false,
+      "receipt_verified_execution_count": 0,
+      "actual_route_status": "unknown_until_live_receipt"
+    },
+    {
+      "cell_id": "gpt-5.6-sol|xhigh",
+      "model": "gpt-5.6-sol",
+      "effort": "xhigh",
+      "common_recipient_contract_admitted": false,
+      "admission_scope": "not_admitted",
+      "live_route_probe_performed": false,
+      "receipt_verified_execution_count": 0,
+      "actual_route_status": "unknown_until_live_receipt"
+    }
+  ],
+  "admitted_common_recipient_cells": 2,
+  "live_route_probes": 0,
+  "model_requests": 0,
+  "configured_intent_is_execution_evidence": false,
+  "static_admission_is_execution_evidence": false,
+  "sol_driver_authority_preserved": true,
+  "census_hash": "904f84dfb11870f47d4a211fcf20350963465ab59c55efc88e7e4b295d93a863"
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-sanitization-blocked-manifest-v1",
+  "task_id": "django__django-16612",
+  "base_commit": "55bcbd8d172b689811fae17cde2f09218dd74e9c",
+  "original_head": "086577003c7d771d0c31dceb30d7777a4d9f3e8f",
+  "attempt_count": 7,
+  "admitted_receipt_count": 0,
+  "model_requests": 0,
+  "provider_requests": 0,
+  "materialization_seal_sha256": "5bed1579776d086b9121e73e4f513bbfa818e430ea42202e76b16d7ed8a59e4f",
+  "attempts": [
+    {
+      "attempt": 1,
+      "stage": "protected_materialization",
+      "exclusion_hash": "9af35e7b49706ea2a45635426a0cb065439f93f2557d1e7deeba11106ff7e28c",
+      "exclusion_file_sha256": "2a5f048de731d8dfb1d531a0afdec86af4096f3abafad734cbcde223a958dfc3",
+      "sanitizer_script_sha256": null
+    },
+    {
+      "attempt": 2,
+      "stage": "base_arm",
+      "exclusion_hash": "181d838efcd4d67ce14c0ef2cf13c301c6305d6e33b38166c174c75e83e11ec2",
+      "exclusion_file_sha256": "071ae83efad1c1e192e54fcd1a004774bef4d6a86bfd7f873dcc3c57fa139839",
+      "sanitizer_script_sha256": "36d144d73d949012151c38948975fe90a6d943017fe158f3d9aa484514e69fb4"
+    },
+    {
+      "attempt": 3,
+      "stage": "base_arm",
+      "exclusion_hash": "24f204b27d3d0bb96fa65e278b8d3cf75980addffe62e06c4de9c9dccce14c8c",
+      "exclusion_file_sha256": "a3ac0597d1ab3c016cb963cac47792dbac6f8a99094b81e307ef5c245c61c725",
+      "sanitizer_script_sha256": "adc8b66c6c903ee1b2b39f1c3e462c24000203ba5fa1c5a26bc7c63fee066764"
+    },
+    {
+      "attempt": 4,
+      "stage": "base_arm",
+      "exclusion_hash": "cd89dd6f06ea00e04a65dae1f6cfdc5ac39c10184a047c5137300d8724c1b3ab",
+      "exclusion_file_sha256": "807acf36d309da2e6e1ac4f0cc9b37764107900f92e7aac2d89e5ab35c21a7df",
+      "sanitizer_script_sha256": "ebdcca5afec540d273407a45f1ffdc569232ee80f4c5a7edb87c9fa68b24f98e"
+    },
+    {
+      "attempt": 5,
+      "stage": "base_arm",
+      "exclusion_hash": "1f0485768c25bdd36f743de3651edccb5f720490113656cf43e836b043a34864",
+      "exclusion_file_sha256": "a42ee973197db4e8743b227376b4409c9898c6049acd7ad174ef57c6e015cb09",
+      "sanitizer_script_sha256": "e775471fd4903a8d5046510029090b21f92c3e1854bcee8334308a721d540a6a"
+    },
+    {
+      "attempt": 6,
+      "stage": "base_arm",
+      "exclusion_hash": "d838c97f2ccb0846a825c5cb3d9e937d99b343c286c45ae2f5bd4f47b88c76a2",
+      "exclusion_file_sha256": "f2a90235850425da6079bff4eb458a63e328cfdcc54b4858ec093cc918153fe6",
+      "sanitizer_script_sha256": "d6a5eed4c8b9c8f6b78ab31c27dcd92da0b330dfadaf628ea24c7aac49249536"
+    },
+    {
+      "attempt": 7,
+      "stage": "base_arm",
+      "exclusion_hash": "9b1e152b6e3ebe4742acac2a2076c9cca6c69dae8096bce589649036c213eac0",
+      "exclusion_file_sha256": "a18acd94b36432be1797706c640c6a8d0eb2fa0af2632e59f79a4c767ddc8b68",
+      "sanitizer_script_sha256": "a4da7a68eb41ca5a01b3f8f46feac54b9484d9a312e3d6d8b5a2a3cc3f418d3b"
+    }
+  ],
+  "final_observed_failure": "dangling symbolic refs/remotes/origin/HEAD survives target-ref deletion and makes git fsck fail closed",
+  "prospective_unexecuted_repair": "delete symbolic refs through git symbolic-ref before removing remotes and remaining refs",
+  "prospective_sanitizer_script_sha256": "e337cb445d4a40a148be65c8055f9aeddb82f54870ab2f69186f69f9765be9bf",
+  "disposition": "blocked_before_candidate_seal",
+  "recorded_at": "2026-07-16T00:38:23.6879568+02:00"
+}

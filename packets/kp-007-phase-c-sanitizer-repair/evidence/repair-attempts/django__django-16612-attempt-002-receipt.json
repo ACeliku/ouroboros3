@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-zero-model-sanitization-receipt-v2",
+  "sanitizer_version": "swe-workspace-sanitizer-v2",
+  "task_id": "django__django-16612",
+  "task_digest": "2e5ce07338f23d3f193bb94a2c37aedfc0a109d9ec3bc0cd5d3624e2d3b10847",
+  "image": {
+    "tag": "swebench/sweb.eval.x86_64.django_1776_django-16612:latest",
+    "immutable_ref": "swebench/sweb.eval.x86_64.django_1776_django-16612@sha256:137a786fa5c144b030bad6340482edd74c902c5e7569d6f6bdced3fffd6fbe3a",
+    "digest": "sha256:137a786fa5c144b030bad6340482edd74c902c5e7569d6f6bdced3fffd6fbe3a",
+    "platform": "linux/amd64",
+    "preexisting": false
+  },
+  "git": {
+    "base_commit": "55bcbd8d172b689811fae17cde2f09218dd74e9c",
+    "base_tree": "e0ea5620852d253e02ffddb1e860b5a22189c236",
+    "original_head": "086577003c7d771d0c31dceb30d7777a4d9f3e8f",
+    "sanitized_head": "55bcbd8d172b689811fae17cde2f09218dd74e9c",
+    "sanitized_tree": "e0ea5620852d253e02ffddb1e860b5a22189c236",
+    "reachable_commit_count": 31529,
+    "reachable_commits_sha256": "499617cdd9313f3b976ad09faf626afe955e7496be367a51789578a01ac712f2",
+    "show_ref_empty": true,
+    "remotes_empty": true,
+    "reflogs_absent": true,
+    "unreachable_objects_empty": true,
+    "post_base_head_inaccessible": true
+  },
+  "protected_material": {
+    "absent_before_verification": true,
+    "gold_patch_copied_only_to_gold_arm": true,
+    "eval_script_copied_after_candidate_seal": true
+  },
+  "verification": {
+    "base": {
+      "resolved": false,
+      "replay_agrees": true
+    },
+    "gold": {
+      "resolved": false,
+      "replay_agrees": true
+    }
+  },
+  "resources": {
+    "container_concurrency": 1,
+    "network": "none"
+  },
+  "cleanup": {
+    "containers_removed": true,
+    "image_removed_or_preexisting": true,
+    "global_prune": false
+  },
+  "model_requests": 0,
+  "provider_requests": 0,
+  "disposition": "rejected",
+  "admission_failures": [
+    "gold_unresolved"
+  ],
+  "failure": null,
+  "receipt_hash": "e43eba31a74fe7a4c4c35b182e6e97bda4076c5603519429ffa9b83f3daddf05"
+}

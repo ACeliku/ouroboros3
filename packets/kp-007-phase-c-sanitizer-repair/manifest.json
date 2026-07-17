@@ -21,6 +21,16 @@
       "atom_id": "INVARIANT-007-001",
       "path": "atoms/INVARIANT-007-001.json",
       "content_hash": "454f18bcbfc28027271be27203c9e1ec63d4968eee126828396d9333d539c597"
+    },
+    {
+      "atom_id": "OBSERVATION-007-001",
+      "path": "atoms/OBSERVATION-007-001.json",
+      "content_hash": "ebf0ce1124842be8ea99c4ce0595761c1c0a5bc0c46a49f24a780e23f732f495"
+    },
+    {
+      "atom_id": "VERIFIER_FINDING-007-001",
+      "path": "atoms/VERIFIER_FINDING-007-001.json",
+      "content_hash": "e967d304b144bb994c0931f09223ce3e6bb5d9dcd61c017fbe8ab40048827a6e"
     }
   ]
 }

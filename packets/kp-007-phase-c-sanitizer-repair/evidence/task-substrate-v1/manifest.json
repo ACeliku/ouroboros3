@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "delegation-campaign-task-substrate-manifest-v1",
+  "implementation_version": "delegation-task-substrate-v1",
+  "repository_baseline_commit": "f423030705cb070eb54cdc282fceef79153ff9f8",
+  "selection_seed": "phoenix-e1-064-two-domain-task-substrate-v1",
+  "tb_source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+  "swe_dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+  "swe_harness_commit": "726c5461e2ef52d83cf1ea2107870a8bb3328d57",
+  "model_requests": 0,
+  "provider_requests": 0,
+  "docker_runs": 0,
+  "artifacts": [
+    {
+      "ref": "evidence/task-substrate-v1/tb-eligible-frame.json",
+      "bytes": 49030,
+      "sha256": "453e7e4f1c915c30c7979dd1950daefebc7abe1994685e07f3a5b15bb97ff3c2"
+    },
+    {
+      "ref": "evidence/task-substrate-v1/tb-slice.json",
+      "bytes": 16389,
+      "sha256": "8cbb95c62c9996934a02969be090265c13e58cb848ed287620a5b4271f212ceb"
+    },
+    {
+      "ref": "evidence/task-substrate-v1/swe-eligible-frame.json",
+      "bytes": 791094,
+      "sha256": "036abab72249d34a26824f5261eb93f2cbcf391835a5987b77c349873a3f6c99"
+    },
+    {
+      "ref": "evidence/task-substrate-v1/swe-slice.json",
+      "bytes": 36547,
+      "sha256": "a3d1114426fc2f024d597359c39ed49ac331ab9ec788355b9fc80a90e4ecf776"
+    },
+    {
+      "ref": "evidence/task-substrate-v1/recipient-route-census.json",
+      "bytes": 4851,
+      "sha256": "f1eaea961d489af37e24162fe4559fd204ca1bc698591b8af88e4620c6798efb"
+    }
+  ],
+  "summary": {
+    "tb_frame_tasks": 89,
+    "swe_frame_tasks": 500,
+    "main_tasks_per_domain": 10,
+    "ordered_reserves_per_domain": 10,
+    "outcome_exposed_tb_excluded": 10,
+    "outcome_exposed_swe_excluded": 1,
+    "statically_admitted_recipient_cells": 2,
+    "live_receipt_verified_recipient_cells": 0
+  },
+  "manifest_hash": "c4ab5be4741cc525bb8622b68b71fe8b1ef6694aa3a8aea955741cc8f0c105a0"
+}

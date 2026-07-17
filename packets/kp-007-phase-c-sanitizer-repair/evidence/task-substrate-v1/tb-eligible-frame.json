@@ -1,0 +1,1079 @@
+{
+  "schema_version": 1,
+  "kind": "delegation-campaign-eligible-frame-v1",
+  "benchmark_id": "terminal-bench-source-2fd12b88",
+  "source_revision": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+  "raw_task_content_retained": false,
+  "task_count": 89,
+  "tasks": [
+    {
+      "task_id": "adaptive-rejection-sampler",
+      "task_digest": "765f84e5007cbbe17406ca4227c812f219a661bf67c7e06163432f659476c4a5",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "9f5a82fffe44a720a63a9c60ff611346172752a7",
+        "task_manifest_sha256": "6728b52de60a14c2ba99fb815bde19a8ccc7e778a4b7cd40a5bf0894fe8f0583",
+        "image_ref": "alexgshaw/adaptive-rejection-sampler:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "bn-fit-modify",
+      "task_digest": "f22e05323c42634f25b50babd003bd2aaffa544fb7f28421ad58836652a927f7",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "8545a30a1ea56f0bbcd293ea4a3540f5773593f2",
+        "task_manifest_sha256": "7ed1c322474874fb24116ede975345a50d72178057d4fc9f138eee95325e11b6",
+        "image_ref": "alexgshaw/bn-fit-modify:20251031",
+        "agent_timeout_sec": 3600,
+        "verifier_timeout_sec": 3600
+      }
+    },
+    {
+      "task_id": "break-filter-js-from-html",
+      "task_digest": "cae7363e321facc05025d51331624ce20e8f3a5271cdd9ecd55eb5b0e314249b",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "d18a5a82b3e92ae2b723d76a67ef25a757dbe3f7",
+        "task_manifest_sha256": "71cb51c505858530cc1df81006df1d94b655f9d60e7b57fb43e7da325ac9975e",
+        "image_ref": "alexgshaw/break-filter-js-from-html:20251031",
+        "agent_timeout_sec": 1200,
+        "verifier_timeout_sec": 1200
+      }
+    },
+    {
+      "task_id": "build-cython-ext",
+      "task_digest": "67b1c6172a017ecef89fd6856ee3afcee63601e13e4c62d23ad2290c620d90e2",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "6c7b65b6a83a26e59352065333b04a320cb6a5ad",
+        "task_manifest_sha256": "17f68ed8f9ebbc0381d1efdf0bb6cd3182d2c55a3c3aac51f85cb5ba61fdd41d",
+        "image_ref": "alexgshaw/build-cython-ext:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "build-pmars",
+      "task_digest": "41646698e3cb39faef681a16b2cd39e6bd24052e7bfb4fcf2c559d7a4727927b",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "15c1f939c1c33712953680c5816d735f59bdfb2e",
+        "task_manifest_sha256": "b0eedd73e598002571da95b05561bb3547791916b40478bd89a2654ce138c52f",
+        "image_ref": "alexgshaw/build-pmars:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "build-pov-ray",
+      "task_digest": "6935c5d20e1ba52857484d7b10452358e1cec79dc082f5f6693acec1748eddb3",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "2c1d7164bd5a1fef34cb6f0ef76f82343ac64ddd",
+        "task_manifest_sha256": "c391e79562f79276bc8ec5712869c7ae74ca13b1eabbd09d5d77aaccb38c2ea7",
+        "image_ref": "alexgshaw/build-pov-ray:20251031",
+        "agent_timeout_sec": 12000,
+        "verifier_timeout_sec": 12000
+      }
+    },
+    {
+      "task_id": "caffe-cifar-10",
+      "task_digest": "6d609ccff727b24c0d2c1055900a3e233cbce95dafe40619d830aa44c0128b49",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "a8d1bd0624402b798583f294af51d1b373d08c83",
+        "task_manifest_sha256": "ae0e25222d9e9d670dc02c4c60a674b9cbecaff0632ed2e9becaa70cdd00b83f",
+        "image_ref": "alexgshaw/caffe-cifar-10:20251031",
+        "agent_timeout_sec": 1200,
+        "verifier_timeout_sec": 1200
+      }
+    },
+    {
+      "task_id": "cancel-async-tasks",
+      "task_digest": "5d4628daa59da31a1df075071425989e9206a2e479b7045ae984f0fff7a9b7fb",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "bef6464536e5cd0c22105e5e8d377ad0fbcb38d5",
+        "task_manifest_sha256": "9d1acee56ce9e810d18b9d8386360a4b123506b38a683409709b55eb82873c9f",
+        "image_ref": "alexgshaw/cancel-async-tasks:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "chess-best-move",
+      "task_digest": "a41be565db96f190e6b0780a726e7f93e927cccd65b27363241d7cf95c8d3cb3",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "43c3721e827959d90d4147a5e50f5d61a9813132",
+        "task_manifest_sha256": "a6362cf71aa340c6fcbdb6282bf8ba524156aaa30886e3a5c5101e607c0917c5",
+        "image_ref": "alexgshaw/chess-best-move:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "circuit-fibsqrt",
+      "task_digest": "53061244f7dbb79cc34198ff20f04ab192087ca1ad902fdd3bbb59c7230ab3b7",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "cca01f48b71b5daf6e866c3588077a937ceac2aa",
+        "task_manifest_sha256": "afeb969149ac251e8efdd84e278b7a698b1ff09b3a751bce42c4e2976bfa25fe",
+        "image_ref": "alexgshaw/circuit-fibsqrt:20251031",
+        "agent_timeout_sec": 3600,
+        "verifier_timeout_sec": 3600
+      }
+    },
+    {
+      "task_id": "cobol-modernization",
+      "task_digest": "d8993c0bb25722f2103f32e71fd805e3a06f7cd5368a5b23e45a89a6c966d377",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "01470166d7d757379f3158ba7c3011e8df5ca96a",
+        "task_manifest_sha256": "fb2468ac8ca65bb3d9636539f30c0ff9672bec9bdec75874ca202224c27a4130",
+        "image_ref": "alexgshaw/cobol-modernization:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "code-from-image",
+      "task_digest": "bd316776adafc525272c60555553966f309784b2f974aa6162200e60387a32f8",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "89f2d50f843b1e0f9a06836c48a816f6fdb47cd6",
+        "task_manifest_sha256": "b592681eba96f236be85f0c90a68c0475644c5b67de48b87a36cd53857b9c13b",
+        "image_ref": "alexgshaw/code-from-image:20251031",
+        "agent_timeout_sec": 1200,
+        "verifier_timeout_sec": 1200
+      }
+    },
+    {
+      "task_id": "compile-compcert",
+      "task_digest": "8d063f05ff9283bec9326a6bd69c0833dbe47c1bce5afb2e56d0f6ea792bfe08",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "b630630ce049cbb3db3124bbcc968577505e9315",
+        "task_manifest_sha256": "64db78101d983798efcc467b41be038426ad818f8f124cd0e8eca9efa464afc6",
+        "image_ref": "alexgshaw/compile-compcert:20251031",
+        "agent_timeout_sec": 2400,
+        "verifier_timeout_sec": 2400
+      }
+    },
+    {
+      "task_id": "configure-git-webserver",
+      "task_digest": "6a8cceff2ac6598ee9d5ea35b6fc45fa93e77a9395ccabd403a818871eb6e3a6",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "9dd059fa081195baa65f7995ba028f704d05c2c4",
+        "task_manifest_sha256": "fa073743009ef778232fb0e88cdc20866d1e9f2061ed991b986ad1c5617ca381",
+        "image_ref": "alexgshaw/configure-git-webserver:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "constraints-scheduling",
+      "task_digest": "ddc2926f70a1fe9ee3f8d8ed9c437166585f2399278040613e5bd650821eb497",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "286941bbbff26726f725d012bb81d957f802932d",
+        "task_manifest_sha256": "551ff7280a67338bcfda7c4b1718b51b189ede9833b92bcfd10043ea75eab119",
+        "image_ref": "alexgshaw/constraints-scheduling:20251031",
+        "agent_timeout_sec": 1200,
+        "verifier_timeout_sec": 1200
+      }
+    },
+    {
+      "task_id": "count-dataset-tokens",
+      "task_digest": "dc6ab79637deadc8cfe32ac2906e467d1bbd42052d267c22659dc2edd98fd4bf",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "558f504914d2f87098e4d0015d63f2ab9ff80e48",
+        "task_manifest_sha256": "3a1150f3b1496f97fe8486f2c429ca0c74ddea73ee4f0b586b03a7e03d94accd",
+        "image_ref": "alexgshaw/count-dataset-tokens:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "crack-7z-hash",
+      "task_digest": "4717924784d74f1ab5354a39f30d244bcb3e0d5d7d7c01de87abecb6374a2bf3",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "103ee113a33d0faec2427ee4268efff9acd35b83",
+        "task_manifest_sha256": "6ad222055304735861e9bc6d739ad18362f32a6d1ff99fcd1ecf4aee2f2c9920",
+        "image_ref": "alexgshaw/crack-7z-hash:20251031",
+        "agent_timeout_sec": 1800,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "custom-memory-heap-crash",
+      "task_digest": "6b3fc075bb744d3b848c9edd24927bed9d8a4c98fa855d95105d2ec5af70022a",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "256228d99e7625dd1fded79beade531e41c47a4b",
+        "task_manifest_sha256": "e6c61c50cdfa553bdd7ab1af6fb3ac7fb9b3342d1cc253d52aae6ba394fe222e",
+        "image_ref": "alexgshaw/custom-memory-heap-crash:20251031",
+        "agent_timeout_sec": 1800,
+        "verifier_timeout_sec": 1800
+      }
+    },
+    {
+      "task_id": "db-wal-recovery",
+      "task_digest": "c9b42641b79543dc9e26d1bb7ea8fb0451496bc105d21a126267cb692b92d60d",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "2072a10f19356e3cbb522ec00eba9a15f1a2a1e3",
+        "task_manifest_sha256": "48c0c0f5a3f04a10ccbd557ca7acd2eec0c6908598dcf86490a970401eb26a60",
+        "image_ref": "alexgshaw/db-wal-recovery:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "distribution-search",
+      "task_digest": "10312ccadc024cf5d28b7045facd498bd88ca0dbf907aeff0caf72c833ea0f21",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "7798c23d3a24b3945caa6cc37d34769f25daf01c",
+        "task_manifest_sha256": "1672e46cde70f3583c4f4df7a96c38995b2dd2882be1eef88cf9972694d27240",
+        "image_ref": "alexgshaw/distribution-search:20251031",
+        "agent_timeout_sec": 3600,
+        "verifier_timeout_sec": 3600
+      }
+    },
+    {
+      "task_id": "dna-assembly",
+      "task_digest": "7d7ac51390f6eaad7057778306836b2356f7d9b257bfcbb7b180c379e69eb105",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "a6397a25168ff3b94a78a728b10d1402aee435b2",
+        "task_manifest_sha256": "2690bda3ad375a63c9d3e04dae0e13fd4343474721e3d09cea9396109f03b2dd",
+        "image_ref": "alexgshaw/dna-assembly:20251031",
+        "agent_timeout_sec": 1800,
+        "verifier_timeout_sec": 1800
+      }
+    },
+    {
+      "task_id": "dna-insert",
+      "task_digest": "f67a3afa43f83359c2d6e75c13b13de71f79d79fde259f5ee463959ef0c6b909",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "a88b1748a1857e70022d95dcbb39ca0c5bd813ae",
+        "task_manifest_sha256": "431862e6d3231baf3590e88013f7ca5ba9871b681a66f135a7f9bed6404c76f3",
+        "image_ref": "alexgshaw/dna-insert:20251031",
+        "agent_timeout_sec": 1800,
+        "verifier_timeout_sec": 1800
+      }
+    },
+    {
+      "task_id": "extract-elf",
+      "task_digest": "122e3ee5a8e2b6d2ebf291c6df2958a9e46fe8b6097f4fba9c01990bd9111b32",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "5005c9867da9cb9a346ef48b5cafe5b0b2082197",
+        "task_manifest_sha256": "4f97e8505e66c2bea0e3d4f44358725d0184f0351fe7da69b64724a24cad5e06",
+        "image_ref": "alexgshaw/extract-elf:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "extract-moves-from-video",
+      "task_digest": "d8ecae1adaec8cbaa840cf58fd28d9406f0f179546802ac25a143de3b5dfe79c",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "f5879bf6078e73485e2efd6146051df5f417b9c6",
+        "task_manifest_sha256": "d8a53c3fdc8befc8d5fc42ca5d38193b8b3199e0e471739ffa89446203372dce",
+        "image_ref": "alexgshaw/extract-moves-from-video:20251031",
+        "agent_timeout_sec": 1800,
+        "verifier_timeout_sec": 1800
+      }
+    },
+    {
+      "task_id": "feal-differential-cryptanalysis",
+      "task_digest": "03ad71b2d31f6a6e417514471048fbe0a32b8807945c21bb57fe03cc4a33943a",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "595263f1617cccfc8548ac7528734caf399b35a6",
+        "task_manifest_sha256": "5a8dfa80dac74d846cc2faaedcc66725f0715162d3801ef044ffb7f53e291d8f",
+        "image_ref": "alexgshaw/feal-differential-cryptanalysis:20251031",
+        "agent_timeout_sec": 1800,
+        "verifier_timeout_sec": 1800
+      }
+    },
+    {
+      "task_id": "feal-linear-cryptanalysis",
+      "task_digest": "f2f4fb02ed33c39a828add35d0ebca4dd70bb0bc4f80707bcfc7bb69f0b70e64",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "8f6b44ea1c65fc24042e0208292a7e9bcd72dd48",
+        "task_manifest_sha256": "390c805e01630a7ba82a822d0d45b3cf7207489b9faab8fffc4b654e0a5add14",
+        "image_ref": "alexgshaw/feal-linear-cryptanalysis:20251031",
+        "agent_timeout_sec": 1800,
+        "verifier_timeout_sec": 1800
+      }
+    },
+    {
+      "task_id": "filter-js-from-html",
+      "task_digest": "e87f78760b56dea303985cbb34c63871b3827ca3c0d0cac8607940269026aa3b",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "10d8137581aef793396e745963cc9df917e7140d",
+        "task_manifest_sha256": "ae4e93b2ca287eab3605fac7be8853f8a2b8554a4c1578746401671c5a5168e6",
+        "image_ref": "alexgshaw/filter-js-from-html:20251031",
+        "agent_timeout_sec": 1800,
+        "verifier_timeout_sec": 1800
+      }
+    },
+    {
+      "task_id": "financial-document-processor",
+      "task_digest": "153e3235e24761517b7f18d1e15e41495eaf5d266e7d8d30dbda0e14d0e72eb4",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "070f43f1f5ec0c59fd938bd9aca3f70d1c5c297c",
+        "task_manifest_sha256": "6cfa1fb0afafe55e01ae7cf82fdf95d74951cec35ebccbef54b6c169c9967799",
+        "image_ref": "alexgshaw/financial-document-processor:20251031",
+        "agent_timeout_sec": 1200,
+        "verifier_timeout_sec": 1200
+      }
+    },
+    {
+      "task_id": "fix-code-vulnerability",
+      "task_digest": "8a9e7b9d6940c4ca9c0e36249761cf47bc7ed0e4177ee0f8b3e0ddb446496e0d",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "9d0967e66487fa2beeb9c40f48802427f43a267a",
+        "task_manifest_sha256": "85b3428068889119b5ec6752e9edaebd1529fc27021429c5f68a4d11d60a5675",
+        "image_ref": "alexgshaw/fix-code-vulnerability:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "fix-git",
+      "task_digest": "19d55012e1e939b550fb80cd7973ec99c2ea98c1b5911fbd7030c49845ca75b6",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "6a2a88e68f019a77185ebf3f50819b49c0dfeeba",
+        "task_manifest_sha256": "9dc11b93780031429219137a6adb4743439678c1661d4c4ea2c842e8fd0aad64",
+        "image_ref": "alexgshaw/fix-git:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "fix-ocaml-gc",
+      "task_digest": "51147e1b2d2b0cedf141ad051ada9da250e08b7456abf2f61b7f7f36c99f6919",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "7f731963bf2e7b582aca1ead5f664b5bd5c45cd2",
+        "task_manifest_sha256": "beb874df8e2bfdb75227ca054b5e6fb4f742296b360b29d90f19a603650d4da2",
+        "image_ref": "alexgshaw/fix-ocaml-gc:20251031",
+        "agent_timeout_sec": 3600,
+        "verifier_timeout_sec": 3600
+      }
+    },
+    {
+      "task_id": "gcode-to-text",
+      "task_digest": "c9c58c4a88bc3af8723fd5024ce470a61b55a5a8d789596ad52274b8e5464e5c",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "2715e32f44c99a413a991d792caeada753d66538",
+        "task_manifest_sha256": "ec0bc3a368fa01976a87e250efb03c211ea64a9b6c1b4468b798fe75017447d8",
+        "image_ref": "alexgshaw/gcode-to-text:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "git-leak-recovery",
+      "task_digest": "51a46c2b768b02fd110cccf57b0f6a3f5b9e65459d8e5b34cd71244360c9fd1f",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "dffced9d96754e9942151e43b248f94fa4d00ce5",
+        "task_manifest_sha256": "ad051343d2e776c552b64f1ec1c47b253949279d4ab9f76fdcd3f472167b0a2c",
+        "image_ref": "alexgshaw/git-leak-recovery:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "git-multibranch",
+      "task_digest": "a90051eca5a6cb6bbe4441e8fb97e7cf3044c75137b56c4d17e59820eb7a41ca",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "066eb7e2dcf712b70a0738b0ae429f43caf3ae1a",
+        "task_manifest_sha256": "2d1ccb8ea8eb81f0d498da9b904196f26e0ed0c51ccbc3aed34e680dc4a9caad",
+        "image_ref": "alexgshaw/git-multibranch:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "gpt2-codegolf",
+      "task_digest": "16e65f444e704be5ea1d3b1e62a99d324332625b0ea5556a340a1e64c15d3fe5",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "fb6764934ecc890e27fe942d0b15ecba6656f9cc",
+        "task_manifest_sha256": "ce8f6dd726a9a5a76765bf3796f097d6dbd6f6c4892856c734c4e5ee1fe4dbda",
+        "image_ref": "alexgshaw/gpt2-codegolf:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "headless-terminal",
+      "task_digest": "1c9c55ab5e6fb231d98c7ba1e268dc3770dd272f7a47f5a5ec06d94cb2959c0d",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "6976f78b85397d716e5e27a003adb5df659a0dbc",
+        "task_manifest_sha256": "9ea0607e1eaca5f862f1ef40dee3fd769185441555424f94209ecb2581ee3efc",
+        "image_ref": "alexgshaw/headless-terminal:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "hf-model-inference",
+      "task_digest": "ce0f2a072d5a0ecc76d22b3f37a73a6aa8e3080de080eb8613a9ad05ec644758",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "8109c2b4ebb8a90900327f26f8f74a5cf59b1936",
+        "task_manifest_sha256": "5dbf00144ca3ec3974b13423766ba8f034f0396138b46a542b91d45d6cf4b9ed",
+        "image_ref": "alexgshaw/hf-model-inference:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "install-windows-3.11",
+      "task_digest": "2b3b5b7ce4681fc20409e50883f4b721dd7c07f4d04128f5e63c060daf7cdcb7",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "20e5ab9866310dec13e040b29864be712f558791",
+        "task_manifest_sha256": "e23767f61bec0108a95955f02f38c859cc3040b0d50a34132e069bbefea00ed1",
+        "image_ref": "alexgshaw/install-windows-3.11:20251031",
+        "agent_timeout_sec": 3600,
+        "verifier_timeout_sec": 3600
+      }
+    },
+    {
+      "task_id": "kv-store-grpc",
+      "task_digest": "48f88a7a9d4abf49fdd95b9a040234052c1a385f26e4e3474ee37b7ac13a158d",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "36c5c96c4924f41e6ad88c845eb36410fa4b218b",
+        "task_manifest_sha256": "3b826fb2e59770ad809820945631735bcd64e071b23a88e1c1e70d368413bd53",
+        "image_ref": "alexgshaw/kv-store-grpc:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "large-scale-text-editing",
+      "task_digest": "1aae0b2d56c99e9790e3be83e78b7823ad9fba94ba8d245eb65818126c92e273",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "c2f519a7011d73ba8a775265081405a4d1cdb98b",
+        "task_manifest_sha256": "822e54b419d6431559aeec59f050fdfeb836a10f28e78f0131c49a6b8ba2fc6d",
+        "image_ref": "alexgshaw/large-scale-text-editing:20251031",
+        "agent_timeout_sec": 1200,
+        "verifier_timeout_sec": 1200
+      }
+    },
+    {
+      "task_id": "largest-eigenval",
+      "task_digest": "d439afb0920ffebec37dab988c124a0c81e0e0e6902ec6f61ac757e13e1081fd",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "546272d5a843faab2e6042934424195d4ca91186",
+        "task_manifest_sha256": "24d9b1d6078e836b21d7826e613798b3f5b5326c2532fb0b79a3522d71a375dd",
+        "image_ref": "alexgshaw/largest-eigenval:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "llm-inference-batching-scheduler",
+      "task_digest": "aad1f9408294b07b804070596e6e0047f9f6b1a5aae96479c55478c576cd3e0c",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "ce785157dffd58efd621a02030190768fcb57a53",
+        "task_manifest_sha256": "36ef680404add2a901ba431c6aad34a22620208f5a1f0af8a93ab712f518f7b5",
+        "image_ref": "alexgshaw/llm-inference-batching-scheduler:20251031",
+        "agent_timeout_sec": 1800,
+        "verifier_timeout_sec": 1800
+      }
+    },
+    {
+      "task_id": "log-summary-date-ranges",
+      "task_digest": "e24192d3958423730a7f340203aae40aa44148c6da8f9fb9cc4bb7cdc6c0b6c1",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "5ede3a7233c599672ed632f4ecd1f7cc9ea28139",
+        "task_manifest_sha256": "c1317f87ed3b2cf89f6e3511689adff4488edccd6c122d8479969583ac0771c7",
+        "image_ref": "alexgshaw/log-summary-date-ranges:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "mailman",
+      "task_digest": "6cfca5bb12ca151d12eabdbf141318241f283fc0ed5e477d74418cdebe53146b",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "ff3739b8581d012ca40833a92ab0a78b61cfb90c",
+        "task_manifest_sha256": "a023e66830ad3888930e1b4be78a744ec58bc42ee39b86101c5d2d89f854973e",
+        "image_ref": "alexgshaw/mailman:20251031",
+        "agent_timeout_sec": 1800,
+        "verifier_timeout_sec": 1800
+      }
+    },
+    {
+      "task_id": "make-doom-for-mips",
+      "task_digest": "7875e557fa228534ff4bb9084be93c2e4fe1549f85c585caa6a8037e661b9874",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "3bc2cb2684b7c6044947662cb370519a558bbbe9",
+        "task_manifest_sha256": "b501772e97a05f00e29cc533154d116ef3268b5de9400dc2e535d564faa1a18b",
+        "image_ref": "alexgshaw/make-doom-for-mips:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "make-mips-interpreter",
+      "task_digest": "a3c17b43e006386e24ffaedfea585779193d9e7167185aa37f3b85b2c2a16be6",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "b2343a958171cdc292ab2016497a386033dd7b68",
+        "task_manifest_sha256": "4aacee28425468c634f70c7507e217eb3d7a85b17d993c0b7490c167c3c0ce38",
+        "image_ref": "alexgshaw/make-mips-interpreter:20251031",
+        "agent_timeout_sec": 1800,
+        "verifier_timeout_sec": 1800
+      }
+    },
+    {
+      "task_id": "mcmc-sampling-stan",
+      "task_digest": "b02af7cd9e26f0164a88941fa3469fc4a1db267f25a091f612166dec87134323",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "cc4cac9974d1d7ca6bd6639160b81426111b8ad3",
+        "task_manifest_sha256": "d0427f762900513a75ee8a91d5804846158b83163034fc7ddb6473199a69104a",
+        "image_ref": "alexgshaw/mcmc-sampling-stan:20251031",
+        "agent_timeout_sec": 1800,
+        "verifier_timeout_sec": 1800
+      }
+    },
+    {
+      "task_id": "merge-diff-arc-agi-task",
+      "task_digest": "ef3f47f50c03132ec31ba045104189844d58e5b8c5a40244a6aab6008511eda7",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "ac678c4abf5d521f929df873355a7542866f9b51",
+        "task_manifest_sha256": "37244c6afe019bc90c5fcba7e18cba664294ff53e4870be24d4525de7294370d",
+        "image_ref": "alexgshaw/merge-diff-arc-agi-task:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "model-extraction-relu-logits",
+      "task_digest": "478ea67a002774de34c20a47951e50c75c9320ab1a643fb2eda676ef9b324f46",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "cffa72606789260f6c16c681d44a37c01814641c",
+        "task_manifest_sha256": "7236302e2f0bb7b0f84616c05f4cfd311bc3e878ba7ff390fed3560df739c1dd",
+        "image_ref": "alexgshaw/model-extraction-relu-logits:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "modernize-scientific-stack",
+      "task_digest": "b50ea59625f025f5b7cf272139e6976276bf7003ce7535d7e3a95c3508acad9c",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "7b223fb8cc8899f1fd545e48210d8a14418fa511",
+        "task_manifest_sha256": "573e4b0be2bf25ff1d992ed607531c3512c549fd2273b70aafa8fc9936c69509",
+        "image_ref": "alexgshaw/modernize-scientific-stack:20251031",
+        "agent_timeout_sec": 600,
+        "verifier_timeout_sec": 600
+      }
+    },
+    {
+      "task_id": "mteb-leaderboard",
+      "task_digest": "f1f050d3c2af3f04f2265961c78cbbedc556c564a6fcaae3734c4c58712108fa",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "12eaa7f265f42225cebaed79426887d85a5a21b7",
+        "task_manifest_sha256": "5c75bf1d67b16a7d5f55d210ef51419902855800127938af087196a0c129539d",
+        "image_ref": "alexgshaw/mteb-leaderboard:20251031",
+        "agent_timeout_sec": 3600,
+        "verifier_timeout_sec": 3600
+      }
+    },
+    {
+      "task_id": "mteb-retrieve",
+      "task_digest": "f17370708ecba448cf1a0b783a5ba8da96a1b66aece74787ab33890df7a83ad5",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "d6cab5acd7332e0bc2bbcd7ba2f5b5b95503df7b",
+        "task_manifest_sha256": "be9431de2466531de4395a3f15faf05024359dd1525662afea45a684115189b0",
+        "image_ref": "alexgshaw/mteb-retrieve:20251031",
+        "agent_timeout_sec": 1800,
+        "verifier_timeout_sec": 1800
+      }
+    },
+    {
+      "task_id": "multi-source-data-merger",
+      "task_digest": "7f9674b6de0a9ae9a96e3a97b70c635a31c1ba7f0a27294982a1f5e1bf078c4c",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "c367ccf88eb5368c4b92d64e23fb1b8f4c97e48f",
+        "task_manifest_sha256": "b065b03b089278c664eec36b39bb4e27584d17d0494218a68655fbd46c925583",
+        "image_ref": "alexgshaw/multi-source-data-merger:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "nginx-request-logging",
+      "task_digest": "b68e567a23d4f7f1ff2177e8dfa854b64e0e501431cff1d8f46c252bab2aad13",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "868b31c1ccf43ed998364891ff26a4cd54c423b0",
+        "task_manifest_sha256": "49eef5b1ef3519f2d95da7a68b3f90d08bf08f0cdab9b21f47eb2f5937878b1b",
+        "image_ref": "alexgshaw/nginx-request-logging:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "openssl-selfsigned-cert",
+      "task_digest": "e56828af63d4a5d7ab5c20ff6f7313b5c09b9305bb1ad9e9fef49ea261c7b55f",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "4c5b1214db4b807f2bc4c1bff8803402e36b648b",
+        "task_manifest_sha256": "6f7f2658b80c25a829e967c2275de76d494fa2c1d868dbd1e004ab1018eb9594",
+        "image_ref": "alexgshaw/openssl-selfsigned-cert:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "overfull-hbox",
+      "task_digest": "1e319e0cb64ad63c70aa33939b320abe05d5c16a6876fb9642ec8ff1fa510926",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "dda72750af199d36607ded2570906bfa6e11203f",
+        "task_manifest_sha256": "740aba4dee14b47852d88aa2d3ef5f9166e6da1577f29caa621cd5d922a6a297",
+        "image_ref": "alexgshaw/overfull-hbox:20251031",
+        "agent_timeout_sec": 750,
+        "verifier_timeout_sec": 360
+      }
+    },
+    {
+      "task_id": "password-recovery",
+      "task_digest": "d80f0feb16d4c37295e17a18f79156f5b8da2cf203b5fdf48e4c23950ef19c0e",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "1c9b07ed999d3839f6cd9eb33ccf1c2167738607",
+        "task_manifest_sha256": "5fd36bea9b2e47f0666a92ea2ffd3f9bd4c9e86bfc5db23ff1509743859977cb",
+        "image_ref": "alexgshaw/password-recovery:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "path-tracing",
+      "task_digest": "bc04af8b2d378b769f93900d0ddc148f6335685c8f403c65de4316495ccdd220",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "c5279f770359041a0c908217d46329711dfbcb7d",
+        "task_manifest_sha256": "b130a038d74ce751e1d3eeb4b19e851c03eeb9e200505b48f88fc98c87e19e9c",
+        "image_ref": "alexgshaw/path-tracing:20251031",
+        "agent_timeout_sec": 1800,
+        "verifier_timeout_sec": 1800
+      }
+    },
+    {
+      "task_id": "path-tracing-reverse",
+      "task_digest": "635041e875f87f4839a6c7089835cdeab3606d262b0e6bec740c883e3467dc9f",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "fc5fa9074d0974399ecb1206a858028c5260fabc",
+        "task_manifest_sha256": "53273625f5547925b5c7cd10b8fbc51ba3ca93c31a8ffad58e42818bf990b27b",
+        "image_ref": "alexgshaw/path-tracing-reverse:20251031",
+        "agent_timeout_sec": 1800,
+        "verifier_timeout_sec": 1800
+      }
+    },
+    {
+      "task_id": "polyglot-c-py",
+      "task_digest": "8d09aa8bb70ed598bae9abf6fd024556a9cdfc8f86abf819729c60405c4ace59",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "566837e72870c32b62f8002930bbff8d488d4da8",
+        "task_manifest_sha256": "216ed3580ce9cfff9caf5b279cda28b9904042e0d3fe910d531df8b22d082c69",
+        "image_ref": "alexgshaw/polyglot-c-py:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "polyglot-rust-c",
+      "task_digest": "250098704331cb6a2d7ca50e1b7db9143d12e1d13824324376e2496198411b4c",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "1cbb2e134bc11d3bd61bc00d5fa743352be97cba",
+        "task_manifest_sha256": "069f3ce76fce04bc27639ad45f9a2fde9796fef7be34e848e6c7e8d0edae42ff",
+        "image_ref": "alexgshaw/polyglot-rust-c:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "portfolio-optimization",
+      "task_digest": "36994c52265820ae5a1156d7c9d1d4a283e5a96e1e74cbaf72e6a4c1597322b5",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "9fd52796e147d886d6c25c5c4fb36cfb28c7d397",
+        "task_manifest_sha256": "7580cad19d045550a2eacc6fcef73474df8a8646bc8c29a2b8b8a65b0a006bd9",
+        "image_ref": "alexgshaw/portfolio-optimization:20251031",
+        "agent_timeout_sec": 3600,
+        "verifier_timeout_sec": 3600
+      }
+    },
+    {
+      "task_id": "protein-assembly",
+      "task_digest": "2b94f19ea33e0fe43067fe35838bdf2729e0ea87f1615d8f6625813213372eb5",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "eb17accd768200ce5ae1e2609851614e3108edfe",
+        "task_manifest_sha256": "764fd2ed76db00b85084dc8e7de2c764b61bca50874ed9333bb1951954ec8a66",
+        "image_ref": "alexgshaw/protein-assembly:20251031",
+        "agent_timeout_sec": 1800,
+        "verifier_timeout_sec": 1800
+      }
+    },
+    {
+      "task_id": "prove-plus-comm",
+      "task_digest": "c6494ad6f2ed35357e1a0648ab939caf4b223e3a65f251e6bf780054883c15a2",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "2636d30d0e2257a6217052538f824db327c90c77",
+        "task_manifest_sha256": "dd0e4639e4e1773cf6a0f3618d595daeea0ade5620df42c35c175453ea793449",
+        "image_ref": "alexgshaw/prove-plus-comm:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "pypi-server",
+      "task_digest": "c64d22fa80bde97ce5f1f7c3afc99deba5d1c50b72136dfc8a960c0f17494ec8",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "5f7f6449d6945aa675ace3755ee4e9eea8243f58",
+        "task_manifest_sha256": "3a1ebf53838bdfce1e4fd706af2f082bb7669a829ba311a7c8d2125d180e94e4",
+        "image_ref": "alexgshaw/pypi-server:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "pytorch-model-cli",
+      "task_digest": "88af137c7154ebdbccf18a08a3a216867c79b363b062b0bc5bcd645f62e0f30f",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "4cd9f2c9247794e1e260c8752bd24aa6a7a77fcd",
+        "task_manifest_sha256": "c5bd692dd274afefed7f58733bf30cd93dc63df7162feb7a4136da79ceffab82",
+        "image_ref": "alexgshaw/pytorch-model-cli:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "pytorch-model-recovery",
+      "task_digest": "6ab9b13ffd6824cfcf59821114647b5fbacb87178e088a5a2fd86f304eb4f487",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "5f049750a456fce584252cf486f23121799da35e",
+        "task_manifest_sha256": "eee5e1696a899066d16f6a2c69904bf1abf29a84394328f7db47bf5eb386eb52",
+        "image_ref": "alexgshaw/pytorch-model-recovery:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "qemu-alpine-ssh",
+      "task_digest": "288fd6569bbed3922a2b159b34667a85ba95da507985ca49b88f36362ce3eddf",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "9c31b12071c4879040e12cc2dbc01568aa4b73bf",
+        "task_manifest_sha256": "01167b8e50668ad4d5be49c1328374133518cf8080f8191424a3e9744ca5fa69",
+        "image_ref": "alexgshaw/qemu-alpine-ssh:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "qemu-startup",
+      "task_digest": "f2d7e928d6c9933752fb013d62ecef39d0e0226d32a6ddff07e04ce7ab2baa07",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "1711c2110f62c7eb58d96ef488bd5aaa47649420",
+        "task_manifest_sha256": "9793d3ca2552f0eaada06bd1679c80990531220a6801dc0c0f78f0c386b8b6b8",
+        "image_ref": "alexgshaw/qemu-startup:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "query-optimize",
+      "task_digest": "ad5068cbc7b2b8ab10cd0ed82c96beb14fca76887564e9d5c82b76d12d2091be",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "f465cedad7d671ac0e4a619aa1a036a5a7787d9f",
+        "task_manifest_sha256": "e7e46e66fb80c4f5b90ae431b8bc96ee94b3288fa37da23360aaa2ae95c53089",
+        "image_ref": "alexgshaw/query-optimize:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 1800
+      }
+    },
+    {
+      "task_id": "raman-fitting",
+      "task_digest": "5b2a659c94d00b7520b4edf2b813efb2fabe53aa28d21490cb42230fdb5e464d",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "13925eceab38977b960d6c061791166570fd5297",
+        "task_manifest_sha256": "064d2c05a310947294c53a85b373f5c1e2640d2aa247e900fd6788f2f6c8e6ce",
+        "image_ref": "alexgshaw/raman-fitting:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "regex-chess",
+      "task_digest": "97f14325cbd7f31e6e90028a8fe9f740394b379ea173d293640b13a0a5456bf5",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "9433efb61db1271a2828e7184f2d7fe62379a07e",
+        "task_manifest_sha256": "565af5e1b7a51cb4d82b17c6ad8ab65c32130debe010d04c1cb0db16b0c64777",
+        "image_ref": "alexgshaw/regex-chess:20251031",
+        "agent_timeout_sec": 3600,
+        "verifier_timeout_sec": 3600
+      }
+    },
+    {
+      "task_id": "regex-log",
+      "task_digest": "9a2a4c88fb50399bf4ba3d9e3678a58e6245bdf2c9ecaf4571a4d56264369b8e",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "1b49a7126da8cff9dcb5bd550632c368514db5f6",
+        "task_manifest_sha256": "efe8aa5afc3bac4173d2cd3ea4f9b9c5a527480f9dc6cd82fefadacb5af7b62c",
+        "image_ref": "alexgshaw/regex-log:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "reshard-c4-data",
+      "task_digest": "2b0b08d34f9fc61398c16852e50d8dcadf4294cd017438de4b62123fb8e0484b",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "fdc7d4f03963f227f5aa37d215bd8c2d3105a6cd",
+        "task_manifest_sha256": "512bcf5ed39b3af238287a60726c17edefea25af6a0f1ddc611a963e8cfde1dd",
+        "image_ref": "alexgshaw/reshard-c4-data:20251031",
+        "agent_timeout_sec": 3600,
+        "verifier_timeout_sec": 3600
+      }
+    },
+    {
+      "task_id": "rstan-to-pystan",
+      "task_digest": "db376b2467f77d4c780e3a1092f14626c54678439072b3116c753a18c86261ac",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "f6bc420786f2bf5aca77631e0095ab4cbf77e35e",
+        "task_manifest_sha256": "fc3feda219e2ab1b14986861031d4d5ce531d7232ed9fe383cde871ab9845200",
+        "image_ref": "alexgshaw/rstan-to-pystan:20251031",
+        "agent_timeout_sec": 1800,
+        "verifier_timeout_sec": 1800
+      }
+    },
+    {
+      "task_id": "sam-cell-seg",
+      "task_digest": "269615d8825ecb7dce278d152571cf8785561e0599c2baf4d2a9c646664ec15c",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "097656489427e58449a5d96cba6d265f94f52a1c",
+        "task_manifest_sha256": "57a1a637f39c0e6672b3751398282232e739417e7dcac820fa751158ed5c28f5",
+        "image_ref": "alexgshaw/sam-cell-seg:20251031",
+        "agent_timeout_sec": 7200,
+        "verifier_timeout_sec": 7200
+      }
+    },
+    {
+      "task_id": "sanitize-git-repo",
+      "task_digest": "13531a46327409b324a3c4f48b2b66b07c72145cb1f755faf48da810dc5cc5ec",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "9447c731c969a9f8461e18e169130785e58c3217",
+        "task_manifest_sha256": "ff1f0c4d578244d43a4c0e233d6e36f954efd412e706098dd9ab3af85c78b56d",
+        "image_ref": "alexgshaw/sanitize-git-repo:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "schemelike-metacircular-eval",
+      "task_digest": "e4c9ad503a2eef8bb5740281beaed1e943852129915b341c6392248e340a2c8b",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "f359907d602aab3c6fdf2ebf51f4ce4852555bbc",
+        "task_manifest_sha256": "a221262066feb2555df3f731d95aa6d488eb0d8acd8958d68f8373769b634d4d",
+        "image_ref": "alexgshaw/schemelike-metacircular-eval:20251031",
+        "agent_timeout_sec": 2400,
+        "verifier_timeout_sec": 2400
+      }
+    },
+    {
+      "task_id": "sparql-university",
+      "task_digest": "d75d6170ce747e7f4ff4abd070f8479e5d3d6954a3043acfd6b4770e149ced63",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "4a7112f4deb341f11d977f5abcd36509dd774067",
+        "task_manifest_sha256": "54ea55559dc00dcd3a73e95bdc224e5ed5c1c2cabf3e9a9e6bb9549257aed87b",
+        "image_ref": "alexgshaw/sparql-university:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "sqlite-db-truncate",
+      "task_digest": "07cd0bca6b34534169d67cee6526a9c63dc88995a855d50901f59f2df838486f",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "7e074d9daad0d274f2a6ae3f62598a81c3a379bd",
+        "task_manifest_sha256": "939992de044a69470f7b4cb2bc1ac2e79070ac896ac5cd7e2e8e1a2a9cd3f635",
+        "image_ref": "alexgshaw/sqlite-db-truncate:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "sqlite-with-gcov",
+      "task_digest": "8afb2e180822c7cf8c6c627dfc2f9780cd3a107d442b6de638f931cfeea898db",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "444713ae2f03788ea2f04d8f6ef8a1f8e2106c21",
+        "task_manifest_sha256": "fc5709389b592d87c1db6df6480d25835b67029d13d8966af1c0db341d6dfbd7",
+        "image_ref": "alexgshaw/sqlite-with-gcov:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "torch-pipeline-parallelism",
+      "task_digest": "c5fb161e3343b0ca3b8672c5c8f923276430fbef35f3cef13a6e3f5b590c0101",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "febde63bd48c954c7f170e9f7e65cb7c11857d3a",
+        "task_manifest_sha256": "1893a60bb25aedff0f0109908f222c757c8d90601919c4a0ccb34026ddd40f3d",
+        "image_ref": "alexgshaw/torch-pipeline-parallelism:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "torch-tensor-parallelism",
+      "task_digest": "7d770d96c2839bed4cee1d73fa561b1c0d088e8d2669bc29d3f7f0e332568116",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "88b7165a5ea48b4373f8e06a3b24f8d7e95f4eba",
+        "task_manifest_sha256": "90bb645584588ddd27532ebb9d6056a5300ebfa1ed502ee8010c50be70f1ca4d",
+        "image_ref": "alexgshaw/torch-tensor-parallelism:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "train-fasttext",
+      "task_digest": "e36e9221aa1c5400968e812adc0198c95734bb733a7e3cc9dacb123ec8a4e776",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "743c0887f355a3452c00e17297a72cab29db1fe8",
+        "task_manifest_sha256": "d77d0155d577f6ca2537d632a83b7e5b38a16701f50c8e49ef12923a97aa0884",
+        "image_ref": "alexgshaw/train-fasttext:20251031",
+        "agent_timeout_sec": 3600,
+        "verifier_timeout_sec": 3600
+      }
+    },
+    {
+      "task_id": "tune-mjcf",
+      "task_digest": "159c7068249858612c0825f408370b5a326caa3d9f6a3f676b5aae704640b08b",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "7f5b7b8b5a2cb1ef98e0c907a9dc767774c152e9",
+        "task_manifest_sha256": "2978b99e3e1ecaf914850971bd745ff6f4e8d9c9a052ffd8cc01ddac0ef073c2",
+        "image_ref": "alexgshaw/tune-mjcf:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "video-processing",
+      "task_digest": "f293e825b345bd415981c3ade900c0d762746e7bb0aa65f1bb73300423e4a7ee",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "d6019d870cda577328ba88923fe71f3deaaa9b66",
+        "task_manifest_sha256": "42a368badfe308aa3a61348970b790b4c0861a409aa4a81ee609760f46e3ef3d",
+        "image_ref": "alexgshaw/video-processing:20251031",
+        "agent_timeout_sec": 3600,
+        "verifier_timeout_sec": 3600
+      }
+    },
+    {
+      "task_id": "vulnerable-secret",
+      "task_digest": "3f169daad372f980fe9bdcd0b29cadd685cdc6aad808806723adfc73c39269a2",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "4448de3675dafb947ca472cd3bd3be0d564ede20",
+        "task_manifest_sha256": "9bcc0b00713b678aafbb1969d1a1069fcf0c7d7879d5a612645fafa0012a8c3f",
+        "image_ref": "alexgshaw/vulnerable-secret:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    },
+    {
+      "task_id": "winning-avg-corewars",
+      "task_digest": "16cddcae41c4ffdd9e7016705738999d3f3dad9651e12bd5bdb10efa20af900f",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "46d1a5d4babda7e4bac71a87ed65c1b3fcbb642f",
+        "task_manifest_sha256": "5236ee8e5801079d136ee05a97b9cd1f1192554063c4c686e1e50203039b03ed",
+        "image_ref": "alexgshaw/winning-avg-corewars:20251031",
+        "agent_timeout_sec": 3600,
+        "verifier_timeout_sec": 3600
+      }
+    },
+    {
+      "task_id": "write-compressor",
+      "task_digest": "80ee990283577e1a01ffa42198a9e5c421acdeddebd1df0073e7d4c6afff9e39",
+      "source_binding": {
+        "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+        "source_tree_oid": "cfe203b9d5b2e10b747f18a7b0e979a35cba8c6d",
+        "task_manifest_sha256": "56c7dd24b3746f21368e3247d97a0276af5149dfdbdba65a2a376fd0d03009ae",
+        "image_ref": "alexgshaw/write-compressor:20251031",
+        "agent_timeout_sec": 900,
+        "verifier_timeout_sec": 900
+      }
+    }
+  ],
+  "frame_hash": "85a6cd4fcb286e0162b844f17a1b5f51cf619c37d41b73eda30c9229407bfb9f"
+}

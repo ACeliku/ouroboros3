@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-sanitization-network-diagnostic-v1",
+  "task_id": "sphinx-doc__sphinx-7985",
+  "task_digest": "7a12fa2fa36da2382864abacb9d77e2a815ea9c41432168b5f7e11223e4e3de1",
+  "image_digest": "sha256:a93c500e95a4498183960974e94e802b755c91e97701711d8d8e2c23c9d4e225",
+  "base_commit": "f30284ef926ebaf04b176f21b421e2dffc679792",
+  "base_tree": "0587521cee7026ec3474d7993d09eba3d14ac457",
+  "network": "none",
+  "protected_material_copied": true,
+  "outcome": "replay_disconfirmation_passed",
+  "observations": {
+    "request_stack": {
+      "python": "3.9.20",
+      "requests": "2.32.3",
+      "urllib3": "2.2.3",
+      "pytest": "8.3.3",
+      "tox": "4.16.0"
+    },
+    "prototype_plugin_sha256": "97bf7292a00ed9715e6c26d484aab25ba394230e7ee3694834fd4f2012a56bb7",
+    "without_reporting_repair": {
+      "test_log_sha256": "dbb6a10db91dafb92b8b7ce5e5be4fb6444a2cb8096da3550315064e8e986f4b",
+      "pytest_failed": 2,
+      "pytest_passed": 3,
+      "grader_fail_to_pass_success": 0,
+      "grader_fail_to_pass_failure": 2,
+      "grader_pass_to_pass_success": 0,
+      "grader_pass_to_pass_failure": 3
+    },
+    "base": {
+      "test_log_sha256": "20370727103b28248227f65cf6ec667633b7180a6209845afd038c342660d3a1",
+      "resolved": false,
+      "fail_to_pass_success": 0,
+      "fail_to_pass_failure": 2,
+      "pass_to_pass_success": 3,
+      "pass_to_pass_failure": 0
+    },
+    "gold": {
+      "test_log_sha256": "228b8a67b665ed7fcb765c765708242f8b47c5bd0abfa1b08fa08b55d20ada7e",
+      "resolved": true,
+      "fail_to_pass_success": 2,
+      "fail_to_pass_failure": 0,
+      "pass_to_pass_success": 3,
+      "pass_to_pass_failure": 0
+    },
+    "replay_call_count_per_arm": 22,
+    "base_replay_calls_sha256": "54e25e736977d7be7c7ae2ef669c8e2dc5014d6f596466a52e305ce47d0107b2",
+    "gold_replay_calls_sha256": "54e25e736977d7be7c7ae2ef669c8e2dc5014d6f596466a52e305ce47d0107b2",
+    "integrated_plugin_sha256": "52481fc3ef9c36f31e817b7bc7d81f01d3d9dfb0eb63533f85d4c1145d4f09c8",
+    "integrated_plugin_bytes": 2346,
+    "integrated_plugin_python_compile": "pass",
+    "cleanup_log_sha256": "16c81253bee23396cfd1594d970bdd6c543f6e31f6fece66c207123c3dd028a3"
+  },
+  "resources": {
+    "docker_container_runs": 1,
+    "docker_eval_runs": 3,
+    "docker_registry_tool_calls": 1,
+    "raw_http_requests": "unknown"
+  },
+  "cleanup": {
+    "container_removed": true,
+    "image_removed": true,
+    "global_prune": false
+  },
+  "model_requests": 0,
+  "provider_requests": 0
+}

@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-sanitization-sequence-v2",
+  "sanitizer_version": "swe-workspace-sanitizer-v2",
+  "required_first_task": "django__django-16612",
+  "entries": [
+    {
+      "ordinal": 1,
+      "command_mode": "one",
+      "task_id": "django__django-16612",
+      "disposition": "admitted",
+      "receipt_hash": "f5aa1dfd4ebb275700e09280d1233a1a0f3daf1bdf63bf1867a130cfeee798a6"
+    },
+    {
+      "ordinal": 2,
+      "command_mode": "run",
+      "task_id": "django__django-16485",
+      "disposition": "admitted",
+      "receipt_hash": "79ffb52ff15c0e80cbbe11d5eba808f32dcc415e7bced85aba6a52a83ef1e0b1"
+    },
+    {
+      "ordinal": 3,
+      "command_mode": "run",
+      "task_id": "django__django-16100",
+      "disposition": "admitted",
+      "receipt_hash": "330b1db3fe98efef65f06abc8fa3e66c78cd134161f06b46474554c9a1c6e4cc"
+    },
+    {
+      "ordinal": 4,
+      "command_mode": "run",
+      "task_id": "astropy__astropy-14539",
+      "disposition": "rejected",
+      "receipt_hash": "f4a198d8f0624836af445fcf0aa8e175e13dd941976819e906637074d19d50f6"
+    }
+  ],
+  "model_requests": 0,
+  "provider_requests": 0,
+  "sequence_hash": "7296de90f748d53dc9d3fffaa6244d633b6a7669bcca3af212d08f02c7f6b14e"
+}

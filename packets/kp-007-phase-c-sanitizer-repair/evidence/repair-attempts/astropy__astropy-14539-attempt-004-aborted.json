@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-sanitization-aborted-attempt-v1",
+  "sanitizer_version": "swe-workspace-sanitizer-v2",
+  "task_id": "astropy__astropy-14539",
+  "task_digest": "00abcd4f790c70154c9c04356333d13dd41ac38f01b326e10f58b861d41ac7d7",
+  "attempt": 4,
+  "started_at": "2026-07-17T08:52:05+02:00",
+  "stage": "image_resolution",
+  "cause": "local_shell_timeout",
+  "partial_task_record": {
+    "ref": "runtime/s6-swe-sanitization/tasks/astropy__astropy-14539/attempt-004/task-record.json",
+    "sha256": "752a4d014481ccf03fe250211536cfd61815b780049b0a52ee6c47d7a12b9a66"
+  },
+  "observations": {
+    "runner_process_orphaned_then_terminated": true,
+    "docker_pull_process_orphaned_then_terminated": true,
+    "receipt_written": false,
+    "sequence_changed": false,
+    "container_created": false
+  },
+  "resources": {
+    "docker_task_runs": 1,
+    "docker_container_runs": 0,
+    "docker_registry_tool_calls": 2,
+    "raw_http_requests": "unknown"
+  },
+  "cleanup": {
+    "labeled_containers_absent": true,
+    "task_image_absent": true,
+    "global_prune": false
+  },
+  "model_requests": 0,
+  "provider_requests": 0
+}

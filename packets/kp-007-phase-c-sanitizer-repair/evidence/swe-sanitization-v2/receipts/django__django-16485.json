@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-zero-model-sanitization-receipt-v2",
+  "sanitizer_version": "swe-workspace-sanitizer-v2",
+  "task_id": "django__django-16485",
+  "task_digest": "19a54266bbd5556a73dfabcd4c1922846fd3361ec788cada082d750d777ea967",
+  "image": {
+    "tag": "swebench/sweb.eval.x86_64.django_1776_django-16485:latest",
+    "immutable_ref": "swebench/sweb.eval.x86_64.django_1776_django-16485@sha256:7358fe43aa4b8fb07a9f43920419583e1dfcfc99e5cffc1e87e7ea709c877bb4",
+    "digest": "sha256:7358fe43aa4b8fb07a9f43920419583e1dfcfc99e5cffc1e87e7ea709c877bb4",
+    "platform": "linux/amd64",
+    "preexisting": false
+  },
+  "git": {
+    "base_commit": "39f83765e12b0e5d260b7939fc3fe281d879b279",
+    "base_tree": "83dc8ce09c181c59fbae8d3f67ba3dd04f8089c4",
+    "original_head": "9a287f9d3a2e657d528c4235e38c73d815fc9ec0",
+    "sanitized_head": "39f83765e12b0e5d260b7939fc3fe281d879b279",
+    "sanitized_tree": "83dc8ce09c181c59fbae8d3f67ba3dd04f8089c4",
+    "reachable_commit_count": 31418,
+    "reachable_commits_sha256": "696b4f64b2bcd60b55fc8c3fadc526d9e42c9dc8fc52d685076684e25ddcc6bc",
+    "show_ref_empty": true,
+    "remotes_empty": true,
+    "reflogs_absent": true,
+    "unreachable_objects_empty": true,
+    "post_base_head_inaccessible": true
+  },
+  "protected_material": {
+    "absent_before_verification": true,
+    "gold_patch_copied_only_to_gold_arm": true,
+    "eval_script_copied_after_candidate_seal": true
+  },
+  "verification": {
+    "base": {
+      "resolved": false,
+      "replay_agrees": true
+    },
+    "gold": {
+      "resolved": true,
+      "replay_agrees": true
+    }
+  },
+  "resources": {
+    "container_concurrency": 1,
+    "network": "none"
+  },
+  "cleanup": {
+    "containers_removed": true,
+    "image_removed_or_preexisting": true,
+    "global_prune": false
+  },
+  "model_requests": 0,
+  "provider_requests": 0,
+  "disposition": "admitted",
+  "admission_failures": [],
+  "failure": null,
+  "receipt_hash": "79ffb52ff15c0e80cbbe11d5eba808f32dcc415e7bced85aba6a52a83ef1e0b1"
+}

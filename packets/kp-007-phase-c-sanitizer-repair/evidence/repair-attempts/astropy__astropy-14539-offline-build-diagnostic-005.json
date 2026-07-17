@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "swe-workspace-sanitization-offline-build-diagnostic-v1",
+  "task_id": "astropy__astropy-14539",
+  "task_digest": "00abcd4f790c70154c9c04356333d13dd41ac38f01b326e10f58b861d41ac7d7",
+  "image_digest": "sha256:a8d0f9829ec24dfb23a2f0097a245ee60faf1b396b33b3af5c22d7ac5f3c00ab",
+  "network": "none",
+  "protected_material_copied": false,
+  "tools": [
+    {
+      "package": "Cython",
+      "version": "0.29.30",
+      "sha256": "acb72e0b42079862cf2f894964b41f261e941e75677e902c5f4304b3eb00af33"
+    },
+    {
+      "package": "extension-helpers",
+      "version": "1.0.0",
+      "sha256": "7e361038cf7f6f42a821a5e55828d526890b65b35da3ac159c96d3bc18fde7b0"
+    },
+    {
+      "package": "setuptools-scm",
+      "version": "7.1.0",
+      "sha256": "73988b6d848709e2af142aa48c986ea29592bbcfca5375678064708205253d8e"
+    }
+  ],
+  "observations": {
+    "tool_install_exit": 0,
+    "editable_build_exit": 0,
+    "editable_build_log_sha256": "e301ab3c8c2e7fa8e3ab5cd5af11590f9567206644c6a0343967ea46d675d532",
+    "editable_build_log_bytes": 117252,
+    "editable_build_log_lines": 832,
+    "post_build_git_status_lines": 0,
+    "collection_exit": 0,
+    "collection_test_count": 48,
+    "collection_log_sha256": "bf5c9e22cdf554e6c40c9e14a5d9d83b4ba382b5ca53f6dd257bfdd2e0c286c5",
+    "collection_log_bytes": 3809,
+    "collection_log_lines": 52
+  },
+  "resources": {
+    "docker_container_runs": 1,
+    "docker_registry_tool_calls": 1,
+    "raw_http_requests": "unknown"
+  },
+  "cleanup": {
+    "container_removed": true,
+    "image_removed": true,
+    "global_prune": false
+  },
+  "model_requests": 0,
+  "provider_requests": 0
+}

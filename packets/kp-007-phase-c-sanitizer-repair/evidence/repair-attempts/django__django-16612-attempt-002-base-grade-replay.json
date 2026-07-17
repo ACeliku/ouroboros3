@@ -1,0 +1,19 @@
+{
+  "arm": "base",
+  "fail_to_pass": {
+    "failure": 2,
+    "success": 0
+  },
+  "kind": "swe-task-zero-model-grade-v1",
+  "pass_to_pass": {
+    "failure": 0,
+    "success": 335
+  },
+  "patch_successfully_applied": true,
+  "raw_test_names_retained": false,
+  "resolved": false,
+  "schema_version": 1,
+  "task_digest": "2e5ce07338f23d3f193bb94a2c37aedfc0a109d9ec3bc0cd5d3624e2d3b10847",
+  "task_id": "django__django-16612",
+  "test_log_sha256": "6940ce3ed68802f28632fc36d1404d081b32b80b63dca002e851f7aa9f18604a"
+}

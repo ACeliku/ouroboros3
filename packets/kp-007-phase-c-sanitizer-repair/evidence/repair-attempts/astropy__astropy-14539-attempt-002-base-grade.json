@@ -1,0 +1,19 @@
+{
+  "arm": "base",
+  "fail_to_pass": {
+    "failure": 2,
+    "success": 0
+  },
+  "kind": "swe-task-zero-model-grade-v1",
+  "pass_to_pass": {
+    "failure": 46,
+    "success": 0
+  },
+  "patch_successfully_applied": true,
+  "raw_test_names_retained": false,
+  "resolved": false,
+  "schema_version": 1,
+  "task_digest": "00abcd4f790c70154c9c04356333d13dd41ac38f01b326e10f58b861d41ac7d7",
+  "task_id": "astropy__astropy-14539",
+  "test_log_sha256": "147b6127b33fc6e17bf4bfef919e5bcc2ab5dc27c384dcbd969fcd1d6b46b39a"
+}
