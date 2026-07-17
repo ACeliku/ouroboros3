@@ -43,7 +43,7 @@
       "target_path": ".github/workflows/ci.yml",
       "v1_path": ".github/workflows/ci.yml",
       "v1_sha256": "8767333279143dafbb9dda2905164936d3d558af508a037fc0c2e686f738b68d",
-      "target_sha256": "5c5726f7ab4e528b745a1bb1317bc936ae45d867febbb905a25d57528ca69a90",
+      "target_sha256": "3c63e99bf8e6a0cb937e34f8bcc0d723f2dc4ce2d99e9dea66101e4ecfe3de36",
       "class": "adapted",
       "reason": "Retain the Windows/Node pipeline and LFS checkout; add exact source verification before the v2 test and verifier chains."
     },

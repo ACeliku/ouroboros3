@@ -15,6 +15,30 @@ jobs:
         with:
           fetch-depth: 0
           lfs: true
+      - name: Checkout frozen v1 archive
+        uses: actions/checkout@v4
+        with:
+          repository: ACeliku/MythicPiPhoenix
+          ref: a2e4c1950aaf0a1f302c891ae292d18ef8d517f5
+          path: runtime/archive/MythiPiPhonenix
+          fetch-depth: 0
+          persist-credentials: false
+          ssh-key: ${{ secrets.PHOENIX_ARCHIVE_DEPLOY_KEY }}
+      - name: Mount frozen v1 archive path
+        shell: powershell
+        run: |
+          $archiveRoot = Join-Path $env:GITHUB_WORKSPACE 'runtime\archive'
+          if (Test-Path -LiteralPath 'B:\') {
+            throw 'Unexpected B: drive exists before archive mount'
+          }
+          subst B: $archiveRoot
+          $head = git -C 'B:\MythiPiPhonenix' rev-parse HEAD
+          if ($head -ne 'a2e4c1950aaf0a1f302c891ae292d18ef8d517f5') {
+            throw "v1 archive checkout differs: $head"
+          }
+          if (git -C 'B:\MythiPiPhonenix' status --porcelain) {
+            throw 'v1 archive checkout is dirty'
+          }
       - uses: actions/setup-node@v4
         with:
           node-version: '22.14.0'

@@ -182,6 +182,34 @@ This receipt authorizes only the owner-approved S8 external actions against the
 frozen target. It does not sign a measurement lane, authorize live model spend,
 or make configured GitHub state evidence before creation and push execute.
 
+## First Push Failure And Retry Boundary
+
+- The first repository instance was created private and received exact
+  `main:main` commit `4e44b37b8cfd60c722eaaf77dc8c701fbb46596d`
+  without force, deletion, or mirror flags. Three LFS objects uploaded and the
+  remote ref matched.
+- GitHub Actions run `29575450145` reached `npm test` and failed after 2m40s.
+  Five hosted-only failures all had one cause: the runner did not have the
+  private v1 archive at frozen path `B:/MythiPiPhonenix`. S3, S4c, S5, and S6
+  source-bound checks could not read the archive. The default verification
+  stage was consequently skipped.
+- Configured CI had been proven only in local clean clones where the archive
+  volume existed. Treating that as hosted execution evidence was an L2
+  prediction error. The failed run is preserved rather than retried in place.
+- The failed repository was renamed
+  `ACeliku/ouroboros3-bootstrap-failed-20260717`, described as non-active, and
+  archived private. Its failed run remains externally inspectable.
+- The repair uses a dedicated read-only v1 deploy key and a second
+  `actions/checkout` pinned to archive commit
+  `a2e4c1950aaf0a1f302c891ae292d18ef8d517f5`. CI places that checkout under
+  ignored `runtime/archive/`, mounts its parent as `B:`, verifies exact HEAD and
+  clean state, and then retains the original `npm test` and `npm run verify`
+  commands. No archive byte is copied into Ouroboros3 Git history.
+- The canonical repository will be recreated only after the repair passes all
+  local verifiers. Its repository secret receives the temporary private key
+  before the actual first push; the local private key is deleted after a
+  successful hosted run.
+
 ## CLAIMS
 
 - `CLAIM-S8-FREEZE-001`: the observed environment can execute the owner-
