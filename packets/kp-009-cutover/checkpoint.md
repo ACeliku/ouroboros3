@@ -427,3 +427,34 @@ and does not admit S8.
 - Direct pre-repair synthetic-head replay returned the S5 and S6 source Git
   boundary errors for exact imported commit `a2e4c195...`.
 - `test/s5-freeze.test.mjs` and `test/s6-freeze.test.mjs` exact-head cases.
+
+## Replacement Candidate Reconstruction
+
+Replacement candidate `9adc59cadcb53c64d0c53867d3dd38fa373760e6`
+was reconstructed by the repository-owned clean-clone verifier in one
+106.0-second invocation with zero setup retries. The disposable clone used
+`--no-local --no-hardlinks`, matched the exact source commit, reused no local
+objects, had no alternates file, and was removed after completion.
+
+Install, admitted-source bootstrap and verification, all 563 tests, the
+25-stage default chain, Git LFS fsck, strict Git fsck, zero-unreachable
+inspection, and final clean status passed. Candidate `9adc59c...` supersedes
+`aeee8af...`; the earlier candidate reconstruction and hosted failure remain
+preserved. S8 is still active and unadmitted pending exact-head hosted CI and
+the live verifier.
+
+## CLAIMS
+
+- `CLAIM-S8-RECONSTRUCTION-003`: replacement candidate
+  `9adc59cadcb53c64d0c53867d3dd38fa373760e6` is reconstructable from
+  reachable Git and LFS history without local object reuse.
+- `CLAIM-S8-RECONSTRUCTION-004`: the replacement retains the failed hosted
+  attempt, frozen target bytes, and unsigned zero-request boundary.
+
+## EVIDENCE
+
+- `npm run clean-clone:verify` pass at replacement candidate
+  `9adc59cadcb53c64d0c53867d3dd38fa373760e6`.
+- Clean-clone receipt fields: exact source/clone identity, no alternates, zero
+  unreachable objects, and passing install, source, tests, verify, LFS, fsck,
+  and clean-status checks.

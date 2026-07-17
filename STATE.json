@@ -1276,7 +1276,8 @@
       "deviation_grade": "L2",
       "implementation_candidate": {
         "status": "candidate-pass",
-        "candidate_commit": "aeee8af77578b6b935c8c18bc2edab06f970492e",
+        "candidate_commit": "9adc59cadcb53c64d0c53867d3dd38fa373760e6",
+        "superseded_candidate_commit": "aeee8af77578b6b935c8c18bc2edab06f970492e",
         "first_push_commit": "018040c3bec41c6486024263ad19756121e2c941",
         "first_push_ci_database_id": 29576202530,
         "first_push_ci_attempt": 2,
