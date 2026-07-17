@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "kind": "artifact-transfer-synthetic-source-v1",
+  "record_class": "synthetic_disconfirmation",
+  "claim_boundary": "Synthetic instrument fixture only; contains no model or benchmark result.",
+  "repository_commit": "0000000000000000000000000000000000000000",
+  "donor_contract": {
+    "stable_policy_id": "synthetic/luna-scout/fixed-v1",
+    "protocol_ref": "synthetic://donor-protocol-v1",
+    "protocol_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "contract_ref": "synthetic://phoenix-scout-contract-v1",
+    "contract_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "recipient_contract": {
+    "ref": "synthetic://bounded-recipient-contract-v1",
+    "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+    "budget_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+    "stopping_rule_id": "synthetic-single-attempt-no-repair-v1",
+    "tools": ["read", "edit", "shell"],
+    "delegation_disabled": true
+  },
+  "verifier": {
+    "verifier_id": "synthetic-protected-verifier-v1",
+    "tests_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+    "exposed_to_recipient": false
+  },
+  "tasks": [
+    {
+      "task_id": "synthetic-a-01",
+      "benchmark_id": "domain_a",
+      "phase": "screen",
+      "benchmark_stratum": null,
+      "task_checkpoint_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "artifact_content": {
+        "diagnosis": "The fixture exposes one bounded dependency mismatch.",
+        "facts": ["A declared interface and observed input shape differ."],
+        "constraints": ["The recipient must preserve the public interface."],
+        "evidence_handles": ["synthetic://domain-a/task-01/input-shape"],
+        "hypotheses": ["A local adapter may reconcile the shape."],
+        "suggested_checks": ["Compare the declared and observed dimensions."],
+        "uncertainties": ["The upstream producer may have another valid shape."],
+        "unresolved_gaps": ["No upstream contract is available in this fixture."]
+      }
+    },
+    {
+      "task_id": "synthetic-a-02",
+      "benchmark_id": "domain_a",
+      "phase": "screen",
+      "benchmark_stratum": null,
+      "task_checkpoint_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "artifact_content": {
+        "diagnosis": "The fixture contains a boundary-condition mismatch.",
+        "facts": ["The observed range includes an empty input."],
+        "constraints": ["Non-empty behavior must remain unchanged."],
+        "evidence_handles": ["synthetic://domain-a/task-02/empty-case"],
+        "hypotheses": ["An explicit empty-case branch may be required."],
+        "suggested_checks": ["Inspect behavior at zero and one element."],
+        "uncertainties": ["The empty input may be invalid upstream."],
+        "unresolved_gaps": ["The fixture omits upstream validation policy."]
+      }
+    },
+    {
+      "task_id": "synthetic-b-01",
+      "benchmark_id": "domain_b",
+      "phase": "screen",
+      "benchmark_stratum": null,
+      "task_checkpoint_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "artifact_content": {
+        "diagnosis": "The fixture exposes inconsistent state ordering.",
+        "facts": ["One state transition occurs before its prerequisite."],
+        "constraints": ["All externally visible events retain their names."],
+        "evidence_handles": ["synthetic://domain-b/task-01/transition-order"],
+        "hypotheses": ["The prerequisite transition may need to move earlier."],
+        "suggested_checks": ["Trace prerequisite and dependent transitions."],
+        "uncertainties": ["A hidden caller may depend on the current order."],
+        "unresolved_gaps": ["Caller ordering assumptions are unavailable."]
+      }
+    },
+    {
+      "task_id": "synthetic-b-02",
+      "benchmark_id": "domain_b",
+      "phase": "screen",
+      "benchmark_stratum": null,
+      "task_checkpoint_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "artifact_content": {
+        "diagnosis": "The fixture contains a normalization mismatch.",
+        "facts": ["Equivalent labels arrive with different casing."],
+        "constraints": ["Original labels remain available for display."],
+        "evidence_handles": ["synthetic://domain-b/task-02/label-casing"],
+        "hypotheses": ["Comparison may require a normalized view."],
+        "suggested_checks": ["Compare canonical and original label forms."],
+        "uncertainties": ["Locale-specific casing is not represented."],
+        "unresolved_gaps": ["The fixture does not define locale behavior."]
+      }
+    }
+  ],
+  "recipient_cells": [
+    { "model": "gpt-5.6-terra", "effort": "medium" },
+    { "model": "gpt-5.6-terra", "effort": "high" }
+  ],
+  "outcomes": [
+    { "task_id": "synthetic-a-01", "cell_id": "gpt-5.6-terra|medium", "matched": 1, "crossed": 0, "null": 0 },
+    { "task_id": "synthetic-a-01", "cell_id": "gpt-5.6-terra|high", "matched": 1, "crossed": 1, "null": 1 },
+    { "task_id": "synthetic-a-02", "cell_id": "gpt-5.6-terra|medium", "matched": 1, "crossed": 0, "null": 0 },
+    { "task_id": "synthetic-a-02", "cell_id": "gpt-5.6-terra|high", "matched": 1, "crossed": 0, "null": 1 },
+    { "task_id": "synthetic-b-01", "cell_id": "gpt-5.6-terra|medium", "matched": 1, "crossed": 0, "null": 0 },
+    { "task_id": "synthetic-b-01", "cell_id": "gpt-5.6-terra|high", "matched": 1, "crossed": 1, "null": 1 },
+    { "task_id": "synthetic-b-02", "cell_id": "gpt-5.6-terra|medium", "matched": 0, "crossed": 0, "null": 0 },
+    { "task_id": "synthetic-b-02", "cell_id": "gpt-5.6-terra|high", "matched": 1, "crossed": 0, "null": 1 }
+  ],
+  "recipient_cost_usd": {
+    "gpt-5.6-terra|medium": { "matched": 0.021, "crossed": 0.02, "null": 0.018 },
+    "gpt-5.6-terra|high": { "matched": 0.043, "crossed": 0.041, "null": 0.04 }
+  },
+  "artifact_generation_provider_usd": 0.01,
+  "zero_marginal_components": {
+    "tool_execution_usd": 0,
+    "verification_usd": 0,
+    "human_attention_usd": 0
+  }
+}

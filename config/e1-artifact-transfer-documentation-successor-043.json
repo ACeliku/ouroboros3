@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "experiment_id": "e1-043-artifact-transfer-documentation-successor",
+  "protocol_revision": 1,
+  "classification": "EXPERIMENT",
+  "recorded_at": "2026-07-15T10:07:07.2964620Z",
+  "baseline_commit": "61d9a51bd7bff1ce15989cf3d1e2e061e1f9896a",
+  "owner_direction_ref": "knowledge-packets/kp-002-delegation-economics/checkpoint.md#e1-043-artifact-transfer-documentation-successor-preregistration",
+  "observed_problem": "The roadmap, two paper drafts, and packet records contain pieces of the intended design but do not state one consistent distinction among specialist artifacts, policy joints, recipient solutions, raw evidence archives, and tensor cells. Both drafts also retain superseded seven-pair pilot values after the completed ten-pair projection was committed.",
+  "hypothesis": "One canonical packet design note, linked from the roadmap and reconciled into both drafts and the claim audit, can remove stale empirical values and freeze the artifact-transfer claim boundary without creating model evidence, changing an estimator, or implying access to hidden chain of thought.",
+  "source_bindings": {
+    "product_projection_manifest": {
+      "ref": "knowledge-packets/kp-002-delegation-economics/evidence/paper-product-pilot-projection-v1/manifest.json",
+      "raw_sha256": "2664401b6b0294b7c658867a085ea5d831b1d16c1a99331f382fefcf227bfc32",
+      "bytes": 22695,
+      "projection_hash": "6034859d0000d84f7bffab366d8c1ea162631c9f1bd8894f0928ddf44c181e5c",
+      "manifest_hash": "8dce7cd14872d1417279025e5aadcd5012badb05ca8a56d12fe7ebec0b070682"
+    },
+    "pilot_statistics": {
+      "ref": "knowledge-packets/kp-002-delegation-economics/evidence/paper-product-pilot-projection-v1/statistics.json",
+      "raw_sha256": "e0bfef6f7997a5a2d284066b3bd63afc772dac7c6b47782d88a4734831fd58cc"
+    },
+    "pilot_costs": {
+      "ref": "knowledge-packets/kp-002-delegation-economics/evidence/paper-product-pilot-projection-v1/cost-summary.json",
+      "raw_sha256": "8dd1eaa3e67a9c19290cab33c8710a8322590e02fda93544cb990fccd4b7df71"
+    },
+    "pilot_delegation": {
+      "ref": "knowledge-packets/kp-002-delegation-economics/evidence/paper-product-pilot-projection-v1/delegation-summary.json",
+      "raw_sha256": "9e309875f26fcffe7f078fc8cbd5dd829df1b917e0ba885fec2dae77777f51e5"
+    },
+    "scout_contract": {
+      "ref": ".omp/agents/phoenix_scout.md",
+      "raw_sha256": "0f4a2b4affc5dfc1900da14f47dd920166a328ff87963a7e53c85f5c31b3b544",
+      "bytes": 827
+    },
+    "roadmap": {
+      "ref": "docs/roadmap.md",
+      "raw_sha256": "bd4da5cec03434a97c3bbf3f7bc7b78ae3eda803587a928e05babd72967af2fd",
+      "bytes": 20994
+    }
+  },
+  "final_pilot_values": {
+    "pair_count": 10,
+    "row_count": 20,
+    "adaptive_successes": 9,
+    "native_successes": 8,
+    "n11": 7,
+    "n10": 2,
+    "n01": 1,
+    "n00": 0,
+    "exact_two_sided_mcnemar_p": 1,
+    "marginal_logit_lift": 0.8109302162163288,
+    "paired_discordance_log_odds": 0.6931471805599453,
+    "headroom_normalized_lift": 0.5,
+    "adaptive_mean_complete_cost_usd": 0.35658012,
+    "native_mean_complete_cost_usd": 0.4027934,
+    "complete_cost_mean_ratio": 0.8852680307075538,
+    "adaptive_zero_child_pairs": 4,
+    "adaptive_total_children": 8,
+    "preserved_product_bundle_losses": 3,
+    "actual_subscription_spend_status": "unknown",
+    "worker_counterfactual_necessity": "unknown",
+    "claim_scope": "underpowered product-bundle pilot"
+  },
+  "documentation_contract": {
+    "analysis_objects": {
+      "specialist_artifact": "A bounded, task-specific, receipt-bound external information object generated under the fixed Luna phoenix_scout contract.",
+      "recipient_solution": "The recipient system's fresh candidate output, patch, or command sequence produced after receiving its assigned context condition.",
+      "raw_archive": "Immutable evidence containing artifacts, candidate outputs, transcripts, receipts, verifier outcomes, usage, exclusions, and replay material.",
+      "tensor_cell": "A derived effect-and-uncertainty summary over task observations for a fixed benchmark, categorical recipient system, effort, and controlled policy contrast; it contains no solution text."
+    },
+    "artifact_content": {
+      "admitted": [
+        "task diagnosis and relevant facts",
+        "constraints and likely failure modes",
+        "evidence handles or bounded observations",
+        "candidate hypotheses and suggested checks",
+        "explicit uncertainty and unresolved gaps"
+      ],
+      "forbidden": [
+        "protected tests or verifier outputs",
+        "a finished patch or final executable answer",
+        "a final command sequence selected as the solution",
+        "reward or outcome information",
+        "claims of hidden chain-of-thought access or transplantation"
+      ],
+      "interpretation": "If a future artifact contains a complete answer, that intervention must be relabeled as answer or oracle-context injection rather than specialist-information transfer."
+    },
+    "policy_dimensions": [
+      { "id": "D1", "name": "context admission", "examples": ["artifact identity", "context selection", "ordering", "exclusion"] },
+      { "id": "D2", "name": "worker instructions", "examples": ["role contract", "specialist objective"] },
+      { "id": "D3", "name": "model routing", "examples": ["fixed route", "task-feature route"] },
+      { "id": "D4", "name": "effort routing", "examples": ["fixed effort", "task-feature effort"] },
+      { "id": "D5", "name": "tool authority", "examples": ["minimal tools", "additional admitted tool"] },
+      { "id": "D6", "name": "budgets", "examples": ["context", "output", "request", "cost"] },
+      { "id": "D7", "name": "topology and agent selection", "examples": ["delegation availability", "profile selection", "fan-out", "persistence"] },
+      { "id": "D8", "name": "disposition", "examples": ["accept", "verify", "repair", "escalate"] },
+      { "id": "D9", "name": "session and cache", "examples": ["fresh session", "persistent session", "cache policy"] }
+    ],
+    "first_artifact_experiment": {
+      "changed_joint": "D1 context admission",
+      "conditions": {
+        "matched": "Task A receives the immutable artifact generated for Task A.",
+        "crossed": "Task A receives a genuine artifact generated for another task under a reward-blind deterministic derangement.",
+        "null": "Task A receives no specialist artifact."
+      },
+      "primary_contrast": "matched versus crossed artifact specificity",
+      "secondary_contrasts": ["matched versus null total context effect", "crossed versus null nonspecific context or priming effect"],
+      "frozen_within_cell": ["task", "checkpoint", "recipient contract", "tools", "budget", "verifier", "stopping rule", "delegation disabled"],
+      "recipient_factors": ["categorical recipient model", "separate effort level"],
+      "domain_claim": "Two admitted benchmarks could support only two-domain consistency or reversal, not broad transfer.",
+      "policy_claim": "A fixed donor policy can establish artifact transfer and recipient utilization only, not policy transfer."
+    },
+    "research_sequence": [
+      "artifact transfer: whether task-specific external information causally helps",
+      "recipient utilization: which categorical recipient systems and efforts can exploit it",
+      "artifact-effort substitution: what fixed-effort recipient outcomes are replaced by artifact-assisted lower-effort outcomes without assuming monotonicity",
+      "policy transfer: whether a later controlled donor-policy or representation joint produces broadly useful artifacts",
+      "heritability: whether a later fine-tuning carrier preserves useful information"
+    ]
+  },
+  "required_document_changes": [
+    "Create knowledge-packets/kp-002-delegation-economics/design/artifact-transfer.md as the canonical prose explanation of artifacts, solutions, archives, tensor cells, policy joints, the first intervention, and later claim stages.",
+    "Link docs/roadmap.md to the canonical design note and clarify that D3 and D4 are policy dimensions operationally but categorical recipient factors when D1 is the treatment.",
+    "Replace all current seven-pair paper values with the exact final ten-pair projection and mark Phase 2 complete.",
+    "Add the matched/crossed/null artifact-transfer protocol and its no-hidden-chain-of-thought language to both papers without claiming empirical artifact data.",
+    "Update paper_claim_audit.md so final pilot materialization is supported or pilot-only and artifact transfer remains a preregistered prediction or proposed experiment.",
+    "Update packet checkpoint and summary without rewriting earlier historical observations."
+  ],
+  "cheapest_disconfirmation": [
+    "Every final pilot number in both manuscripts must match the committed generated statistics, cost, delegation, and manifest files.",
+    "The current-status prose in all three paper files must contain no 6/7, 5/7, seven-pair, fourteen-row, 0.3622134143, 0.4178501429, 45910aaf, or 7151a46b value presented as current evidence.",
+    "The canonical design note and both drafts must state that tensor cells contain derived summaries rather than solution text and that raw archives retain candidate outputs and artifacts.",
+    "The artifact schema prose must reject protected tests, verifier outputs, rewards, finished patches, final command sequences, and hidden-chain-of-thought claims.",
+    "The first intervention must vary only matched, crossed, or null context admission within a recipient cell; model and effort must be labeled recipient factors rather than inferred capability ranks.",
+    "The claim audit must classify the three-condition design as future-facing and must not classify artifact transfer, policy transfer, or heritability as supported.",
+    "Existing deterministic paper regeneration and full repository verification must pass with zero model requests and zero benchmark runs."
+  ],
+  "implementation_boundary": {
+    "allowed_surfaces": [
+      "config/e1-artifact-transfer-documentation-successor-043.json",
+      "docs/roadmap.md",
+      "draft papers/lift_tensor_methods.md",
+      "draft papers/transfer_signatures_v0_2.md",
+      "draft papers/paper_claim_audit.md",
+      "knowledge-packets/kp-002-delegation-economics/design/artifact-transfer.md",
+      "knowledge-packets/kp-002-delegation-economics/checkpoint.md",
+      "knowledge-packets/kp-002-delegation-economics/SUMMARY.md"
+    ],
+    "model_requests": 0,
+    "benchmark_runs": 0
+  },
+  "hard_gates": [
+    "Commit this protocol and checkpoint preregistration before changing any documentation surface.",
+    "Do not edit canonical run evidence, generated projection outputs, estimators, simulations, evaluators, model routes, profiles, benchmark admission, or runtime authority.",
+    "Do not call the candidate 12-cell grid admitted; configured syntax and historical receipt observations are not a common recipient contract.",
+    "Do not claim hidden chain-of-thought access, a measured artifact effect, policy transfer, capability ordering, benchmark transfer, heritability, or a general winner.",
+    "Publication and external submission remain unauthorized."
+  ],
+  "stopping_rule": "After the committed protocol, update only the allowed documentation surfaces, run exact stale-value and claim-boundary checks, regenerate both existing paper pipelines without changing their outputs, run full repository verification, record the observation, and commit. Any empirical hash, estimator, or generated-output change is a protocol deviation and stops the correction.",
+  "claim_boundary": "E1-043 may make the repository's existing evidence and future artifact-transfer design understandable and internally consistent. It creates no artifact-transfer observation, no admitted recipient grid, no second benchmark, and no authority for a live request."
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "benchmark-adapter-fixture-set-v1",
+  "tasks": [
+    {
+      "adapter_id": "tb21-shape-adapter-v1",
+      "benchmark_id": "terminal-bench-2.1-shape-fixture",
+      "source_identity": {
+        "repository": "local-synthetic-fixture",
+        "version": "v1",
+        "dataset": "tb21-shape",
+        "fixture_only": true
+      },
+      "task_id": "tb-shape-write-status",
+      "instruction": "Write the requested status artifact into the writable candidate.",
+      "candidate_kind": "filesystem_snapshot",
+      "base_candidate": "",
+      "reference_candidate": "status=ready\n",
+      "oracle_candidate": "status=ready\n",
+      "protected_expected_sha256": "c09da94f6a42f05a32e3450594baa261a12a4ff53b301e764ce6172290b0cc15",
+      "verifier_id": "tb-shape-verifier-v1",
+      "tools": ["candidate_write"]
+    },
+    {
+      "adapter_id": "swe-bench-shape-adapter-v1",
+      "benchmark_id": "swe-bench-verified-shape-fixture",
+      "source_identity": {
+        "repository": "local-synthetic-fixture",
+        "version": "v1",
+        "dataset": "swe-bench-verified-shape",
+        "fixture_only": true
+      },
+      "task_id": "swe-shape-fix-value",
+      "instruction": "Return a unified diff that changes the broken fixture value to the required value.",
+      "candidate_kind": "unified_diff",
+      "base_candidate": "",
+      "reference_candidate": "diff --git a/value.txt b/value.txt\n--- a/value.txt\n+++ b/value.txt\n@@ -1 +1 @@\n-broken\n+fixed\n",
+      "oracle_candidate": "diff --git a/value.txt b/value.txt\n--- a/value.txt\n+++ b/value.txt\n@@ -1 +1 @@\n-broken\n+fixed\n",
+      "protected_expected_sha256": "cd92832b48a328f8c7f5e62c4334c08733b581ef2a5e07ed88f346e4faa0e65f",
+      "verifier_id": "swe-shape-verifier-v1",
+      "tools": ["candidate_patch"]
+    }
+  ]
+}

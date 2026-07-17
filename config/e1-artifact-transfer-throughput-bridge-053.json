@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "kind": "artifact-transfer-throughput-bridge-protocol-v1",
+  "experiment_id": "e1-053-artifact-transfer-throughput-bridge",
+  "classification": "EXPERIMENT",
+  "recorded_at": "2026-07-15T14:32:41.5026655Z",
+  "baseline_commit": "80357c560adf60d634e64589f06d019fe92f7348",
+  "owner_goal_ref": "active persistent goal on 2026-07-15",
+  "observed_problem": {
+    "future_execution_risk": "The next artifact-transfer experiment needs a common pre-spend boundary and a protocol-driven three-condition run spine before any live route or task is admitted.",
+    "runner_census": {
+      "run_script_count": 10,
+      "run_script_lines": 6193,
+      "largest_live_runner_count": 5,
+      "largest_live_runner_lines": 4350,
+      "successor_module_count": 9,
+      "successor_module_lines": 1698,
+      "files_referencing_successor": 36,
+      "npm_script_count": 73
+    },
+    "preserved_product_cohort_exclusions": {
+      "total_projection_rows": 13,
+      "infrastructure_exclusions": 9,
+      "classes": [
+        "usage_transport",
+        "record_identity",
+        "result_schema",
+        "runtime_capability",
+        "lifecycle_timeout",
+        "quota_capacity",
+        "lifecycle_empty_result",
+        "tool_output_accounting",
+        "provider_transport_completion"
+      ]
+    },
+    "current_artifact_transfer_boundary": {
+      "admitted_common_recipient_cells": 0,
+      "selected_design_id": null,
+      "second_benchmark_admitted": false,
+      "empirical_artifact_evidence": false,
+      "live_execution_authorized": false
+    }
+  },
+  "hypothesis": "A small additive readiness evaluator and deterministic no-live run planner can compile every preserved infrastructure failure class into prospective gates and eliminate experiment-specific run-spine design without changing any historical runner, verifier, replay, scientific estimand, reward, or cost.",
+  "strategy_decision": {
+    "selected": "additive pre-spend battery plus no-live matched/crossed/null planner",
+    "rejected_now": [
+      "rewrite historical runners",
+      "replace successor modules with a registry",
+      "merge primary verification with independent replay",
+      "prune one-shot npm commands"
+    ],
+    "reason": "Only the additive path can improve the next prospective experiment while keeping every historical implementation as a compatibility oracle. Registry consolidation has no demonstrated effect on valid executions per unit cost."
+  },
+  "source_bindings": {
+    "scientific_protocol": {
+      "ref": "config/e1-artifact-transfer-zero-request-launch-package-044.json",
+      "raw_sha256": "0c428629045fa4781b9a5a4b1e0ab2b4ec235b9fb4511d7f18e2c89690c7a675",
+      "canonical_sha256": "cf185ebbf68a2a5039dd46ee6dd5c6f3bcb0914f0ae5822e66339147ff8ee41e",
+      "bytes": 34256
+    },
+    "route_census": {
+      "ref": "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/route-census.json",
+      "raw_sha256": "d67b450355442b3e31cf961592c61d128276be83775ff961b856e1f0ffa000af",
+      "admitted_common_recipient_cells": 0
+    },
+    "excluded_attempts": {
+      "ref": "knowledge-packets/kp-002-delegation-economics/evidence/paper-product-pilot-projection-v1/excluded-attempts.jsonl",
+      "raw_sha256": "16a0eb4f7ca94409e78857d41ae902537298fc728e6e6a9fd36cf2ecf742b058"
+    },
+    "artifact_schema": {
+      "ref": "knowledge-packets/kp-002-delegation-economics/contracts/artifact-transfer-artifact.schema.json",
+      "raw_sha256": "b2ec1d4062830a2255a4750986e32cb22652b4b0b5c35c646d7c816eb94588f1"
+    },
+    "observation_schema": {
+      "ref": "knowledge-packets/kp-002-delegation-economics/contracts/artifact-transfer-observation.schema.json",
+      "raw_sha256": "5782b7a8b13f7808b6b814f2a06ccd7ef67755ea44b87bb8ce9fb4d87aabff99"
+    },
+    "synthetic_fixture": {
+      "ref": "fixtures/artifact-transfer-synthetic-v1.json",
+      "raw_sha256": "4f2578e39561731b1eb70cc6843370ac8236308a9626e07299763a9e34c5799d"
+    },
+    "constitution": {
+      "ref": "docs/constitution.md",
+      "raw_sha256": "d6c860e1935eb07b23293ca08f2fbc21f7ac8640c1337b3ba079b7fb5f65566f"
+    },
+    "driver_policy": {
+      "ref": "config/driver-runtime-policy.json",
+      "raw_sha256": "d11c799a3105f4ea7f2541184889398f41959e6eef18bddc1c7a8417307d3133",
+      "model": "gpt-5.6-sol",
+      "effort": "medium"
+    }
+  },
+  "treatment_identity": {
+    "stable_treatment_policy_id": "artifact-context-admission/matched-crossed-null-v1",
+    "scientific_protocol_ref": "config/e1-artifact-transfer-zero-request-launch-package-044.json",
+    "implementation_protocol_ref": "config/e1-artifact-transfer-throughput-bridge-053.json",
+    "changed_joint": "D1 context admission",
+    "conditions": ["matched", "crossed", "null"],
+    "primary_contrast": "matched versus crossed artifact specificity",
+    "donor_policy_fixed": true,
+    "policy_transfer_claim": false
+  },
+  "pre_spend_contract": {
+    "required_check_ids": [
+      "repository_protocol_bindings",
+      "task_image_verifier_viability",
+      "local_container_resources",
+      "dns_provider_readiness",
+      "quota_capacity",
+      "route_effort_identity",
+      "tool_schema_lifecycle_fixtures",
+      "complete_cost_readiness"
+    ],
+    "statuses": ["pass", "blocked", "unknown", "not_run"],
+    "evidence_scopes": ["current", "historical", "synthetic", "none"],
+    "spend_gate": "Every required check must be pass with current evidence; unknown, historical-only, synthetic-only, blocked, omitted, duplicate, or not-run checks fail closed.",
+    "current_expected_result": "not_ready_for_spend"
+  },
+  "run_plan_contract": {
+    "record_class": "synthetic_disconfirmation",
+    "task_is_independent_unit": true,
+    "task_concurrency": 1,
+    "container_concurrency": 1,
+    "donor_artifacts_generated_once_per_task": true,
+    "recipient_delegation_disabled": true,
+    "condition_order": "deterministic hash-selected permutation per task and recipient cell with no reward input",
+    "crossed_assignment": "reuse the frozen E1-044 within-benchmark-and-phase derangement",
+    "required_execution_hooks": [
+      "receipt_seal",
+      "primary_verifier",
+      "local_replay",
+      "archive_seal",
+      "independent_archive_replay",
+      "complete_cost_projection"
+    ],
+    "current_expected_result": "blocked_no_admitted_recipient_or_live_protocol",
+    "live_flag_behavior": "reject_before_network_model_docker_or_output"
+  },
+  "cheapest_disconfirmation": [
+    "A current battery with any unknown, synthetic-only, historical-only, blocked, omitted, duplicate, or not-run gate must reject spend readiness.",
+    "The synthetic planner must materialize exactly one donor step per task and three recipient conditions per task-cell with serial ordinals, deterministic crossed assignments, and all required hooks.",
+    "Hostile mutations to task/artifact binding, crossed mapping, route identity, delegation, concurrency, condition completeness, cost readiness, or replay hooks must fail closed.",
+    "The command must reject --live before creating output or invoking network, model, route, Docker, or benchmark surfaces.",
+    "E1-044, pilot, statistics, durability, all tests, all regenerators, and full repository verification must remain unchanged."
+  ],
+  "retained_outputs": [
+    "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-throughput-bridge-v1/census.json",
+    "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-throughput-bridge-v1/pre-spend-battery.json",
+    "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-throughput-bridge-v1/synthetic-execution-plan.json",
+    "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-throughput-bridge-v1/manifest.json"
+  ],
+  "allowed_implementation_surfaces": [
+    "lib/artifact-transfer-throughput.mjs",
+    "scripts/build-artifact-transfer-throughput-bridge.mjs",
+    "scripts/run-artifact-transfer-block.mjs",
+    "test/artifact-transfer-throughput.test.mjs",
+    "package.json",
+    "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-throughput-bridge-v1",
+    "knowledge-packets/kp-002-delegation-economics/checkpoint.md",
+    "knowledge-packets/kp-002-delegation-economics/SUMMARY.md",
+    "docs/roadmap.md"
+  ],
+  "forbidden": [
+    "change or remove any historical runner, successor module, record, archive, verifier, replay, result, reward, cost, estimand, task, route, profile, or scientific claim",
+    "share implementation between primary verification and independent replay",
+    "admit a recipient profile, route, model substitution, task cohort, second benchmark, dependency, live design, or powered cohort",
+    "make a model request, route probe, benchmark run, Docker benchmark run, credential expansion, public push, publication action, or irreversible external action",
+    "treat configured syntax, tariffs, model names, effort labels, synthetic fixtures, or historical role-specific receipts as common recipient admission",
+    "infer missing cost as zero or count repeated executions as independent tasks"
+  ],
+  "stopping_rule": "Commit this protocol before implementation. Stop on any source-binding, scientific-hash, historical-replay, privacy, test, or clean-state drift. After a passing zero-request package, stop for owner judgment before any live/profile/route/task/benchmark/design amendment."
+}

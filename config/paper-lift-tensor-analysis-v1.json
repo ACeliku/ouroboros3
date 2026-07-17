@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "experiment_id": "paper-lift-tensor-methods-reproduction-v1",
+  "protocol_revision": 4,
+  "classification": "EXPERIMENT",
+  "recorded_at": "2026-07-15T00:53:00.400Z",
+  "baseline_commit": "6ca46dd48271a0a2bfadb634c48b7ba553ac741a",
+  "owner_requirement_ref": "current-thread revised goal, Milestones 1-4, dated 2026-07-15",
+  "manuscripts": [
+    "draft papers/lift_tensor_methods.md",
+    "draft papers/transfer_signatures_v0_2.md"
+  ],
+  "environment_lock": {
+    "ref": "config/paper-lift-tensor-environment-lock-v1.json",
+    "canonical_sha256": "7a26704762c600a30e4f79ed7e64ccde54405b8da17dae94831ea65e03547264",
+    "file_sha256": "b2b44c2592d58330fdd2511d47e35c014ecd4c8d6901eea9b098ba1dcb622668",
+    "bytes": 870
+  },
+  "observed_problem": "The manuscripts require separate paired and marginal estimands plus reproducible Appendix A evidence, but the earlier claimed simulation program and source tables are absent from repository history. The prior numbers cannot be treated as evidence or reconstructed to fit prose.",
+  "hypothesis": "A dependency-free, seed-locked analysis can exactly reproduce finite-sample paired inference and can quantify scenario-specific tensor recovery without using pilot outcomes or implying that a sparse demonstration tensor establishes a transfer signature.",
+  "estimands": {
+    "marginal_success": {
+      "treatment": "treatment successes divided by admitted pairs",
+      "baseline": "baseline successes divided by admitted pairs",
+      "marginal_logit_lift": "logit(treatment marginal success) minus logit(baseline marginal success)",
+      "boundary_rule": "report the raw MLE as non-finite when either marginal is zero or one; a separately labeled Jeffreys +0.5 finite sensitivity value may be used for simulation recovery only"
+    },
+    "paired_discordance": {
+      "n10": "treatment success and baseline failure",
+      "n01": "treatment failure and baseline success",
+      "log_odds": "log(n10 / n01)",
+      "exact_test": "conditional two-sided exact binomial McNemar test with doubled smaller tail, capped at one",
+      "no_discordance_rule": "p equals one and the test is labeled uninformative when n10 + n01 equals zero",
+      "zero_cell_rule": "exact inference always uses raw cells; finite display log odds uses +0.5 in both discordant cells if either is zero, and raw cells remain visible"
+    },
+    "headroom_normalized_lift": {
+      "formula": "(treatment marginal success - baseline marginal success) / (1 - baseline marginal success)",
+      "boundary_rule": "undefined when baseline marginal success equals one"
+    },
+    "cost": {
+      "formula": "log(mean treatment complete cost / mean baseline complete cost)",
+      "aggregation": "ratio of arithmetic arm means, not mean pairwise log ratios",
+      "components": "compute separately for every admitted complete-cost component",
+      "missing_rule": "any missing component makes that component contrast unknown, never zero"
+    },
+    "frontier": {
+      "representation": "two-dimensional displacement vector of marginal accuracy difference and log mean-cost ratio",
+      "scalarization": false,
+      "dominance_rule": "one arm dominates only when it is weakly better on accuracy and weakly lower on cost with at least one strict inequality"
+    },
+    "scale_fragility": {
+      "rule": "report every non-finite boundary and every disagreement in availability or practical interpretation across marginal logit, headroom, discordance, and frontier summaries; do not choose a scale after observing results"
+    }
+  },
+  "appendix_tables": {
+    "A1": {
+      "title": "Exact two-sided McNemar power by paired sample size",
+      "method": "analytical enumeration over total discordances and treatment wins among discordances",
+      "alpha": 0.05,
+      "sample_sizes": [10, 20, 30, 40, 60, 89],
+      "scenarios": [
+        { "id": "moderate_sparse", "discordance_probability": 0.2, "treatment_win_probability_given_discordance": 0.7 },
+        { "id": "strong_sparse", "discordance_probability": 0.2, "treatment_win_probability_given_discordance": 0.8 },
+        { "id": "moderate_common", "discordance_probability": 0.4, "treatment_win_probability_given_discordance": 0.7 },
+        { "id": "strong_common", "discordance_probability": 0.4, "treatment_win_probability_given_discordance": 0.8 }
+      ]
+    },
+    "A2": {
+      "title": "Exact probability of at least one zero discordant cell",
+      "method": "closed-form multinomial probability",
+      "reuse_A1_grid": true
+    },
+    "A3": {
+      "title": "Scenario-based policy-signature recovery by tensor width and cell precision",
+      "method": "seeded Monte Carlo",
+      "replicates": 4096,
+      "seed": 1592639710,
+      "rng": "xoshiro128starstar with splitmix32 state expansion",
+      "designs": [
+        { "id": "demo_2x2x2_n10", "policies": 2, "models": 2, "benchmarks": 2, "pairs_per_cell": 10 },
+        { "id": "demo_2x2x2_n40", "policies": 2, "models": 2, "benchmarks": 2, "pairs_per_cell": 40 },
+        { "id": "narrow_4x3x3_n20", "policies": 4, "models": 3, "benchmarks": 3, "pairs_per_cell": 20 },
+        { "id": "width_8x3x3_n20", "policies": 8, "models": 3, "benchmarks": 3, "pairs_per_cell": 20 },
+        { "id": "precision_8x3x3_n40", "policies": 8, "models": 3, "benchmarks": 3, "pairs_per_cell": 40 },
+        { "id": "precision_8x3x3_n80", "policies": 8, "models": 3, "benchmarks": 3, "pairs_per_cell": 80 },
+        { "id": "resourced_12x3x3_n40", "policies": 12, "models": 3, "benchmarks": 3, "pairs_per_cell": 40 }
+      ],
+      "data_generating_process": {
+        "baseline_logit_center": -0.4054651081081643,
+        "model_logit_span": 0.6,
+        "benchmark_logit_span": 0.6,
+        "policy_main_sd": 0.35,
+        "policy_model_sd": 0.2,
+        "policy_benchmark_sd": 0.2,
+        "cell_residual_sd": 0.1,
+        "positive_pairing_fraction": 0.5,
+        "cell_estimator": "Jeffreys +0.5 marginal logit sensitivity estimator",
+        "true_general_lift": "mean latent logit lift across model and benchmark cells for each policy",
+        "true_spikiness": "root mean square deviation of latent cell lifts from each policy mean"
+      },
+      "reported_metrics": [
+        "cell_lift_rmse",
+        "policy_mean_lift_rmse",
+        "policy_spikiness_mae",
+        "mean_policy_rank_spearman",
+        "mean_spikiness_rank_spearman",
+        "zero_boundary_cell_rate"
+      ],
+      "adequacy_gates": {
+        "minimum_policy_count": 8,
+        "maximum_cell_lift_rmse": 0.5,
+        "maximum_policy_mean_lift_rmse": 0.25,
+        "maximum_policy_spikiness_mae": 0.15,
+        "minimum_mean_policy_rank_spearman": 0.7,
+        "minimum_mean_spikiness_rank_spearman": 0.5,
+        "maximum_zero_boundary_cell_rate": 0.1,
+        "all_gates_required": true,
+        "interpretation": "scenario-specific screening adequacy only; passing does not establish a universal transfer-signature threshold"
+      }
+    }
+  },
+  "raw_outputs": {
+    "root": "knowledge-packets/kp-002-delegation-economics/evidence/lift-tensor-simulation-v1",
+    "replicate_metrics": "raw-replicates.jsonl",
+    "tables_json": "tables.json",
+    "appendix_markdown": "appendix-a.md",
+    "manifest": "manifest.json",
+    "rounding_decimal_places": 12
+  },
+  "cheapest_disconfirmation": [
+    "The interim pilot counts n10=2 and n01=1 must yield exact two-sided McNemar p=1 without entering any simulation scenario parameter.",
+    "With six discordances all favoring treatment, the exact two-sided p-value must be 0.03125; with five, it must be 0.0625.",
+    "At discordance probability one and treatment-win probability one, exact power must be zero for N=5 and one for N=6 at alpha 0.05.",
+    "The closed-form zero-cell probability must match exhaustive multinomial enumeration on small N.",
+    "A fixed RNG seed must reproduce identical replicate metrics and generated artifact hashes on the locked environment.",
+    "A 2x2x2 design must remain labeled materialization-only even if a scenario metric happens to pass."
+  ],
+  "hard_gates": [
+    "Do not use interim or final pilot outcomes to tune the A1-A3 scenario grid, adequacy thresholds, seed, or replicate count.",
+    "Do not invent or preserve unrecoverable earlier Appendix A numbers; generated tables supersede them and manuscripts must follow generated output.",
+    "Do not equate marginal logit lift with the conditional discordance odds ratio.",
+    "Do not apply a continuity correction to exact McNemar inference.",
+    "Do not infer a missing cost component as zero or scalarize the cost-accuracy frontier.",
+    "Do not add a third-party dependency without owner approval.",
+    "Do not fit or interpret ANOVA variance components from a design that fails the frozen A3 adequacy gates.",
+    "Do not present A3 gates as universal scientific constants or as current empirical transfer evidence."
+  ],
+  "implementation_boundary": {
+    "allowed_surfaces": [
+      "config/paper-lift-tensor-analysis-v1.json",
+      "config/paper-lift-tensor-environment-lock-v1.json",
+      "lib/lift-tensor-statistics.mjs",
+      "lib/lift-tensor-simulation.mjs",
+      "scripts/run-lift-tensor-simulations.mjs",
+      "test/lift-tensor-statistics.test.mjs",
+      "test/lift-tensor-simulation.test.mjs",
+      "lib/repository-policy.mjs",
+      "config/repository-policy.json",
+      "test/repository-policy.test.mjs",
+      "package.json",
+      "draft papers/lift_tensor_methods.md",
+      "draft papers/transfer_signatures_v0_2.md",
+      "draft papers/paper_claim_audit.md",
+      "knowledge-packets/kp-002-delegation-economics/checkpoint.md",
+      "knowledge-packets/kp-002-delegation-economics/SUMMARY.md",
+      "knowledge-packets/kp-002-delegation-economics/evidence/lift-tensor-simulation-v1/"
+    ],
+    "model_requests": 0,
+    "benchmark_runs": 0,
+    "evaluator_changes": 0,
+    "cohort_changes": 0,
+    "dependency_changes": 0
+  },
+  "acceptance": {
+    "focused_tests_pass": true,
+    "full_repository_tests_pass": true,
+    "regeneration_is_byte_deterministic": true,
+    "all_output_hashes_bound_in_manifest": true,
+    "manuscript_tables_match_generated_markdown": true,
+    "unsupported_prior_numbers_removed": true
+  },
+  "stopping_rule": "Run the frozen program once after a committed zero-model implementation. If any analytical check, deterministic replay, output seal, or manuscript-table comparison fails, preserve the failure and repair code only when the frozen mathematics and protocol remain unchanged. If generated results contradict manuscript expectations, change the manuscripts rather than the program or thresholds.",
+  "claim_boundary": "This protocol may establish reproducible statistical machinery and scenario-specific design diagnostics. It cannot establish a measured transfer signature, select a powered cohort N from interim pilot outcomes, validate a model-capability ladder, prove policy heritability, or support a general product winner."
+}

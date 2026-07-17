@@ -94,6 +94,48 @@ function sourceRow(closure, targetPath) {
   return closure.admitted_files.find(row => row.target_path === targetPath);
 }
 
+function activeS4cClosure(root, state) {
+  try {
+    const s4 = state.verification?.s4;
+    const s4cCurrent = state.current_slice === 'S4'
+      && state.active_packet === 'packets/kp-005-campaign-benchmark'
+      && s4?.active_sub_slice === 'S4c';
+    const s4cCompleted = s4?.completed_sub_slices?.includes('S4c');
+    if ((!s4cCurrent && !s4cCompleted) || state.admitted_slices?.includes('S4')) return null;
+    return readJson(path.join(
+      root,
+      'packets/kp-005-campaign-benchmark/source-closure.json',
+    ));
+  } catch {
+    return null;
+  }
+}
+
+function exactS4cSuccessorRow(root, state, s3Source, s4cClosure) {
+  const successor = s4cClosure?.admitted_files?.find(row => row.target_path === s3Source.target_path);
+  if (s3Source.target_path === 'registry/repository-policy.json') {
+    const expected = s4cClosure?.adaptation_contract?.repository_policy_successor?.target_document;
+    const actual = readJson(path.join(root, s3Source.target_path));
+    return expected && canonical(actual) === canonical(expected)
+      ? { class: 'adapted', reason: 'Replace the v1 repository surface with the frozen S4c Ouroboros3 canonical-path successor.' }
+      : null;
+  }
+  if (s3Source.target_path !== 'lib/benchmark-readiness-policy.mjs' || successor?.class !== 'adapted') return null;
+  const archive = readJson(path.join(root, 'archive.json'));
+  let expected = readFileSync(path.join(archive.local_path, s3Source.v1_path), 'utf8');
+  const currentDriverHash = hashFile(path.join(root, 'registry/driver-runtime-policy.json'));
+  const replacements = [
+    ['config/driver-runtime-policy.json', 'registry/driver-runtime-policy.json'],
+    [expected.match(/binding_sha256: '([a-f0-9]{64})'/)?.[1], currentDriverHash],
+    ['config/paired-driver-role.md', 'registry/paired-driver-role.md'],
+  ];
+  for (const [from, to] of replacements) {
+    if (!from || expected.split(from).length !== 2) return null;
+    expected = expected.replace(from, to);
+  }
+  return expected === readFileSync(path.join(root, s3Source.target_path), 'utf8') ? successor : null;
+}
+
 function reconstructRuntimeSource(target, closure, targetPath) {
   const reconstructed = structuredClone(target);
   reconstructed.controller_extension = closure.adaptation_contract.runtime_tool_wall.source;
@@ -292,8 +334,13 @@ export async function verifyS3Target(root = DEFAULT_ROOT, { sourceBound = false 
 
   const documents = loadS3TargetDocuments(root, closure);
   errors.push(...validateS3TargetDocuments(documents));
+  const s4cClosure = activeS4cClosure(root, documents.state);
+  const s4cSuccessors = new Map(closure.admitted_files
+    .map(source => [source.target_path, exactS4cSuccessorRow(root, documents.state, source, s4cClosure)])
+    .filter(([, successor]) => successor));
 
   for (const row of closure.admitted_files.filter(item => item.class === 'byte')) {
+    if (s4cSuccessors.has(row.target_path)) continue;
     if (hashFile(path.join(root, row.target_path)) !== row.v1_sha256) {
       errors.push(`S3 byte target differs: ${row.target_path}`);
     }
@@ -311,7 +358,10 @@ export async function verifyS3Target(root = DEFAULT_ROOT, { sourceBound = false 
       continue;
     }
     const row = rows[0];
-    if (row.v1_path !== source.v1_path || row.v1_sha256 !== source.v1_sha256 || row.class !== source.class) {
+    const s4cSuccessor = s4cSuccessors.get(source.target_path);
+    if (row.v1_path !== source.v1_path || row.v1_sha256 !== source.v1_sha256
+        || (!s4cSuccessor && row.class !== source.class)
+        || (s4cSuccessor && (row.class !== s4cSuccessor.class || row.reason !== s4cSuccessor.reason))) {
       errors.push(`PORT-MANIFEST S3 provenance differs: ${source.target_path}`);
     }
     if (row.target_sha256 !== hashFile(path.join(root, source.target_path))) {

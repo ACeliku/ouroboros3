@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "logical-object-reconstruction-successor-v1",
+  "experiment_id": "e1-052-logical-object-reconstruction-successor",
+  "baseline_commit": "691fc84110b452739d8535893761524ac7030655",
+  "observed_failure": {
+    "environment": "fresh private-origin HTTPS clone",
+    "command": "npm run durability:repack:verify",
+    "error": "retained local pack index is absent",
+    "cause": "Git transport reconstructs the same reachable objects using a different valid physical pack encoding",
+    "remote_reachable_count": 2842,
+    "remote_reachable_oid_hash": "66031934a868e6227ee61fd3ad365e59b7033ee5793ed1f56c1fa25d69755c35",
+    "remote_reachable_identity_hash": "67e5412514f2abcb19313ba3fc0748507c4bceea58e005bfed2394280733934f",
+    "remote_pack_sha256": "4d1ab0e9550d537a3a276a4d6e0bfcd924148426274fd12708ecfb798bdba305"
+  },
+  "frozen_meaning": {
+    "e1_048_exact_verify": "local physical-storage witness only; exact retained pack/index/reverse-index identities remain required on the source object store",
+    "logical_reconstruction": "for any clone, require a complete valid object database, exact E1-048 operation-commit reachable OID/type/size identity, and current reachable identity; do not require a pack filename or compression byte identity",
+    "scientific_state": "tracked/archive repository witnesses and manuscript hashes remain separate required gates"
+  },
+  "cheapest_disconfirmation": [
+    "reject operation-commit reachable OID or type/size drift",
+    "reject object corruption with git fsck and verify every current pack index",
+    "retain exact E1-048 source-store verification unchanged",
+    "pass logical verification in source, local no-hardlink clone, and HTTPS clone",
+    "pass focused/all tests and full repository verification"
+  ],
+  "allowed_implementation_surfaces": [
+    "lib/git-object-store.mjs",
+    "scripts/repack-git-object-store.mjs",
+    "test/git-object-store.test.mjs",
+    "scripts/verify-clean-clone.mjs",
+    "package.json",
+    "knowledge-packets/kp-002-delegation-economics/checkpoint.md",
+    "knowledge-packets/kp-002-delegation-economics/SUMMARY.md"
+  ],
+  "forbidden": [
+    "weaken or remove exact source-store E1-048 verification",
+    "treat physical pack bytes as repository content identity",
+    "change refs, tracked files, archives, scientific evidence, rewards, costs, estimators, tasks, routes, or claims",
+    "repack, prune, history rewrite, force push, model request, benchmark execution, Docker task, dependency admission, public exposure, or publication"
+  ],
+  "stopping_rule": "Commit this protocol before implementation. Commit passing zero-output code before rerunning clone verification. Stop on any fsck, reachable-identity, tracked/archive, paper, test, privacy, or clean-state failure."
+}

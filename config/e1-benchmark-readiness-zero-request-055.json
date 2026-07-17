@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "kind": "benchmark-readiness-zero-request-protocol-v1",
+  "experiment_id": "e1-055-benchmark-readiness-zero-request",
+  "classification": "EXPERIMENT",
+  "recorded_at": "2026-07-15T15:28:18.7190050Z",
+  "baseline_commit": "33645700e349e66d06f91b14ce05d2c9554ebd0d",
+  "owner_goal_ref": "active persistent goal on 2026-07-15",
+  "observed_problem": {
+    "summary": "Phoenix has sealed Phase 2 and a synthetic artifact-transfer run spine, but claim-bearing TB2.1/SWE-bench collection would currently cross unverified OMP behavior, benchmark-specific runners, unresolved dependency choices, treatment-version ambiguity, and no deployable Pi policy format.",
+    "current_boundaries": {
+      "artifact_transfer_pre_spend_passes": "1/8",
+      "admitted_common_recipient_cells": 0,
+      "swe_bench_verified_admitted": false,
+      "neutral_benchmark_adapter": false,
+      "live_or_powered_run_authorized": false,
+      "e1_054_status": "deferred_unapproved_candidate"
+    }
+  },
+  "hypothesis": "A dependency-free, zero-model package can make OMP assumptions explicit, prove a benchmark-neutral contract against local fixtures, define deployable policy joints and advisory design behavior, and identify only those QoL candidates that justify a later owner-gated probe, without changing historical evidence or admitting a live benchmark surface.",
+  "tier_rationale": "EXPERIMENT is required because the work freezes future scientific sampling, estimator, treatment, adapter, and policy-artifact boundaries. DIRECT or LOCALIZE would permit implementation to redefine those boundaries.",
+  "source_bindings": {
+    "constitution": {"ref": "docs/constitution.md", "raw_sha256": "d6c860e1935eb07b23293ca08f2fbc21f7ac8640c1337b3ba079b7fb5f65566f", "bytes": 6184},
+    "vision": {"ref": "docs/vision.md", "raw_sha256": "7437debc98ff49f1962f1caed2ca3f3a1a2f201604548b8876498eae8b9750e7", "bytes": 10611},
+    "roadmap": {"ref": "docs/roadmap.md", "raw_sha256": "51e7f4790b1378150226015ae90aa4085ec4f571a92b78589686416d2d9b52ba", "bytes": 24305},
+    "omp_reference_manifest": {"ref": "knowledge/omp-v16.4.6/manifest.json", "raw_sha256": "9801b0ff9ccb3c8b998e9210cdb75c38b0cce50ed0856f2b1893c133eaff8a82", "bytes": 1653, "source_commit": "20c0a2e4101d8507e7cbbaf547baa4f9f2340b73"},
+    "throughput_bridge": {"ref": "config/e1-artifact-transfer-throughput-bridge-053.json", "raw_sha256": "b9e242b6b307446c38b2c57849f5f6c491f211232398444420230216f707785a", "bytes": 9424},
+    "deferred_live_candidate": {"ref": "knowledge-packets/kp-002-delegation-economics/design/e1-054-artifact-transfer-calibration-amendment-proposal.md", "raw_sha256": "d7a0e8651b361ec6da9f78ae1a8f7773e25d0c150cb37ebd41e1d5f53f5233b0", "bytes": 10136},
+    "tb21_admission": {"ref": "config/e1-executable-task-admission-017.json", "raw_sha256": "84ba368be130e3a98aecfd783cdb122bd2d614290642bfd7b68b78390f906285", "bytes": 11330},
+    "driver_policy": {"ref": "config/driver-runtime-policy.json", "raw_sha256": "d11c799a3105f4ea7f2541184889398f41959e6eef18bddc1c7a8417307d3133", "bytes": 731},
+    "package_manifest": {"ref": "package.json", "raw_sha256": "b7cad3fbc11fdd574b71b39d89b0bcb191b8587dc595c18dc467a20cfb00d7a0", "bytes": 7596},
+    "installed_omp_observation": {"command": "omp --version", "exit_code": 0, "stdout": "omp/16.4.6", "classification": "repository_localization_observation_not_receipt_attested_execution"}
+  },
+  "workstreams": {
+    "omp_conformance": {
+      "dimensions": ["configuration_resolution", "rpc_lifecycle", "model_and_effort_resolution", "profile_discovery", "extensions_and_tools", "delegation", "sessions_and_cache", "retry_fallback_and_compaction", "telemetry_and_quota", "limits_and_failure_behavior"],
+      "statuses": ["documented", "configured", "statically_verified", "historically_receipt_attested", "unverified", "unsupported", "conflicted"],
+      "rule": "Configuration, documentation, static probes, historical receipts, and current execution are separate evidence classes. No class may silently imply another.",
+      "required_outputs": ["capability matrix", "safe conformance commands", "hostile fixtures", "known gaps"]
+    },
+    "qol_economics": {
+      "surfaces": ["test_runtime", "schema_validation", "fixture_generation", "archive_handling", "docker_scheduling", "benchmark_adapters", "clone_durability", "structured_logs", "command_surface"],
+      "candidate_statuses": ["retain_native", "owner_probe_candidate", "reject", "unknown"],
+      "required_fields": ["observed_friction", "native_baseline", "primary_source", "license", "maintenance", "dependency_and_security_cost", "cross_platform_behavior", "migration_cost", "measured_or_unmeasured_savings", "decision"],
+      "admission_rule": "No candidate becomes an owner_probe_candidate without a localized recurring failure, a narrower native disconfirmation, and a measurable acceptance test. Documentation popularity is insufficient."
+    },
+    "benchmark_adapter": {
+      "required_fields": ["benchmark_id", "source_identity", "task_id", "task_digest", "task_materialization", "writable_candidate", "protected_verifier", "reward", "reset", "authority", "lifecycle", "cost_components", "exclusion", "archive", "independent_replay", "protocol_hash", "implementation_version"],
+      "invariants": [
+        "benchmark-specific mechanics remain behind adapters",
+        "protected verifier material is unavailable until candidate completion",
+        "fresh reset is demonstrable per arm",
+        "missing reward or cost is unknown rather than zero",
+        "claim-bearing arms share one protocol and implementation commit",
+        "successor data is preserved and never silently pooled"
+      ],
+      "zero_model_fixtures": ["tb21_shape_base_reference_oracle", "swe_bench_shape_base_reference_oracle"],
+      "sampling": "Calibration tasks test plumbing only. Claim-bearing cohorts use a frozen seeded sample from each eligible native frame; native-frame and separately standardized estimands are reported distinctly. Reward, model output, and expected success cannot enter sampling."
+    },
+    "policy_joints": {
+      "ids": ["D1_context", "D2_instructions", "D3_model_routing", "D4_effort_routing", "D5_tools", "D6_budgets", "D7_topology_and_delegation", "D8_disposition_verification_repair", "D9_session_and_cache"],
+      "required_fields": ["stable_treatment_id", "decision_gate", "null", "treatment", "frozen_factors", "eligible_features", "authority", "required_telemetry", "complete_cost_components", "falsifier", "claim_scope", "pi_representation", "implementation_version"],
+      "priority": ["D1_context", "D7_topology_and_delegation", "D4_effort_routing", "D8_disposition_verification_repair"],
+      "boundary": "Model and effort values are categorical factors unless the treatment is an explicit routing rule. Driver-owned decomposition is not silently converted into a treatment joint."
+    },
+    "advisory_design": {
+      "task_is_independent_unit": true,
+      "required_cases": ["shared_control_balanced_blocks", "harm_gate", "futility_gate", "fresh_confirmation", "zero_discordance", "task_clustering", "multiple_comparisons", "cost_uncertainty"],
+      "frozen_dispositions": ["REJECT", "INCONCLUSIVE", "ADVISORY", "PROMOTION_ELIGIBLE"],
+      "objective": "minimize complete cost subject to a frozen accuracy floor, critical-regression constraints, integrity, and uncertainty",
+      "claim_limit": "Two fixed benchmarks support two-domain consistency or reversal, not broad transfer. Execution count is not independent sample size."
+    },
+    "pi_policy_artifact": {
+      "required_fields": ["policy_id", "source_protocols", "feature_extractor", "decision_table", "routes", "contracts", "tools", "budgets", "fallback", "stopping", "verifier_scope", "uncertainty", "overrides", "rollback", "implementation_version", "artifact_hash"],
+      "deployment_boundary": "Benchmark evidence may propose a deterministic policy. It must shadow Pi's natural task stream before paired live use and cannot depend on hidden chain of thought or benchmark-only labels."
+    }
+  },
+  "cheapest_disconfirmation": [
+    "Any OMP capability inferred from configuration or documentation alone must remain below execution-attested status.",
+    "Mutation of OMP version, source hash, profile, route, effort, tool wall, session, retry, fallback, compaction, usage, quota, or RPC lifecycle evidence must fail the applicable conformance check.",
+    "Both local benchmark-shaped fixtures must pass the same core adapter contract; benchmark-specific fields in the core, verifier exposure, dirty reset, reward fabrication, replay disagreement, protocol drift, or cost omission must fail closed.",
+    "The seeded sampler must reproduce exact task IDs and reject reward-bearing or model-outcome-bearing selection inputs.",
+    "Advisory simulations must retain task clustering, report zero-discordance handling, and refuse PROMOTION_ELIGIBLE when confirmation, accuracy, integrity, or complete-cost gates are absent.",
+    "The joint registry must reject missing treatment semantics, implementation identity, frozen factors, authority, telemetry, falsifier, or Pi representation.",
+    "The Pi artifact must reject benchmark-only features, hidden-chain-of-thought requirements, unbound routes/contracts, absent rollback, and hash drift.",
+    "No-live commands must reject live, Docker, provider, model, benchmark-download, dependency-install, route-substitution, or profile-admission flags before side effects."
+  ],
+  "verification_tiers": {
+    "inner": ["focused tests", "schema validation", "git diff --check"],
+    "checkpoint": ["all repository tests", "retained replay", "logical object verification", "repository verification", "deterministic regeneration"],
+    "anchor_only": ["full history/archive scan", "fresh remote clone"]
+  },
+  "allowed_surfaces": [
+    "config/e1-benchmark-readiness-zero-request-055.json",
+    "config/benchmark-readiness-environment-lock-v1.json",
+    "knowledge-packets/kp-002-delegation-economics/design",
+    "knowledge-packets/kp-002-delegation-economics/contracts",
+    "knowledge-packets/kp-002-delegation-economics/evidence/benchmark-readiness-v1",
+    "fixtures/benchmark-readiness-v1",
+    "lib/benchmark-readiness*.mjs",
+    "scripts/build-benchmark-readiness*.mjs",
+    "test/benchmark-readiness*.test.mjs",
+    "package.json",
+    "docs/vision.md",
+    "docs/roadmap.md",
+    "docs/governed-runtime.md",
+    "draft papers/lift_tensor_methods.md",
+    "draft papers/transfer_signatures_v0_2.md",
+    "knowledge-packets/kp-002-delegation-economics/checkpoint.md",
+    "knowledge-packets/kp-002-delegation-economics/SUMMARY.md"
+  ],
+  "external_research_boundary": "Read-only consultation of official documentation, exact-version source, package registries, and upstream repositories is allowed. Record URLs, versions, dates, and licenses. Do not install, execute, vendor, or admit a candidate dependency or plugin.",
+  "forbidden": [
+    "modify historical evidence, archives, runners, evaluators, rewards, costs, protocol identities, primary verification, or independent replay",
+    "change .omp profiles, extensions, configuration, constitutional Driver authority, credentials, routes, model aliases, effort bindings, retry, fallback, or compaction",
+    "install or upgrade OMP, a dependency, plugin, service, benchmark, container image, or credential",
+    "make a model request, provider request, live route probe, Docker run, benchmark execution, powered simulation claim from execution count, or public submission",
+    "admit SWE-bench Verified, a second benchmark, recipient profile, route substitution, live cohort, policy promotion, fine-tuning, or publication",
+    "call observable artifacts hidden chain of thought, call a product bundle a mechanism estimate, infer capability ordering from names/tariffs/effort labels, or infer broad transfer from two domains"
+  ],
+  "retained_outputs": [
+    "omp-capability-matrix.json",
+    "qol-friction-census.json",
+    "qol-decision-matrix.json",
+    "benchmark-adapter-conformance.json",
+    "policy-joint-registry.json",
+    "advisory-design-simulation.json",
+    "pi-policy-example.json",
+    "owner-request.md",
+    "manifest.json"
+  ],
+  "stopping_rule": "Commit this protocol before implementation. Stop and preserve the deviation on source-binding, historical-replay, verifier, privacy, or no-side-effect failure. Complete the zero-request package and exact owner request, then stop before every enumerated owner gate."
+}

@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "experiment_id": "e1-017-executable-task-admission",
+  "classification": "EXPERIMENT",
+  "recorded_at": "2026-07-13T17:07:18.9367938Z",
+  "baseline_commit": "c0699b2cd3346fe2b8b9381145c8df56dd6ae417",
+  "model_requests": 0,
+  "owner_direction_ref": "knowledge-packets/kp-002-delegation-economics/evidence/phase-2-executable-benchmark-amendment.md",
+  "platform_result_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-016-external-platform-probe-result.json",
+  "observed_problem": "The external Linux platform is admitted, but no executable task may enter the Phase 2 cohort until exact source, license, image, hidden-verifier isolation, oracle reward, baseline reward, lifecycle, and authority are reproducible without a model request.",
+  "hypothesis": "Ten lightweight locally present Terminal-Bench tasks can each produce oracle reward 1 and unmodified-baseline reward 0 under the same hash-bound protected verifier while candidate execution remains offline and credential-free.",
+  "source": {
+    "repository": "https://github.com/laude-institute/terminal-bench-2.git",
+    "commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+    "required_clean": true,
+    "license": "Apache-2.0",
+    "license_ref": "LICENSE",
+    "license_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "selection_rule": {
+    "candidate_pool": "the 15 locally present alexgshaw Terminal-Bench images identified before E1-016",
+    "required_registry_digest": true,
+    "required_platform": "linux/amd64",
+    "maximum_image_size_bytes": 2147483648,
+    "maximum_task_tree_bytes": 1048576,
+    "reject_bundled_archives_or_model_weights": true,
+    "ordering": [
+      "expert_time_estimate_min ascending",
+      "task_tree_bytes ascending",
+      "task_id ascending"
+    ],
+    "take": 10,
+    "excluded_before_execution": [
+      {
+        "task_id": "pytorch-model-recovery",
+        "reason": "local image exceeds 2 GiB and task contains model weights"
+      },
+      {
+        "task_id": "sqlite-with-gcov",
+        "reason": "task tree exceeds 1 MiB and contains a bundled source archive"
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "ordinal": 1,
+      "task_id": "constraints-scheduling",
+      "source_tree_oid": "286941bbbff26726f725d012bb81d957f802932d",
+      "task_tree_bytes": 24740,
+      "expert_time_estimate_min": 15,
+      "agent_timeout_sec": 1200,
+      "verifier_timeout_sec": 1200,
+      "image_ref": "alexgshaw/constraints-scheduling:20251031",
+      "image_id": "sha256:567ce5a189f8d11ac461790876e934cc7af38391baf89a78f95f4dafc1fec3b0",
+      "image_digest": "alexgshaw/constraints-scheduling@sha256:567ce5a189f8d11ac461790876e934cc7af38391baf89a78f95f4dafc1fec3b0",
+      "image_size_bytes": 49852952
+    },
+    {
+      "ordinal": 2,
+      "task_id": "polyglot-c-py",
+      "source_tree_oid": "566837e72870c32b62f8002930bbff8d488d4da8",
+      "task_tree_bytes": 6421,
+      "expert_time_estimate_min": 20,
+      "agent_timeout_sec": 900,
+      "verifier_timeout_sec": 900,
+      "image_ref": "alexgshaw/polyglot-c-py:20251031",
+      "image_id": "sha256:0f1c3b7816d70cf5551573fd6aeef76893f2ae3000be2419997b6871b5d987ed",
+      "image_digest": "alexgshaw/polyglot-c-py@sha256:0f1c3b7816d70cf5551573fd6aeef76893f2ae3000be2419997b6871b5d987ed",
+      "image_size_bytes": 148543403
+    },
+    {
+      "ordinal": 3,
+      "task_id": "tune-mjcf",
+      "source_tree_oid": "7f5b7b8b5a2cb1ef98e0c907a9dc767774c152e9",
+      "task_tree_bytes": 14764,
+      "expert_time_estimate_min": 30,
+      "agent_timeout_sec": 900,
+      "verifier_timeout_sec": 900,
+      "image_ref": "alexgshaw/tune-mjcf:20251031",
+      "image_id": "sha256:56c197739db2db79562384581fcc9d3d71e6c171bf052104b1a7ee0282e7c3cf",
+      "image_digest": "alexgshaw/tune-mjcf@sha256:56c197739db2db79562384581fcc9d3d71e6c171bf052104b1a7ee0282e7c3cf",
+      "image_size_bytes": 80263536
+    },
+    {
+      "ordinal": 4,
+      "task_id": "extract-elf",
+      "source_tree_oid": "5005c9867da9cb9a346ef48b5cafe5b0b2082197",
+      "task_tree_bytes": 26558,
+      "expert_time_estimate_min": 30,
+      "agent_timeout_sec": 900,
+      "verifier_timeout_sec": 900,
+      "image_ref": "alexgshaw/extract-elf:20251031",
+      "image_id": "sha256:6932e4cb318464307eacd497ef8dc617eaf551b6a90231f815ec0b911895cfed",
+      "image_digest": "alexgshaw/extract-elf@sha256:6932e4cb318464307eacd497ef8dc617eaf551b6a90231f815ec0b911895cfed",
+      "image_size_bytes": 347389037
+    },
+    {
+      "ordinal": 5,
+      "task_id": "sanitize-git-repo",
+      "source_tree_oid": "9447c731c969a9f8461e18e169130785e58c3217",
+      "task_tree_bytes": 47245,
+      "expert_time_estimate_min": 30,
+      "agent_timeout_sec": 900,
+      "verifier_timeout_sec": 900,
+      "image_ref": "alexgshaw/sanitize-git-repo:20251031",
+      "image_id": "sha256:4b5234da5bb0d67f3b0bf8db40a2883c07a5219f62b64c2bf9ff1ac84cd0f672",
+      "image_digest": "alexgshaw/sanitize-git-repo@sha256:4b5234da5bb0d67f3b0bf8db40a2883c07a5219f62b64c2bf9ff1ac84cd0f672",
+      "image_size_bytes": 202937050
+    },
+    {
+      "ordinal": 6,
+      "task_id": "regex-log",
+      "source_tree_oid": "1b49a7126da8cff9dcb5bd550632c368514db5f6",
+      "task_tree_bytes": 9286,
+      "expert_time_estimate_min": 45,
+      "agent_timeout_sec": 900,
+      "verifier_timeout_sec": 900,
+      "image_ref": "alexgshaw/regex-log:20251031",
+      "image_id": "sha256:90101b2e815323a8da20528a1439bebc407eb9761c9c68a3d557730856c878e9",
+      "image_digest": "alexgshaw/regex-log@sha256:90101b2e815323a8da20528a1439bebc407eb9761c9c68a3d557730856c878e9",
+      "image_size_bytes": 29725514
+    },
+    {
+      "ordinal": 7,
+      "task_id": "chess-best-move",
+      "source_tree_oid": "43c3721e827959d90d4147a5e50f5d61a9813132",
+      "task_tree_bytes": 16492,
+      "expert_time_estimate_min": 45,
+      "agent_timeout_sec": 900,
+      "verifier_timeout_sec": 900,
+      "image_ref": "alexgshaw/chess-best-move:20251031",
+      "image_id": "sha256:bb447f94d9e2a8ed879f85c85a514b213b7418f9fe11fd7b2428a0b0e436e647",
+      "image_digest": "alexgshaw/chess-best-move@sha256:bb447f94d9e2a8ed879f85c85a514b213b7418f9fe11fd7b2428a0b0e436e647",
+      "image_size_bytes": 240211717
+    },
+    {
+      "ordinal": 8,
+      "task_id": "llm-inference-batching-scheduler",
+      "source_tree_oid": "ce785157dffd58efd621a02030190768fcb57a53",
+      "task_tree_bytes": 167814,
+      "expert_time_estimate_min": 45,
+      "agent_timeout_sec": 1800,
+      "verifier_timeout_sec": 1800,
+      "image_ref": "alexgshaw/llm-inference-batching-scheduler:20251031",
+      "image_id": "sha256:19e79aa49be4e55dccca1dde966515ebe6852314b6010bcb9230afb48b996774",
+      "image_digest": "alexgshaw/llm-inference-batching-scheduler@sha256:19e79aa49be4e55dccca1dde966515ebe6852314b6010bcb9230afb48b996774",
+      "image_size_bytes": 44188631
+    },
+    {
+      "ordinal": 9,
+      "task_id": "sqlite-db-truncate",
+      "source_tree_oid": "7e074d9daad0d274f2a6ae3f62598a81c3a379bd",
+      "task_tree_bytes": 13138,
+      "expert_time_estimate_min": 60,
+      "agent_timeout_sec": 900,
+      "verifier_timeout_sec": 900,
+      "image_ref": "alexgshaw/sqlite-db-truncate:20251031",
+      "image_id": "sha256:aabac93c93bd1f310e6a6fb893911d7735026ed18491c72133c9196a09092ca4",
+      "image_digest": "alexgshaw/sqlite-db-truncate@sha256:aabac93c93bd1f310e6a6fb893911d7735026ed18491c72133c9196a09092ca4",
+      "image_size_bytes": 44172363
+    },
+    {
+      "ordinal": 10,
+      "task_id": "query-optimize",
+      "source_tree_oid": "f465cedad7d671ac0e4a619aa1a036a5a7787d9f",
+      "task_tree_bytes": 17478,
+      "expert_time_estimate_min": 60,
+      "agent_timeout_sec": 900,
+      "verifier_timeout_sec": 1800,
+      "image_ref": "alexgshaw/query-optimize:20251031",
+      "image_id": "sha256:28de7da87004eab5b29bd5eaf1823579bc5b73ccea4b80349a5623185770da14",
+      "image_digest": "alexgshaw/query-optimize@sha256:28de7da87004eab5b29bd5eaf1823579bc5b73ccea4b80349a5623185770da14",
+      "image_size_bytes": 120494963
+    }
+  ],
+  "execution_contract": {
+    "attempt_order": "candidate ordinal, then baseline before oracle",
+    "fresh_container_per_attempt": true,
+    "candidate_network": "none",
+    "candidate_mounts": "none",
+    "candidate_credentials": "none",
+    "candidate_protected_tests": "absent",
+    "verifier_injection": "copy hash-bound tests only after baseline or oracle execution completes",
+    "verifier_network": "default bridge only during trusted protected verifier execution because upstream test.sh bootstraps pinned test tooling",
+    "verifier_mounts": "none",
+    "verifier_credentials": "none",
+    "oracle_source": "hash-bound solution/solve.sh from the frozen source commit",
+    "baseline_source": "unmodified digest-pinned image",
+    "maximum_infrastructure_retries_per_attempt": 1,
+    "candidate_failure_retries": 0,
+    "container_cleanup": "mandatory after raw inspect, logs, reward, and stats retention"
+  },
+  "cheapest_disconfirmation": [
+    "The frozen focused test initially fails because task-admission receipt, source-tree, and independent replay modules do not exist.",
+    "Any task source tree, task metadata, license, image ID, image digest, platform, timeout, or ordinal differs from this protocol.",
+    "Any baseline returns reward other than 0 or any oracle returns reward other than 1.",
+    "Protected tests exist in the container before the candidate phase ends.",
+    "Candidate execution has network, mounts, credentials, repository access, or protected-test access.",
+    "Primary and independently implemented replay disagree on any raw source, lifecycle, authority, verifier, reward, or resource binding."
+  ],
+  "effect_threshold": {
+    "tasks_selected": 10,
+    "tasks_admitted": 10,
+    "baseline_reward_each": 0,
+    "oracle_reward_each": 1,
+    "primary_replay_each": "pass",
+    "independent_replay_each": "pass",
+    "candidate_credential_exposure": false,
+    "candidate_network_exposure": false,
+    "protected_test_leakage": false,
+    "model_requests": 0
+  },
+  "hard_gates": [
+    "Commit this protocol before implementing or executing task admission.",
+    "Do not execute, copy, or import the donor runner.",
+    "Do not pull or build an image; every image must resolve locally to the frozen ID and registry digest.",
+    "Do not expose tests, solutions, rewards, or verifier diagnostics to a future model context.",
+    "Do not mount provider credentials, Docker configuration, the source repository, or protected tests during candidate execution.",
+    "Do not admit a threshold miss as infrastructure failure or retry a candidate result.",
+    "Do not count oracle/baseline self-tests as real governed tasks or complete-cost gate units.",
+    "Do not activate fixed-N statistics, paired promotion, KP-005 current state, or Phase 5."
+  ],
+  "stopping_rule": "After a committed implementation, execute candidates in frozen order. Preserve every attempt and stop on the first unrepaired infrastructure blocker or reward threshold miss; otherwise stop after exactly ten dual-replayed admissions without a model request.",
+  "rollback": "Remove the additive admission adapter and records, retain the E1-016 platform receipt and every failed admission attempt, and leave all historical Phase 2 evaluations unchanged."
+}

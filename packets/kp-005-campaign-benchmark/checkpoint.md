@@ -120,6 +120,47 @@ identifier/104 occurrence source pin inventory. Git LFS fsck and strict full
 and unreachable Git fsck passed with zero reported unreachable objects. The
 reconstructed target and immutable v1 source both remained clean.
 
+## Implementation Candidate
+
+The frozen 123-file admission set is materialized as 101 byte-identical ports
+and 22 bounded adaptations. `PORT-MANIFEST.json` now contains 245 unique rows:
+189 byte-identical and 56 adapted across all completed work. Its verifier
+replays 244 unique source blobs from the pinned Git commit, checks every target
+hash, and rejects unsafe, duplicate, unsorted, or unexplained rows.
+
+Product-cohort and native adaptive-pilot imports remain absent. The admitted
+source bootstrap uses the exact committed-task helper spans and the admitted
+external-task parser; SWE model calibration imports only the two required
+adaptive prompt/evaluation functions from a target-owned neutral module. Root
+schema references resolve through canonical `contracts/`, environment locks
+resolve through `registry/`, repository policy has one canonical v2 document,
+and historical durability-policy bytes are confined to a named fixture rather
+than competing with current law.
+
+The 28 admitted donor files pass 158/158 cases, the five target-owned files
+pass 25/25, and the hostile S4c target verifier passes 2/2. The complete
+repository suite passes 366/366. The complete default verifier plus
+source-bound port-manifest, freeze, and target verification pass with 217
+target local imports, the exact 29 identifier/104 occurrence inherited source
+pin inventory, and zero deferred or excluded target files.
+
+The first target-owned run passed 23/25 because one synthetic artifact map used
+the wrong property name and one hostile mutation produced non-JSON rather than
+a valid hash mismatch. Corrected fixtures then passed 25/25. The first S3
+compatibility run accepted the repository-policy successor but rejected the
+equally governed benchmark-policy successor; the verifier now accepts only
+those exact two S4c transitions. The first target verifier counted a
+`RegExp.test` call as a test declaration, and the first source-bound target run
+exposed four reconstruction-expectation errors: a structural closing brace, a
+third source read, and two duplicate schema substitutions. The parsers and
+expectations were corrected without changing admitted runtime behavior; none
+of the failed runs is reported as passing evidence.
+
+One target-side Git clone materialized the exact detached Terminal-Bench 2
+source used by static verification. It made no benchmark request. No project
+model, provider, worker, Docker, experiment, or live OMP request occurred;
+underlying network and helper resource telemetry remains unknown, not zero.
+
 ## CLAIMS
 
 - `CLAIM-S4C-FREEZE-001`: the exact S4c source, dependency, test, config, and
@@ -130,6 +171,13 @@ reconstructed target and immutable v1 source both remained clean.
   evidence, S6 sanitizer execution, and whole-S4 admission remain excluded.
 - `CLAIM-S4C-FREEZE-004`: the exact committed freeze boundary reconstructs
   without local object reuse and satisfies every frozen verifier.
+- `CLAIM-S4C-CANDIDATE-001`: all 123 admitted files are materialized with
+  exact provenance, bounded adaptations, and no deferred or excluded target.
+- `CLAIM-S4C-CANDIDATE-002`: canonical schema, registry, repository-policy,
+  extraction, durability, sanitizer, and request boundaries fail closed under
+  the frozen and hostile target verifiers.
+- `CLAIM-S4C-CANDIDATE-003`: 366/366 tests and every ordinary and source-bound
+  S4c verifier pass without a project execution request.
 
 ## EVIDENCE
 
@@ -144,3 +192,10 @@ reconstructed target and immutable v1 source both remained clean.
 - `EVIDENCE-S4C-FREEZE-004`: exact reconstruction HEAD, absent alternates,
   npm/TAP/verifier outputs, source pin inventory, LFS/Git fsck results, and
   clean reconstructed and source worktrees.
+- `EVIDENCE-S4C-CANDIDATE-001`: `PORT-MANIFEST.json`, 101 exact byte rows, 22
+  bounded S4c adaptation reasons, 245 total unique rows, and source-blob replay.
+- `EVIDENCE-S4C-CANDIDATE-002`: 158 donor cases, 25 target-owned cases, two
+  hostile target-verifier cases, and the four preserved candidate failures.
+- `EVIDENCE-S4C-CANDIDATE-003`: 366/366 TAP result, complete default verifier,
+  source-bound port, freeze, and target outputs, zero project request counters,
+  one source-bootstrap Git clone, and unknown helper resource telemetry.

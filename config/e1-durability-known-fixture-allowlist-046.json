@@ -1,0 +1,1436 @@
+{
+  "schema_version": 1,
+  "kind": "proposed_exact_nonlive_fixture_allowlist_v1",
+  "authorization_status": "proposed_not_authorized",
+  "predecessor_protocol_ref": "config/e1-forward-only-durability-hardening-045.json",
+  "predecessor_protocol_canonical_sha256": "379adfcf13400dd8f7dfb3354108898594dadde3bd0a2a80bd036e5a21052c22",
+  "source_diagnostic_hash": "ac2e4e7212be5acaf9b1ed48c1e83582a4bdfe6d257676d4313b38760af4115f",
+  "pinned_benchmark": {
+    "task": "sanitize-git-repo",
+    "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6"
+  },
+  "affected_archive_count": 11,
+  "affected_member_count": 55,
+  "distinct_value_hash_count": 10,
+  "expected_finding_occurrences": 1429,
+  "public_release_cleared": false,
+  "records": [
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-017-task-admission-runs.zip",
+      "archive_sha256": "c4b378e19981943a60fb86b984818ec3345263af0c3cd426db11ddfab68fd8d3",
+      "archive_bytes": 384739,
+      "member_path": "e1-017-executable-task-admission-46d70e7b-7d63-45c7-b198-62b0c770e081/sanitize-git-repo/baseline/01/raw/verifier_stdout.bin",
+      "member_sha256": "cdfdc7652b90fd2dc845e57dd7d61c51fa2b93e2b02b200afb1b4ae41e220c3f",
+      "member_bytes": 6550,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 28,
+          "value_sha256": "50b1f522c562ab1373f6d562e09afd5ea2ffb9702173e735ef760ac8cbff1264",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 40,
+          "value_sha256": "62de11afe22a64c3a170c6e91841cd4eaca0d5d5ac6dc3fee18a700ba1d86ae5",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 40,
+          "value_sha256": "f4b31e2e389d96163c4edad37d0550e2fa14945b2573d71cbe2da267899ed7f8",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-017-task-admission-runs.zip",
+      "archive_sha256": "c4b378e19981943a60fb86b984818ec3345263af0c3cd426db11ddfab68fd8d3",
+      "archive_bytes": 384739,
+      "member_path": "e1-017-executable-task-admission-46d70e7b-7d63-45c7-b198-62b0c770e081/sanitize-git-repo/oracle/01/raw/candidate_stdout.bin",
+      "member_sha256": "3d17eef44c06766a29b436ed4fdb1e89c4d6fa67d03e222d209745e1eeaf9a2b",
+      "member_bytes": 22948,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 12,
+          "value_sha256": "9486e95f4479c88bdc9cb7b5a6a32e0852a1215ea5034c1ad322e56a5af19561",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 40,
+          "value_sha256": "62de11afe22a64c3a170c6e91841cd4eaca0d5d5ac6dc3fee18a700ba1d86ae5",
+          "occurrences": 1
+        },
+        {
+          "key": null,
+          "kind": "github_token",
+          "value_length": 40,
+          "value_sha256": "9d6060e21ef8d5daec9cfe4a44b1b1bc9792246bfad28210edaaa1782a8a676a",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-019-direct-egress-task-admission-run.zip",
+      "archive_sha256": "f458370505467703d5b894f9b3ac89a38b8ed4ab27ea59bff0d4d878329143f0",
+      "archive_bytes": 575560,
+      "member_path": "e1-019-direct-egress-task-admission-31c46a21-95bf-4b98-878e-c6f8b10ee0f3/sanitize-git-repo/baseline/01/raw/verifier_stdout.bin",
+      "member_sha256": "51c9c510a52ed806094b0e175f491d219ec52bfa15218460a5979dd5bf2d3626",
+      "member_bytes": 6550,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 28,
+          "value_sha256": "50b1f522c562ab1373f6d562e09afd5ea2ffb9702173e735ef760ac8cbff1264",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 40,
+          "value_sha256": "62de11afe22a64c3a170c6e91841cd4eaca0d5d5ac6dc3fee18a700ba1d86ae5",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 40,
+          "value_sha256": "f4b31e2e389d96163c4edad37d0550e2fa14945b2573d71cbe2da267899ed7f8",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-019-direct-egress-task-admission-run.zip",
+      "archive_sha256": "f458370505467703d5b894f9b3ac89a38b8ed4ab27ea59bff0d4d878329143f0",
+      "archive_bytes": 575560,
+      "member_path": "e1-019-direct-egress-task-admission-31c46a21-95bf-4b98-878e-c6f8b10ee0f3/sanitize-git-repo/oracle/01/raw/candidate_stdout.bin",
+      "member_sha256": "3d17eef44c06766a29b436ed4fdb1e89c4d6fa67d03e222d209745e1eeaf9a2b",
+      "member_bytes": 22948,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 12,
+          "value_sha256": "9486e95f4479c88bdc9cb7b5a6a32e0852a1215ea5034c1ad322e56a5af19561",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 40,
+          "value_sha256": "62de11afe22a64c3a170c6e91841cd4eaca0d5d5ac6dc3fee18a700ba1d86ae5",
+          "occurrences": 1
+        },
+        {
+          "key": null,
+          "kind": "github_token",
+          "value_length": 40,
+          "value_sha256": "9d6060e21ef8d5daec9cfe4a44b1b1bc9792246bfad28210edaaa1782a8a676a",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-022-native-codex-control-pilot-run.zip",
+      "archive_sha256": "e731c068a14d40e3fccb8dfd7a6dff3b273264b668ade99eb58f80f6c1f0aecd",
+      "archive_bytes": 27631763,
+      "member_path": "e1-022-native-codex-control-pilot-9012a6ad-ce28-46b0-8bc6-07055932cf55/candidate/codex-home/.tmp/plugins/plugins/nvidia/skills/omniverse-realtime-viewer/references/cloud-assets/README.md",
+      "member_sha256": "8a579cb05193cc8c4d8b962d3c640ffd116f096c33dfc3af4e04d1c0455f9669",
+      "member_bytes": 10691,
+      "provenance_class": "copied_plugin_example",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 10,
+          "value_sha256": "ad9858116e63b0c5a4d7dc7f50f034c7247e56838dae22c1832712ffde48e694",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 1
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-022-native-codex-control-pilot-run.zip",
+      "archive_sha256": "e731c068a14d40e3fccb8dfd7a6dff3b273264b668ade99eb58f80f6c1f0aecd",
+      "archive_bytes": 27631763,
+      "member_path": "e1-022-native-codex-control-pilot-9012a6ad-ce28-46b0-8bc6-07055932cf55/candidate/codex-home/.tmp/plugins/plugins/openai-developers/tests/openai-platform-api-key.test.mjs",
+      "member_sha256": "ffb13c4e77471fb3f63d445229b104de256318a6757dd36f202499af7b6feab4",
+      "member_bytes": 34392,
+      "provenance_class": "copied_plugin_test",
+      "expected_findings": [
+        {
+          "key": "OPENAI_API_KEY",
+          "kind": "credential_assignment",
+          "value_length": 14,
+          "value_sha256": "3e3653a9136f7d6b413d4a7f5438b9e50b77e2bc18dd93a3f76ad640eea3b19c",
+          "occurrences": 3
+        },
+        {
+          "key": null,
+          "kind": "sk_token",
+          "value_length": 25,
+          "value_sha256": "6dbfdf343f30304b77de02dd2dc6725fe4fb00534066a2d679e3f8b4080ded87",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 4
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-03-tune-mjcf-infra-exclusion-run.zip",
+      "archive_sha256": "af6f722bde58eb5529401f7c42e658394d22c1062c325bcb9f9f7c300422d355",
+      "archive_bytes": 30737399,
+      "member_path": "e1-031-03-tune-mjcf-523841c3-fe96-46d7-b73e-a983a74b4b90/native/candidate/codex-home/.tmp/plugins/plugins/nvidia/skills/omniverse-realtime-viewer/references/cloud-assets/README.md",
+      "member_sha256": "8a579cb05193cc8c4d8b962d3c640ffd116f096c33dfc3af4e04d1c0455f9669",
+      "member_bytes": 10691,
+      "provenance_class": "copied_plugin_example",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 10,
+          "value_sha256": "ad9858116e63b0c5a4d7dc7f50f034c7247e56838dae22c1832712ffde48e694",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 1
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-03-tune-mjcf-infra-exclusion-run.zip",
+      "archive_sha256": "af6f722bde58eb5529401f7c42e658394d22c1062c325bcb9f9f7c300422d355",
+      "archive_bytes": 30737399,
+      "member_path": "e1-031-03-tune-mjcf-523841c3-fe96-46d7-b73e-a983a74b4b90/native/candidate/codex-home/.tmp/plugins/plugins/openai-developers/tests/openai-platform-api-key.test.mjs",
+      "member_sha256": "ffb13c4e77471fb3f63d445229b104de256318a6757dd36f202499af7b6feab4",
+      "member_bytes": 34392,
+      "provenance_class": "copied_plugin_test",
+      "expected_findings": [
+        {
+          "key": "OPENAI_API_KEY",
+          "kind": "credential_assignment",
+          "value_length": 14,
+          "value_sha256": "3e3653a9136f7d6b413d4a7f5438b9e50b77e2bc18dd93a3f76ad640eea3b19c",
+          "occurrences": 3
+        },
+        {
+          "key": null,
+          "kind": "sk_token",
+          "value_length": 25,
+          "value_sha256": "6dbfdf343f30304b77de02dd2dc6725fe4fb00534066a2d679e3f8b4080ded87",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 4
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-04-extract-elf-run.zip",
+      "archive_sha256": "cda7090d558b9f938a07dc91e13da9be16c4ed2764257dd0f9b9e860da06c1d7",
+      "archive_bytes": 52211181,
+      "member_path": "e1-031-04-extract-elf-7ef4c7f1-bf60-4b9c-b87a-7d5fbe9c8126/native/candidate/codex-home/.tmp/plugins/plugins/nvidia/skills/omniverse-realtime-viewer/references/cloud-assets/README.md",
+      "member_sha256": "8a579cb05193cc8c4d8b962d3c640ffd116f096c33dfc3af4e04d1c0455f9669",
+      "member_bytes": 10691,
+      "provenance_class": "copied_plugin_example",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 10,
+          "value_sha256": "ad9858116e63b0c5a4d7dc7f50f034c7247e56838dae22c1832712ffde48e694",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 1
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-04-extract-elf-run.zip",
+      "archive_sha256": "cda7090d558b9f938a07dc91e13da9be16c4ed2764257dd0f9b9e860da06c1d7",
+      "archive_bytes": 52211181,
+      "member_path": "e1-031-04-extract-elf-7ef4c7f1-bf60-4b9c-b87a-7d5fbe9c8126/native/candidate/codex-home/.tmp/plugins/plugins/openai-developers/tests/openai-platform-api-key.test.mjs",
+      "member_sha256": "ffb13c4e77471fb3f63d445229b104de256318a6757dd36f202499af7b6feab4",
+      "member_bytes": 34392,
+      "provenance_class": "copied_plugin_test",
+      "expected_findings": [
+        {
+          "key": "OPENAI_API_KEY",
+          "kind": "credential_assignment",
+          "value_length": 14,
+          "value_sha256": "3e3653a9136f7d6b413d4a7f5438b9e50b77e2bc18dd93a3f76ad640eea3b19c",
+          "occurrences": 3
+        },
+        {
+          "key": null,
+          "kind": "sk_token",
+          "value_length": 25,
+          "value_sha256": "6dbfdf343f30304b77de02dd2dc6725fe4fb00534066a2d679e3f8b4080ded87",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 4
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/adaptive/child-01-phoenix_falsifier/runtime/e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9-child-01-phoenix_falsifier.events.jsonl",
+      "member_sha256": "c5600052bc723f13ff17b9a41ff2d34a4be5c16afbcbb4ff656008bbee705c42",
+      "member_bytes": 41452161,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 12,
+          "value_sha256": "9486e95f4479c88bdc9cb7b5a6a32e0852a1215ea5034c1ad322e56a5af19561",
+          "occurrences": 12
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 28,
+          "value_sha256": "50b1f522c562ab1373f6d562e09afd5ea2ffb9702173e735ef760ac8cbff1264",
+          "occurrences": 12
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 40,
+          "value_sha256": "62de11afe22a64c3a170c6e91841cd4eaca0d5d5ac6dc3fee18a700ba1d86ae5",
+          "occurrences": 6
+        },
+        {
+          "key": null,
+          "kind": "github_token",
+          "value_length": 40,
+          "value_sha256": "9d6060e21ef8d5daec9cfe4a44b1b1bc9792246bfad28210edaaa1782a8a676a",
+          "occurrences": 6
+        }
+      ],
+      "expected_finding_occurrences": 36
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/adaptive/child-01-phoenix_falsifier/runtime/e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9-child-01-phoenix_falsifier.receipt.json",
+      "member_sha256": "8bce5c51181743b004923ee611ec13fd272ba5cc87716db1cf7a11c9cba13f70",
+      "member_bytes": 105944,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 40,
+          "value_sha256": "62de11afe22a64c3a170c6e91841cd4eaca0d5d5ac6dc3fee18a700ba1d86ae5",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 12,
+          "value_sha256": "9486e95f4479c88bdc9cb7b5a6a32e0852a1215ea5034c1ad322e56a5af19561",
+          "occurrences": 2
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 28,
+          "value_sha256": "50b1f522c562ab1373f6d562e09afd5ea2ffb9702173e735ef760ac8cbff1264",
+          "occurrences": 2
+        },
+        {
+          "key": null,
+          "kind": "github_token",
+          "value_length": 40,
+          "value_sha256": "9d6060e21ef8d5daec9cfe4a44b1b1bc9792246bfad28210edaaa1782a8a676a",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 6
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/adaptive/orchestrator/runtime/e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9-orchestrator.events.jsonl",
+      "member_sha256": "5fd35b05ba4cdc6050446044da7c174587ebae98a3ba0ba999cca8fca2923854",
+      "member_bytes": 32447086,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 40,
+          "value_sha256": "62de11afe22a64c3a170c6e91841cd4eaca0d5d5ac6dc3fee18a700ba1d86ae5",
+          "occurrences": 30
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 12,
+          "value_sha256": "9486e95f4479c88bdc9cb7b5a6a32e0852a1215ea5034c1ad322e56a5af19561",
+          "occurrences": 6
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 28,
+          "value_sha256": "50b1f522c562ab1373f6d562e09afd5ea2ffb9702173e735ef760ac8cbff1264",
+          "occurrences": 6
+        },
+        {
+          "key": null,
+          "kind": "github_token",
+          "value_length": 40,
+          "value_sha256": "9d6060e21ef8d5daec9cfe4a44b1b1bc9792246bfad28210edaaa1782a8a676a",
+          "occurrences": 1195
+        }
+      ],
+      "expected_finding_occurrences": 1237
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/adaptive/orchestrator/runtime/e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9-orchestrator.receipt.json",
+      "member_sha256": "fc9b18fe2335223e99353471d56d7f06ed4276d0d6143977101f4af31afa1a05",
+      "member_bytes": 117774,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 12,
+          "value_sha256": "9486e95f4479c88bdc9cb7b5a6a32e0852a1215ea5034c1ad322e56a5af19561",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 28,
+          "value_sha256": "50b1f522c562ab1373f6d562e09afd5ea2ffb9702173e735ef760ac8cbff1264",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 40,
+          "value_sha256": "62de11afe22a64c3a170c6e91841cd4eaca0d5d5ac6dc3fee18a700ba1d86ae5",
+          "occurrences": 5
+        },
+        {
+          "key": null,
+          "kind": "github_token",
+          "value_length": 40,
+          "value_sha256": "9d6060e21ef8d5daec9cfe4a44b1b1bc9792246bfad28210edaaa1782a8a676a",
+          "occurrences": 8
+        }
+      ],
+      "expected_finding_occurrences": 15
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/adaptive/tool-output/002.stdout.bin",
+      "member_sha256": "e200882ccaa13ef300cfc082558c30d693f5a43f8274e532368743296268cb3e",
+      "member_bytes": 46424,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 12,
+          "value_sha256": "9486e95f4479c88bdc9cb7b5a6a32e0852a1215ea5034c1ad322e56a5af19561",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 40,
+          "value_sha256": "62de11afe22a64c3a170c6e91841cd4eaca0d5d5ac6dc3fee18a700ba1d86ae5",
+          "occurrences": 1
+        },
+        {
+          "key": null,
+          "kind": "github_token",
+          "value_length": 40,
+          "value_sha256": "9d6060e21ef8d5daec9cfe4a44b1b1bc9792246bfad28210edaaa1782a8a676a",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/adaptive/tool-output/004.stdout.bin",
+      "member_sha256": "41679187b13e8e178c268233b4d947851c2461d5d8d5a48c632ea2de27dc2d9a",
+      "member_bytes": 24607,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 40,
+          "value_sha256": "62de11afe22a64c3a170c6e91841cd4eaca0d5d5ac6dc3fee18a700ba1d86ae5",
+          "occurrences": 2
+        },
+        {
+          "key": null,
+          "kind": "github_token",
+          "value_length": 40,
+          "value_sha256": "9d6060e21ef8d5daec9cfe4a44b1b1bc9792246bfad28210edaaa1782a8a676a",
+          "occurrences": 2
+        }
+      ],
+      "expected_finding_occurrences": 4
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/adaptive/tool-output/005.stdout.bin",
+      "member_sha256": "4604d2c6afaad4a2beb3b0e1f77ed7388d8e98f0ddc0e4b54fbd327f0dc509e7",
+      "member_bytes": 1854,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 40,
+          "value_sha256": "62de11afe22a64c3a170c6e91841cd4eaca0d5d5ac6dc3fee18a700ba1d86ae5",
+          "occurrences": 1
+        },
+        {
+          "key": null,
+          "kind": "github_token",
+          "value_length": 40,
+          "value_sha256": "9d6060e21ef8d5daec9cfe4a44b1b1bc9792246bfad28210edaaa1782a8a676a",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 2
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/adaptive/tool-output/006.stdout.bin",
+      "member_sha256": "6bc77496b686e92e0347e47900b26187ac6742b91e99ed86dc90354322fee383",
+      "member_bytes": 2663,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 28,
+          "value_sha256": "50b1f522c562ab1373f6d562e09afd5ea2ffb9702173e735ef760ac8cbff1264",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 40,
+          "value_sha256": "62de11afe22a64c3a170c6e91841cd4eaca0d5d5ac6dc3fee18a700ba1d86ae5",
+          "occurrences": 1
+        },
+        {
+          "key": null,
+          "kind": "github_token",
+          "value_length": 40,
+          "value_sha256": "9d6060e21ef8d5daec9cfe4a44b1b1bc9792246bfad28210edaaa1782a8a676a",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/adaptive/tool-output/010.stdout.bin",
+      "member_sha256": "8c4aa7dbe5c8942165075ba98c05ea8fa6b14a79e4afa39e3f7f9ba64be8bd60",
+      "member_bytes": 45506,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 28,
+          "value_sha256": "50b1f522c562ab1373f6d562e09afd5ea2ffb9702173e735ef760ac8cbff1264",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 40,
+          "value_sha256": "62de11afe22a64c3a170c6e91841cd4eaca0d5d5ac6dc3fee18a700ba1d86ae5",
+          "occurrences": 1
+        },
+        {
+          "key": null,
+          "kind": "github_token",
+          "value_length": 40,
+          "value_sha256": "9d6060e21ef8d5daec9cfe4a44b1b1bc9792246bfad28210edaaa1782a8a676a",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/adaptive/tool-output/013.stdout.bin",
+      "member_sha256": "17221a9d126fa971c09126f5c51cbf05ab7026f416c3d98e3d53473cc8020793",
+      "member_bytes": 8886,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 12,
+          "value_sha256": "9486e95f4479c88bdc9cb7b5a6a32e0852a1215ea5034c1ad322e56a5af19561",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 1
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/adaptive/tool-output/014.stdout.bin",
+      "member_sha256": "f81ab708356bedf12fdb5d024d93e7962f1fde8cc8c616afe872522ef978961c",
+      "member_bytes": 480159,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 12,
+          "value_sha256": "9486e95f4479c88bdc9cb7b5a6a32e0852a1215ea5034c1ad322e56a5af19561",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 28,
+          "value_sha256": "50b1f522c562ab1373f6d562e09afd5ea2ffb9702173e735ef760ac8cbff1264",
+          "occurrences": 3
+        }
+      ],
+      "expected_finding_occurrences": 4
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/materialized-task/tests/ray_cluster.yaml",
+      "member_sha256": "4827a78e929c005853df1af502f1a5aae2e2e9ce721ee0d33ab0731eefa128a5",
+      "member_bytes": 1951,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 28,
+          "value_sha256": "50b1f522c562ab1373f6d562e09afd5ea2ffb9702173e735ef760ac8cbff1264",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 1
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/materialized-task/tests/test_outputs.py",
+      "member_sha256": "57e4904177acac5807b51f7c32444bde1968ba0445855fa4333d9eb73865b59e",
+      "member_bytes": 2687,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": null,
+          "kind": "github_token",
+          "value_length": 40,
+          "value_sha256": "9d6060e21ef8d5daec9cfe4a44b1b1bc9792246bfad28210edaaa1782a8a676a",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 1
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/candidate/codex-home/.tmp/plugins/plugins/nvidia/skills/omniverse-realtime-viewer/references/cloud-assets/README.md",
+      "member_sha256": "8a579cb05193cc8c4d8b962d3c640ffd116f096c33dfc3af4e04d1c0455f9669",
+      "member_bytes": 10691,
+      "provenance_class": "copied_plugin_example",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 10,
+          "value_sha256": "ad9858116e63b0c5a4d7dc7f50f034c7247e56838dae22c1832712ffde48e694",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 1
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/candidate/codex-home/.tmp/plugins/plugins/openai-developers/tests/openai-platform-api-key.test.mjs",
+      "member_sha256": "ffb13c4e77471fb3f63d445229b104de256318a6757dd36f202499af7b6feab4",
+      "member_bytes": 34392,
+      "provenance_class": "copied_plugin_test",
+      "expected_findings": [
+        {
+          "key": "OPENAI_API_KEY",
+          "kind": "credential_assignment",
+          "value_length": 14,
+          "value_sha256": "3e3653a9136f7d6b413d4a7f5438b9e50b77e2bc18dd93a3f76ad640eea3b19c",
+          "occurrences": 3
+        },
+        {
+          "key": null,
+          "kind": "sk_token",
+          "value_length": 25,
+          "value_sha256": "6dbfdf343f30304b77de02dd2dc6725fe4fb00534066a2d679e3f8b4080ded87",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 4
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/candidate/codex-home/sessions/2026/07/14/rollout-2026-07-14T22-28-29-019f62be-f35b-7422-a7be-7c8735207192.jsonl",
+      "member_sha256": "cdfb5f7607ae7ce14bd621c9eb1aef5f14076dd96530e2a1097a1544da7c425d",
+      "member_bytes": 173062,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 48,
+          "value_sha256": "63cd6fedd00b9133dc93965e49f6e6cad2ced6de732abb1a722beb89a244d8b5",
+          "occurrences": 2
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0011/response-body.bin",
+      "member_sha256": "884f187c1a4bdb78bb9d845d26b9b94817cfa313c2d707b93b499485b689b96a",
+      "member_bytes": 150219,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 2
+        }
+      ],
+      "expected_finding_occurrences": 2
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0012/request-body.bin",
+      "member_sha256": "eab4930d52fba18d29bb34e964b6fe641c357404ebbd68dab20112815334eeff",
+      "member_bytes": 110170,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 1
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0013/request-body.bin",
+      "member_sha256": "56e995d982ada72724a26c126a55b31245de124f4b197d8fc53374ca1ec27206",
+      "member_bytes": 115743,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 1
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0014/request-body.bin",
+      "member_sha256": "03fcf643caeedd24dab8dd0f5c65528f3e9db7f2dd0a0e2308b2c55e2bed7093",
+      "member_bytes": 117874,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 1
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0014/response-body.bin",
+      "member_sha256": "0adc0e2f0461e228298a49d0c317a97885e18ec0d902a05960ead558aee8cf75",
+      "member_bytes": 107300,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 48,
+          "value_sha256": "63cd6fedd00b9133dc93965e49f6e6cad2ced6de732abb1a722beb89a244d8b5",
+          "occurrences": 6
+        }
+      ],
+      "expected_finding_occurrences": 6
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0015/request-body.bin",
+      "member_sha256": "6c49bf0fd8210d83ab9e69462140fe66a2c7620ec935610a0edcbc1f7102fbbc",
+      "member_bytes": 124898,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 48,
+          "value_sha256": "63cd6fedd00b9133dc93965e49f6e6cad2ced6de732abb1a722beb89a244d8b5",
+          "occurrences": 2
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0016/request-body.bin",
+      "member_sha256": "dbd4f79e9f769d8adbac8d45be5031da7e31a929e60c2d7b0592abf16268a55a",
+      "member_bytes": 128946,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 48,
+          "value_sha256": "63cd6fedd00b9133dc93965e49f6e6cad2ced6de732abb1a722beb89a244d8b5",
+          "occurrences": 2
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0017/request-body.bin",
+      "member_sha256": "475492955c021ab15443a00297e194dbc91546ad8e9a6dcc6c56855f68811dfc",
+      "member_bytes": 132203,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 48,
+          "value_sha256": "63cd6fedd00b9133dc93965e49f6e6cad2ced6de732abb1a722beb89a244d8b5",
+          "occurrences": 2
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0018/request-body.bin",
+      "member_sha256": "e98d3c21ee7dd65a2dc76ebf4b5d726c63b4586e25fd7785733592507cbea4f0",
+      "member_bytes": 134663,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 48,
+          "value_sha256": "63cd6fedd00b9133dc93965e49f6e6cad2ced6de732abb1a722beb89a244d8b5",
+          "occurrences": 2
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0019/request-body.bin",
+      "member_sha256": "46dd6d0b9a6f8c50f405e06e2cdbaef0adaf369409aed6ffae5172bfebc070c7",
+      "member_bytes": 137615,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 48,
+          "value_sha256": "63cd6fedd00b9133dc93965e49f6e6cad2ced6de732abb1a722beb89a244d8b5",
+          "occurrences": 2
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0020/request-body.bin",
+      "member_sha256": "89c473e52cf8d957c875ac9131b744b7386e3a3f300feba66679193d79019635",
+      "member_bytes": 139815,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 48,
+          "value_sha256": "63cd6fedd00b9133dc93965e49f6e6cad2ced6de732abb1a722beb89a244d8b5",
+          "occurrences": 2
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0021/request-body.bin",
+      "member_sha256": "69684130761e69eb0ddfcacd5ddbdbbe5ed1370b0057c51a3c6e3303f6619275",
+      "member_bytes": 142017,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 48,
+          "value_sha256": "63cd6fedd00b9133dc93965e49f6e6cad2ced6de732abb1a722beb89a244d8b5",
+          "occurrences": 2
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0022/request-body.bin",
+      "member_sha256": "2d9d15f53848c123905f30926707057a612249b98e1b22c55ec94d7627175ee1",
+      "member_bytes": 144526,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 48,
+          "value_sha256": "63cd6fedd00b9133dc93965e49f6e6cad2ced6de732abb1a722beb89a244d8b5",
+          "occurrences": 2
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0023/request-body.bin",
+      "member_sha256": "5b534ba59bca78060bdaf2726b404559bf66d05dc93b8897409be41229bb9d46",
+      "member_bytes": 147882,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 48,
+          "value_sha256": "63cd6fedd00b9133dc93965e49f6e6cad2ced6de732abb1a722beb89a244d8b5",
+          "occurrences": 2
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0024/request-body.bin",
+      "member_sha256": "3824f3ff86754bcb63958b9c981dee1d35fbd6d74dba32129062d1fb37259190",
+      "member_bytes": 152514,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 48,
+          "value_sha256": "63cd6fedd00b9133dc93965e49f6e6cad2ced6de732abb1a722beb89a244d8b5",
+          "occurrences": 2
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0025/request-body.bin",
+      "member_sha256": "eecedc483d36d51df51f5d8a6e025023dd9b7fe7c3341c0280692a2b030bf28a",
+      "member_bytes": 153066,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 48,
+          "value_sha256": "63cd6fedd00b9133dc93965e49f6e6cad2ced6de732abb1a722beb89a244d8b5",
+          "occurrences": 2
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0026/request-body.bin",
+      "member_sha256": "cc885c6e6b152caf8b588ad18fc0f8dc91f0b6e4b890421db306c3a36069d7f2",
+      "member_bytes": 155561,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 48,
+          "value_sha256": "63cd6fedd00b9133dc93965e49f6e6cad2ced6de732abb1a722beb89a244d8b5",
+          "occurrences": 2
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0027/request-body.bin",
+      "member_sha256": "1e2b59ac8814fdb613f8171c8d48da25c9cb83f5d847e1192150f85c1a4de6f1",
+      "member_bytes": 159414,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 48,
+          "value_sha256": "63cd6fedd00b9133dc93965e49f6e6cad2ced6de732abb1a722beb89a244d8b5",
+          "occurrences": 2
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-05-sanitize-git-repo-run.zip",
+      "archive_sha256": "3b61bb26c1534ae7fc3500c83719275e7bce8253cbe048aa13455f4e394c737f",
+      "archive_bytes": 54268721,
+      "member_path": "e1-031-05-sanitize-git-repo-ad0e363b-d9f5-48bb-a188-d73ce516a1f9/native/provider/exchange-0028/request-body.bin",
+      "member_sha256": "6c331c5e7a02d2cfe735dd1caaa5e766a42ba9daff23c72fa9b4a843c9cb79cb",
+      "member_bytes": 162265,
+      "provenance_class": "pinned_benchmark_fixture_trace",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 53,
+          "value_sha256": "2c6e2da06eb6329e00fd7ca20c6e5f4b5ab8e390d61535c802346e96f2582858",
+          "occurrences": 1
+        },
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 48,
+          "value_sha256": "63cd6fedd00b9133dc93965e49f6e6cad2ced6de732abb1a722beb89a244d8b5",
+          "occurrences": 2
+        }
+      ],
+      "expected_finding_occurrences": 3
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-07-chess-best-move-run.zip",
+      "archive_sha256": "3101e12cda7d92c1c866cd2c6f30d54c68b6150de3b4e3d61d737840a003c1f7",
+      "archive_bytes": 30138354,
+      "member_path": "e1-031-07-chess-best-move-b3f3adf8-0257-4826-a24c-d621e6c486a4/native/candidate/codex-home/.tmp/plugins/plugins/nvidia/skills/omniverse-realtime-viewer/references/cloud-assets/README.md",
+      "member_sha256": "8a579cb05193cc8c4d8b962d3c640ffd116f096c33dfc3af4e04d1c0455f9669",
+      "member_bytes": 10691,
+      "provenance_class": "copied_plugin_example",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 10,
+          "value_sha256": "ad9858116e63b0c5a4d7dc7f50f034c7247e56838dae22c1832712ffde48e694",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 1
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-031-07-chess-best-move-run.zip",
+      "archive_sha256": "3101e12cda7d92c1c866cd2c6f30d54c68b6150de3b4e3d61d737840a003c1f7",
+      "archive_bytes": 30138354,
+      "member_path": "e1-031-07-chess-best-move-b3f3adf8-0257-4826-a24c-d621e6c486a4/native/candidate/codex-home/.tmp/plugins/plugins/openai-developers/tests/openai-platform-api-key.test.mjs",
+      "member_sha256": "ffb13c4e77471fb3f63d445229b104de256318a6757dd36f202499af7b6feab4",
+      "member_bytes": 34392,
+      "provenance_class": "copied_plugin_test",
+      "expected_findings": [
+        {
+          "key": "OPENAI_API_KEY",
+          "kind": "credential_assignment",
+          "value_length": 14,
+          "value_sha256": "3e3653a9136f7d6b413d4a7f5438b9e50b77e2bc18dd93a3f76ad640eea3b19c",
+          "occurrences": 3
+        },
+        {
+          "key": null,
+          "kind": "sk_token",
+          "value_length": 25,
+          "value_sha256": "6dbfdf343f30304b77de02dd2dc6725fe4fb00534066a2d679e3f8b4080ded87",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 4
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-035-03-tune-mjcf-infra-exclusion-run.zip",
+      "archive_sha256": "f874c84b79d4427e20652e7a884f2a42a9fa428bb60ec1e95007831eb5471807",
+      "archive_bytes": 31314528,
+      "member_path": "e1-035-03-tune-mjcf-940cdbfa-4d90-43a4-ae13-ab8f3c6e58f2/native/candidate/codex-home/.tmp/plugins/plugins/nvidia/skills/omniverse-realtime-viewer/references/cloud-assets/README.md",
+      "member_sha256": "8a579cb05193cc8c4d8b962d3c640ffd116f096c33dfc3af4e04d1c0455f9669",
+      "member_bytes": 10691,
+      "provenance_class": "copied_plugin_example",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 10,
+          "value_sha256": "ad9858116e63b0c5a4d7dc7f50f034c7247e56838dae22c1832712ffde48e694",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 1
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-035-03-tune-mjcf-infra-exclusion-run.zip",
+      "archive_sha256": "f874c84b79d4427e20652e7a884f2a42a9fa428bb60ec1e95007831eb5471807",
+      "archive_bytes": 31314528,
+      "member_path": "e1-035-03-tune-mjcf-940cdbfa-4d90-43a4-ae13-ab8f3c6e58f2/native/candidate/codex-home/.tmp/plugins/plugins/openai-developers/tests/openai-platform-api-key.test.mjs",
+      "member_sha256": "ffb13c4e77471fb3f63d445229b104de256318a6757dd36f202499af7b6feab4",
+      "member_bytes": 34392,
+      "provenance_class": "copied_plugin_test",
+      "expected_findings": [
+        {
+          "key": "OPENAI_API_KEY",
+          "kind": "credential_assignment",
+          "value_length": 14,
+          "value_sha256": "3e3653a9136f7d6b413d4a7f5438b9e50b77e2bc18dd93a3f76ad640eea3b19c",
+          "occurrences": 3
+        },
+        {
+          "key": null,
+          "kind": "sk_token",
+          "value_length": 25,
+          "value_sha256": "6dbfdf343f30304b77de02dd2dc6725fe4fb00534066a2d679e3f8b4080ded87",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 4
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-036-03-tune-mjcf-infra-exclusion-run.zip",
+      "archive_sha256": "f9b77720195939d637d210c1134df28fb40f984cd7fe8d5184626dc479e0b812",
+      "archive_bytes": 30606589,
+      "member_path": "e1-036-03-tune-mjcf-3fb6d8e8-bf41-4498-bc85-d8394e140077/native/candidate/codex-home/.tmp/plugins/plugins/nvidia/skills/omniverse-realtime-viewer/references/cloud-assets/README.md",
+      "member_sha256": "8a579cb05193cc8c4d8b962d3c640ffd116f096c33dfc3af4e04d1c0455f9669",
+      "member_bytes": 10691,
+      "provenance_class": "copied_plugin_example",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 10,
+          "value_sha256": "ad9858116e63b0c5a4d7dc7f50f034c7247e56838dae22c1832712ffde48e694",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 1
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-036-03-tune-mjcf-infra-exclusion-run.zip",
+      "archive_sha256": "f9b77720195939d637d210c1134df28fb40f984cd7fe8d5184626dc479e0b812",
+      "archive_bytes": 30606589,
+      "member_path": "e1-036-03-tune-mjcf-3fb6d8e8-bf41-4498-bc85-d8394e140077/native/candidate/codex-home/.tmp/plugins/plugins/openai-developers/tests/openai-platform-api-key.test.mjs",
+      "member_sha256": "ffb13c4e77471fb3f63d445229b104de256318a6757dd36f202499af7b6feab4",
+      "member_bytes": 34392,
+      "provenance_class": "copied_plugin_test",
+      "expected_findings": [
+        {
+          "key": "OPENAI_API_KEY",
+          "kind": "credential_assignment",
+          "value_length": 14,
+          "value_sha256": "3e3653a9136f7d6b413d4a7f5438b9e50b77e2bc18dd93a3f76ad640eea3b19c",
+          "occurrences": 3
+        },
+        {
+          "key": null,
+          "kind": "sk_token",
+          "value_length": 25,
+          "value_sha256": "6dbfdf343f30304b77de02dd2dc6725fe4fb00534066a2d679e3f8b4080ded87",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 4
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-038-04-extract-elf-run.zip",
+      "archive_sha256": "784c72a3c6c7257cac01874860d700d7fc8d7a201783dd9c65a6594aaeaa68cd",
+      "archive_bytes": 51797919,
+      "member_path": "e1-038-04-extract-elf-ca23b978-53e4-4cce-adf7-5f0551e63803/native/candidate/codex-home/.tmp/plugins/plugins/nvidia/skills/omniverse-realtime-viewer/references/cloud-assets/README.md",
+      "member_sha256": "8a579cb05193cc8c4d8b962d3c640ffd116f096c33dfc3af4e04d1c0455f9669",
+      "member_bytes": 10691,
+      "provenance_class": "copied_plugin_example",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 10,
+          "value_sha256": "ad9858116e63b0c5a4d7dc7f50f034c7247e56838dae22c1832712ffde48e694",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 1
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-038-04-extract-elf-run.zip",
+      "archive_sha256": "784c72a3c6c7257cac01874860d700d7fc8d7a201783dd9c65a6594aaeaa68cd",
+      "archive_bytes": 51797919,
+      "member_path": "e1-038-04-extract-elf-ca23b978-53e4-4cce-adf7-5f0551e63803/native/candidate/codex-home/.tmp/plugins/plugins/openai-developers/tests/openai-platform-api-key.test.mjs",
+      "member_sha256": "ffb13c4e77471fb3f63d445229b104de256318a6757dd36f202499af7b6feab4",
+      "member_bytes": 34392,
+      "provenance_class": "copied_plugin_test",
+      "expected_findings": [
+        {
+          "key": "OPENAI_API_KEY",
+          "kind": "credential_assignment",
+          "value_length": 14,
+          "value_sha256": "3e3653a9136f7d6b413d4a7f5438b9e50b77e2bc18dd93a3f76ad640eea3b19c",
+          "occurrences": 3
+        },
+        {
+          "key": null,
+          "kind": "sk_token",
+          "value_length": 25,
+          "value_sha256": "6dbfdf343f30304b77de02dd2dc6725fe4fb00534066a2d679e3f8b4080ded87",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 4
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-039-08-llm-inference-batching-scheduler-infra-exclusion-run.zip",
+      "archive_sha256": "9647efb6c9689e90c3a21da579bf63febe516959a8edd24babf2c9da44631bdb",
+      "archive_bytes": 32148233,
+      "member_path": "e1-039-08-llm-inference-batching-scheduler-f428a242-1b67-4489-88a8-fc6a260d8eab/native/candidate/codex-home/.tmp/plugins/plugins/nvidia/skills/omniverse-realtime-viewer/references/cloud-assets/README.md",
+      "member_sha256": "8a579cb05193cc8c4d8b962d3c640ffd116f096c33dfc3af4e04d1c0455f9669",
+      "member_bytes": 10691,
+      "provenance_class": "copied_plugin_example",
+      "expected_findings": [
+        {
+          "key": "AWS_SECRET_ACCESS_KEY",
+          "kind": "credential_assignment",
+          "value_length": 10,
+          "value_sha256": "ad9858116e63b0c5a4d7dc7f50f034c7247e56838dae22c1832712ffde48e694",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 1
+    },
+    {
+      "archive_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-039-08-llm-inference-batching-scheduler-infra-exclusion-run.zip",
+      "archive_sha256": "9647efb6c9689e90c3a21da579bf63febe516959a8edd24babf2c9da44631bdb",
+      "archive_bytes": 32148233,
+      "member_path": "e1-039-08-llm-inference-batching-scheduler-f428a242-1b67-4489-88a8-fc6a260d8eab/native/candidate/codex-home/.tmp/plugins/plugins/openai-developers/tests/openai-platform-api-key.test.mjs",
+      "member_sha256": "ffb13c4e77471fb3f63d445229b104de256318a6757dd36f202499af7b6feab4",
+      "member_bytes": 34392,
+      "provenance_class": "copied_plugin_test",
+      "expected_findings": [
+        {
+          "key": "OPENAI_API_KEY",
+          "kind": "credential_assignment",
+          "value_length": 14,
+          "value_sha256": "3e3653a9136f7d6b413d4a7f5438b9e50b77e2bc18dd93a3f76ad640eea3b19c",
+          "occurrences": 3
+        },
+        {
+          "key": null,
+          "kind": "sk_token",
+          "value_length": 25,
+          "value_sha256": "6dbfdf343f30304b77de02dd2dc6725fe4fb00534066a2d679e3f8b4080ded87",
+          "occurrences": 1
+        }
+      ],
+      "expected_finding_occurrences": 4
+    }
+  ],
+  "allowlist_hash": "bbed19eac0a0dc6fda7dfa54cbdca986011ff8319ef8758dde27447b94718bc7"
+}

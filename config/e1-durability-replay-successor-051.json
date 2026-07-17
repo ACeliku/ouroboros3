@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "kind": "durability-replay-successor-v1",
+  "experiment_id": "e1-051-durability-current-retained-separation",
+  "baseline_commit": "830f6ad81b43fcaeebc9988dd7e33488d7f407de",
+  "observed_failures": [
+    {
+      "stage": "full replica durability audit after content scans",
+      "error": "configured origin differs from frozen private-origin URL",
+      "cause": "a local clone records its source path as origin"
+    },
+    {
+      "stage": "full replica durability audit after exact private-origin correction",
+      "error": "generated durability artifact drift: audit.json",
+      "cause": "the builder compares a current-state scan and current HEAD with an immutable E1-045 generation artifact"
+    }
+  ],
+  "frozen_historical_package": {
+    "repository_commit": "bdc1cd05a2899583a6f540bcb2a55c2b1352f1c3",
+    "manifest_ref": "knowledge-packets/kp-002-delegation-economics/evidence/durability-hardening-v1/manifest.json",
+    "manifest_bytes": 4471,
+    "manifest_raw_sha256": "600fcdc74a88e162d607e9f75501e2033cc664b1f767162d80c1a6a1c4d6b984",
+    "manifest_hash": "54d4add4ed6a966e20450f22226b0f1d6cb0219224331b637447b424592b602e",
+    "audit_result_hash": "dfd00b7853e2169cc445da89733a69be5277d86ed137b17b3f0a788a23727f39",
+    "archive_inventory_hash": "403a83bd2872f8e8e4d13565873c48b07c3b840992c7a1f91e201bc5e30696a6",
+    "large_object_inventory_hash": "5e16866850a94c25a3330b899de452b4b5f23c95e27330a42e92dbddd492e838"
+  },
+  "frozen_repair": {
+    "retained_replay": "verify the sealed historical manifest, artifact bytes and self-hashes, and every source blob from its original generation commit without rescanning archives",
+    "current_audit": "run the full current tracked/history/archive scan, bind current HEAD, report an ephemeral current result, and never overwrite or compare it as the historical generation artifact",
+    "clone_origin": "after local clone identity is witnessed, set only replica origin to the source repository's already-frozen private URL",
+    "verification_tiers": {
+      "inner_loop": "focused tests and ordinary repository verification",
+      "clean_clone": "retained replay, paper regeneration, repack verification, tests, and full repository verification",
+      "anchor_or_release": "full current durability audit"
+    }
+  },
+  "cheapest_disconfirmation": [
+    "fast retained replay rejects manifest, artifact, source-blob, result-hash, or generation-commit drift",
+    "retained replay reproduces the exact E1-045 package without archive extraction",
+    "focused and all tests pass",
+    "fresh clone paper regeneration, retained replay, repack verification, and full verification pass cleanly",
+    "one full current audit passes after the prospective repair and reports current scan counts separately"
+  ],
+  "allowed_implementation_surfaces": [
+    "lib/durability-audit.mjs",
+    "scripts/build-durability-audit.mjs",
+    "scripts/verify-clean-clone.mjs",
+    "test/durability-replay.test.mjs",
+    "package.json",
+    "knowledge-packets/kp-002-delegation-economics/checkpoint.md",
+    "knowledge-packets/kp-002-delegation-economics/SUMMARY.md"
+  ],
+  "forbidden": [
+    "change any retained E1-045 byte or historical identity",
+    "skip current credential, history, archive, or large-object scans at an anchor/release gate",
+    "weaken origin, archive, fixture, or large-object policy checks",
+    "change scientific evidence, reward, cost, estimator, task, route, or claim",
+    "model request, benchmark execution, Docker task, dependency admission, history rewrite, force push, public exposure, or publication"
+  ],
+  "stopping_rule": "Commit this protocol before implementation. Commit passing zero-output code before another full durability scan. Stop before private-origin push on any replay mismatch, current finding, failed reconstruction, dirty state, credential finding, or non-private visibility."
+}

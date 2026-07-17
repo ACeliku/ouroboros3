@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "experiment_id": "e1-016-external-runtime-probe",
+  "classification": "EXPERIMENT",
+  "model_requests": 0,
+  "baseline_commit": "b303b2dd0cfc7b88ca22426afd49b2390baa1385",
+  "owner_direction_ref": "knowledge-packets/kp-002-delegation-economics/evidence/phase-2-executable-benchmark-amendment.md",
+  "observed_problem": "A protected JSON-pointer benchmark would satisfy deterministic accuracy admission but mostly measure repository extraction. The owner redirected the Phase 2 cohort toward executable Docker tasks, while the installed Docker Desktop Linux daemon is stopped and no ordinary WSL distribution is installed.",
+  "hypothesis": "A Docker Desktop fallback can provide a credential-isolated, digest-pinned Linux execution boundary whose raw identity, authority, lifecycle, output, and resource observations can be independently replayed before any benchmark task or model request is admitted.",
+  "frozen_platform_observations": {
+    "docker_client_version": "29.2.0",
+    "docker_context": "desktop-linux",
+    "docker_service_status": "Stopped",
+    "docker_service_start_type": "Manual",
+    "docker_desktop_installed": true,
+    "wsl_distribution_count": 0,
+    "terminal_bench_source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+    "terminal_bench_source_clean": true,
+    "terminal_bench_license": "Apache-2.0"
+  },
+  "selected_strategy": {
+    "platform": "Docker Desktop Linux backend as the locally installed KP-005 fallback",
+    "implementation": "project-owned Node adapter and receipt; no donor runner execution or copied donor code",
+    "probe_network": "none",
+    "probe_mounts": "none",
+    "probe_credentials": "none",
+    "later_agent_boundary": "host-side governed OMP with bounded controller-brokered container tools",
+    "later_verifier_boundary": "protected tests injected only after candidate execution"
+  },
+  "cheapest_disconfirmation": [
+    "The frozen focused test initially fails because the external platform receipt and replay modules do not exist.",
+    "Starting the installed Docker Desktop fallback fails to expose a Linux server within the bounded readiness timeout.",
+    "A no-network, no-mount, no-credential container cannot return a digest-bound Linux identity and raw resource observation.",
+    "Changed image identity, command, inspect bytes, lifecycle, output, authority, or resource bytes invalidates independent replay.",
+    "Any credential-like environment variable or host mount fails before container creation."
+  ],
+  "hard_gates": [
+    "No model request and no benchmark task in E1-016.",
+    "Do not execute or import the MythicOuroborosReborn runner.",
+    "Do not mount provider credentials, Docker configuration, protected tests, or the repository into the probe.",
+    "Do not accept a mutable tag without resolving and recording the actual image digest and ID.",
+    "Do not treat Docker process acceptance as a valid receipt.",
+    "Do not activate Phase 5 promotion, fixed-N statistics, or donor ontology.",
+    "Do not spend live OMP capacity unless the platform receipt passes primary and independent replay."
+  ],
+  "effect_threshold": {
+    "linux_server_observed": true,
+    "digest_pinned_identity": true,
+    "credential_exposure": false,
+    "host_mount_count": 0,
+    "network_mode": "none",
+    "primary_receipt_verification": "pass",
+    "independent_receipt_replay": "pass",
+    "model_requests": 0,
+    "benchmark_tasks_admitted": 0
+  },
+  "stopping_rule": "Commit this protocol before starting Docker Desktop. Stop after one valid platform receipt and its independent replay, or record the first unrepaired platform blocker without admitting tasks.",
+  "rollback": "Stop the probe container and Docker Desktop if started, remove the additive adapter and receipt contract, and retain E1-014/E1-015 plus all historical Phase 2 evidence unchanged."
+}

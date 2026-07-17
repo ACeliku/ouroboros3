@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "kind": "git-object-repack-protocol-v1",
+  "experiment_id": "e1-048-forward-only-git-object-repack",
+  "baseline_commit": "644cc330387299c6557d412d4b6b786e6ee112e2",
+  "observed_problem": {
+    "loose_object_count": 2753,
+    "loose_object_bytes": 479577640,
+    "reachable_object_count": 2746,
+    "pack_count": 0,
+    "pack_bytes": 0,
+    "operational_risk": "large loose-object storage slows copying and object enumeration but is not a history-integrity failure"
+  },
+  "baseline_logical_identity": {
+    "head": "644cc330387299c6557d412d4b6b786e6ee112e2",
+    "refs_hash": "4653b0d609b26ed719d8f951b5e85b47346b3818bcb8dab255932a26676556c8",
+    "tracked_file_count": 613,
+    "tracked_manifest_hash": "c15803a1f8ceee931115c30d5de967fb2fbd11946f5a082544aaed6d1bb86043",
+    "archive_count": 37,
+    "archive_manifest_hash": "f112a40f46bfeedaec48a0becbbae3f6367c6334349ed3067655f43c85558639",
+    "reachable_oid_hash": "93e6e2dca4c0c8d4aff4eab531f428f2b7b20ba1ea452f949cc7caba049278ac",
+    "reachable_identity_hash": "480203a010c1c55269084f00735a8df029bf0024c68a1204e41160892863cac4"
+  },
+  "operation": {
+    "exact_command": ["git", "repack", "-a", "-d"],
+    "apply_count": 1,
+    "precondition": "clean committed implementation descendant of baseline; zero packs; at least 2700 loose objects; git fsck passes",
+    "postcondition": "HEAD, refs, reachable OID/type/size set, tracked manifest, and archive manifest are byte-identical; git fsck and pack verification pass; loose count and bytes decrease",
+    "unreachable_objects": "preserve as loose; do not prune",
+    "physical_identity": "record resulting pack/index paths, bytes, and SHA-256"
+  },
+  "cheapest_disconfirmation": [
+    "pure comparison rejects HEAD, ref, reachable-object, tracked-manifest, archive-manifest, or fsck drift",
+    "synthetic count checks reject no reduction, missing pack, or unexpected apply state",
+    "an apply invocation rejects dirty implementation, an existing pack, or insufficient loose-object baseline",
+    "a verify-only invocation reproduces the retained logical and physical witness"
+  ],
+  "allowed_surfaces": [
+    "config/e1-git-object-repack-048.json",
+    "lib/git-object-store.mjs",
+    "scripts/repack-git-object-store.mjs",
+    "test/git-object-store.test.mjs",
+    "package.json",
+    "knowledge-packets/kp-002-delegation-economics/checkpoint.md",
+    "knowledge-packets/kp-002-delegation-economics/SUMMARY.md",
+    "knowledge-packets/kp-002-delegation-economics/evidence/durability-hardening-v1/object-repack.json"
+  ],
+  "forbidden": [
+    "git gc",
+    "git prune",
+    "reflog expiry",
+    "history rewrite",
+    "object-ID substitution",
+    "archive mutation",
+    "LFS or external-store migration",
+    "force push",
+    "model request",
+    "benchmark run",
+    "dependency",
+    "publication"
+  ],
+  "claim_boundary": "E1-048 may establish more compact local physical Git storage with unchanged logical history. It cannot reduce historical tracked bytes, create off-device backup, clear public release, or add scientific evidence."
+}

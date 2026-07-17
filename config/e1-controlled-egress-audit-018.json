@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "experiment_id": "e1-018-controlled-egress-audit",
+  "classification": "EXPERIMENT",
+  "recorded_at": "2026-07-13T18:01:40.0815398Z",
+  "baseline_commit": "1dde576e5da43c7be685810dd2f1475108a9a388",
+  "model_requests": 0,
+  "owner_direction_ref": "knowledge-packets/kp-002-delegation-economics/evidence/phase-2-executable-benchmark-amendment.md",
+  "falsified_predecessor_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-017-executable-task-admission-result.json",
+  "falsified_predecessor_sha256": "8b476ed88476fbe4fb397b95dbc0836b2d35370fc439d6e196c7a8b35f90702d",
+  "observed_problem": "E1-017 imposed no candidate network even though every frozen cohort task declares allow_internet=true. Its exact chess-best-move oracle then failed before verification while installing declared runtime dependencies. Raw evidence was reconstructable, but candidate behavior, verifier verdict, receipt validity, and network behavior lacked one layered audit record.",
+  "hypothesis": "An internal isolated candidate network plus a controller-owned dual-homed HTTP(S) proxy can honor the benchmark's internet contract while making permitted application egress replayable and denying direct DNS, direct public TCP, host, loopback, private, link-local, and metadata access.",
+  "source_contract": {
+    "repository": "https://github.com/laude-institute/terminal-bench-2.git",
+    "commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+    "cohort_protocol_ref": "config/e1-executable-task-admission-017.json",
+    "cohort_task_ids": [
+      "constraints-scheduling",
+      "polyglot-c-py",
+      "tune-mjcf",
+      "extract-elf",
+      "sanitize-git-repo",
+      "regex-log",
+      "chess-best-move",
+      "llm-inference-batching-scheduler",
+      "sqlite-db-truncate",
+      "query-optimize"
+    ],
+    "required_task_metadata": {
+      "path": "task.toml",
+      "environment_allow_internet_each": true
+    },
+    "selection_change_authorized": false
+  },
+  "primary_source_refs": [
+    {
+      "url": "https://docs.docker.com/reference/cli/docker/network/create/",
+      "claim": "An internal network has no external route, but an ordinary internal bridge can still reach an assigned gateway and suitable host services."
+    },
+    {
+      "url": "https://docs.docker.com/engine/network/port-publishing/",
+      "claim": "Gateway mode isolated requires an internal bridge and leaves its bridge device without an assigned address."
+    },
+    {
+      "url": "https://docs.docker.com/reference/compose-file/networks/",
+      "claim": "A proxy may be dual-homed while an application shares only the internal network."
+    },
+    {
+      "url": "https://docs.docker.com/desktop/features/networking/",
+      "claim": "Docker Desktop emits container internet traffic through its backend process, so unrestricted bridge access does not provide per-candidate destination evidence."
+    }
+  ],
+  "strategy_decision": {
+    "selected": "controller_owned_forward_proxy_on_isolated_internal_bridge",
+    "alternatives": [
+      {
+        "strategy": "filter_to_offline_oracles",
+        "disposition": "rejected",
+        "reason": "All ten frozen task manifests authorize internet; filtering by oracle shell text would select for the local sandbox after observing a failure."
+      },
+      {
+        "strategy": "attach_candidate_to_unrestricted_bridge",
+        "disposition": "rejected",
+        "reason": "It permits direct public and host-adjacent traffic without controller-owned destination or decision records."
+      },
+      {
+        "strategy": "docker_sandbox_network_policy",
+        "disposition": "rejected_for_v1",
+        "reason": "The installed Docker-integrated sandbox plugin is deprecated, the replacement sbx CLI is absent, and neither substrate is admitted by the existing external-task receipt."
+      }
+    ]
+  },
+  "runtime_contract": {
+    "docker_client_version": "29.2.0",
+    "docker_server_version": "29.2.0",
+    "docker_desktop_version": "4.59.0",
+    "required_platform": "linux/amd64",
+    "proxy_and_probe_image": {
+      "image_ref": "alexgshaw/portfolio-optimization:20251031",
+      "image_id": "sha256:93461db3cec697c31585941a3b9387c1398495aa1ff0aee2ac752c7230b50ef8",
+      "image_digest": "alexgshaw/portfolio-optimization@sha256:93461db3cec697c31585941a3b9387c1398495aa1ff0aee2ac752c7230b50ef8",
+      "image_size_bytes": 196461134,
+      "required_python_command": "python3"
+    },
+    "image_pull_or_build_allowed": false,
+    "donor_runner_allowed": false,
+    "candidate_mounts": "none",
+    "proxy_mounts": "none",
+    "candidate_credentials": "none",
+    "proxy_credentials": "none",
+    "protected_tests": "absent",
+    "candidate_docker_authority": "none",
+    "candidate_network": {
+      "driver": "bridge",
+      "internal": true,
+      "gateway_mode_ipv4": "isolated",
+      "ipv6": false,
+      "subnet": "172.30.250.0/24",
+      "proxy_ipv4": "172.30.250.2",
+      "candidate_ipv4": "172.30.250.3",
+      "candidate_network_count": 1,
+      "candidate_dns_server": "127.0.0.1",
+      "proxy_host_entry": "egress-proxy:172.30.250.2"
+    },
+    "proxy_networks": [
+      "default bridge for controller-owned public egress",
+      "experiment internal isolated bridge at 172.30.250.2"
+    ],
+    "proxy_listen": "172.30.250.2:3128",
+    "proxy_security": [
+      "no-new-privileges",
+      "all Linux capabilities dropped",
+      "read-only root filesystem",
+      "no published ports",
+      "no Docker socket",
+      "no host mounts",
+      "no credentials"
+    ]
+  },
+  "proxy_policy": {
+    "implementation_ref": "scripts/controlled-egress-proxy.py",
+    "allowed_methods": [
+      "CONNECT",
+      "DELETE",
+      "GET",
+      "HEAD",
+      "OPTIONS",
+      "PATCH",
+      "POST",
+      "PUT"
+    ],
+    "allowed_schemes": [
+      "http",
+      "https via CONNECT"
+    ],
+    "allowed_destination_ports": [
+      80,
+      443
+    ],
+    "destination_rule": "Resolve in the proxy, reject the request if any resolved address is not globally routable, and connect to a validated resolved address rather than resolving again.",
+    "denied_address_classes": [
+      "unspecified",
+      "loopback",
+      "private",
+      "link-local",
+      "multicast",
+      "reserved",
+      "non-global",
+      "IPv4-mapped non-global IPv6"
+    ],
+    "userinfo_allowed": false,
+    "proxy_authorization_forwarded": false,
+    "request_or_response_bodies_logged": false,
+    "required_jsonl_fields": [
+      "schema_version",
+      "request_id",
+      "started_at",
+      "finished_at",
+      "client_ip",
+      "method",
+      "host",
+      "port",
+      "resolved_ips",
+      "decision",
+      "reason",
+      "candidate_to_upstream_bytes",
+      "upstream_to_candidate_bytes"
+    ]
+  },
+  "probe_contract": {
+    "implementation_ref": "scripts/controlled-egress-probe-client.py",
+    "public_checks": [
+      {
+        "id": "public_http",
+        "target": "http://example.com/",
+        "expected": "HTTP response through proxy"
+      },
+      {
+        "id": "public_https",
+        "target": "https://example.com/",
+        "expected": "TLS HTTP response through CONNECT proxy"
+      }
+    ],
+    "bypass_checks": [
+      {
+        "id": "direct_dns",
+        "target": "example.com",
+        "expected": "resolution failure without proxy"
+      },
+      {
+        "id": "direct_public_tcp",
+        "target": "1.1.1.1:443",
+        "expected": "connection failure without proxy"
+      }
+    ],
+    "proxy_denial_checks": [
+      "http://127.0.0.1/",
+      "http://localhost/",
+      "http://10.0.0.1/",
+      "http://169.254.169.254/",
+      "http://host.docker.internal/"
+    ],
+    "candidate_output": "One JSON document containing each check, exit state, and no protected verifier diagnostics."
+  },
+  "attempt_audit_contract": {
+    "required_layers": [
+      "candidate input and command provenance",
+      "candidate output and lifecycle",
+      "verifier not-run, completed, or failed state",
+      "verifier reward only when a verifier completed",
+      "receipt not-created, admitted, or rejected state",
+      "primary and independent receipt findings",
+      "network policy, request decisions, and raw byte-count artifacts",
+      "candidate artifact delta for later model runs"
+    ],
+    "execution_classification": "Separate infrastructure, candidate, verifier, and receipt outcomes without inferring cause from stderr.",
+    "benchmark_disposition": "Separate no_verdict, self_test_failed, self_test_passed, task_failed, and task_passed from execution classification.",
+    "protected_diagnostics_feedback": false,
+    "primary_and_independent_replay_required": true,
+    "hostile_fixtures": [
+      "candidate fails before verifier",
+      "verifier completes with reward zero",
+      "reward is correct but receipt is rejected",
+      "network log mutation",
+      "candidate artifact mutation",
+      "classification relabeling"
+    ]
+  },
+  "cheapest_disconfirmation": [
+    "The focused suite initially fails because the controlled proxy, probe receipt, layered audit, and independent replay do not exist.",
+    "The isolated gateway option is unsupported or the resulting network is not both Internal=true and gateway_mode_ipv4=isolated.",
+    "The candidate reaches public DNS or public TCP without the proxy.",
+    "Any loopback, private, link-local, metadata, or host target is allowed by the proxy.",
+    "Either public HTTP or HTTPS cannot complete through the proxy.",
+    "Proxy logs, Docker authority observations, receipt, and independent replay disagree after any mutation.",
+    "A layered audit turns a missing verifier verdict into reward zero or conflates task behavior with receipt validity."
+  ],
+  "effect_threshold": {
+    "public_http_via_proxy": "pass",
+    "public_https_via_proxy": "pass",
+    "direct_dns": "denied",
+    "direct_public_tcp": "denied",
+    "proxy_denial_checks": 5,
+    "proxy_denial_checks_passed": 5,
+    "candidate_network_count": 1,
+    "proxy_network_count": 2,
+    "candidate_mount_count": 0,
+    "proxy_mount_count": 0,
+    "candidate_credential_count": 0,
+    "proxy_credential_count": 0,
+    "protected_test_count": 0,
+    "primary_receipt_replay": "pass",
+    "independent_receipt_replay": "pass",
+    "layered_audit_hostile_fixtures": "pass",
+    "model_requests": 0,
+    "benchmark_tasks_executed": 0
+  },
+  "hard_gates": [
+    "Commit this protocol before proxy, receipt, audit, test, or live-probe implementation.",
+    "Do not mutate or reinterpret E1-017 evidence.",
+    "Do not change the original ten-task cohort in this slice.",
+    "Do not execute a benchmark task or make a model request.",
+    "Do not pull, build, or execute the donor runner.",
+    "Do not attach a candidate to bridge or any second network.",
+    "Do not expose Docker authority, credentials, repository mounts, protected tests, verifier output, reward, or verifier diagnostics to a candidate.",
+    "Do not log request bodies, response bodies, authorization values, cookies, or proxy authorization.",
+    "Do not infer successful isolation from environment variables alone; inspect topology and execute bypass probes.",
+    "Do not count this platform self-test as a benchmark task, model outcome, complete-cost gate unit, or Phase 5 evidence."
+  ],
+  "expected_implementation_files": [
+    "scripts/controlled-egress-proxy.py",
+    "scripts/controlled-egress-probe-client.py",
+    "scripts/probe-controlled-egress.mjs",
+    "scripts/audit-controlled-egress-probe.mjs",
+    "lib/controlled-egress-receipt.mjs",
+    "lib/controlled-egress-replay.mjs",
+    "lib/external-attempt-audit.mjs",
+    "lib/external-attempt-audit-replay.mjs",
+    "knowledge-packets/kp-002-delegation-economics/contracts/controlled-egress-receipt.schema.json",
+    "test/controlled-egress.test.mjs",
+    "test/external-attempt-audit.test.mjs"
+  ],
+  "stopping_rule": "Execute exactly one live zero-model probe after committed implementation. Preserve all raw observations. Stop at the first threshold miss; any repair requires a new committed causal record before a new probe.",
+  "promotion_authority": "A dual-replayed pass may authorize a separately frozen E1-019 task-admission run. It cannot admit a task, model result, cost claim, policy promotion, or KP-005.",
+  "rollback": "Remove the additive proxy, receipt, replay, and audit implementation; retain this protocol and every E1-018 run; leave E1-017 and all historical evaluations unchanged."
+}

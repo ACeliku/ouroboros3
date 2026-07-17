@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "experiment_id": "e1-045-forward-only-durability-hardening",
+  "record_class": "EXPERIMENT",
+  "owner_approval": {
+    "date": "2026-07-15",
+    "scope": "Audit and replicate unchanged history, push only to the configured private origin after a passing audit, and freeze a forward-only large-artifact policy without rewriting history or admitting a storage service."
+  },
+  "baseline": {
+    "source_commit": "7c1de7136c4110673d8ed3541bb89cbd41b7557d",
+    "branch": "main",
+    "commit_count": 185,
+    "tracked_file_count": 600,
+    "configured_origin": "https://github.com/ACeliku/MythicPiPhoenix",
+    "origin_main_before": "5051707f5936a2b8e703b53d4edec2fbaf285897",
+    "origin_visibility_observation": "PRIVATE",
+    "commits_ahead_before": 137,
+    "tracked_zip_count": 37,
+    "tracked_zip_bytes": 524715913,
+    "tracked_files_at_or_above_10_mib": 19,
+    "loose_git_object_size_observation": "456.20 MiB",
+    "git_lfs_installed": true,
+    "git_lfs_tracked_file_count": 0
+  },
+  "objective": "Establish that the exact reachable history and retained archives are internally bound, credential-clean under the frozen scanner, reconstructable in an independent no-hardlink clone, and safe to anchor only in the configured private origin; then prevent future ordinary-Git large-object growth without changing any existing byte.",
+  "invariants": [
+    "Preserve every existing commit, tree, path, archive byte, SHA-256, result, exclusion, and manifest.",
+    "Never run git lfs migrate, filter-repo, rebase, reset, force-push, history replacement, archive recompression, or path rewrite.",
+    "Treat the local replica as a disposable witness, never canonical truth, off-device backup, or immutable public timestamp.",
+    "Do not expose raw research traces outside the configured private origin.",
+    "A passing secret scan is not a public-release or license-clearance decision."
+  ],
+  "audit_contract": {
+    "reachable_scope": "all objects reachable from git rev-list --objects --all",
+    "tracked_text_secret_scan": "scan every current non-binary tracked text file regardless of size with lib/repository-policy.mjs scanSecretText",
+    "history_secret_scan": "scan every unique reachable non-binary blob with the same frozen scanner; retain counts and object IDs only, never matched values",
+    "archive_scan": {
+      "expected_count": 37,
+      "expected_total_bytes": 524715913,
+      "hash_rule": "each tracked ZIP SHA-256 must match at least one existing path-associated canonical JSON binding",
+      "extraction": "serial, one archive at a time, to a disposable temporary directory",
+      "path_rule": "reject absolute, parent-traversal, drive-qualified, duplicate, or escaping members",
+      "content_rule": "scan every extracted non-binary text member for credential-like content; retain counts and archive/member hashes, not sensitive text",
+      "privacy_classification": "raw prompts, transcripts, responses, tool outputs, and candidate state are private research traces even when credential-clean"
+    },
+    "manifest_replay_commands": [
+      "npm.cmd run paper:analysis:regenerate",
+      "npm.cmd run paper:pilot:regenerate",
+      "npm.cmd run paper:artifact:regenerate",
+      "npm.cmd run verify"
+    ],
+    "license_sources": [
+      {
+        "surface": "Phoenix repository code",
+        "license": "MIT",
+        "evidence": "LICENSE"
+      },
+      {
+        "surface": "pinned OMP documentation snapshot",
+        "license": "MIT",
+        "evidence": "knowledge/omp-v16.4.6/manifest.json"
+      },
+      {
+        "surface": "pinned Terminal-Bench source",
+        "license": "Apache-2.0",
+        "evidence": "config/e1-executable-task-admission-017.json"
+      }
+    ],
+    "public_release_boundary": "Third-party package/plugin copies and raw provider/model traces inside archives are not submission-cleared by this audit; keep the origin private and require a separate release review."
+  },
+  "replication_contract": {
+    "target": "B:\\MythicPhoenixReborn",
+    "precondition": "target exists and is empty",
+    "clone_mode": "git clone --no-hardlinks from the clean source",
+    "required_checks": [
+      "source and replica HEAD match",
+      "local branch and tag refs match",
+      "tracked path, Git object ID, mode, byte count, and SHA-256 manifests match",
+      "all 37 archive hashes match",
+      "npm ci --ignore-scripts passes",
+      "all tests pass",
+      "all three deterministic paper regenerators verify existing bytes",
+      "full repository verification passes",
+      "replica remains clean"
+    ]
+  },
+  "origin_push_contract": {
+    "required_visibility": "PRIVATE",
+    "allowed_remote": "origin",
+    "allowed_refspec": "main:main",
+    "force": false,
+    "delete": false,
+    "mirror": false,
+    "preconditions": [
+      "durability audit passes",
+      "source worktree is clean",
+      "replication witness passes",
+      "remote visibility is rechecked private"
+    ],
+    "postconditions": [
+      "remote refs/heads/main equals the pushed local commit",
+      "a fresh no-hardlink clone reconstructed from the remote passes the required checks"
+    ]
+  },
+  "forward_only_policy": {
+    "ordinary_git_max_bytes_exclusive": 10485760,
+    "archive_extension": ".zip",
+    "grandfather_rule": "Only exact paths, byte counts, and SHA-256 values present in the passing E1-045 inventory may remain as ordinary Git blobs.",
+    "new_large_blob_rule": "Reject every new or changed tracked ZIP and every new or changed ordinary-Git file at or above 10 MiB until an owner-approved backend is named prospectively.",
+    "backend_status": "none_admitted",
+    "git_lfs_status": "installed_but_not_admitted_or_configured",
+    "external_cas_status": "not_selected_or_admitted",
+    "rollback": "Remove only prospective policy implementation if it blocks ordinary small files incorrectly; never mutate grandfathered history or evidence."
+  },
+  "storage_comparison_fields": [
+    "integrity",
+    "availability",
+    "reconstruction",
+    "rollback",
+    "privacy",
+    "cost",
+    "new_dependency_or_service"
+  ],
+  "allowed_surfaces": [
+    "config/e1-forward-only-durability-hardening-045.json",
+    "config/large-artifact-policy-v1.json",
+    "docs/large-artifact-storage.md",
+    "lib/durability-audit.mjs",
+    "scripts/build-durability-audit.mjs",
+    "scripts/verify-repository.mjs",
+    "test/durability-audit.test.mjs",
+    "package.json",
+    "knowledge-packets/kp-002-delegation-economics/checkpoint.md",
+    "knowledge-packets/kp-002-delegation-economics/SUMMARY.md",
+    "knowledge-packets/kp-002-delegation-economics/evidence/durability-hardening-v1/audit.json",
+    "knowledge-packets/kp-002-delegation-economics/evidence/durability-hardening-v1/archive-inventory.json",
+    "knowledge-packets/kp-002-delegation-economics/evidence/durability-hardening-v1/large-object-inventory.json",
+    "knowledge-packets/kp-002-delegation-economics/evidence/durability-hardening-v1/manifest.json"
+  ],
+  "cheapest_disconfirmation": [
+    "Reject a synthetic secret in a current text file, historical blob, or extracted archive member.",
+    "Reject an archive hash without an existing path-associated canonical binding.",
+    "Reject archive traversal, duplicate members, and extraction escape.",
+    "Reject any changed grandfathered large object or new ordinary-Git ZIP/10-MiB blob.",
+    "Reject a hardlinked, dirty, byte-different, wrong-ref, or verification-failing replica.",
+    "Reject a public or wrong origin, non-main refspec, force, delete, or mirror push."
+  ],
+  "stopping_rule": "Commit this protocol before audit implementation. Commit passing zero-output implementation before retained audit output. Stop before push on any credential finding, hash mismatch, unsafe archive member, missing binding, non-private origin, dirty source/replica, ref drift, failed deterministic regeneration, failed verification, or unresolved private-origin exposure. Do not select or activate Git LFS or an external store without separate owner judgment."
+}

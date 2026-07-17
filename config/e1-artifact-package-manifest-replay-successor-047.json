@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "kind": "artifact-package-manifest-replay-successor-v1",
+  "experiment_id": "e1-047-artifact-package-manifest-replay-successor",
+  "baseline_commit": "bdc1cd05a2899583a6f540bcb2a55c2b1352f1c3",
+  "observed_failure": {
+    "command": "npm.cmd run paper:artifact:regenerate",
+    "disposition": "generated artifact drift",
+    "ref": "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/manifest.json",
+    "cause": "the builder substituted current HEAD and current source bytes into an immutable historical generation manifest"
+  },
+  "frozen_generation_identity": {
+    "repository_commit": "fe708334dcc965821adb1533aaa07fea0fd20cd5",
+    "manifest_ref": "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/manifest.json",
+    "manifest_raw_sha256": "2c8a230fccaba1e13a64ddbceda5139624e2f5c1589eac3794f93eba0d97f0e0",
+    "manifest_bytes": 12048,
+    "manifest_hash": "20bafc12c36281e42f9de6ea4c98e1d5258a6f9c0c0462665962df90fac79e36",
+    "source_count": 36,
+    "artifact_count": 10
+  },
+  "frozen_repair": {
+    "manifest_repository_commit": "retain the exact original generation commit",
+    "manifest_source_records": "read exact blobs from the original generation commit",
+    "current_recomputation": "recompute every non-manifest retained artifact from the current committed implementation and verify exact bytes",
+    "historical_provenance": "verify every retained historical source record against the original Git tree before accepting the manifest",
+    "missing_manifest": "reconstruct the same frozen bytes from the original Git tree and recomputed artifact records",
+    "claim_change": false
+  },
+  "cheapest_disconfirmation": [
+    "prove the current package.json differs from its original generation blob while the retained source record matches the original blob",
+    "reject an unavailable generation commit or historical source mismatch",
+    "regenerate all eleven retained outputs with verified dispositions and unchanged manifest hash",
+    "pass artifact-focused tests, all repository tests, and full verification"
+  ],
+  "allowed_implementation_surfaces": [
+    "scripts/build-artifact-transfer-launch-package.mjs",
+    "test/artifact-transfer-projection.test.mjs",
+    "knowledge-packets/kp-002-delegation-economics/checkpoint.md"
+  ],
+  "forbidden": [
+    "change any retained output byte",
+    "change an estimator, scenario, seed, threshold, recommendation, route, cost, task, benchmark, or claim",
+    "replace historical provenance with current HEAD",
+    "model request",
+    "benchmark run",
+    "dependency",
+    "history rewrite",
+    "publication"
+  ]
+}

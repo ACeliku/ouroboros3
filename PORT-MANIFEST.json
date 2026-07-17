@@ -16,14 +16,6 @@
       "reason": "Retain v1 EOL and binary policy; add owner-selected LFS routes from the build charter."
     },
     {
-      "target_path": ".gitignore",
-      "v1_path": ".gitignore",
-      "v1_sha256": "e151a6597169257e03ca07c3444973bb9123d295bd9828bd751b461246ed0de5",
-      "target_sha256": "5339575af4e8e4ad0d99d24e004671e83bddf6a23770258ddafdafe17c0de780",
-      "class": "adapted",
-      "reason": "Retain v1 exclusions and add cas/tmp/."
-    },
-    {
       "target_path": ".github/workflows/ci.yml",
       "v1_path": ".github/workflows/ci.yml",
       "v1_sha256": "8767333279143dafbb9dda2905164936d3d558af508a037fc0c2e686f738b68d",
@@ -32,28 +24,220 @@
       "reason": "Retain the v1 Windows/Node pipeline and enable LFS checkout."
     },
     {
-      "target_path": "LICENSE",
-      "v1_path": "LICENSE",
-      "v1_sha256": "4f77d39b0935e1954ca8b345215506ba3c3b1ccd57f6051fcabea838477eb4ab",
-      "target_sha256": "4f77d39b0935e1954ca8b345215506ba3c3b1ccd57f6051fcabea838477eb4ab",
-      "class": "byte",
-      "reason": "MIT license ports byte-for-byte."
-    },
-    {
-      "target_path": "README.md",
-      "v1_path": "README.md",
-      "v1_sha256": "07a62a63cafbe6e6d73b8719c7a551f46c5b5bdbf41e115923d19acc7e2fa2f0",
-      "target_sha256": "5e394827bacd1f0536d52347e16e707269d5e65f3f69204e58b2a619769bda85",
+      "target_path": ".gitignore",
+      "v1_path": ".gitignore",
+      "v1_sha256": "e151a6597169257e03ca07c3444973bb9123d295bd9828bd751b461246ed0de5",
+      "target_sha256": "5339575af4e8e4ad0d99d24e004671e83bddf6a23770258ddafdafe17c0de780",
       "class": "adapted",
-      "reason": "Replace v1 entry points with the staged ouroboros3 charter, archive, and blocked-Phase-C status."
+      "reason": "Retain v1 exclusions and add cas/tmp/."
     },
     {
-      "target_path": "SECURITY.md",
-      "v1_path": "SECURITY.md",
-      "v1_sha256": "24465e6372ad334b3c90c38ba9c7f0edb8c9f5ebedab9e6997305fad150e5810",
-      "target_sha256": "24465e6372ad334b3c90c38ba9c7f0edb8c9f5ebedab9e6997305fad150e5810",
+      "target_path": "config/e1-artifact-package-manifest-replay-successor-047.json",
+      "v1_path": "config/e1-artifact-package-manifest-replay-successor-047.json",
+      "v1_sha256": "41d998fdacc67847f118685307a81bb1001646b074d5c6cc6707a6a6033d1422",
+      "target_sha256": "41d998fdacc67847f118685307a81bb1001646b074d5c6cc6707a6a6033d1422",
       "class": "byte",
-      "reason": "Security policy ports byte-for-byte."
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-artifact-transfer-documentation-successor-043.json",
+      "v1_path": "config/e1-artifact-transfer-documentation-successor-043.json",
+      "v1_sha256": "99fd3fd45499a4a747e430991e13cc14c588705e136bd358efdbe600d67bf59d",
+      "target_sha256": "99fd3fd45499a4a747e430991e13cc14c588705e136bd358efdbe600d67bf59d",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-artifact-transfer-throughput-bridge-053.json",
+      "v1_path": "config/e1-artifact-transfer-throughput-bridge-053.json",
+      "v1_sha256": "b9e242b6b307446c38b2c57849f5f6c491f211232398444420230216f707785a",
+      "target_sha256": "b9e242b6b307446c38b2c57849f5f6c491f211232398444420230216f707785a",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-artifact-transfer-zero-request-launch-package-044.json",
+      "v1_path": "config/e1-artifact-transfer-zero-request-launch-package-044.json",
+      "v1_sha256": "0c428629045fa4781b9a5a4b1e0ab2b4ec235b9fb4511d7f18e2c89690c7a675",
+      "target_sha256": "0c428629045fa4781b9a5a4b1e0ab2b4ec235b9fb4511d7f18e2c89690c7a675",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-benchmark-readiness-zero-request-055.json",
+      "v1_path": "config/e1-benchmark-readiness-zero-request-055.json",
+      "v1_sha256": "aff030bce1e9d2efa10dc993a882ff396fc2c0baa6b981106e44f5b3eda527ae",
+      "target_sha256": "aff030bce1e9d2efa10dc993a882ff396fc2c0baa6b981106e44f5b3eda527ae",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-controlled-egress-audit-018.json",
+      "v1_path": "config/e1-controlled-egress-audit-018.json",
+      "v1_sha256": "23bf1ffe44c83d1906fb6eb3542e7183764b61f7dbc623b6c43bb1e93dddef87",
+      "target_sha256": "23bf1ffe44c83d1906fb6eb3542e7183764b61f7dbc623b6c43bb1e93dddef87",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-durability-known-fixture-allowlist-046.json",
+      "v1_path": "config/e1-durability-known-fixture-allowlist-046.json",
+      "v1_sha256": "90a2e80b943f9b940f84369e9a59d15061fc23cb29aee5e070dc6423abd69191",
+      "target_sha256": "90a2e80b943f9b940f84369e9a59d15061fc23cb29aee5e070dc6423abd69191",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-durability-replay-successor-051.json",
+      "v1_path": "config/e1-durability-replay-successor-051.json",
+      "v1_sha256": "bfcf6ea936764a9ac4f3438b0d38f5898b6c2aeaf0994ae48c2c4bc713e16b05",
+      "target_sha256": "bfcf6ea936764a9ac4f3438b0d38f5898b6c2aeaf0994ae48c2c4bc713e16b05",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-executable-task-admission-017.json",
+      "v1_path": "config/e1-executable-task-admission-017.json",
+      "v1_sha256": "84ba368be130e3a98aecfd783cdb122bd2d614290642bfd7b68b78390f906285",
+      "target_sha256": "84ba368be130e3a98aecfd783cdb122bd2d614290642bfd7b68b78390f906285",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-executable-task-admission-019.json",
+      "v1_path": "config/e1-executable-task-admission-019.json",
+      "v1_sha256": "39e45b6e2739cc2a04b8978cc933339becebd5529dde475dff5aebddf886b28d",
+      "target_sha256": "39e45b6e2739cc2a04b8978cc933339becebd5529dde475dff5aebddf886b28d",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-external-runtime-probe-016.json",
+      "v1_path": "config/e1-external-runtime-probe-016.json",
+      "v1_sha256": "6344ae988c23b89c1e250c1badcd61311744022cf08b6eb85aea7d69f705d85c",
+      "target_sha256": "6344ae988c23b89c1e250c1badcd61311744022cf08b6eb85aea7d69f705d85c",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-forward-only-durability-fixture-successor-046.json",
+      "v1_path": "config/e1-forward-only-durability-fixture-successor-046.json",
+      "v1_sha256": "5e96f1de9c328935466cc00f39eef50fe979ba4aa8f46132c50be7f774b1ebeb",
+      "target_sha256": "5e96f1de9c328935466cc00f39eef50fe979ba4aa8f46132c50be7f774b1ebeb",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-forward-only-durability-hardening-045.json",
+      "v1_path": "config/e1-forward-only-durability-hardening-045.json",
+      "v1_sha256": "70fe193a8cf7cf7af90ba05f0334684bdad8ae4ee8698245b69dd95a526104b6",
+      "target_sha256": "70fe193a8cf7cf7af90ba05f0334684bdad8ae4ee8698245b69dd95a526104b6",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-git-object-repack-048.json",
+      "v1_path": "config/e1-git-object-repack-048.json",
+      "v1_sha256": "7af658e90bfd2f9fe32d32acb1bafa7dc1d3d3d8c1819bf688cc71dbb2caa6e1",
+      "target_sha256": "7af658e90bfd2f9fe32d32acb1bafa7dc1d3d3d8c1819bf688cc71dbb2caa6e1",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-logical-object-reconstruction-successor-052.json",
+      "v1_path": "config/e1-logical-object-reconstruction-successor-052.json",
+      "v1_sha256": "d9e3e64a49efb4de5555a4e4d6f3f6e2db1c441242744803bcaf3748de1ce70b",
+      "target_sha256": "d9e3e64a49efb4de5555a4e4d6f3f6e2db1c441242744803bcaf3748de1ce70b",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-scout-task-002.json",
+      "v1_path": "config/e1-scout-task-002.json",
+      "v1_sha256": "f280dd64231d4dde67227628cb8e1d1f560468effd4317e3f09ff3da322afc28",
+      "target_sha256": "f280dd64231d4dde67227628cb8e1d1f560468effd4317e3f09ff3da322afc28",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4b source closure."
+    },
+    {
+      "target_path": "config/e1-swe-bench-calibration-probe-057.json",
+      "v1_path": "config/e1-swe-bench-calibration-probe-057.json",
+      "v1_sha256": "e0102f46257f2ac37dc565f8137174e788424f190880dc997f9d60269493ac0f",
+      "target_sha256": "e0102f46257f2ac37dc565f8137174e788424f190880dc997f9d60269493ac0f",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-swe-bench-calibration-probe-057a.json",
+      "v1_path": "config/e1-swe-bench-calibration-probe-057a.json",
+      "v1_sha256": "58e635ae0162d49f64c3c716dbbda55b2b70bb875b70d517f399c46586e0ce3f",
+      "target_sha256": "58e635ae0162d49f64c3c716dbbda55b2b70bb875b70d517f399c46586e0ce3f",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-swe-bench-calibration-repair-058.json",
+      "v1_path": "config/e1-swe-bench-calibration-repair-058.json",
+      "v1_sha256": "17983f293037223e63bc30ca66ab223531ef29c011145299ff3e66de3dcc8ee0",
+      "target_sha256": "17983f293037223e63bc30ca66ab223531ef29c011145299ff3e66de3dcc8ee0",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-swe-bench-calibration-repair-059.json",
+      "v1_path": "config/e1-swe-bench-calibration-repair-059.json",
+      "v1_sha256": "2823f7a3327c406680742c19aa245b297c423e8fd95cef0c39cb2551826adc94",
+      "target_sha256": "2823f7a3327c406680742c19aa245b297c423e8fd95cef0c39cb2551826adc94",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-swe-bench-calibration-repair-060.json",
+      "v1_path": "config/e1-swe-bench-calibration-repair-060.json",
+      "v1_sha256": "b58b2956f92a115f68d863d41adf41e3540999fad3e28e97c05db1622a6198fb",
+      "target_sha256": "b58b2956f92a115f68d863d41adf41e3540999fad3e28e97c05db1622a6198fb",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-swe-bench-model-adjudication-063.json",
+      "v1_path": "config/e1-swe-bench-model-adjudication-063.json",
+      "v1_sha256": "fe43eaa6e38c91cb4c0aa734462887132585ca21b92f87cd75ee9235781c77a0",
+      "target_sha256": "fe43eaa6e38c91cb4c0aa734462887132585ca21b92f87cd75ee9235781c77a0",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-swe-bench-model-calibration-061.json",
+      "v1_path": "config/e1-swe-bench-model-calibration-061.json",
+      "v1_sha256": "bb4d6947f341320dfd2437d433b6d9f072c90ea8896a93718e663eb58a923752",
+      "target_sha256": "bb4d6947f341320dfd2437d433b6d9f072c90ea8896a93718e663eb58a923752",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-swe-bench-model-calibration-062.json",
+      "v1_path": "config/e1-swe-bench-model-calibration-062.json",
+      "v1_sha256": "4b7a2024e5716451b87cc33e464446abc123f98287e8b3566551d640be42ffc0",
+      "target_sha256": "4b7a2024e5716451b87cc33e464446abc123f98287e8b3566551d640be42ffc0",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/e1-swe-bench-source-data-census-056.json",
+      "v1_path": "config/e1-swe-bench-source-data-census-056.json",
+      "v1_sha256": "01709dd803919b18d4ba44e37600eff9ef03bd9270cb01590100d26d97189e5b",
+      "target_sha256": "01709dd803919b18d4ba44e37600eff9ef03bd9270cb01590100d26d97189e5b",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "config/paper-lift-tensor-analysis-v1.json",
+      "v1_path": "config/paper-lift-tensor-analysis-v1.json",
+      "v1_sha256": "d082741651073975bf3564e8db6e52c0c1f471a1157627eddc8657c1a68b5334",
+      "target_sha256": "d082741651073975bf3564e8db6e52c0c1f471a1157627eddc8657c1a68b5334",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
     },
     {
       "target_path": "constitution.md",
@@ -64,19 +248,20 @@
       "reason": "Preserve v1's ten-section law in substance and add charter-authorized A1-A8, question, archive, dependency, CAS, and hash-regime boundaries."
     },
     {
-      "target_path": "QUESTIONS.md",
-      "v1_path": "knowledge-packets/kp-006-delegation-function-space/design/delegation-function-space.md",
-      "v1_sha256": "a3ca2ea173e1f6c396c5ca33dceda550dbd43d0df53bcb366d87ef33888fb636",
-      "target_sha256": "7090e0daf58d9c37af9d50a7a929554bfedd6f5d945ad23fe89cd57f4abbfc40",
-      "class": "adapted",
-      "reason": "Extract exact Q0-Q8 estimands into the D10 registry and normalize joint IDs, statuses, and evidence-reference fields.",
-      "additional_sources": [
-        {
-          "kind": "owner-supplied-architect-preview",
-          "path": "C:\\Users\\armir\\OneDrive\\Desktop\\QUESTIONS.md",
-          "sha256": "8222c827efdee3ed5e553826b61b98350de135b9452fb090e7f733d0c98c0668"
-        }
-      ]
+      "target_path": "contracts/action-set-record.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/action-set-record.schema.json",
+      "v1_sha256": "2671c32c6fd09f1b9d931c7f58b618c20a53631027ba0c411226a8aeed4256ab",
+      "target_sha256": "2671c32c6fd09f1b9d931c7f58b618c20a53631027ba0c411226a8aeed4256ab",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/admission-trace.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/admission-trace.schema.json",
+      "v1_sha256": "1f8dd8a1d84735e2129426390d2ad26d6b2740fee7e1a4c42f6058f819f31a91",
+      "target_sha256": "1f8dd8a1d84735e2129426390d2ad26d6b2740fee7e1a4c42f6058f819f31a91",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
     },
     {
       "target_path": "contracts/artifact-transfer-artifact.schema.json",
@@ -111,6 +296,14 @@
       "reason": "Port byte-for-byte from the frozen S2 source closure."
     },
     {
+      "target_path": "contracts/candidate-telemetry-envelope.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/candidate-telemetry-envelope.schema.json",
+      "v1_sha256": "a07e7e7f3f29e5f7aff97b39877421112c29cacd94b8402f04a341938d0511cb",
+      "target_sha256": "a07e7e7f3f29e5f7aff97b39877421112c29cacd94b8402f04a341938d0511cb",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
       "target_path": "contracts/complete-cost-vector.schema.json",
       "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/complete-cost-vector.schema.json",
       "v1_sha256": "78125c428e89a90fe5cb4763087b28e34bb110ad9c9003512783b1c3dfd92f2d",
@@ -127,6 +320,14 @@
       "reason": "Port byte-for-byte from the frozen S2 source closure."
     },
     {
+      "target_path": "contracts/context-selection-record.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/context-selection-record.schema.json",
+      "v1_sha256": "e366dcbd9a23480e1513cf580c7d50a247178dda761eab74ace74bc407196667",
+      "target_sha256": "e366dcbd9a23480e1513cf580c7d50a247178dda761eab74ace74bc407196667",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
       "target_path": "contracts/contract-registry.schema.json",
       "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/contract-registry.schema.json",
       "v1_sha256": "1c84f0199fc847137a68871a3af96f34a5d1355e1275fb733436da976df4710b",
@@ -135,10 +336,34 @@
       "reason": "Port byte-for-byte from the frozen S2 source closure."
     },
     {
+      "target_path": "contracts/contract-selection-record.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/contract-selection-record.schema.json",
+      "v1_sha256": "831331d1bcbd0c62f6d9ef8667b43b6256f24a3942243f1d76306083bf267c08",
+      "target_sha256": "831331d1bcbd0c62f6d9ef8667b43b6256f24a3942243f1d76306083bf267c08",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
       "target_path": "contracts/controlled-egress-receipt.schema.json",
       "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/controlled-egress-receipt.schema.json",
       "v1_sha256": "b701d66e885a59ea8d561e4fce89c9692accc004b01b20ecdf8d6edb7e8e00cf",
       "target_sha256": "b701d66e885a59ea8d561e4fce89c9692accc004b01b20ecdf8d6edb7e8e00cf",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/decomposition-record.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/decomposition-record.schema.json",
+      "v1_sha256": "0454ea2c091c233583596fca3d0e69ca4b18a724895248704b914b235752b438",
+      "target_sha256": "0454ea2c091c233583596fca3d0e69ca4b18a724895248704b914b235752b438",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/disposition-record.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/disposition-record.schema.json",
+      "v1_sha256": "6d13a4f33024c70f9d04790fb3c44ec8afe73a4214545ddeaa675d658e19a8ab",
+      "target_sha256": "6d13a4f33024c70f9d04790fb3c44ec8afe73a4214545ddeaa675d658e19a8ab",
       "class": "byte",
       "reason": "Port byte-for-byte from the frozen S2 source closure."
     },
@@ -167,14 +392,6 @@
       "reason": "Port byte-for-byte from the frozen S2 source closure."
     },
     {
-      "target_path": "contracts/external-task-admission-receipt.schema.json",
-      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/external-task-admission-receipt.schema.json",
-      "v1_sha256": "9e4e178cf00bf61b42565f1c1244d676144a083dad24ea32fe16760077e7da18",
-      "target_sha256": "9e4e178cf00bf61b42565f1c1244d676144a083dad24ea32fe16760077e7da18",
-      "class": "byte",
-      "reason": "Port byte-for-byte from the frozen S2 source closure."
-    },
-    {
       "target_path": "contracts/external-task-admission-receipt-v2.schema.json",
       "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/external-task-admission-receipt-v2.schema.json",
       "v1_sha256": "d5594fafa6a98497149d534aa948158f22511731cd02221dc40f5b3c5e395916",
@@ -183,10 +400,26 @@
       "reason": "Port byte-for-byte from the frozen S2 source closure."
     },
     {
+      "target_path": "contracts/external-task-admission-receipt.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/external-task-admission-receipt.schema.json",
+      "v1_sha256": "9e4e178cf00bf61b42565f1c1244d676144a083dad24ea32fe16760077e7da18",
+      "target_sha256": "9e4e178cf00bf61b42565f1c1244d676144a083dad24ea32fe16760077e7da18",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
       "target_path": "contracts/human-attention-allocation.schema.json",
       "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/human-attention-allocation.schema.json",
       "v1_sha256": "d76e0575eeb968bf6e49defd9a13fd0aaec16cc560f5674710f595334939623c",
       "target_sha256": "d76e0575eeb968bf6e49defd9a13fd0aaec16cc560f5674710f595334939623c",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/integration-record.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/integration-record.schema.json",
+      "v1_sha256": "4baf9ca080ecacf618ecd82b3a65d421bc6729bc7de2f8196690ad71b7b5f482",
+      "target_sha256": "4baf9ca080ecacf618ecd82b3a65d421bc6729bc7de2f8196690ad71b7b5f482",
       "class": "byte",
       "reason": "Port byte-for-byte from the frozen S2 source closure."
     },
@@ -207,14 +440,6 @@
       "reason": "Port byte-for-byte from the frozen S2 source closure."
     },
     {
-      "target_path": "contracts/repo-scout-output.schema.json",
-      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/repo-scout-output.schema.json",
-      "v1_sha256": "94f1a03be4768e0d4da7f1dfcb50cceb7bd71b0b6f8b65cb6bf19667b94e07fd",
-      "target_sha256": "94f1a03be4768e0d4da7f1dfcb50cceb7bd71b0b6f8b65cb6bf19667b94e07fd",
-      "class": "byte",
-      "reason": "Port byte-for-byte from the frozen S2 source closure."
-    },
-    {
       "target_path": "contracts/repo-scout-output-ref.schema.json",
       "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/repo-scout-output-ref.schema.json",
       "v1_sha256": "90c1277f4042bc75f50ba9311d36e01932d837cfb45126591c8c9078c792417c",
@@ -223,10 +448,26 @@
       "reason": "Port byte-for-byte from the frozen S2 source closure."
     },
     {
+      "target_path": "contracts/repo-scout-output.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/repo-scout-output.schema.json",
+      "v1_sha256": "94f1a03be4768e0d4da7f1dfcb50cceb7bd71b0b6f8b65cb6bf19667b94e07fd",
+      "target_sha256": "94f1a03be4768e0d4da7f1dfcb50cceb7bd71b0b6f8b65cb6bf19667b94e07fd",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
       "target_path": "contracts/repo-scout-task.schema.json",
       "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/repo-scout-task.schema.json",
       "v1_sha256": "ad393be43026c486043fbd1d04f98a594ee4c495969281073b11c30de48b2333",
       "target_sha256": "ad393be43026c486043fbd1d04f98a594ee4c495969281073b11c30de48b2333",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/routing-record.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/routing-record.schema.json",
+      "v1_sha256": "4ed78b63a55b02467fa3f972f665fb6ab5834e9ffd52cf03b3d8c80e90eb0234",
+      "target_sha256": "4ed78b63a55b02467fa3f972f665fb6ab5834e9ffd52cf03b3d8c80e90eb0234",
       "class": "byte",
       "reason": "Port byte-for-byte from the frozen S2 source closure."
     },
@@ -247,6 +488,14 @@
       "reason": "Port byte-for-byte from the frozen S2 source closure."
     },
     {
+      "target_path": "contracts/semantic-rubric-v2.schema.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/semantic-rubric-v2.schema.json",
+      "v1_sha256": "2caaa2effba58f06c94ddf2ca2622552784152964aed621fc522dfe8ef9c2b50",
+      "target_sha256": "2caaa2effba58f06c94ddf2ca2622552784152964aed621fc522dfe8ef9c2b50",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
       "target_path": "contracts/semantic-rubric.schema.json",
       "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/semantic-rubric.schema.json",
       "v1_sha256": "a8315de1cf250370c934aef2bf41624cd0f1fbccf21e248859b25152013e34c1",
@@ -255,10 +504,18 @@
       "reason": "Port byte-for-byte from the frozen S2 source closure."
     },
     {
-      "target_path": "contracts/semantic-rubric-v2.schema.json",
-      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/semantic-rubric-v2.schema.json",
-      "v1_sha256": "2caaa2effba58f06c94ddf2ca2622552784152964aed621fc522dfe8ef9c2b50",
-      "target_sha256": "2caaa2effba58f06c94ddf2ca2622552784152964aed621fc522dfe8ef9c2b50",
+      "target_path": "contracts/sqlite-v1.sql",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/sqlite-v1.sql",
+      "v1_sha256": "76c428c090ad0e22a2cd0b5316bcc67523cc39483eed23f9de91547d81a93acf",
+      "target_sha256": "76c428c090ad0e22a2cd0b5316bcc67523cc39483eed23f9de91547d81a93acf",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S2 source closure."
+    },
+    {
+      "target_path": "contracts/task-feature-record.schema.json",
+      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/task-feature-record.schema.json",
+      "v1_sha256": "e4039d4aea6da68cfeac2b037c540caadb2aef453a84554a9da7ff192eedd192",
+      "target_sha256": "e4039d4aea6da68cfeac2b037c540caadb2aef453a84554a9da7ff192eedd192",
       "class": "byte",
       "reason": "Port byte-for-byte from the frozen S2 source closure."
     },
@@ -279,92 +536,212 @@
       "reason": "Port byte-for-byte from the frozen S2 source closure."
     },
     {
-      "target_path": "contracts/sqlite-v1.sql",
-      "v1_path": "knowledge-packets/kp-002-delegation-economics/contracts/sqlite-v1.sql",
-      "v1_sha256": "76c428c090ad0e22a2cd0b5316bcc67523cc39483eed23f9de91547d81a93acf",
-      "target_sha256": "76c428c090ad0e22a2cd0b5316bcc67523cc39483eed23f9de91547d81a93acf",
+      "target_path": "fixtures/artifact-transfer-synthetic-v1.json",
+      "v1_path": "fixtures/artifact-transfer-synthetic-v1.json",
+      "v1_sha256": "4f2578e39561731b1eb70cc6843370ac8236308a9626e07299763a9e34c5799d",
+      "target_sha256": "4f2578e39561731b1eb70cc6843370ac8236308a9626e07299763a9e34c5799d",
       "class": "byte",
-      "reason": "Port byte-for-byte from the frozen S2 source closure."
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
     },
     {
-      "target_path": "contracts/action-set-record.schema.json",
-      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/action-set-record.schema.json",
-      "v1_sha256": "2671c32c6fd09f1b9d931c7f58b618c20a53631027ba0c411226a8aeed4256ab",
-      "target_sha256": "2671c32c6fd09f1b9d931c7f58b618c20a53631027ba0c411226a8aeed4256ab",
+      "target_path": "fixtures/benchmark-readiness-v1/benchmark-adapter-fixtures.json",
+      "v1_path": "fixtures/benchmark-readiness-v1/benchmark-adapter-fixtures.json",
+      "v1_sha256": "7173a299824e704eeaa73ff10ef0d108f28daa938ea3641893d8427ab0851b3b",
+      "target_sha256": "7173a299824e704eeaa73ff10ef0d108f28daa938ea3641893d8427ab0851b3b",
       "class": "byte",
-      "reason": "Port byte-for-byte from the frozen S2 source closure."
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
     },
     {
-      "target_path": "contracts/admission-trace.schema.json",
-      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/admission-trace.schema.json",
-      "v1_sha256": "1f8dd8a1d84735e2129426390d2ad26d6b2740fee7e1a4c42f6058f819f31a91",
-      "target_sha256": "1f8dd8a1d84735e2129426390d2ad26d6b2740fee7e1a4c42f6058f819f31a91",
+      "target_path": "fixtures/benchmark-readiness-v1/qol-measurement.json",
+      "v1_path": "fixtures/benchmark-readiness-v1/qol-measurement.json",
+      "v1_sha256": "3d85aa0eb28ad27dfce94e3c6347b4c15011a70ff7c8449f0e0cdc221343c7de",
+      "target_sha256": "3d85aa0eb28ad27dfce94e3c6347b4c15011a70ff7c8449f0e0cdc221343c7de",
       "class": "byte",
-      "reason": "Port byte-for-byte from the frozen S2 source closure."
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
     },
     {
-      "target_path": "contracts/candidate-telemetry-envelope.schema.json",
-      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/candidate-telemetry-envelope.schema.json",
-      "v1_sha256": "a07e7e7f3f29e5f7aff97b39877421112c29cacd94b8402f04a341938d0511cb",
-      "target_sha256": "a07e7e7f3f29e5f7aff97b39877421112c29cacd94b8402f04a341938d0511cb",
+      "target_path": "fixtures/kp-000-closure-integrity/expected.json",
+      "v1_path": "fixtures/kp-000-closure-integrity/expected.json",
+      "v1_sha256": "3819c2dc37da2e7273250fd9429f97a46f6a4d5d4d46911cd220ee54aedf9a60",
+      "target_sha256": "3819c2dc37da2e7273250fd9429f97a46f6a4d5d4d46911cd220ee54aedf9a60",
       "class": "byte",
-      "reason": "Port byte-for-byte from the frozen S2 source closure."
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
     },
     {
-      "target_path": "contracts/context-selection-record.schema.json",
-      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/context-selection-record.schema.json",
-      "v1_sha256": "e366dcbd9a23480e1513cf580c7d50a247178dda761eab74ace74bc407196667",
-      "target_sha256": "e366dcbd9a23480e1513cf580c7d50a247178dda761eab74ace74bc407196667",
+      "target_path": "fixtures/kp-000-closure-integrity/manifest.json",
+      "v1_path": "fixtures/kp-000-closure-integrity/manifest.json",
+      "v1_sha256": "a329530fd85be73e778a5db8dcbbce47dc9ca88b5e45663dc5f5a6354c1040f2",
+      "target_sha256": "a329530fd85be73e778a5db8dcbbce47dc9ca88b5e45663dc5f5a6354c1040f2",
       "class": "byte",
-      "reason": "Port byte-for-byte from the frozen S2 source closure."
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
     },
     {
-      "target_path": "contracts/contract-selection-record.schema.json",
-      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/contract-selection-record.schema.json",
-      "v1_sha256": "831331d1bcbd0c62f6d9ef8667b43b6256f24a3942243f1d76306083bf267c08",
-      "target_sha256": "831331d1bcbd0c62f6d9ef8667b43b6256f24a3942243f1d76306083bf267c08",
+      "target_path": "fixtures/kp-000-closure-integrity/source/claims.json",
+      "v1_path": "fixtures/kp-000-closure-integrity/source/claims.json",
+      "v1_sha256": "3174dae9d0af7cb81363c9346aba82221b940603b02e8a63310c77bc6215e6f6",
+      "target_sha256": "3174dae9d0af7cb81363c9346aba82221b940603b02e8a63310c77bc6215e6f6",
       "class": "byte",
-      "reason": "Port byte-for-byte from the frozen S2 source closure."
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
     },
     {
-      "target_path": "contracts/decomposition-record.schema.json",
-      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/decomposition-record.schema.json",
-      "v1_sha256": "0454ea2c091c233583596fca3d0e69ca4b18a724895248704b914b235752b438",
-      "target_sha256": "0454ea2c091c233583596fca3d0e69ca4b18a724895248704b914b235752b438",
+      "target_path": "fixtures/kp-000-closure-integrity/source/code/kp-closure-excerpt.txt",
+      "v1_path": "fixtures/kp-000-closure-integrity/source/code/kp-closure-excerpt.txt",
+      "v1_sha256": "9aec9bb4964a2072534c52375238f346009c99cd77f1c788959008434006ff55",
+      "target_sha256": "9aec9bb4964a2072534c52375238f346009c99cd77f1c788959008434006ff55",
       "class": "byte",
-      "reason": "Port byte-for-byte from the frozen S2 source closure."
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
     },
     {
-      "target_path": "contracts/disposition-record.schema.json",
-      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/disposition-record.schema.json",
-      "v1_sha256": "6d13a4f33024c70f9d04790fb3c44ec8afe73a4214545ddeaa675d658e19a8ab",
-      "target_sha256": "6d13a4f33024c70f9d04790fb3c44ec8afe73a4214545ddeaa675d658e19a8ab",
+      "target_path": "fixtures/kp-000-closure-integrity/source/evidence/full-test-suite.json",
+      "v1_path": "fixtures/kp-000-closure-integrity/source/evidence/full-test-suite.json",
+      "v1_sha256": "d9c63f17f8c01e47fbaeb907fe4d3f4000ffd04ad689e337a4de98ee52978bcc",
+      "target_sha256": "d9c63f17f8c01e47fbaeb907fe4d3f4000ffd04ad689e337a4de98ee52978bcc",
       "class": "byte",
-      "reason": "Port byte-for-byte from the frozen S2 source closure."
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
     },
     {
-      "target_path": "contracts/integration-record.schema.json",
-      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/integration-record.schema.json",
-      "v1_sha256": "4baf9ca080ecacf618ecd82b3a65d421bc6729bc7de2f8196690ad71b7b5f482",
-      "target_sha256": "4baf9ca080ecacf618ecd82b3a65d421bc6729bc7de2f8196690ad71b7b5f482",
+      "target_path": "fixtures/kp-000-closure-integrity/source/state.jsonl",
+      "v1_path": "fixtures/kp-000-closure-integrity/source/state.jsonl",
+      "v1_sha256": "3524933dac6d25d5bd23d3a709e694a887b12f44280416cabcb4c92030c46374",
+      "target_sha256": "3524933dac6d25d5bd23d3a709e694a887b12f44280416cabcb4c92030c46374",
       "class": "byte",
-      "reason": "Port byte-for-byte from the frozen S2 source closure."
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
     },
     {
-      "target_path": "contracts/routing-record.schema.json",
-      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/routing-record.schema.json",
-      "v1_sha256": "4ed78b63a55b02467fa3f972f665fb6ab5834e9ffd52cf03b3d8c80e90eb0234",
-      "target_sha256": "4ed78b63a55b02467fa3f972f665fb6ab5834e9ffd52cf03b3d8c80e90eb0234",
+      "target_path": "fixtures/kp-000-closure-integrity/source/tests/metadata-rewrite-excerpt.txt",
+      "v1_path": "fixtures/kp-000-closure-integrity/source/tests/metadata-rewrite-excerpt.txt",
+      "v1_sha256": "eccc8031cd9bf5fdbf919861ede2f41cf1722d851466c0a7adc035432b553c75",
+      "target_sha256": "eccc8031cd9bf5fdbf919861ede2f41cf1722d851466c0a7adc035432b553c75",
       "class": "byte",
-      "reason": "Port byte-for-byte from the frozen S2 source closure."
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
     },
     {
-      "target_path": "contracts/task-feature-record.schema.json",
-      "v1_path": "knowledge-packets/kp-007-delegation-instrumentation/contracts/task-feature-record.schema.json",
-      "v1_sha256": "e4039d4aea6da68cfeac2b037c540caadb2aef453a84554a9da7ff192eedd192",
-      "target_sha256": "e4039d4aea6da68cfeac2b037c540caadb2aef453a84554a9da7ff192eedd192",
+      "target_path": "fixtures/kp-000-closure-integrity/task-contract.json",
+      "v1_path": "fixtures/kp-000-closure-integrity/task-contract.json",
+      "v1_sha256": "35b30835cdeaa6ed7a7be645c6ae95eeac552d90843b1cb444ededc1193fb78d",
+      "target_sha256": "35b30835cdeaa6ed7a7be645c6ae95eeac552d90843b1cb444ededc1193fb78d",
       "class": "byte",
-      "reason": "Port byte-for-byte from the frozen S2 source closure."
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "fixtures/s4b-complete-cost/phase2-human-rate-sources.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/evidence/phase2-human-rate-sources.json",
+      "v1_sha256": "483b0ffc9803b3ef416b2d33d5506751556207a44bfd273c7018b5f8b8789847",
+      "target_sha256": "483b0ffc9803b3ef416b2d33d5506751556207a44bfd273c7018b5f8b8789847",
+      "class": "byte",
+      "reason": "Relocate one hash-bound complete-cost source record required for executable policy verification; do not port the excluded kp-002 evidence tree."
+    },
+    {
+      "target_path": "fixtures/s4c-durability/large-artifact-policy-v1.json",
+      "v1_path": "config/large-artifact-policy-v1.json",
+      "v1_sha256": "b8d6191b9d1a3db4b179a3c82140096e38dfcacfe1c753269f2ef14d338722fd",
+      "target_sha256": "b8d6191b9d1a3db4b179a3c82140096e38dfcacfe1c753269f2ef14d338722fd",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/admitted-source-bootstrap.mjs",
+      "v1_path": "lib/admitted-source-bootstrap.mjs",
+      "v1_sha256": "02fc445b9b4aae3e41bc42c1065444e98bc2a4050d16cd6066528024aecaee1f",
+      "target_sha256": "bc268a1e643c12e4083820dc069c455ecee13b4062350f4ced41011447cf4d99",
+      "class": "adapted",
+      "reason": "Inline the exact committed-task source-manifest helpers and import parseExternalTaskConfig from admitted external-task-source; excluded product-cohort code does not port."
+    },
+    {
+      "target_path": "lib/artifact-transfer-projection.mjs",
+      "v1_path": "lib/artifact-transfer-projection.mjs",
+      "v1_sha256": "104823852030550b2a45a487c6a2d81ae471c1473f31092e25ed2101fb904b7a",
+      "target_sha256": "104823852030550b2a45a487c6a2d81ae471c1473f31092e25ed2101fb904b7a",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/artifact-transfer-simulation.mjs",
+      "v1_path": "lib/artifact-transfer-simulation.mjs",
+      "v1_sha256": "ac0b16836fea519161d560ab6faa60f39801dabc8c072bdf44081432ac8697b2",
+      "target_sha256": "ac0b16836fea519161d560ab6faa60f39801dabc8c072bdf44081432ac8697b2",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/artifact-transfer-statistics.mjs",
+      "v1_path": "lib/artifact-transfer-statistics.mjs",
+      "v1_sha256": "f6ccd24fac957399eb01531a8919fad64dd00f0acbdc809056523b507924c35c",
+      "target_sha256": "f6ccd24fac957399eb01531a8919fad64dd00f0acbdc809056523b507924c35c",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/artifact-transfer-throughput.mjs",
+      "v1_path": "lib/artifact-transfer-throughput.mjs",
+      "v1_sha256": "45262c527d49720e02884447102e65275048cfee3fd158ef0819bdf0b71a8d79",
+      "target_sha256": "45262c527d49720e02884447102e65275048cfee3fd158ef0819bdf0b71a8d79",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/audit-policy.mjs",
+      "v1_path": "lib/audit-policy.mjs",
+      "v1_sha256": "06910b66d134072912b3d51d695ad9013132bf4f7a544bc295d154b1a10b5cdf",
+      "target_sha256": "06910b66d134072912b3d51d695ad9013132bf4f7a544bc295d154b1a10b5cdf",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4b source closure."
+    },
+    {
+      "target_path": "lib/benchmark-readiness-adapter.mjs",
+      "v1_path": "lib/benchmark-readiness-adapter.mjs",
+      "v1_sha256": "056960725f5f1d6699bd72c92a7a53b75b23f368fe025c940ac0c8479165aca8",
+      "target_sha256": "056960725f5f1d6699bd72c92a7a53b75b23f368fe025c940ac0c8479165aca8",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/benchmark-readiness-advisory.mjs",
+      "v1_path": "lib/benchmark-readiness-advisory.mjs",
+      "v1_sha256": "ad755b67fb59b81491a21511e879b6eaf46f92be9e3f0b691b55b91013beb880",
+      "target_sha256": "ad755b67fb59b81491a21511e879b6eaf46f92be9e3f0b691b55b91013beb880",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/benchmark-readiness-omp.mjs",
+      "v1_path": "lib/benchmark-readiness-omp.mjs",
+      "v1_sha256": "3e3e499bd7bc5c349e8f2b43d5cd240bd2d8bca6db03aabc5fadd384ea77a564",
+      "target_sha256": "b9ee7749d37e9e19304a4765b43402d71eeafa91565a037284ac92e59847f1f8",
+      "class": "adapted",
+      "reason": "Retarget current project-configuration evidence references from config to canonical registry while leaving S4d OMP files and historical evidence archive-bound."
+    },
+    {
+      "target_path": "lib/benchmark-readiness-policy.mjs",
+      "v1_path": "lib/benchmark-readiness-policy.mjs",
+      "v1_sha256": "6ebf6cbef2e85a37ca65f289eca04b37e849b26c4b198aeabd19139e578b4808",
+      "target_sha256": "afad45834f65897bf1d5d4942f71c107e5ac43c8331f798f09fe48cd944864ee",
+      "class": "adapted",
+      "reason": "Retarget driver and paired-role bindings, including the inherited driver-policy hash, to canonical S3 registry successors."
+    },
+    {
+      "target_path": "lib/benchmark-readiness-qol.mjs",
+      "v1_path": "lib/benchmark-readiness-qol.mjs",
+      "v1_sha256": "bcddaa6ae818c2b2cbed18d482c6a15ee0f6e333a66227bbda480bcdedbbadbc",
+      "target_sha256": "bcddaa6ae818c2b2cbed18d482c6a15ee0f6e333a66227bbda480bcdedbbadbc",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/benchmark-readiness.mjs",
+      "v1_path": "lib/benchmark-readiness.mjs",
+      "v1_sha256": "c91c4f537ab29a9a78a968546fd45945f12e5792eacfe06c070fcb6be3622897",
+      "target_sha256": "c91c4f537ab29a9a78a968546fd45945f12e5792eacfe06c070fcb6be3622897",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/bounded-repair.mjs",
+      "v1_path": "lib/bounded-repair.mjs",
+      "v1_sha256": "f973041a8715eb32ce98e91bb7bfdee5092dcb6b2f16150c3ad807a502cf89da",
+      "target_sha256": "f86716fb0b79f6c4ecbd70ebbc2a6f3e3bdfd4e9be5e1def51002fb5002151ff",
+      "class": "adapted",
+      "reason": "Move the module forward from S4b because run-projection imports it, and retarget only its context schema URL to contracts/context-manifest.schema.json."
     },
     {
       "target_path": "lib/canonical.mjs",
@@ -375,6 +752,246 @@
       "reason": "Port byte-for-byte from the frozen S2 source closure."
     },
     {
+      "target_path": "lib/complete-cost-input.mjs",
+      "v1_path": "lib/complete-cost-input.mjs",
+      "v1_sha256": "13c861eacf82cffa0403472f11bb0108edc9a2666ee93d6f6d6668dd20c6b7a5",
+      "target_sha256": "d4d0c47321c3c0c464038c9a12a307575d1f4fcc85a18884e793d453644a9207",
+      "class": "adapted",
+      "reason": "Retarget only the human-attention schema URL to contracts/human-attention-allocation.schema.json."
+    },
+    {
+      "target_path": "lib/complete-cost-replay.mjs",
+      "v1_path": "lib/complete-cost-replay.mjs",
+      "v1_sha256": "c8d47d7c85443db58bb2184aaf8039a1cba9d7c8dfec7946ae3cc686035280d0",
+      "target_sha256": "c8d47d7c85443db58bb2184aaf8039a1cba9d7c8dfec7946ae3cc686035280d0",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4b source closure."
+    },
+    {
+      "target_path": "lib/complete-cost-run-audit.mjs",
+      "v1_path": "lib/complete-cost-run-audit.mjs",
+      "v1_sha256": "6ef50ee16250b3263e427feb6c13ef1a8e0b02567d5bd5e17f2b22fe28e3848b",
+      "target_sha256": "6ef50ee16250b3263e427feb6c13ef1a8e0b02567d5bd5e17f2b22fe28e3848b",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4b source closure."
+    },
+    {
+      "target_path": "lib/complete-cost-vector.mjs",
+      "v1_path": "lib/complete-cost-vector.mjs",
+      "v1_sha256": "b6df113d709977f9b9c51ae3c7de00e3214426479354dcb095063c1bc5f04ace",
+      "target_sha256": "b6df113d709977f9b9c51ae3c7de00e3214426479354dcb095063c1bc5f04ace",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4b source closure."
+    },
+    {
+      "target_path": "lib/complete-cost.mjs",
+      "v1_path": "lib/complete-cost.mjs",
+      "v1_sha256": "981abd2cee49e45cb94a40f2ad04049e1978e8e01535f6e3bd1a1a09a7854c19",
+      "target_sha256": "65332b972a2bda1a57d3c2d98880c2ac7eef2d79506a4a307bf396801ff2e33c",
+      "class": "adapted",
+      "reason": "Retarget the vector schema to root contracts and resolve the one legacy human-rate source reference to its hash-identical bounded fixture."
+    },
+    {
+      "target_path": "lib/context-authority.mjs",
+      "v1_path": "lib/context-authority.mjs",
+      "v1_sha256": "8e568e12c0ae3f57715cb4698ddd133a71c73b14104dfb63a510fb7e839132ce",
+      "target_sha256": "8e568e12c0ae3f57715cb4698ddd133a71c73b14104dfb63a510fb7e839132ce",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "lib/contract-registry.mjs",
+      "v1_path": "lib/contract-registry.mjs",
+      "v1_sha256": "92fb56f0f9bcaab34a5439d034b115dc8f23d8cb623ba265857d41dc7c8b8d32",
+      "target_sha256": "538cbce18415c0fbb5466a5935da8649e97254b6b9da6ad306501b410090d99b",
+      "class": "adapted",
+      "reason": "Retarget only default schema, registry, and exact legacy output-schema references to the S2/S3 root locations while preserving registry definition bytes and contract hashes."
+    },
+    {
+      "target_path": "lib/controlled-egress-receipt.mjs",
+      "v1_path": "lib/controlled-egress-receipt.mjs",
+      "v1_sha256": "63ebf9fb440b807388596a1cb3ca4777cd517c042d8a173b2ede8df57dd9adf2",
+      "target_sha256": "2dc53355e52fb15b7ff0240e8f7340fa1adc0cb678cd21f292ef32e2743266f6",
+      "class": "adapted",
+      "reason": "Retarget the controlled-egress receipt schema URL to contracts/controlled-egress-receipt.schema.json."
+    },
+    {
+      "target_path": "lib/controlled-egress-replay.mjs",
+      "v1_path": "lib/controlled-egress-replay.mjs",
+      "v1_sha256": "0c957552e562b07853f7640fed6022ada6dc8ea1317d04bb6faa3dd6a73a8870",
+      "target_sha256": "0c957552e562b07853f7640fed6022ada6dc8ea1317d04bb6faa3dd6a73a8870",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/delegation-campaign-simulation.mjs",
+      "v1_path": "lib/delegation-campaign-simulation.mjs",
+      "v1_sha256": "671e6efdf9c5349fe144598b8f9ff5b4a37ebed1a0ce38ca719dca8c00e2dd9e",
+      "target_sha256": "671e6efdf9c5349fe144598b8f9ff5b4a37ebed1a0ce38ca719dca8c00e2dd9e",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/delegation-policy.mjs",
+      "v1_path": "lib/delegation-policy.mjs",
+      "v1_sha256": "284d9649c30d6d032f5fc6928b995d653f043408e124a2273519a8dfd85007f3",
+      "target_sha256": "284d9649c30d6d032f5fc6928b995d653f043408e124a2273519a8dfd85007f3",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "lib/delegation-task-substrate.mjs",
+      "v1_path": "lib/delegation-task-substrate.mjs",
+      "v1_sha256": "b1b2c140313b22f4ff4e0cab83bf144e1e1691e8ce9fea6b854c4675ac5e6406",
+      "target_sha256": "b1b2c140313b22f4ff4e0cab83bf144e1e1691e8ce9fea6b854c4675ac5e6406",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/delegation-telemetry-candidate.mjs",
+      "v1_path": "lib/delegation-telemetry-candidate.mjs",
+      "v1_sha256": "2f9b5186612d64cdcd32a9462bbb6fa162e01dd4f0b8a7e6a14b084bd4db2b33",
+      "target_sha256": "a8f7e47d2a846dc6bcb00ea6dfd524d8c40160fb57d331b9108948b9c70ccacd",
+      "class": "adapted",
+      "reason": "Retarget all nine candidate telemetry schema loads from packet-local copies to root contracts."
+    },
+    {
+      "target_path": "lib/direct-comparator.mjs",
+      "v1_path": "lib/direct-comparator.mjs",
+      "v1_sha256": "a3c4405457fbfcbc51ff13a391aac96034ad5b6a3c6bcb3aa5aa6ac80f866844",
+      "target_sha256": "a3c4405457fbfcbc51ff13a391aac96034ad5b6a3c6bcb3aa5aa6ac80f866844",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4b source closure."
+    },
+    {
+      "target_path": "lib/driver-usage.mjs",
+      "v1_path": "lib/driver-usage.mjs",
+      "v1_sha256": "a5ea90194f4f5522469cf35343d7db9216dacb38fa9786f228891ecb1318b160",
+      "target_sha256": "a5ea90194f4f5522469cf35343d7db9216dacb38fa9786f228891ecb1318b160",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "lib/durability-audit.mjs",
+      "v1_path": "lib/durability-audit.mjs",
+      "v1_sha256": "3044bb160661ccaf8b0b58d988d6204a238b5e3aa256799b31ca8d3881af5250",
+      "target_sha256": "18cdf215148fd276bf9b8dfa4a3ff153a67789e751b28f6e9b21842a8f70f858",
+      "class": "adapted",
+      "reason": "Retarget only the historical v1 large-artifact policy byte seal to a bounded fixture; current registry/large-artifact-policy.json remains canonical law."
+    },
+    {
+      "target_path": "lib/evaluator.mjs",
+      "v1_path": "lib/evaluator.mjs",
+      "v1_sha256": "5be68517d777174c9f50655a9465f1249884f88d86972cd0f85988dc697fa69d",
+      "target_sha256": "5be68517d777174c9f50655a9465f1249884f88d86972cd0f85988dc697fa69d",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "lib/event-ledger.mjs",
+      "v1_path": "lib/event-ledger.mjs",
+      "v1_sha256": "7a059264061b5240697a47db2f21eb373cd4c3e5d18213c6ead19fead8386905",
+      "target_sha256": "bf8e5b9c3586826d848feb1fb9df7a1476600a0f8a88877d4ea4cf8883dfad97",
+      "class": "adapted",
+      "reason": "Retarget only the event schema URL from the v1 knowledge-packet copy to contracts/event.schema.json."
+    },
+    {
+      "target_path": "lib/executable-think-pair.mjs",
+      "v1_path": "lib/executable-think-pair.mjs",
+      "v1_sha256": "9b16cd4da8f3568bbfb80f151cf51c8d318fa16cf1c5028c44f7443ed374d88e",
+      "target_sha256": "9b16cd4da8f3568bbfb80f151cf51c8d318fa16cf1c5028c44f7443ed374d88e",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/executable-think-replay.mjs",
+      "v1_path": "lib/executable-think-replay.mjs",
+      "v1_sha256": "205f9ea52cb0b35ce1ef134c4f5f45cd6346995ef1bc2b8afd33c9ec32b08c7c",
+      "target_sha256": "205f9ea52cb0b35ce1ef134c4f5f45cd6346995ef1bc2b8afd33c9ec32b08c7c",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/execution-receipt.mjs",
+      "v1_path": "lib/execution-receipt.mjs",
+      "v1_sha256": "308c16153d43a49f156fb7ebcd70fbdab70abdcef2f50107b9c81df6a1c0af2d",
+      "target_sha256": "2c9861a7d205cc9320bf554807fa6c6cccc056df7f098cf998312f6970a6c4fe",
+      "class": "adapted",
+      "reason": "Retarget only the receipt schema URL from the v1 knowledge-packet copy to contracts/execution-receipt.schema.json."
+    },
+    {
+      "target_path": "lib/execution-runtime.mjs",
+      "v1_path": "lib/execution-runtime.mjs",
+      "v1_sha256": "327aef6ca0e8dcaaaef7f9b8acc5b09cdc92bdc650835f9808b4bae9343a4f60",
+      "target_sha256": "327aef6ca0e8dcaaaef7f9b8acc5b09cdc92bdc650835f9808b4bae9343a4f60",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "lib/external-attempt-audit-replay.mjs",
+      "v1_path": "lib/external-attempt-audit-replay.mjs",
+      "v1_sha256": "1c69c0195c5cf1143320ec1bd9e8489862209977cdcf68b910334e773e666366",
+      "target_sha256": "1c69c0195c5cf1143320ec1bd9e8489862209977cdcf68b910334e773e666366",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/external-attempt-audit.mjs",
+      "v1_path": "lib/external-attempt-audit.mjs",
+      "v1_sha256": "6f5b5d4737c1f5d9b9b451c749dab82c55fad24cab9ebc8c262a6af3724c83c6",
+      "target_sha256": "6f5b5d4737c1f5d9b9b451c749dab82c55fad24cab9ebc8c262a6af3724c83c6",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/external-platform-receipt.mjs",
+      "v1_path": "lib/external-platform-receipt.mjs",
+      "v1_sha256": "6c0b3e321aaa3eb28d36b5833d86c38ba25b8a5945de513e093f0d68119e63df",
+      "target_sha256": "eabb2c693eb43ff345c6e6fb1f2717b2ac49a0db27a3c70b24351a9b754b7ee2",
+      "class": "adapted",
+      "reason": "Retarget the external-platform receipt schema URL to contracts/external-platform-receipt.schema.json."
+    },
+    {
+      "target_path": "lib/external-platform-replay.mjs",
+      "v1_path": "lib/external-platform-replay.mjs",
+      "v1_sha256": "db376860b68b2b0dfd0c2623c7daec045bb883bcfb3a7535e4d94c25ec27b319",
+      "target_sha256": "db376860b68b2b0dfd0c2623c7daec045bb883bcfb3a7535e4d94c25ec27b319",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/external-task-admission-replay.mjs",
+      "v1_path": "lib/external-task-admission-replay.mjs",
+      "v1_sha256": "03dc0ae299e72e5798259342790d09eda09c642f0e542a4a51c75256910f374e",
+      "target_sha256": "03dc0ae299e72e5798259342790d09eda09c642f0e542a4a51c75256910f374e",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/external-task-admission.mjs",
+      "v1_path": "lib/external-task-admission.mjs",
+      "v1_sha256": "a1aecb9b7346946300e43fd66ea94cd5ba9024852681927e7ee25fbc994a02bb",
+      "target_sha256": "98b7fbfa44845d101cb1ea03c95890922e39ecc24d9334f246c4f4ae13074c38",
+      "class": "adapted",
+      "reason": "Retarget v1 and v2 external-task receipt schema URLs to root contracts."
+    },
+    {
+      "target_path": "lib/external-task-source.mjs",
+      "v1_path": "lib/external-task-source.mjs",
+      "v1_sha256": "5917eb4cd76c89d3abe1ff1e679424f0a84512ed7983fa1bbd7282c2c85adbe0",
+      "target_sha256": "5917eb4cd76c89d3abe1ff1e679424f0a84512ed7983fa1bbd7282c2c85adbe0",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/git-object-store.mjs",
+      "v1_path": "lib/git-object-store.mjs",
+      "v1_sha256": "17c6397c8bd0518267b2f6763b6f27cc8fa3317c6a478e876f3d8464872614e3",
+      "target_sha256": "17c6397c8bd0518267b2f6763b6f27cc8fa3317c6a478e876f3d8464872614e3",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
       "target_path": "lib/json-schema.mjs",
       "v1_path": "lib/json-schema.mjs",
       "v1_sha256": "a58dc5d4595a91e400180c4461b5d101f3c1b5889f5c0924e037e89a4197dd04",
@@ -382,621 +999,980 @@
       "class": "adapted",
       "reason": "Implement only assertion keywords already present in the byte-admitted S2 schemas so D1 cannot silently fail open."
     },
-  {
-    "target_path": "registry/routes.json",
-    "v1_path": "config/normalized-provider-cost-v1.json",
-    "v1_sha256": "ccd03b619440a72dcfc8729db4dfd08cd9dd25593953c0ac0ca77a7f3b77e344",
-    "target_sha256": "9dd7fdd027dc09b57e01e78f93c1b4e1fd731935187887aef82774c3bc3c9eb2",
-    "class": "adapted",
-    "reason": "Extract only the categorical luna, terra, and sol tariffs into the S2 routes contract."
-  },
-  {
-    "target_path": "registry/policy-joint-registry.json",
-    "v1_path": "knowledge-packets/kp-002-delegation-economics/evidence/benchmark-readiness-v1/policy-joint-registry.json",
-    "v1_sha256": "5fddc5fe40d0400dc0c128a2accc76376e0012a2b4e5b8b75dda1d548fad383e",
-    "target_sha256": "5fddc5fe40d0400dc0c128a2accc76376e0012a2b4e5b8b75dda1d548fad383e",
-    "class": "adapted",
-    "reason": "Regenerate with semantic content and the sealed registry hash identical to v1."
-  },
-  {
-    "target_path": "registry/contract-registry.json",
-    "v1_path": "config/contract-registry.json",
-    "v1_sha256": "dd094b4fba74737f69f0b5226238ba003c0221f39b7152e351ae34377e3153ac",
-    "target_sha256": "dd094b4fba74737f69f0b5226238ba003c0221f39b7152e351ae34377e3153ac",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S3 source closure."
-  },
-  {
-    "target_path": "registry/driver-runtime-policy.json",
-    "v1_path": "config/driver-runtime-policy.json",
-    "v1_sha256": "d11c799a3105f4ea7f2541184889398f41959e6eef18bddc1c7a8417307d3133",
-    "target_sha256": "3412bbfbd18d43e3205dda402aa852aa6a9b55d4855e86a61edf34426fa9c365",
-    "class": "adapted",
-    "reason": "Change only controller_extension from scripts/runtime-tool-wall.ts to .omp/extensions/runtime-tool-wall.ts."
-  },
-  {
-    "target_path": "registry/runtime-policy.json",
-    "v1_path": "config/runtime-policy.json",
-    "v1_sha256": "8b173e0726a450de8ef19c20ddc6d289b441862a9e11df368fada72e76228b2e",
-    "target_sha256": "086297ac0554071e3616909fb4edbdc004954e9382ffcdc38c20dd61ae171f19",
-    "class": "adapted",
-    "reason": "Change only controller_extension from scripts/runtime-tool-wall.ts to .omp/extensions/runtime-tool-wall.ts."
-  },
-  {
-    "target_path": "registry/repository-policy.json",
-    "v1_path": "config/repository-policy.json",
-    "v1_sha256": "4076ab0975346bf2fef811ac446dad6a929bf9141a33d14a6e00c0439ac612b3",
-    "target_sha256": "4076ab0975346bf2fef811ac446dad6a929bf9141a33d14a6e00c0439ac612b3",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S3 source closure."
-  },
-  {
-    "target_path": "registry/large-artifact-policy.json",
-    "v1_path": "config/large-artifact-policy-v1.json",
-    "v1_sha256": "b8d6191b9d1a3db4b179a3c82140096e38dfcacfe1c753269f2ef14d338722fd",
-    "target_sha256": "18f85daad3b7c1dd264b52280ffa4fac8e9f935e372ae938ebef28dd18073f54",
-    "class": "adapted",
-    "reason": "Replace the v1 grandfathering policy with the constitution's prospective SHA-256 CAS and Git LFS policy."
-  },
-  {
-    "target_path": "registry/cost-policy.json",
-    "v1_path": "config/cost-policy.json",
-    "v1_sha256": "20a000df7279ff32a65f499a0b2f4b363d515c620a84a3850c26adb801a504e3",
-    "target_sha256": "20a000df7279ff32a65f499a0b2f4b363d515c620a84a3850c26adb801a504e3",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S3 source closure."
-  },
-  {
-    "target_path": "registry/complete-cost-policy-014.json",
-    "v1_path": "config/complete-cost-policy-014.json",
-    "v1_sha256": "2c7ac09541e38d0e90b94b54f435b85bb12142a830288ffb6611330d44d7a5c3",
-    "target_sha256": "2c7ac09541e38d0e90b94b54f435b85bb12142a830288ffb6611330d44d7a5c3",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S3 source closure."
-  },
-  {
-    "target_path": "registry/paper-lift-tensor-environment-lock-v1.json",
-    "v1_path": "config/paper-lift-tensor-environment-lock-v1.json",
-    "v1_sha256": "b2b44c2592d58330fdd2511d47e35c014ecd4c8d6901eea9b098ba1dcb622668",
-    "target_sha256": "b2b44c2592d58330fdd2511d47e35c014ecd4c8d6901eea9b098ba1dcb622668",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S3 source closure."
-  },
-  {
-    "target_path": "registry/artifact-transfer-environment-lock-v1.json",
-    "v1_path": "config/artifact-transfer-environment-lock-v1.json",
-    "v1_sha256": "d56406d2ea83d06d57cc9581eef5d576b3066a208a62e804f37f5b0ff7294f2a",
-    "target_sha256": "d56406d2ea83d06d57cc9581eef5d576b3066a208a62e804f37f5b0ff7294f2a",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S3 source closure."
-  },
-  {
-    "target_path": "registry/benchmark-readiness-environment-lock-v1.json",
-    "v1_path": "config/benchmark-readiness-environment-lock-v1.json",
-    "v1_sha256": "4be2892f2784df7102f547454076bca48d20525bfee513bf36c136af9e6e17f4",
-    "target_sha256": "4be2892f2784df7102f547454076bca48d20525bfee513bf36c136af9e6e17f4",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S3 source closure."
-  },
-  {
-    "target_path": "registry/swe-bench-census-environment-lock-v1.json",
-    "v1_path": "config/swe-bench-census-environment-lock-v1.json",
-    "v1_sha256": "efd883fb1f858ba91eaf12568bc978ab25816c69b390f47253745de860a024ef",
-    "target_sha256": "efd883fb1f858ba91eaf12568bc978ab25816c69b390f47253745de860a024ef",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S3 source closure."
-  },
-  {
-    "target_path": "registry/swe-bench-calibration-environment-lock-v1.json",
-    "v1_path": "config/swe-bench-calibration-environment-lock-v1.json",
-    "v1_sha256": "fe66b645fc111302cfdbc4e6d8083bf02e5c4624af224570e262d9586af30d4d",
-    "target_sha256": "fe66b645fc111302cfdbc4e6d8083bf02e5c4624af224570e262d9586af30d4d",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S3 source closure."
-  },
-  {
-    "target_path": "registry/paired-driver-role.md",
-    "v1_path": "config/paired-driver-role.md",
-    "v1_sha256": "3d3e0cb776627e13ae7dbfb7217a9c4e37ff0f3c4df2cb28531434a77106f929",
-    "target_sha256": "3d3e0cb776627e13ae7dbfb7217a9c4e37ff0f3c4df2cb28531434a77106f929",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S3 source closure."
-  },
-  {
-    "target_path": "registry/adaptive-driver-role.md",
-    "v1_path": "config/adaptive-driver-role.md",
-    "v1_sha256": "432bdb329bef87d47ed96d0fdeef1735fd0625c9e012060524b2e4ebad925a69",
-    "target_sha256": "432bdb329bef87d47ed96d0fdeef1735fd0625c9e012060524b2e4ebad925a69",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S3 source closure."
-  },
-  {
-    "target_path": "lib/benchmark-readiness-policy.mjs",
-    "v1_path": "lib/benchmark-readiness-policy.mjs",
-    "v1_sha256": "6ebf6cbef2e85a37ca65f289eca04b37e849b26c4b198aeabd19139e578b4808",
-    "target_sha256": "6ebf6cbef2e85a37ca65f289eca04b37e849b26c4b198aeabd19139e578b4808",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S3 source closure."
-  },
-  {
-    "target_path": "lib/event-ledger.mjs",
-    "v1_path": "lib/event-ledger.mjs",
-    "v1_sha256": "7a059264061b5240697a47db2f21eb373cd4c3e5d18213c6ead19fead8386905",
-    "target_sha256": "bf8e5b9c3586826d848feb1fb9df7a1476600a0f8a88877d4ea4cf8883dfad97",
-    "class": "adapted",
-    "reason": "Retarget only the event schema URL from the v1 knowledge-packet copy to contracts/event.schema.json."
-  },
-  {
-    "target_path": "lib/execution-receipt.mjs",
-    "v1_path": "lib/execution-receipt.mjs",
-    "v1_sha256": "308c16153d43a49f156fb7ebcd70fbdab70abdcef2f50107b9c81df6a1c0af2d",
-    "target_sha256": "2c9861a7d205cc9320bf554807fa6c6cccc056df7f098cf998312f6970a6c4fe",
-    "class": "adapted",
-    "reason": "Retarget only the receipt schema URL from the v1 knowledge-packet copy to contracts/execution-receipt.schema.json."
-  },
-  {
-    "target_path": "lib/execution-runtime.mjs",
-    "v1_path": "lib/execution-runtime.mjs",
-    "v1_sha256": "327aef6ca0e8dcaaaef7f9b8acc5b09cdc92bdc650835f9808b4bae9343a4f60",
-    "target_sha256": "327aef6ca0e8dcaaaef7f9b8acc5b09cdc92bdc650835f9808b4bae9343a4f60",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "lib/relational-foundation.mjs",
-    "v1_path": "lib/relational-foundation.mjs",
-    "v1_sha256": "2042e34e554a40880b7cb3f79019fbe5cdf33565bd9011f68731cfe7b3939603",
-    "target_sha256": "4289401cc32565bc620968ccf31b42e6d6b5f0fd0fc9413b00e8880390d09fef",
-    "class": "adapted",
-    "reason": "Remove only the obsolete effective_status atom insert value and read that derived status through atom_effective_status so closure-fixture rebuild matches the admitted DDL and the module's existing corpus rebuild path."
-  },
-  {
-    "target_path": "lib/run-projection.mjs",
-    "v1_path": "lib/run-projection.mjs",
-    "v1_sha256": "c9397eaba242f47026bf76db97a9589637873a90a19e76166aa12341e95972e2",
-    "target_sha256": "c9397eaba242f47026bf76db97a9589637873a90a19e76166aa12341e95972e2",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "lib/replay.mjs",
-    "v1_path": "lib/replay.mjs",
-    "v1_sha256": "d4ef948a544dd2318ccfadbc2be344e56e8bcb5d99d8b775683666bf4298cf26",
-    "target_sha256": "d4ef948a544dd2318ccfadbc2be344e56e8bcb5d99d8b775683666bf4298cf26",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "lib/evaluator.mjs",
-    "v1_path": "lib/evaluator.mjs",
-    "v1_sha256": "5be68517d777174c9f50655a9465f1249884f88d86972cd0f85988dc697fa69d",
-    "target_sha256": "5be68517d777174c9f50655a9465f1249884f88d86972cd0f85988dc697fa69d",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "lib/context-authority.mjs",
-    "v1_path": "lib/context-authority.mjs",
-    "v1_sha256": "8e568e12c0ae3f57715cb4698ddd133a71c73b14104dfb63a510fb7e839132ce",
-    "target_sha256": "8e568e12c0ae3f57715cb4698ddd133a71c73b14104dfb63a510fb7e839132ce",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "lib/slice-orchestrator.mjs",
-    "v1_path": "lib/slice-orchestrator.mjs",
-    "v1_sha256": "04812ed22822f1e25cf1a6c1ffea7d43b6934a626e8918ac12293052356b43b4",
-    "target_sha256": "8c5167cc23a18661cec692338c644e25d8298e149edbee7e29d2ca4152400600",
-    "class": "adapted",
-    "reason": "Retarget only the context schema URL from the v1 knowledge-packet copy to contracts/context-manifest.schema.json."
-  },
-  {
-    "target_path": "lib/contract-registry.mjs",
-    "v1_path": "lib/contract-registry.mjs",
-    "v1_sha256": "92fb56f0f9bcaab34a5439d034b115dc8f23d8cb623ba265857d41dc7c8b8d32",
-    "target_sha256": "538cbce18415c0fbb5466a5935da8649e97254b6b9da6ad306501b410090d99b",
-    "class": "adapted",
-    "reason": "Retarget only default schema, registry, and exact legacy output-schema references to the S2/S3 root locations while preserving registry definition bytes and contract hashes."
-  },
-  {
-    "target_path": "lib/delegation-policy.mjs",
-    "v1_path": "lib/delegation-policy.mjs",
-    "v1_sha256": "284d9649c30d6d032f5fc6928b995d653f043408e124a2273519a8dfd85007f3",
-    "target_sha256": "284d9649c30d6d032f5fc6928b995d653f043408e124a2273519a8dfd85007f3",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "lib/omp-capacity.mjs",
-    "v1_path": "lib/omp-capacity.mjs",
-    "v1_sha256": "9bab8191ad13ecd570f216e0297a1f4ac4e11d02da2e0ffbec8d19217cd752a8",
-    "target_sha256": "9bab8191ad13ecd570f216e0297a1f4ac4e11d02da2e0ffbec8d19217cd752a8",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "lib/driver-usage.mjs",
-    "v1_path": "lib/driver-usage.mjs",
-    "v1_sha256": "a5ea90194f4f5522469cf35343d7db9216dacb38fa9786f228891ecb1318b160",
-    "target_sha256": "a5ea90194f4f5522469cf35343d7db9216dacb38fa9786f228891ecb1318b160",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "lib/bounded-repair.mjs",
-    "v1_path": "lib/bounded-repair.mjs",
-    "v1_sha256": "f973041a8715eb32ce98e91bb7bfdee5092dcb6b2f16150c3ad807a502cf89da",
-    "target_sha256": "f86716fb0b79f6c4ecbd70ebbc2a6f3e3bdfd4e9be5e1def51002fb5002151ff",
-    "class": "adapted",
-    "reason": "Move the module forward from S4b because run-projection imports it, and retarget only its context schema URL to contracts/context-manifest.schema.json."
-  },
-  {
-    "target_path": "test/context-authority.test.mjs",
-    "v1_path": "test/context-authority.test.mjs",
-    "v1_sha256": "af30be824612deae7960781991a781a3e56a3d68db227e7ac99e315a890184dd",
-    "target_sha256": "af30be824612deae7960781991a781a3e56a3d68db227e7ac99e315a890184dd",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "test/contract-registry.test.mjs",
-    "v1_path": "test/contract-registry.test.mjs",
-    "v1_sha256": "82c3abeee7023c2feeb6de77875e0cf1b406621f14c42801317fa2de5519d417",
-    "target_sha256": "82c3abeee7023c2feeb6de77875e0cf1b406621f14c42801317fa2de5519d417",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "test/delegation-policy.test.mjs",
-    "v1_path": "test/delegation-policy.test.mjs",
-    "v1_sha256": "7157ff0c2720f9155bf5f38a5005362239c92a5e8a2b2a212491b984ec15922d",
-    "target_sha256": "7157ff0c2720f9155bf5f38a5005362239c92a5e8a2b2a212491b984ec15922d",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "test/driver-usage.test.mjs",
-    "v1_path": "test/driver-usage.test.mjs",
-    "v1_sha256": "33ff2cf2318a16cbad0bf145086b6633e63d559f1ea943b19a6027ca3bb8e566",
-    "target_sha256": "33ff2cf2318a16cbad0bf145086b6633e63d559f1ea943b19a6027ca3bb8e566",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "test/evaluator.test.mjs",
-    "v1_path": "test/evaluator.test.mjs",
-    "v1_sha256": "f62c92d48a3a0cf903db8ad012b6b78f49a0586f9a24e7b7ab6c519ad75dc1ec",
-    "target_sha256": "699f8f23a61f9023736958b5bc7d1d9f8b48e9fd691f802cf82a21a56eaf4675",
-    "class": "adapted",
-    "reason": "Retarget only the worker-result schema URL from the v1 knowledge-packet copy to contracts/worker-result.schema.json."
-  },
-  {
-    "target_path": "test/event-ledger.test.mjs",
-    "v1_path": "test/event-ledger.test.mjs",
-    "v1_sha256": "e67b2d18153c67d2479b89210a19172081f62bb5654dfbbfd9530eadce5102b7",
-    "target_sha256": "e67b2d18153c67d2479b89210a19172081f62bb5654dfbbfd9530eadce5102b7",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "test/execution-receipt.test.mjs",
-    "v1_path": "test/execution-receipt.test.mjs",
-    "v1_sha256": "04b02c3ef2aa57f790dcd358be9738c34788c1b806607387c326267dd67c5224",
-    "target_sha256": "04b02c3ef2aa57f790dcd358be9738c34788c1b806607387c326267dd67c5224",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "test/execution-runtime.test.mjs",
-    "v1_path": "test/execution-runtime.test.mjs",
-    "v1_sha256": "293c815574629d557c322f0bc3e3d4be5ff4946926d6bee793582cc617826b08",
-    "target_sha256": "293c815574629d557c322f0bc3e3d4be5ff4946926d6bee793582cc617826b08",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "test/omp-capacity.test.mjs",
-    "v1_path": "test/omp-capacity.test.mjs",
-    "v1_sha256": "bcb44b41bf26d33f1a2c323a72228302d9d0878fd047d5689b63d64a866975ee",
-    "target_sha256": "bcb44b41bf26d33f1a2c323a72228302d9d0878fd047d5689b63d64a866975ee",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "test/replay.test.mjs",
-    "v1_path": "test/replay.test.mjs",
-    "v1_sha256": "537ce67406cfe5a3410125bc5e6160eba61e956bf2a8facfbc4239382014fca1",
-    "target_sha256": "537ce67406cfe5a3410125bc5e6160eba61e956bf2a8facfbc4239382014fca1",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "test/slice-orchestrator.test.mjs",
-    "v1_path": "test/slice-orchestrator.test.mjs",
-    "v1_sha256": "78399c2292e5f731826076113ffaa94c94a697b34d47afd339860bfc0b078d8b",
-    "target_sha256": "78399c2292e5f731826076113ffaa94c94a697b34d47afd339860bfc0b078d8b",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "test/bounded-repair.test.mjs",
-    "v1_path": "test/bounded-repair.test.mjs",
-    "v1_sha256": "53400c1c314e94ddfb08757d4781aa4df53d976dbb89b8409d471cd4b24306b9",
-    "target_sha256": "53400c1c314e94ddfb08757d4781aa4df53d976dbb89b8409d471cd4b24306b9",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "test/fixtures/fake-omp-rpc.mjs",
-    "v1_path": "test/fixtures/fake-omp-rpc.mjs",
-    "v1_sha256": "eb4954560f60ab7d9012cb893b1c42a6587a2294d63eada215fe3244ebdf7368",
-    "target_sha256": "eb4954560f60ab7d9012cb893b1c42a6587a2294d63eada215fe3244ebdf7368",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "fixtures/kp-000-closure-integrity/expected.json",
-    "v1_path": "fixtures/kp-000-closure-integrity/expected.json",
-    "v1_sha256": "3819c2dc37da2e7273250fd9429f97a46f6a4d5d4d46911cd220ee54aedf9a60",
-    "target_sha256": "3819c2dc37da2e7273250fd9429f97a46f6a4d5d4d46911cd220ee54aedf9a60",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "fixtures/kp-000-closure-integrity/manifest.json",
-    "v1_path": "fixtures/kp-000-closure-integrity/manifest.json",
-    "v1_sha256": "a329530fd85be73e778a5db8dcbbce47dc9ca88b5e45663dc5f5a6354c1040f2",
-    "target_sha256": "a329530fd85be73e778a5db8dcbbce47dc9ca88b5e45663dc5f5a6354c1040f2",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "fixtures/kp-000-closure-integrity/source/claims.json",
-    "v1_path": "fixtures/kp-000-closure-integrity/source/claims.json",
-    "v1_sha256": "3174dae9d0af7cb81363c9346aba82221b940603b02e8a63310c77bc6215e6f6",
-    "target_sha256": "3174dae9d0af7cb81363c9346aba82221b940603b02e8a63310c77bc6215e6f6",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "fixtures/kp-000-closure-integrity/source/code/kp-closure-excerpt.txt",
-    "v1_path": "fixtures/kp-000-closure-integrity/source/code/kp-closure-excerpt.txt",
-    "v1_sha256": "9aec9bb4964a2072534c52375238f346009c99cd77f1c788959008434006ff55",
-    "target_sha256": "9aec9bb4964a2072534c52375238f346009c99cd77f1c788959008434006ff55",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "fixtures/kp-000-closure-integrity/source/evidence/full-test-suite.json",
-    "v1_path": "fixtures/kp-000-closure-integrity/source/evidence/full-test-suite.json",
-    "v1_sha256": "d9c63f17f8c01e47fbaeb907fe4d3f4000ffd04ad689e337a4de98ee52978bcc",
-    "target_sha256": "d9c63f17f8c01e47fbaeb907fe4d3f4000ffd04ad689e337a4de98ee52978bcc",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "fixtures/kp-000-closure-integrity/source/state.jsonl",
-    "v1_path": "fixtures/kp-000-closure-integrity/source/state.jsonl",
-    "v1_sha256": "3524933dac6d25d5bd23d3a709e694a887b12f44280416cabcb4c92030c46374",
-    "target_sha256": "3524933dac6d25d5bd23d3a709e694a887b12f44280416cabcb4c92030c46374",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "fixtures/kp-000-closure-integrity/source/tests/metadata-rewrite-excerpt.txt",
-    "v1_path": "fixtures/kp-000-closure-integrity/source/tests/metadata-rewrite-excerpt.txt",
-    "v1_sha256": "eccc8031cd9bf5fdbf919861ede2f41cf1722d851466c0a7adc035432b553c75",
-    "target_sha256": "eccc8031cd9bf5fdbf919861ede2f41cf1722d851466c0a7adc035432b553c75",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "fixtures/kp-000-closure-integrity/task-contract.json",
-    "v1_path": "fixtures/kp-000-closure-integrity/task-contract.json",
-    "v1_sha256": "35b30835cdeaa6ed7a7be645c6ae95eeac552d90843b1cb444ededc1193fb78d",
-    "target_sha256": "35b30835cdeaa6ed7a7be645c6ae95eeac552d90843b1cb444ededc1193fb78d",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4a source closure."
-  },
-  {
-    "target_path": "config/e1-scout-task-002.json",
-    "v1_path": "config/e1-scout-task-002.json",
-    "v1_sha256": "f280dd64231d4dde67227628cb8e1d1f560468effd4317e3f09ff3da322afc28",
-    "target_sha256": "f280dd64231d4dde67227628cb8e1d1f560468effd4317e3f09ff3da322afc28",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4b source closure."
-  },
-  {
-    "target_path": "fixtures/s4b-complete-cost/phase2-human-rate-sources.json",
-    "v1_path": "knowledge-packets/kp-002-delegation-economics/evidence/phase2-human-rate-sources.json",
-    "v1_sha256": "483b0ffc9803b3ef416b2d33d5506751556207a44bfd273c7018b5f8b8789847",
-    "target_sha256": "483b0ffc9803b3ef416b2d33d5506751556207a44bfd273c7018b5f8b8789847",
-    "class": "byte",
-    "reason": "Relocate one hash-bound complete-cost source record required for executable policy verification; do not port the excluded kp-002 evidence tree."
-  },
-  {
-    "target_path": "lib/audit-policy.mjs",
-    "v1_path": "lib/audit-policy.mjs",
-    "v1_sha256": "06910b66d134072912b3d51d695ad9013132bf4f7a544bc295d154b1a10b5cdf",
-    "target_sha256": "06910b66d134072912b3d51d695ad9013132bf4f7a544bc295d154b1a10b5cdf",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4b source closure."
-  },
-  {
-    "target_path": "lib/complete-cost-input.mjs",
-    "v1_path": "lib/complete-cost-input.mjs",
-    "v1_sha256": "13c861eacf82cffa0403472f11bb0108edc9a2666ee93d6f6d6668dd20c6b7a5",
-    "target_sha256": "d4d0c47321c3c0c464038c9a12a307575d1f4fcc85a18884e793d453644a9207",
-    "class": "adapted",
-    "reason": "Retarget only the human-attention schema URL to contracts/human-attention-allocation.schema.json."
-  },
-  {
-    "target_path": "lib/complete-cost-replay.mjs",
-    "v1_path": "lib/complete-cost-replay.mjs",
-    "v1_sha256": "c8d47d7c85443db58bb2184aaf8039a1cba9d7c8dfec7946ae3cc686035280d0",
-    "target_sha256": "c8d47d7c85443db58bb2184aaf8039a1cba9d7c8dfec7946ae3cc686035280d0",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4b source closure."
-  },
-  {
-    "target_path": "lib/complete-cost-run-audit.mjs",
-    "v1_path": "lib/complete-cost-run-audit.mjs",
-    "v1_sha256": "6ef50ee16250b3263e427feb6c13ef1a8e0b02567d5bd5e17f2b22fe28e3848b",
-    "target_sha256": "6ef50ee16250b3263e427feb6c13ef1a8e0b02567d5bd5e17f2b22fe28e3848b",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4b source closure."
-  },
-  {
-    "target_path": "lib/complete-cost-vector.mjs",
-    "v1_path": "lib/complete-cost-vector.mjs",
-    "v1_sha256": "b6df113d709977f9b9c51ae3c7de00e3214426479354dcb095063c1bc5f04ace",
-    "target_sha256": "b6df113d709977f9b9c51ae3c7de00e3214426479354dcb095063c1bc5f04ace",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4b source closure."
-  },
-  {
-    "target_path": "lib/complete-cost.mjs",
-    "v1_path": "lib/complete-cost.mjs",
-    "v1_sha256": "981abd2cee49e45cb94a40f2ad04049e1978e8e01535f6e3bd1a1a09a7854c19",
-    "target_sha256": "65332b972a2bda1a57d3c2d98880c2ac7eef2d79506a4a307bf396801ff2e33c",
-    "class": "adapted",
-    "reason": "Retarget the vector schema to root contracts and resolve the one legacy human-rate source reference to its hash-identical bounded fixture."
-  },
-  {
-    "target_path": "lib/direct-comparator.mjs",
-    "v1_path": "lib/direct-comparator.mjs",
-    "v1_sha256": "a3c4405457fbfcbc51ff13a391aac96034ad5b6a3c6bcb3aa5aa6ac80f866844",
-    "target_sha256": "a3c4405457fbfcbc51ff13a391aac96034ad5b6a3c6bcb3aa5aa6ac80f866844",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4b source closure."
-  },
-  {
-    "target_path": "lib/knowledge-authoring.mjs",
-    "v1_path": "lib/knowledge-authoring.mjs",
-    "v1_sha256": "867ce93676885d7922dde4704f12e5d87ea9a7533135082046869d2103b444da",
-    "target_sha256": "5168a791aa8db1dcc33ea6cc599abd044710263aa77e773ff5e4e4ca1ad83d00",
-    "class": "adapted",
-    "reason": "Resolve and hash-check the packet's D6 root atom-schema binding instead of reading a packet-local schema copy."
-  },
-  {
-    "target_path": "lib/kp-seal.mjs",
-    "v1_path": "lib/kp-seal.mjs",
-    "v1_sha256": "d4b8b1251eaa3eba1a38a06c70273d5cf3005c8f92c62759ccef312150335d4e",
-    "target_sha256": "8a8a1a007cff1e313982675770bc1ff56983b8ffddc2023e977aa0160e162dc7",
-    "class": "adapted",
-    "reason": "Implement D6 by validating the packet's root atom-schema reference and hash and including that binding in the seal root."
-  },
-  {
-    "target_path": "lib/normalized-provider-cost.mjs",
-    "v1_path": "lib/normalized-provider-cost.mjs",
-    "v1_sha256": "911b29456dacb0c1c7855ad9c52fa48845455b0a564dbe9aab8e3acdf3edacd5",
-    "target_sha256": "06f3346d6708941ee57e76da08017b45716002f879088b74ef62b228e345c20f",
-    "class": "adapted",
-    "reason": "Rebind tariff projection to canonical registry/routes.json, derive its hash at load time, and remove the v1 code-level source SHA-256 pin and excluded evidence dependency."
-  },
-  {
-    "target_path": "lib/paired-driver.mjs",
-    "v1_path": "lib/paired-driver.mjs",
-    "v1_sha256": "32c71e32a5837236c0fee25a323d99d0b9a5111e6986574de57e8b1851280007",
-    "target_sha256": "87239f90a2e9cf7a41303c71d5afab2b0bda8c27f5e63ba6df3d02b333f164ff",
-    "class": "adapted",
-    "reason": "Retarget only the context-manifest schema URL to contracts/context-manifest.schema.json."
-  },
-  {
-    "target_path": "lib/repo-scout-runner.mjs",
-    "v1_path": "lib/repo-scout-runner.mjs",
-    "v1_sha256": "737ad58292cf97d2e93a1347aca09cbf407bae687961fa6e64438ab26b0729cd",
-    "target_sha256": "ebba31b51d7b8c121b2200f0be8e7d6ed7c251aac2872706fad2063c02a36f05",
-    "class": "adapted",
-    "reason": "Retarget four packet-local schema URLs and the emitted legacy output-schema reference to the root contracts layer."
-  },
-  {
-    "target_path": "lib/repo-scout-verifier.mjs",
-    "v1_path": "lib/repo-scout-verifier.mjs",
-    "v1_sha256": "97341a97ffe705c0ed5357341a95c50ad5fb8d54b583ce230ba7b251267d0f25",
-    "target_sha256": "fc39c8cf38d19f22a94f7e3f7dc6f1f3fabbee5285e9a043b6ce45aaa263f8eb",
-    "class": "adapted",
-    "reason": "Retarget only the default repo-scout output schema path to contracts/repo-scout-output.schema.json."
-  },
-  {
-    "target_path": "lib/semantic-rubric.mjs",
-    "v1_path": "lib/semantic-rubric.mjs",
-    "v1_sha256": "8b6a011249a8bf6a1fe4d284594711c689505226e28220f57e9fb5399ae5f2b2",
-    "target_sha256": "61cebdbeeb324739bde5c9f29ccb813ad489d5f8e97a014fac20a0bf425e70e8",
-    "class": "adapted",
-    "reason": "Retarget only semantic-rubric v1/v2 schema URLs to root contracts."
-  },
-  {
-    "target_path": "lib/semantic-witnesses.mjs",
-    "v1_path": "lib/semantic-witnesses.mjs",
-    "v1_sha256": "df4dcabaeb5d2a945fad2aa1eae1a51a092ae81fb2f15c752193260f0267b4e5",
-    "target_sha256": "ef1168b45ff4a3eca3fe555fea000761e2826eeecc52a20154cfad7e99e5b232",
-    "class": "adapted",
-    "reason": "Inline only the exact legacy V1 classifier subset required by the seven witnesses so excluded phase2-gate and product families do not port."
-  },
-  {
-    "target_path": "lib/think-pipeline.mjs",
-    "v1_path": "lib/think-pipeline.mjs",
-    "v1_sha256": "90899dd04ab93db7a337ac766169ef9eb2ef7ace56ec43c49dd8556db4e57dd0",
-    "target_sha256": "47f6c3c260bc285deb0ff78fc54b5aea363698ac5c775ecdbd70a9f72278c3a6",
-    "class": "adapted",
-    "reason": "Retarget context, THINK, and emitted repo-scout schema references to root contracts."
-  },
-  {
-    "target_path": "test/audit-policy.test.mjs",
-    "v1_path": "test/audit-policy.test.mjs",
-    "v1_sha256": "0e79def1cf69fdca8a392fc4b702fa555f35b67f2730ed2748cefb1290ffbd00",
-    "target_sha256": "0e79def1cf69fdca8a392fc4b702fa555f35b67f2730ed2748cefb1290ffbd00",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4b source closure."
-  },
-  {
-    "target_path": "test/complete-cost-vector.test.mjs",
-    "v1_path": "test/complete-cost-vector.test.mjs",
-    "v1_sha256": "333114ec92df0e987b93ff310cce768a339d939356f0f4fda44e16805ab64c84",
-    "target_sha256": "66203804823a634768ee4391aa19c6aee312f14402d1573277d6758b69038951",
-    "class": "adapted",
-    "reason": "Retarget only the complete-cost policy and its hash-identical source-record fixture paths."
-  },
-  {
-    "target_path": "test/direct-comparator.test.mjs",
-    "v1_path": "test/direct-comparator.test.mjs",
-    "v1_sha256": "87d13a7d3e10bebfbb61f32406d46216bd80863b86d8d0bba068857ae5d1cf11",
-    "target_sha256": "87d13a7d3e10bebfbb61f32406d46216bd80863b86d8d0bba068857ae5d1cf11",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4b source closure."
-  },
-  {
-    "target_path": "test/kp-seal.test.mjs",
-    "v1_path": "test/kp-seal.test.mjs",
-    "v1_sha256": "9015d3809f7416bbe5bf28d5be81adf3143615df64abbdbb115833614a406058",
-    "target_sha256": "7a0afda0e31f399b17edcf372efb481db47f6b6116c1ea929ef94af4b7845927",
-    "class": "adapted",
-    "reason": "Create a synthetic repository-root schema binding and prove D6 seal drift detection without a packet-local contract copy."
-  },
-  {
-    "target_path": "test/paired-driver.test.mjs",
-    "v1_path": "test/paired-driver.test.mjs",
-    "v1_sha256": "25c07a9c905a3e1464ae6fcff0b5a558c57f7981aad3ad7ae5694525a9d99cba",
-    "target_sha256": "25c07a9c905a3e1464ae6fcff0b5a558c57f7981aad3ad7ae5694525a9d99cba",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4b source closure."
-  },
-  {
-    "target_path": "test/repo-scout-runner.test.mjs",
-    "v1_path": "test/repo-scout-runner.test.mjs",
-    "v1_sha256": "19a96e94238eb17c81e9b4d50104e8df49975d9c9a5ab9aff041439c367cfb29",
-    "target_sha256": "19a96e94238eb17c81e9b4d50104e8df49975d9c9a5ab9aff041439c367cfb29",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4b source closure."
-  },
-  {
-    "target_path": "test/repo-scout-verifier.test.mjs",
-    "v1_path": "test/repo-scout-verifier.test.mjs",
-    "v1_sha256": "6230c98c054bcaa6d6bfa52aea787cb6ada474b24b1f8ee8088a1d29462e480a",
-    "target_sha256": "6230c98c054bcaa6d6bfa52aea787cb6ada474b24b1f8ee8088a1d29462e480a",
-    "class": "byte",
-    "reason": "Port byte-for-byte from the frozen S4b source closure."
-  }
+    {
+      "target_path": "lib/knowledge-authoring.mjs",
+      "v1_path": "lib/knowledge-authoring.mjs",
+      "v1_sha256": "867ce93676885d7922dde4704f12e5d87ea9a7533135082046869d2103b444da",
+      "target_sha256": "5168a791aa8db1dcc33ea6cc599abd044710263aa77e773ff5e4e4ca1ad83d00",
+      "class": "adapted",
+      "reason": "Resolve and hash-check the packet's D6 root atom-schema binding instead of reading a packet-local schema copy."
+    },
+    {
+      "target_path": "lib/kp-seal.mjs",
+      "v1_path": "lib/kp-seal.mjs",
+      "v1_sha256": "d4b8b1251eaa3eba1a38a06c70273d5cf3005c8f92c62759ccef312150335d4e",
+      "target_sha256": "8a8a1a007cff1e313982675770bc1ff56983b8ffddc2023e977aa0160e162dc7",
+      "class": "adapted",
+      "reason": "Implement D6 by validating the packet's root atom-schema reference and hash and including that binding in the seal root."
+    },
+    {
+      "target_path": "lib/lift-tensor-simulation.mjs",
+      "v1_path": "lib/lift-tensor-simulation.mjs",
+      "v1_sha256": "ef6dcbd0232322b7846f1a91bd3d71116cc8aca2731e40cd97f46bdef941d584",
+      "target_sha256": "ef6dcbd0232322b7846f1a91bd3d71116cc8aca2731e40cd97f46bdef941d584",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/lift-tensor-statistics.mjs",
+      "v1_path": "lib/lift-tensor-statistics.mjs",
+      "v1_sha256": "cfb1e3cfc83b686bac8eb650deb8e144b6c4c02b995a02607180806db6aaa5d9",
+      "target_sha256": "cfb1e3cfc83b686bac8eb650deb8e144b6c4c02b995a02607180806db6aaa5d9",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/normalized-provider-cost.mjs",
+      "v1_path": "lib/normalized-provider-cost.mjs",
+      "v1_sha256": "911b29456dacb0c1c7855ad9c52fa48845455b0a564dbe9aab8e3acdf3edacd5",
+      "target_sha256": "06f3346d6708941ee57e76da08017b45716002f879088b74ef62b228e345c20f",
+      "class": "adapted",
+      "reason": "Rebind tariff projection to canonical registry/routes.json, derive its hash at load time, and remove the v1 code-level source SHA-256 pin and excluded evidence dependency."
+    },
+    {
+      "target_path": "lib/omp-capacity.mjs",
+      "v1_path": "lib/omp-capacity.mjs",
+      "v1_sha256": "9bab8191ad13ecd570f216e0297a1f4ac4e11d02da2e0ffbec8d19217cd752a8",
+      "target_sha256": "9bab8191ad13ecd570f216e0297a1f4ac4e11d02da2e0ffbec8d19217cd752a8",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "lib/paired-driver.mjs",
+      "v1_path": "lib/paired-driver.mjs",
+      "v1_sha256": "32c71e32a5837236c0fee25a323d99d0b9a5111e6986574de57e8b1851280007",
+      "target_sha256": "87239f90a2e9cf7a41303c71d5afab2b0bda8c27f5e63ba6df3d02b333f164ff",
+      "class": "adapted",
+      "reason": "Retarget only the context-manifest schema URL to contracts/context-manifest.schema.json."
+    },
+    {
+      "target_path": "lib/relational-foundation.mjs",
+      "v1_path": "lib/relational-foundation.mjs",
+      "v1_sha256": "2042e34e554a40880b7cb3f79019fbe5cdf33565bd9011f68731cfe7b3939603",
+      "target_sha256": "4289401cc32565bc620968ccf31b42e6d6b5f0fd0fc9413b00e8880390d09fef",
+      "class": "adapted",
+      "reason": "Remove only the obsolete effective_status atom insert value and read that derived status through atom_effective_status so closure-fixture rebuild matches the admitted DDL and the module's existing corpus rebuild path."
+    },
+    {
+      "target_path": "lib/replay.mjs",
+      "v1_path": "lib/replay.mjs",
+      "v1_sha256": "d4ef948a544dd2318ccfadbc2be344e56e8bcb5d99d8b775683666bf4298cf26",
+      "target_sha256": "d4ef948a544dd2318ccfadbc2be344e56e8bcb5d99d8b775683666bf4298cf26",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "lib/repo-scout-runner.mjs",
+      "v1_path": "lib/repo-scout-runner.mjs",
+      "v1_sha256": "737ad58292cf97d2e93a1347aca09cbf407bae687961fa6e64438ab26b0729cd",
+      "target_sha256": "ebba31b51d7b8c121b2200f0be8e7d6ed7c251aac2872706fad2063c02a36f05",
+      "class": "adapted",
+      "reason": "Retarget four packet-local schema URLs and the emitted legacy output-schema reference to the root contracts layer."
+    },
+    {
+      "target_path": "lib/repo-scout-verifier.mjs",
+      "v1_path": "lib/repo-scout-verifier.mjs",
+      "v1_sha256": "97341a97ffe705c0ed5357341a95c50ad5fb8d54b583ce230ba7b251267d0f25",
+      "target_sha256": "fc39c8cf38d19f22a94f7e3f7dc6f1f3fabbee5285e9a043b6ce45aaa263f8eb",
+      "class": "adapted",
+      "reason": "Retarget only the default repo-scout output schema path to contracts/repo-scout-output.schema.json."
+    },
+    {
+      "target_path": "lib/repository-policy.mjs",
+      "v1_path": "lib/repository-policy.mjs",
+      "v1_sha256": "7b4853cfe7701d65087c4c9e3e8935cc85d8403017d05695702d92297daf92ce",
+      "target_sha256": "1b6e279b34e7f9a747937116557d0294643a4576684f2cb0ab458a6f4d63624b",
+      "class": "adapted",
+      "reason": "Load the Ouroboros3 repository surface from canonical registry/repository-policy.json instead of maintaining a second hard-coded path law."
+    },
+    {
+      "target_path": "lib/run-projection.mjs",
+      "v1_path": "lib/run-projection.mjs",
+      "v1_sha256": "c9397eaba242f47026bf76db97a9589637873a90a19e76166aa12341e95972e2",
+      "target_sha256": "c9397eaba242f47026bf76db97a9589637873a90a19e76166aa12341e95972e2",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "lib/semantic-rubric.mjs",
+      "v1_path": "lib/semantic-rubric.mjs",
+      "v1_sha256": "8b6a011249a8bf6a1fe4d284594711c689505226e28220f57e9fb5399ae5f2b2",
+      "target_sha256": "61cebdbeeb324739bde5c9f29ccb813ad489d5f8e97a014fac20a0bf425e70e8",
+      "class": "adapted",
+      "reason": "Retarget only semantic-rubric v1/v2 schema URLs to root contracts."
+    },
+    {
+      "target_path": "lib/semantic-witnesses.mjs",
+      "v1_path": "lib/semantic-witnesses.mjs",
+      "v1_sha256": "df4dcabaeb5d2a945fad2aa1eae1a51a092ae81fb2f15c752193260f0267b4e5",
+      "target_sha256": "ef1168b45ff4a3eca3fe555fea000761e2826eeecc52a20154cfad7e99e5b232",
+      "class": "adapted",
+      "reason": "Inline only the exact legacy V1 classifier subset required by the seven witnesses so excluded phase2-gate and product families do not port."
+    },
+    {
+      "target_path": "lib/slice-orchestrator.mjs",
+      "v1_path": "lib/slice-orchestrator.mjs",
+      "v1_sha256": "04812ed22822f1e25cf1a6c1ffea7d43b6934a626e8918ac12293052356b43b4",
+      "target_sha256": "8c5167cc23a18661cec692338c644e25d8298e149edbee7e29d2ca4152400600",
+      "class": "adapted",
+      "reason": "Retarget only the context schema URL from the v1 knowledge-packet copy to contracts/context-manifest.schema.json."
+    },
+    {
+      "target_path": "lib/swe-bench-calibration-replay.mjs",
+      "v1_path": "lib/swe-bench-calibration-replay.mjs",
+      "v1_sha256": "c843d38f289fb7d7741d1924b8f7c2edff58283cec427a8b4785a17dd7e35ae9",
+      "target_sha256": "c843d38f289fb7d7741d1924b8f7c2edff58283cec427a8b4785a17dd7e35ae9",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/swe-bench-calibration.mjs",
+      "v1_path": "lib/swe-bench-calibration.mjs",
+      "v1_sha256": "b7e4f9fe1281642670b6ac227a64ca1ca88e51da1c70b8cf8f199ea16500d2aa",
+      "target_sha256": "b7e4f9fe1281642670b6ac227a64ca1ca88e51da1c70b8cf8f199ea16500d2aa",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/swe-bench-census.mjs",
+      "v1_path": "lib/swe-bench-census.mjs",
+      "v1_sha256": "c04629f35b10fb3d039c369be751f8d217bb886d57d19daeccf32b9376c0738f",
+      "target_sha256": "c04629f35b10fb3d039c369be751f8d217bb886d57d19daeccf32b9376c0738f",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/swe-bench-model-adjudication.mjs",
+      "v1_path": "lib/swe-bench-model-adjudication.mjs",
+      "v1_sha256": "d86fd545937410571a4671f872c906f341a686bba923b2c7a7b9c7df152aaaf9",
+      "target_sha256": "d86fd545937410571a4671f872c906f341a686bba923b2c7a7b9c7df152aaaf9",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/swe-bench-model-calibration.mjs",
+      "v1_path": "lib/swe-bench-model-calibration.mjs",
+      "v1_sha256": "5ba8f585332f83200c6cec2923510a67dafb327e7a77883ee5cfce366e55b37e",
+      "target_sha256": "ce7821f105f7d8068872e612573428d5d0b0e54ba8a54c6c594c9aff7b823813",
+      "class": "adapted",
+      "reason": "Import the exact reusable output evaluator from target-owned structured-worker-output; excluded adaptive/native pilot code does not port."
+    },
+    {
+      "target_path": "lib/swe-workspace-sanitization.mjs",
+      "v1_path": "lib/swe-workspace-sanitization.mjs",
+      "v1_sha256": "fb9e1c35a5ce57e4776d6218ef369aa1e16fd931f51ebc2759dea23d1ca6649f",
+      "target_sha256": "fb9e1c35a5ce57e4776d6218ef369aa1e16fd931f51ebc2759dea23d1ca6649f",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "lib/think-pipeline.mjs",
+      "v1_path": "lib/think-pipeline.mjs",
+      "v1_sha256": "90899dd04ab93db7a337ac766169ef9eb2ef7ace56ec43c49dd8556db4e57dd0",
+      "target_sha256": "47f6c3c260bc285deb0ff78fc54b5aea363698ac5c775ecdbd70a9f72278c3a6",
+      "class": "adapted",
+      "reason": "Retarget context, THINK, and emitted repo-scout schema references to root contracts."
+    },
+    {
+      "target_path": "lib/verifier-owned-state.mjs",
+      "v1_path": "lib/verifier-owned-state.mjs",
+      "v1_sha256": "7c0c17a4e1c5da2fff692114e9c24b2ed734d78dcbb4238e1faea602c67d5ae1",
+      "target_sha256": "7c0c17a4e1c5da2fff692114e9c24b2ed734d78dcbb4238e1faea602c67d5ae1",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "LICENSE",
+      "v1_path": "LICENSE",
+      "v1_sha256": "4f77d39b0935e1954ca8b345215506ba3c3b1ccd57f6051fcabea838477eb4ab",
+      "target_sha256": "4f77d39b0935e1954ca8b345215506ba3c3b1ccd57f6051fcabea838477eb4ab",
+      "class": "byte",
+      "reason": "MIT license ports byte-for-byte."
+    },
+    {
+      "target_path": "QUESTIONS.md",
+      "v1_path": "knowledge-packets/kp-006-delegation-function-space/design/delegation-function-space.md",
+      "v1_sha256": "a3ca2ea173e1f6c396c5ca33dceda550dbd43d0df53bcb366d87ef33888fb636",
+      "target_sha256": "7090e0daf58d9c37af9d50a7a929554bfedd6f5d945ad23fe89cd57f4abbfc40",
+      "class": "adapted",
+      "reason": "Extract exact Q0-Q8 estimands into the D10 registry and normalize joint IDs, statuses, and evidence-reference fields.",
+      "additional_sources": [
+        {
+          "kind": "owner-supplied-architect-preview",
+          "path": "C:\\Users\\armir\\OneDrive\\Desktop\\QUESTIONS.md",
+          "sha256": "8222c827efdee3ed5e553826b61b98350de135b9452fb090e7f733d0c98c0668"
+        }
+      ]
+    },
+    {
+      "target_path": "README.md",
+      "v1_path": "README.md",
+      "v1_sha256": "07a62a63cafbe6e6d73b8719c7a551f46c5b5bdbf41e115923d19acc7e2fa2f0",
+      "target_sha256": "5e394827bacd1f0536d52347e16e707269d5e65f3f69204e58b2a619769bda85",
+      "class": "adapted",
+      "reason": "Replace v1 entry points with the staged ouroboros3 charter, archive, and blocked-Phase-C status."
+    },
+    {
+      "target_path": "registry/adaptive-driver-role.md",
+      "v1_path": "config/adaptive-driver-role.md",
+      "v1_sha256": "432bdb329bef87d47ed96d0fdeef1735fd0625c9e012060524b2e4ebad925a69",
+      "target_sha256": "432bdb329bef87d47ed96d0fdeef1735fd0625c9e012060524b2e4ebad925a69",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S3 source closure."
+    },
+    {
+      "target_path": "registry/artifact-transfer-environment-lock-v1.json",
+      "v1_path": "config/artifact-transfer-environment-lock-v1.json",
+      "v1_sha256": "d56406d2ea83d06d57cc9581eef5d576b3066a208a62e804f37f5b0ff7294f2a",
+      "target_sha256": "d56406d2ea83d06d57cc9581eef5d576b3066a208a62e804f37f5b0ff7294f2a",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S3 source closure."
+    },
+    {
+      "target_path": "registry/benchmark-readiness-environment-lock-v1.json",
+      "v1_path": "config/benchmark-readiness-environment-lock-v1.json",
+      "v1_sha256": "4be2892f2784df7102f547454076bca48d20525bfee513bf36c136af9e6e17f4",
+      "target_sha256": "4be2892f2784df7102f547454076bca48d20525bfee513bf36c136af9e6e17f4",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S3 source closure."
+    },
+    {
+      "target_path": "registry/complete-cost-policy-014.json",
+      "v1_path": "config/complete-cost-policy-014.json",
+      "v1_sha256": "2c7ac09541e38d0e90b94b54f435b85bb12142a830288ffb6611330d44d7a5c3",
+      "target_sha256": "2c7ac09541e38d0e90b94b54f435b85bb12142a830288ffb6611330d44d7a5c3",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S3 source closure."
+    },
+    {
+      "target_path": "registry/contract-registry.json",
+      "v1_path": "config/contract-registry.json",
+      "v1_sha256": "dd094b4fba74737f69f0b5226238ba003c0221f39b7152e351ae34377e3153ac",
+      "target_sha256": "dd094b4fba74737f69f0b5226238ba003c0221f39b7152e351ae34377e3153ac",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S3 source closure."
+    },
+    {
+      "target_path": "registry/cost-policy.json",
+      "v1_path": "config/cost-policy.json",
+      "v1_sha256": "20a000df7279ff32a65f499a0b2f4b363d515c620a84a3850c26adb801a504e3",
+      "target_sha256": "20a000df7279ff32a65f499a0b2f4b363d515c620a84a3850c26adb801a504e3",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S3 source closure."
+    },
+    {
+      "target_path": "registry/driver-runtime-policy.json",
+      "v1_path": "config/driver-runtime-policy.json",
+      "v1_sha256": "d11c799a3105f4ea7f2541184889398f41959e6eef18bddc1c7a8417307d3133",
+      "target_sha256": "3412bbfbd18d43e3205dda402aa852aa6a9b55d4855e86a61edf34426fa9c365",
+      "class": "adapted",
+      "reason": "Change only controller_extension from scripts/runtime-tool-wall.ts to .omp/extensions/runtime-tool-wall.ts."
+    },
+    {
+      "target_path": "registry/large-artifact-policy.json",
+      "v1_path": "config/large-artifact-policy-v1.json",
+      "v1_sha256": "b8d6191b9d1a3db4b179a3c82140096e38dfcacfe1c753269f2ef14d338722fd",
+      "target_sha256": "18f85daad3b7c1dd264b52280ffa4fac8e9f935e372ae938ebef28dd18073f54",
+      "class": "adapted",
+      "reason": "Replace the v1 grandfathering policy with the constitution's prospective SHA-256 CAS and Git LFS policy."
+    },
+    {
+      "target_path": "registry/paired-driver-role.md",
+      "v1_path": "config/paired-driver-role.md",
+      "v1_sha256": "3d3e0cb776627e13ae7dbfb7217a9c4e37ff0f3c4df2cb28531434a77106f929",
+      "target_sha256": "3d3e0cb776627e13ae7dbfb7217a9c4e37ff0f3c4df2cb28531434a77106f929",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S3 source closure."
+    },
+    {
+      "target_path": "registry/paper-lift-tensor-environment-lock-v1.json",
+      "v1_path": "config/paper-lift-tensor-environment-lock-v1.json",
+      "v1_sha256": "b2b44c2592d58330fdd2511d47e35c014ecd4c8d6901eea9b098ba1dcb622668",
+      "target_sha256": "b2b44c2592d58330fdd2511d47e35c014ecd4c8d6901eea9b098ba1dcb622668",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S3 source closure."
+    },
+    {
+      "target_path": "registry/policy-joint-registry.json",
+      "v1_path": "knowledge-packets/kp-002-delegation-economics/evidence/benchmark-readiness-v1/policy-joint-registry.json",
+      "v1_sha256": "5fddc5fe40d0400dc0c128a2accc76376e0012a2b4e5b8b75dda1d548fad383e",
+      "target_sha256": "5fddc5fe40d0400dc0c128a2accc76376e0012a2b4e5b8b75dda1d548fad383e",
+      "class": "adapted",
+      "reason": "Regenerate with semantic content and the sealed registry hash identical to v1."
+    },
+    {
+      "target_path": "registry/repository-policy.json",
+      "v1_path": "config/repository-policy.json",
+      "v1_sha256": "4076ab0975346bf2fef811ac446dad6a929bf9141a33d14a6e00c0439ac612b3",
+      "target_sha256": "cf0adeea555026f90610524176d85dd5d2f5ed78dfa82504fa07f9bb456890e2",
+      "class": "adapted",
+      "reason": "Replace the v1 repository surface with the frozen S4c Ouroboros3 canonical-path successor."
+    },
+    {
+      "target_path": "registry/routes.json",
+      "v1_path": "config/normalized-provider-cost-v1.json",
+      "v1_sha256": "ccd03b619440a72dcfc8729db4dfd08cd9dd25593953c0ac0ca77a7f3b77e344",
+      "target_sha256": "9dd7fdd027dc09b57e01e78f93c1b4e1fd731935187887aef82774c3bc3c9eb2",
+      "class": "adapted",
+      "reason": "Extract only the categorical luna, terra, and sol tariffs into the S2 routes contract."
+    },
+    {
+      "target_path": "registry/runtime-policy.json",
+      "v1_path": "config/runtime-policy.json",
+      "v1_sha256": "8b173e0726a450de8ef19c20ddc6d289b441862a9e11df368fada72e76228b2e",
+      "target_sha256": "086297ac0554071e3616909fb4edbdc004954e9382ffcdc38c20dd61ae171f19",
+      "class": "adapted",
+      "reason": "Change only controller_extension from scripts/runtime-tool-wall.ts to .omp/extensions/runtime-tool-wall.ts."
+    },
+    {
+      "target_path": "registry/swe-bench-calibration-environment-lock-v1.json",
+      "v1_path": "config/swe-bench-calibration-environment-lock-v1.json",
+      "v1_sha256": "fe66b645fc111302cfdbc4e6d8083bf02e5c4624af224570e262d9586af30d4d",
+      "target_sha256": "fe66b645fc111302cfdbc4e6d8083bf02e5c4624af224570e262d9586af30d4d",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S3 source closure."
+    },
+    {
+      "target_path": "registry/swe-bench-census-environment-lock-v1.json",
+      "v1_path": "config/swe-bench-census-environment-lock-v1.json",
+      "v1_sha256": "efd883fb1f858ba91eaf12568bc978ab25816c69b390f47253745de860a024ef",
+      "target_sha256": "efd883fb1f858ba91eaf12568bc978ab25816c69b390f47253745de860a024ef",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S3 source closure."
+    },
+    {
+      "target_path": "scripts/adjudicate-swe-bench-model-calibration.mjs",
+      "v1_path": "scripts/adjudicate-swe-bench-model-calibration.mjs",
+      "v1_sha256": "b640ce97f051b22d4b9a067edb6528f4387adbb144c60c6fc1ccd6fff1de0cd3",
+      "target_sha256": "b640ce97f051b22d4b9a067edb6528f4387adbb144c60c6fc1ccd6fff1de0cd3",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/audit-controlled-egress-probe.mjs",
+      "v1_path": "scripts/audit-controlled-egress-probe.mjs",
+      "v1_sha256": "44527e008c19e09c01300a687451b9f12e1b1fbc8c8f2ab041ed2a3a8964ef93",
+      "target_sha256": "44527e008c19e09c01300a687451b9f12e1b1fbc8c8f2ab041ed2a3a8964ef93",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/audit-executable-think-task.mjs",
+      "v1_path": "scripts/audit-executable-think-task.mjs",
+      "v1_sha256": "d71e6feaf9a6253a491a783b58a62ca172685f4c741b8dc66e4241303319b15e",
+      "target_sha256": "d71e6feaf9a6253a491a783b58a62ca172685f4c741b8dc66e4241303319b15e",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/audit-external-platform-probe.mjs",
+      "v1_path": "scripts/audit-external-platform-probe.mjs",
+      "v1_sha256": "5a5691d90905261826beb9a40176a7ac570f77fab23099380f6702b2d2d415a2",
+      "target_sha256": "5a5691d90905261826beb9a40176a7ac570f77fab23099380f6702b2d2d415a2",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/audit-external-task-admission.mjs",
+      "v1_path": "scripts/audit-external-task-admission.mjs",
+      "v1_sha256": "dd20e63840b1a3683a69ace028434aaf135d0db7fe041819610f57324a3b7554",
+      "target_sha256": "dd20e63840b1a3683a69ace028434aaf135d0db7fe041819610f57324a3b7554",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/bootstrap-admitted-source.mjs",
+      "v1_path": "scripts/bootstrap-admitted-source.mjs",
+      "v1_sha256": "bfe9e2142b39ff6e005f0b2404375ba22aad3d039a1cdc32a47afbe0cdd17603",
+      "target_sha256": "bfe9e2142b39ff6e005f0b2404375ba22aad3d039a1cdc32a47afbe0cdd17603",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/build-artifact-transfer-launch-package.mjs",
+      "v1_path": "scripts/build-artifact-transfer-launch-package.mjs",
+      "v1_sha256": "a25b9e45c2f0fe39314c7356c91aaad19f2fba158459a857df1b034aa1d480c6",
+      "target_sha256": "b307de803e8ffb82b966f6f83b88c97b2866ac5793a9dc28a6c529235bf47924",
+      "class": "adapted",
+      "reason": "Retarget root schemas and resolve the byte-identical artifact environment lock through the canonical registry alias."
+    },
+    {
+      "target_path": "scripts/build-artifact-transfer-throughput-bridge.mjs",
+      "v1_path": "scripts/build-artifact-transfer-throughput-bridge.mjs",
+      "v1_sha256": "afe9fd5922b93311927e72be64d39b6b4079225207691ebc3b64b773119a427b",
+      "target_sha256": "afe9fd5922b93311927e72be64d39b6b4079225207691ebc3b64b773119a427b",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/build-benchmark-readiness.mjs",
+      "v1_path": "scripts/build-benchmark-readiness.mjs",
+      "v1_sha256": "e27d18bcb84f4ebf6215e5bd8f59b1157cda94d35e7d93c0cf64de1a13add65c",
+      "target_sha256": "0065d7cbc4631639c61201bd6cd1e22be5a538e913a312f31d829388f4a8e457",
+      "class": "adapted",
+      "reason": "Retarget root schemas and resolve the byte-identical benchmark environment lock through the canonical registry alias; retained v1 output remains archive-bound."
+    },
+    {
+      "target_path": "scripts/build-delegation-instrumentation-candidate.mjs",
+      "v1_path": "scripts/build-delegation-instrumentation-candidate.mjs",
+      "v1_sha256": "f37c2db526e00c1df2336babbe32aa2a0e0be8b150759b21e4c14a8d94ce33b8",
+      "target_sha256": "f37c2db526e00c1df2336babbe32aa2a0e0be8b150759b21e4c14a8d94ce33b8",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/build-delegation-task-substrate.mjs",
+      "v1_path": "scripts/build-delegation-task-substrate.mjs",
+      "v1_sha256": "1d24f17f190d4526db0ed9bd3837a5cbe07a64d794dfdfff6115762d854e51e8",
+      "target_sha256": "1d24f17f190d4526db0ed9bd3837a5cbe07a64d794dfdfff6115762d854e51e8",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/build-durability-audit.mjs",
+      "v1_path": "scripts/build-durability-audit.mjs",
+      "v1_sha256": "288f886e4158a9831f01f8f704b8e857f82d926fbd7b4ecf47348ee0d4899919",
+      "target_sha256": "288f886e4158a9831f01f8f704b8e857f82d926fbd7b4ecf47348ee0d4899919",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/census-swe-bench-source-data.mjs",
+      "v1_path": "scripts/census-swe-bench-source-data.mjs",
+      "v1_sha256": "591bd5ee6a59135b9e13c0e4c681c2eef96cf356de4a70d9b955ea6f28fde500",
+      "target_sha256": "e4e569421885f084808c9f8a0b4fb3c3fadb122bdc2c68ddf5fa85dadfd4b95d",
+      "class": "adapted",
+      "reason": "Resolve the byte-identical SWE census environment lock through canonical registry while preserving its legacy protocol identity."
+    },
+    {
+      "target_path": "scripts/controlled-egress-probe-client.py",
+      "v1_path": "scripts/controlled-egress-probe-client.py",
+      "v1_sha256": "edc0cd12eed712bc914af833d002fb1b7d3846391123820fc000b20478406d6d",
+      "target_sha256": "edc0cd12eed712bc914af833d002fb1b7d3846391123820fc000b20478406d6d",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/controlled-egress-proxy.py",
+      "v1_path": "scripts/controlled-egress-proxy.py",
+      "v1_sha256": "745c4d8641c41569acfac104df21628052fda61ab2c212efa5a4d35afa6ee048",
+      "target_sha256": "745c4d8641c41569acfac104df21628052fda61ab2c212efa5a4d35afa6ee048",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/extract-swe-bench-calibration.py",
+      "v1_path": "scripts/extract-swe-bench-calibration.py",
+      "v1_sha256": "7c700c6bc56e8869c7ae1089f9f3163f2d04f084c21fffb6e618cf5705d20adc",
+      "target_sha256": "7c700c6bc56e8869c7ae1089f9f3163f2d04f084c21fffb6e618cf5705d20adc",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/materialize-swe-task.py",
+      "v1_path": "scripts/materialize-swe-task.py",
+      "v1_sha256": "65056fcacd1d1301fc976d7971619787a451afbba8c7ddc6edbbf31bd18c1064",
+      "target_sha256": "65056fcacd1d1301fc976d7971619787a451afbba8c7ddc6edbbf31bd18c1064",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/probe-controlled-egress.mjs",
+      "v1_path": "scripts/probe-controlled-egress.mjs",
+      "v1_sha256": "611e2c576b836f9af5f241382ea31a3c72a98c8d96c42a6d2c5570b0bc304111",
+      "target_sha256": "611e2c576b836f9af5f241382ea31a3c72a98c8d96c42a6d2c5570b0bc304111",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/probe-external-platform.mjs",
+      "v1_path": "scripts/probe-external-platform.mjs",
+      "v1_sha256": "9883db54ee5ea4f42118cf1e689da0f07965df3e92e09e8370983781289a49e0",
+      "target_sha256": "9883db54ee5ea4f42118cf1e689da0f07965df3e92e09e8370983781289a49e0",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/read-swe-bench-parquet.py",
+      "v1_path": "scripts/read-swe-bench-parquet.py",
+      "v1_sha256": "edae1d978f0b215c68be8d98bf64f91834da6651c1c4c194585180014fe816c6",
+      "target_sha256": "edae1d978f0b215c68be8d98bf64f91834da6651c1c4c194585180014fe816c6",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/repack-git-object-store.mjs",
+      "v1_path": "scripts/repack-git-object-store.mjs",
+      "v1_sha256": "94c50ace310044e67b41b254f71327ea1c12472bd4c04546c0a4adf5fb076e37",
+      "target_sha256": "94c50ace310044e67b41b254f71327ea1c12472bd4c04546c0a4adf5fb076e37",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/replay-swe-bench-calibration.mjs",
+      "v1_path": "scripts/replay-swe-bench-calibration.mjs",
+      "v1_sha256": "68c32cfc4874d68750abd53362e66121967de836f9b754416efc7ec000a159a3",
+      "target_sha256": "68c32cfc4874d68750abd53362e66121967de836f9b754416efc7ec000a159a3",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/run-artifact-transfer-block.mjs",
+      "v1_path": "scripts/run-artifact-transfer-block.mjs",
+      "v1_sha256": "47a401290922279ea99b3a1c398ec4b3b3b852b719670302756c6980e9c14dd1",
+      "target_sha256": "47a401290922279ea99b3a1c398ec4b3b3b852b719670302756c6980e9c14dd1",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/run-executable-think-task.mjs",
+      "v1_path": "scripts/run-executable-think-task.mjs",
+      "v1_sha256": "14f4a08dbd024f8254a383c8706539d82d2ae5b1381fe6722a90355530945327",
+      "target_sha256": "14f4a08dbd024f8254a383c8706539d82d2ae5b1381fe6722a90355530945327",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/run-external-task-admission.mjs",
+      "v1_path": "scripts/run-external-task-admission.mjs",
+      "v1_sha256": "e0bbcc09f107d4b2682d81c78816603c8c7752241340d9f622b376eca088a85a",
+      "target_sha256": "e0bbcc09f107d4b2682d81c78816603c8c7752241340d9f622b376eca088a85a",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/run-lift-tensor-simulations.mjs",
+      "v1_path": "scripts/run-lift-tensor-simulations.mjs",
+      "v1_sha256": "b56ebd1d39717aea605c311db6adc7e0b967e1c51a14f427f222fb7a627acdcf",
+      "target_sha256": "5ef089c1d4efc64767c83217cee6f3d1a92269b4335620efd0d8dfa1bd5c32d0",
+      "class": "adapted",
+      "reason": "Resolve the byte-identical lift-tensor environment lock through canonical registry while preserving its legacy protocol identity."
+    },
+    {
+      "target_path": "scripts/run-swe-bench-calibration.mjs",
+      "v1_path": "scripts/run-swe-bench-calibration.mjs",
+      "v1_sha256": "11ad8969cb64ea5376317f4f09a3811b68ba62f22829d1e07376abe9b3ecef9a",
+      "target_sha256": "7dca58686117994a5f7c615bd89994e820c092977449671ee845cad1cbe99773",
+      "class": "adapted",
+      "reason": "Resolve the byte-identical SWE calibration environment lock through canonical registry while preserving its legacy protocol identity."
+    },
+    {
+      "target_path": "scripts/run-swe-bench-model-calibration.mjs",
+      "v1_path": "scripts/run-swe-bench-model-calibration.mjs",
+      "v1_sha256": "99ad6f2f0a508ad5491bd39b29b20464133cccc0d508f9ebeaa3d67c32febd6d",
+      "target_sha256": "671998db1b829c27658441add2b861ae7690a2bf33dc15fbe622f1478aacbc7a",
+      "class": "adapted",
+      "reason": "Import the exact reusable prompt and output helpers from target-owned structured-worker-output; excluded adaptive/native pilot code does not port."
+    },
+    {
+      "target_path": "scripts/run-swe-workspace-sanitization.mjs",
+      "v1_path": "scripts/run-swe-workspace-sanitization.mjs",
+      "v1_sha256": "8e3c6aa845dd3c306d92386409e0f049156481f19508b0b984d669b841f0dc5f",
+      "target_sha256": "8e3c6aa845dd3c306d92386409e0f049156481f19508b0b984d669b841f0dc5f",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "SECURITY.md",
+      "v1_path": "SECURITY.md",
+      "v1_sha256": "24465e6372ad334b3c90c38ba9c7f0edb8c9f5ebedab9e6997305fad150e5810",
+      "target_sha256": "24465e6372ad334b3c90c38ba9c7f0edb8c9f5ebedab9e6997305fad150e5810",
+      "class": "byte",
+      "reason": "Security policy ports byte-for-byte."
+    },
+    {
+      "target_path": "test/admitted-source-bootstrap.test.mjs",
+      "v1_path": "test/admitted-source-bootstrap.test.mjs",
+      "v1_sha256": "2df227f65d0e010e3b59ccb73cceefddf9ab5010c3ca3a830c7623dbb6af56b7",
+      "target_sha256": "2df227f65d0e010e3b59ccb73cceefddf9ab5010c3ca3a830c7623dbb6af56b7",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/artifact-transfer-simulation.test.mjs",
+      "v1_path": "test/artifact-transfer-simulation.test.mjs",
+      "v1_sha256": "5af254df67a12a8adbb4ce4c396e45b6c43bdd234fa9ba12d7106ecc99453494",
+      "target_sha256": "5af254df67a12a8adbb4ce4c396e45b6c43bdd234fa9ba12d7106ecc99453494",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/artifact-transfer-statistics.test.mjs",
+      "v1_path": "test/artifact-transfer-statistics.test.mjs",
+      "v1_sha256": "c9d164b78b5b645edca007c971552a49e0a1a9a14eee8e4324861a9001e20b58",
+      "target_sha256": "c9d164b78b5b645edca007c971552a49e0a1a9a14eee8e4324861a9001e20b58",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/artifact-transfer-throughput.test.mjs",
+      "v1_path": "test/artifact-transfer-throughput.test.mjs",
+      "v1_sha256": "aae92b0060fa0e7c629e241d0046ded09af38f5a54bbfb61243eeff691cbb1d3",
+      "target_sha256": "aae92b0060fa0e7c629e241d0046ded09af38f5a54bbfb61243eeff691cbb1d3",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/audit-policy.test.mjs",
+      "v1_path": "test/audit-policy.test.mjs",
+      "v1_sha256": "0e79def1cf69fdca8a392fc4b702fa555f35b67f2730ed2748cefb1290ffbd00",
+      "target_sha256": "0e79def1cf69fdca8a392fc4b702fa555f35b67f2730ed2748cefb1290ffbd00",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4b source closure."
+    },
+    {
+      "target_path": "test/benchmark-readiness-adapter.test.mjs",
+      "v1_path": "test/benchmark-readiness-adapter.test.mjs",
+      "v1_sha256": "b2b64659b40be17e6b17216d9ed97f4cce1ce6129a659a1dacc0ed2391755e3e",
+      "target_sha256": "bbb1b9b048b135a8395d6cb437cf8555dc270f5beaefbb01c7797d488b68c18f",
+      "class": "adapted",
+      "reason": "Retarget the benchmark adapter schema fixture to root contracts."
+    },
+    {
+      "target_path": "test/benchmark-readiness-advisory.test.mjs",
+      "v1_path": "test/benchmark-readiness-advisory.test.mjs",
+      "v1_sha256": "6f8a92e770e17ee6924c696b3dc264fbb3d3cf5eb70a510fe8eaa3cfd36b7c56",
+      "target_sha256": "b296c0ab68343cf06bb3bf88f50e7254a107959663294c73d79ef62829dd2402",
+      "class": "adapted",
+      "reason": "Retarget the benchmark environment lock to canonical registry."
+    },
+    {
+      "target_path": "test/benchmark-readiness-build.test.mjs",
+      "v1_path": "test/benchmark-readiness-build.test.mjs",
+      "v1_sha256": "b91d48779ef78afd4610da7bbedfa2046394283916c7b0211029bed72db855d3",
+      "target_sha256": "b91d48779ef78afd4610da7bbedfa2046394283916c7b0211029bed72db855d3",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/benchmark-readiness-omp.test.mjs",
+      "v1_path": "test/benchmark-readiness-omp.test.mjs",
+      "v1_sha256": "62cc9215568beb07cdd9f2cde9d2563feb127e9d9c7b1653a26554cd3164f645",
+      "target_sha256": "62cc9215568beb07cdd9f2cde9d2563feb127e9d9c7b1653a26554cd3164f645",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/benchmark-readiness-policy.test.mjs",
+      "v1_path": "test/benchmark-readiness-policy.test.mjs",
+      "v1_sha256": "52eab557e957d74b902fb02371ce3d5a48c531048e130abb41a2da47c7d4d8c6",
+      "target_sha256": "c69c58b3c3b30c57b044eca3d4fb7657c6db4e8b489460bd93ae4dea0d983dcd",
+      "class": "adapted",
+      "reason": "Retarget policy-joint and PI artifact schemas to root contracts."
+    },
+    {
+      "target_path": "test/benchmark-readiness-qol.test.mjs",
+      "v1_path": "test/benchmark-readiness-qol.test.mjs",
+      "v1_sha256": "f076901b6cf47bd1639d0e94e10ec078721d914834ff39339103945d58d85585",
+      "target_sha256": "f076901b6cf47bd1639d0e94e10ec078721d914834ff39339103945d58d85585",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/bounded-repair.test.mjs",
+      "v1_path": "test/bounded-repair.test.mjs",
+      "v1_sha256": "53400c1c314e94ddfb08757d4781aa4df53d976dbb89b8409d471cd4b24306b9",
+      "target_sha256": "53400c1c314e94ddfb08757d4781aa4df53d976dbb89b8409d471cd4b24306b9",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "test/complete-cost-vector.test.mjs",
+      "v1_path": "test/complete-cost-vector.test.mjs",
+      "v1_sha256": "333114ec92df0e987b93ff310cce768a339d939356f0f4fda44e16805ab64c84",
+      "target_sha256": "66203804823a634768ee4391aa19c6aee312f14402d1573277d6758b69038951",
+      "class": "adapted",
+      "reason": "Retarget only the complete-cost policy and its hash-identical source-record fixture paths."
+    },
+    {
+      "target_path": "test/context-authority.test.mjs",
+      "v1_path": "test/context-authority.test.mjs",
+      "v1_sha256": "af30be824612deae7960781991a781a3e56a3d68db227e7ac99e315a890184dd",
+      "target_sha256": "af30be824612deae7960781991a781a3e56a3d68db227e7ac99e315a890184dd",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "test/contract-registry.test.mjs",
+      "v1_path": "test/contract-registry.test.mjs",
+      "v1_sha256": "82c3abeee7023c2feeb6de77875e0cf1b406621f14c42801317fa2de5519d417",
+      "target_sha256": "82c3abeee7023c2feeb6de77875e0cf1b406621f14c42801317fa2de5519d417",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "test/controlled-egress.test.mjs",
+      "v1_path": "test/controlled-egress.test.mjs",
+      "v1_sha256": "6aa71093c781e1625ce098f42139d1c2799d76ddb57e38ec4f2827f0dd8f634f",
+      "target_sha256": "6aa71093c781e1625ce098f42139d1c2799d76ddb57e38ec4f2827f0dd8f634f",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/delegation-campaign-simulation.test.mjs",
+      "v1_path": "test/delegation-campaign-simulation.test.mjs",
+      "v1_sha256": "cda8a07a73d4739f39997522dd01421e15c582c28d0b4e302c1790007492c5b4",
+      "target_sha256": "cda8a07a73d4739f39997522dd01421e15c582c28d0b4e302c1790007492c5b4",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/delegation-policy.test.mjs",
+      "v1_path": "test/delegation-policy.test.mjs",
+      "v1_sha256": "7157ff0c2720f9155bf5f38a5005362239c92a5e8a2b2a212491b984ec15922d",
+      "target_sha256": "7157ff0c2720f9155bf5f38a5005362239c92a5e8a2b2a212491b984ec15922d",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "test/delegation-telemetry-candidate.test.mjs",
+      "v1_path": "test/delegation-telemetry-candidate.test.mjs",
+      "v1_sha256": "f6a29ae4ad78caa97bfd1dc27a56ee2317dcd97eed65592044e475030e0b0117",
+      "target_sha256": "f6a29ae4ad78caa97bfd1dc27a56ee2317dcd97eed65592044e475030e0b0117",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/direct-comparator.test.mjs",
+      "v1_path": "test/direct-comparator.test.mjs",
+      "v1_sha256": "87d13a7d3e10bebfbb61f32406d46216bd80863b86d8d0bba068857ae5d1cf11",
+      "target_sha256": "87d13a7d3e10bebfbb61f32406d46216bd80863b86d8d0bba068857ae5d1cf11",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4b source closure."
+    },
+    {
+      "target_path": "test/driver-usage.test.mjs",
+      "v1_path": "test/driver-usage.test.mjs",
+      "v1_sha256": "33ff2cf2318a16cbad0bf145086b6633e63d559f1ea943b19a6027ca3bb8e566",
+      "target_sha256": "33ff2cf2318a16cbad0bf145086b6633e63d559f1ea943b19a6027ca3bb8e566",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "test/durability-audit.test.mjs",
+      "v1_path": "test/durability-audit.test.mjs",
+      "v1_sha256": "efb0660fd1bb2b290db1228e7a6c80fcc9d516d8c718ecb4dbb007b7c14f58ff",
+      "target_sha256": "7d45067d2a841288040d4a8c9f53d25636ed030962df59e68eae928d078bae62",
+      "class": "adapted",
+      "reason": "Retarget the historical v1 large-artifact policy to its bounded S4c fixture."
+    },
+    {
+      "target_path": "test/evaluator.test.mjs",
+      "v1_path": "test/evaluator.test.mjs",
+      "v1_sha256": "f62c92d48a3a0cf903db8ad012b6b78f49a0586f9a24e7b7ab6c519ad75dc1ec",
+      "target_sha256": "699f8f23a61f9023736958b5bc7d1d9f8b48e9fd691f802cf82a21a56eaf4675",
+      "class": "adapted",
+      "reason": "Retarget only the worker-result schema URL from the v1 knowledge-packet copy to contracts/worker-result.schema.json."
+    },
+    {
+      "target_path": "test/event-ledger.test.mjs",
+      "v1_path": "test/event-ledger.test.mjs",
+      "v1_sha256": "e67b2d18153c67d2479b89210a19172081f62bb5654dfbbfd9530eadce5102b7",
+      "target_sha256": "e67b2d18153c67d2479b89210a19172081f62bb5654dfbbfd9530eadce5102b7",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "test/execution-receipt.test.mjs",
+      "v1_path": "test/execution-receipt.test.mjs",
+      "v1_sha256": "04b02c3ef2aa57f790dcd358be9738c34788c1b806607387c326267dd67c5224",
+      "target_sha256": "04b02c3ef2aa57f790dcd358be9738c34788c1b806607387c326267dd67c5224",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "test/execution-runtime.test.mjs",
+      "v1_path": "test/execution-runtime.test.mjs",
+      "v1_sha256": "293c815574629d557c322f0bc3e3d4be5ff4946926d6bee793582cc617826b08",
+      "target_sha256": "293c815574629d557c322f0bc3e3d4be5ff4946926d6bee793582cc617826b08",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "test/external-attempt-audit.test.mjs",
+      "v1_path": "test/external-attempt-audit.test.mjs",
+      "v1_sha256": "5852b933766391c7a961237f14b0f89283bfd21f23cdaefc61de7c9be5711790",
+      "target_sha256": "5852b933766391c7a961237f14b0f89283bfd21f23cdaefc61de7c9be5711790",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/external-platform-receipt.test.mjs",
+      "v1_path": "test/external-platform-receipt.test.mjs",
+      "v1_sha256": "83c40c536ff06158a67cc532628434ad416215ec1950d4bdda356ab2423d8273",
+      "target_sha256": "83c40c536ff06158a67cc532628434ad416215ec1950d4bdda356ab2423d8273",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/external-task-admission.test.mjs",
+      "v1_path": "test/external-task-admission.test.mjs",
+      "v1_sha256": "39c5df573a586a225196a84349ac615d335fc4ddde98da64a634f4544621794e",
+      "target_sha256": "39c5df573a586a225196a84349ac615d335fc4ddde98da64a634f4544621794e",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/fixtures/fake-omp-rpc.mjs",
+      "v1_path": "test/fixtures/fake-omp-rpc.mjs",
+      "v1_sha256": "eb4954560f60ab7d9012cb893b1c42a6587a2294d63eada215fe3244ebdf7368",
+      "target_sha256": "eb4954560f60ab7d9012cb893b1c42a6587a2294d63eada215fe3244ebdf7368",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "test/git-object-store.test.mjs",
+      "v1_path": "test/git-object-store.test.mjs",
+      "v1_sha256": "df4d62b75e870f3d5bccb43d2de1e68d8cf3f912a11e8ebf9db6576e9bef4180",
+      "target_sha256": "df4d62b75e870f3d5bccb43d2de1e68d8cf3f912a11e8ebf9db6576e9bef4180",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/kp-seal.test.mjs",
+      "v1_path": "test/kp-seal.test.mjs",
+      "v1_sha256": "9015d3809f7416bbe5bf28d5be81adf3143615df64abbdbb115833614a406058",
+      "target_sha256": "7a0afda0e31f399b17edcf372efb481db47f6b6116c1ea929ef94af4b7845927",
+      "class": "adapted",
+      "reason": "Create a synthetic repository-root schema binding and prove D6 seal drift detection without a packet-local contract copy."
+    },
+    {
+      "target_path": "test/lift-tensor-simulation.test.mjs",
+      "v1_path": "test/lift-tensor-simulation.test.mjs",
+      "v1_sha256": "764a412c0f5c77c9684d2a1619240a2312ad4839b75c02ef5b539eb869f227a2",
+      "target_sha256": "415866573066ced9c84f10c3a62eb3b9effd964db6675d209de254e55eaa0883",
+      "class": "adapted",
+      "reason": "Retarget the lift-tensor environment lock to canonical registry."
+    },
+    {
+      "target_path": "test/lift-tensor-statistics.test.mjs",
+      "v1_path": "test/lift-tensor-statistics.test.mjs",
+      "v1_sha256": "55f3841872b9aff13c861efc1ad9d51e027d4d24832954d7c5fce5dcdaadad2d",
+      "target_sha256": "55f3841872b9aff13c861efc1ad9d51e027d4d24832954d7c5fce5dcdaadad2d",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/omp-capacity.test.mjs",
+      "v1_path": "test/omp-capacity.test.mjs",
+      "v1_sha256": "bcb44b41bf26d33f1a2c323a72228302d9d0878fd047d5689b63d64a866975ee",
+      "target_sha256": "bcb44b41bf26d33f1a2c323a72228302d9d0878fd047d5689b63d64a866975ee",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "test/paired-driver.test.mjs",
+      "v1_path": "test/paired-driver.test.mjs",
+      "v1_sha256": "25c07a9c905a3e1464ae6fcff0b5a558c57f7981aad3ad7ae5694525a9d99cba",
+      "target_sha256": "25c07a9c905a3e1464ae6fcff0b5a558c57f7981aad3ad7ae5694525a9d99cba",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4b source closure."
+    },
+    {
+      "target_path": "test/replay.test.mjs",
+      "v1_path": "test/replay.test.mjs",
+      "v1_sha256": "537ce67406cfe5a3410125bc5e6160eba61e956bf2a8facfbc4239382014fca1",
+      "target_sha256": "537ce67406cfe5a3410125bc5e6160eba61e956bf2a8facfbc4239382014fca1",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "test/repo-scout-runner.test.mjs",
+      "v1_path": "test/repo-scout-runner.test.mjs",
+      "v1_sha256": "19a96e94238eb17c81e9b4d50104e8df49975d9c9a5ab9aff041439c367cfb29",
+      "target_sha256": "19a96e94238eb17c81e9b4d50104e8df49975d9c9a5ab9aff041439c367cfb29",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4b source closure."
+    },
+    {
+      "target_path": "test/repo-scout-verifier.test.mjs",
+      "v1_path": "test/repo-scout-verifier.test.mjs",
+      "v1_sha256": "6230c98c054bcaa6d6bfa52aea787cb6ada474b24b1f8ee8088a1d29462e480a",
+      "target_sha256": "6230c98c054bcaa6d6bfa52aea787cb6ada474b24b1f8ee8088a1d29462e480a",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4b source closure."
+    },
+    {
+      "target_path": "test/repository-policy.test.mjs",
+      "v1_path": "test/repository-policy.test.mjs",
+      "v1_sha256": "ad824513fb9934e70180b84e86b6a5e0444cd6d74f17c79e04ba2462fc66244e",
+      "target_sha256": "5398a48255fc178f99403a6de456988259a5ef9ea15ade5fde1586efa41b3b0c",
+      "class": "adapted",
+      "reason": "Assert the Ouroboros3 canonical root/packet/registry surface and reject the v1 knowledge-packets path."
+    },
+    {
+      "target_path": "test/slice-orchestrator.test.mjs",
+      "v1_path": "test/slice-orchestrator.test.mjs",
+      "v1_sha256": "78399c2292e5f731826076113ffaa94c94a697b34d47afd339860bfc0b078d8b",
+      "target_sha256": "78399c2292e5f731826076113ffaa94c94a697b34d47afd339860bfc0b078d8b",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4a source closure."
+    },
+    {
+      "target_path": "test/swe-bench-calibration-replay.test.mjs",
+      "v1_path": "test/swe-bench-calibration-replay.test.mjs",
+      "v1_sha256": "39049d7dbcd7cb985c30a2e04deb7c036fae7a3fe5baf938390cf42b16088738",
+      "target_sha256": "39049d7dbcd7cb985c30a2e04deb7c036fae7a3fe5baf938390cf42b16088738",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/swe-bench-calibration-runner.test.mjs",
+      "v1_path": "test/swe-bench-calibration-runner.test.mjs",
+      "v1_sha256": "02b8654548f28545ebc24b181a7de7eacd235bc14c704e85a381573d00fdd1ca",
+      "target_sha256": "02b8654548f28545ebc24b181a7de7eacd235bc14c704e85a381573d00fdd1ca",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/swe-bench-census-core.test.mjs",
+      "v1_path": "test/swe-bench-census-core.test.mjs",
+      "v1_sha256": "0de7c909401ce836ae57304199ec13c40ea01a792eaf5be38fddc765474081bc",
+      "target_sha256": "0de7c909401ce836ae57304199ec13c40ea01a792eaf5be38fddc765474081bc",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/swe-bench-census-runner.test.mjs",
+      "v1_path": "test/swe-bench-census-runner.test.mjs",
+      "v1_sha256": "f80ff09194b82f05f87ea5b151b87f0d9257d06e5a8f67bf6e8a07d0748e13ad",
+      "target_sha256": "f80ff09194b82f05f87ea5b151b87f0d9257d06e5a8f67bf6e8a07d0748e13ad",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/swe-bench-model-adjudication.test.mjs",
+      "v1_path": "test/swe-bench-model-adjudication.test.mjs",
+      "v1_sha256": "0c6e1ed939ecfbdf853d51f0f56dcee1f57ef442545745350f2efaf466f8ff3c",
+      "target_sha256": "0c6e1ed939ecfbdf853d51f0f56dcee1f57ef442545745350f2efaf466f8ff3c",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/swe-bench-model-calibration.test.mjs",
+      "v1_path": "test/swe-bench-model-calibration.test.mjs",
+      "v1_sha256": "0dd38019c729641e2573e4913995d5300db60f7e8ae15c13f1be0cf65bfcc615",
+      "target_sha256": "0dd38019c729641e2573e4913995d5300db60f7e8ae15c13f1be0cf65bfcc615",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "test/swe-workspace-sanitization.test.mjs",
+      "v1_path": "test/swe-workspace-sanitization.test.mjs",
+      "v1_sha256": "4c7b18b64bdfb1573c204691fcd5844be23546263933ca64e41cc3e3ac3005e1",
+      "target_sha256": "4c7b18b64bdfb1573c204691fcd5844be23546263933ca64e41cc3e3ac3005e1",
+      "class": "byte",
+      "reason": "Port byte-for-byte from the frozen S4c source closure."
+    }
   ]
 }

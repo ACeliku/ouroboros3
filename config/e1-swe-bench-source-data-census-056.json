@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "kind": "swe-bench-source-data-census-protocol-v1",
+  "experiment_id": "e1-056-swe-bench-source-data-census",
+  "classification": "EXPERIMENT",
+  "recorded_at": "2026-07-15T16:27:48.2027909Z",
+  "baseline_commit": "cdb05419ad7bfcf7ed0d9cdca7cf11d8caa51553",
+  "owner_authority": {
+    "retained_request": "knowledge-packets/kp-002-delegation-economics/evidence/benchmark-readiness-v1/owner-request.md",
+    "retained_request_sha256": "5ad2ae85eecf7fd2e7014f41480734a521bc70093ed23afcc063f0ba97d194eb",
+    "approval_interpretation": "After being told that E1-056 was the correct next goal and that the prior goal was complete, the owner cleared the goal and directed Phoenix to proceed on 2026-07-15.",
+    "scope": "Exactly the zero-model, zero-Docker source/data census proposed by the retained E1-055 owner request."
+  },
+  "observed_problem": "Phoenix has synthetic TB2.1/SWE-bench adapter-shape parity but no receipt-bound observation of the official SWE-bench source or Verified data. A calibration execution cannot be frozen honestly until source identity, dataset frame, image naming, verifier mechanics, resource expectations, and one reward-blind task identity are established.",
+  "hypothesis": "Pinned Git and LFS bytes are sufficient to verify the official harness and 500-row Verified frame, select one calibration identity without task outcomes or task-content inspection, and specify the next Docker probe without installing or executing donor code.",
+  "tier_rationale": "EXPERIMENT is required because the work admits external scientific source/data identities and freezes a calibration sample. DIRECT or LOCALIZE would permit source inspection to redefine selection or execution gates.",
+  "source_bindings": {
+    "constitution": {
+      "ref": "docs/constitution.md",
+      "bytes": 6184,
+      "raw_sha256": "d6c860e1935eb07b23293ca08f2fbc21f7ac8640c1337b3ba079b7fb5f65566f"
+    },
+    "e1_055_protocol": {
+      "ref": "config/e1-benchmark-readiness-zero-request-055.json",
+      "bytes": 12549,
+      "raw_sha256": "aff030bce1e9d2efa10dc993a882ff396fc2c0baa6b981106e44f5b3eda527ae",
+      "canonical_sha256": "7a6c5cc34e9d2dd3b3b543b72346fb506dc1135324acfc182ff3fdc0fed5c71e"
+    },
+    "e1_055_design": {
+      "ref": "knowledge-packets/kp-002-delegation-economics/design/e1-055-benchmark-readiness.md",
+      "bytes": 9417,
+      "raw_sha256": "f8ed3e3fc6d8317e6c19cd02cb73eaf6b72c2361a24445ebb8d1bfad734ef019"
+    },
+    "e1_055_manifest": {
+      "ref": "knowledge-packets/kp-002-delegation-economics/evidence/benchmark-readiness-v1/manifest.json",
+      "bytes": 9537,
+      "raw_sha256": "76abf528cb8ed023dba8acfcb7a2f35cf4e177f9e50548f37a5e27a35abd48ad",
+      "manifest_hash": "b5350d45de762068f15aecbf684c02cae1792e1fe35e4b070a3b1a51855c88e8"
+    },
+    "neutral_adapter_contract": {
+      "ref": "knowledge-packets/kp-002-delegation-economics/contracts/benchmark-adapter-observation.schema.json",
+      "bytes": 5522,
+      "raw_sha256": "4c4ebe88aafdac6f1219dadd1aaa977f1ba740ffb4512920e2f814938be42bc5"
+    },
+    "package_manifest": {
+      "ref": "package.json",
+      "bytes": 7767,
+      "raw_sha256": "091855e85b1c92522eef5c87cdd3cb323df9de6e487ab71f497f561eb31e6071"
+    }
+  },
+  "upstream_bindings": {
+    "harness": {
+      "remote": "https://github.com/SWE-bench/SWE-bench.git",
+      "tag": "v4.1.0",
+      "peeled_commit": "726c5461e2ef52d83cf1ea2107870a8bb3328d57",
+      "expected_license_spdx": "MIT",
+      "fetch": "Initialize an empty external Git cache, fetch only the exact tag and commit without submodules or checkout, verify the peeled tag and FETCH_HEAD, and inspect blobs through Git object reads."
+    },
+    "dataset": {
+      "remote": "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified",
+      "revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+      "config": "default",
+      "split": "test",
+      "expected_rows": 500,
+      "fetch": "Initialize an empty external Git cache, fetch only the exact revision with LFS smudge disabled, require exactly one test-split Parquet LFS pointer under data/, fetch only that LFS object, and verify its SHA-256 and byte size against the pointer before parsing."
+    }
+  },
+  "network_boundary": {
+    "allowed_initial_remotes": [
+      "https://github.com/SWE-bench/SWE-bench.git",
+      "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified"
+    ],
+    "allowed_operations": [
+      "git protocol negotiation for the exact harness tag and commit",
+      "git protocol negotiation for the exact dataset revision",
+      "Git LFS transfer of the exact Parquet object named by the pinned revision"
+    ],
+    "forbidden": [
+      "unversioned dataset APIs",
+      "search or leaderboard endpoints",
+      "Docker registry access",
+      "package registries",
+      "submodule fetch",
+      "arbitrary repository traversal",
+      "model or provider endpoints"
+    ]
+  },
+  "cache_contract": {
+    "root": "../MythiPiPhonenix-cache/e1-056",
+    "must_resolve_outside_worktree": true,
+    "layout": {
+      "harness_git": "harness/726c5461e2ef52d83cf1ea2107870a8bb3328d57",
+      "dataset_git": "dataset/c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+      "lfs_objects": "dataset/c104f840cc67f8b6eec6f759ebc8b2693d585d4a/.git/lfs/objects"
+    },
+    "tracked_raw_upstream_bytes": false,
+    "rule": "Tracked evidence contains identities, hashes, byte counts, schema, and non-solution metadata only. Raw source/data remain immutable in the external cache and can be re-fetched from pinned identities."
+  },
+  "parser_boundary": {
+    "node": "22.14.0",
+    "git": "2.48.1.windows.1",
+    "git_lfs": "3.6.1",
+    "python": "3.13.2",
+    "pyarrow": "22.0.0",
+    "rule": "Python and PyArrow may read only the already hash-verified local Parquet object and emit normalized metadata to stdout. They are observed census tooling, not admitted Phoenix runtime dependencies. The datasets package and remote dataset code must not execute."
+  },
+  "dataset_contract": {
+    "required_columns": [
+      "repo",
+      "instance_id",
+      "base_commit",
+      "patch",
+      "test_patch",
+      "problem_statement",
+      "hints_text",
+      "created_at",
+      "version",
+      "FAIL_TO_PASS",
+      "PASS_TO_PASS",
+      "environment_setup_commit"
+    ],
+    "identity_requirements": [
+      "exactly 500 rows",
+      "exactly 500 unique nonempty instance_id values",
+      "nonempty repo and base_commit for every row",
+      "FAIL_TO_PASS and PASS_TO_PASS parse as JSON string arrays",
+      "all required content fields are present; content is hashed and counted but not printed"
+    ],
+    "tracked_row_fields": [
+      "instance_id",
+      "repo",
+      "base_commit",
+      "version",
+      "created_at",
+      "environment_setup_commit",
+      "content field byte counts and SHA-256 hashes",
+      "test-list counts and SHA-256 hashes",
+      "selection rank"
+    ],
+    "raw_content_forbidden_in_tracked_evidence": [
+      "problem_statement",
+      "hints_text",
+      "patch",
+      "test_patch",
+      "FAIL_TO_PASS values",
+      "PASS_TO_PASS values"
+    ],
+    "operator_blinding": "No command may print raw task statements, hints, patches, test patches, or test names during E1-056."
+  },
+  "sampling_contract": {
+    "purpose": "plumbing-only calibration identity",
+    "frame": "All 500 rows must satisfy the frozen dataset identity requirements; no row may be silently dropped.",
+    "seed_utf8": "phoenix-e1-056-swe-bench-verified-calibration-v1",
+    "preimage": "UTF8(seed_utf8) || 0x00 || UTF8(instance_id)",
+    "rank": "lowercase SHA-256 hexadecimal digest of preimage",
+    "selection": "minimum rank; instance_id ascending is the impossible-hash-tie breaker",
+    "allowed_inputs": [
+      "frozen seed",
+      "instance_id"
+    ],
+    "forbidden_inputs": [
+      "problem statement",
+      "patch or test patch contents",
+      "test names or counts",
+      "repository category or popularity",
+      "model output",
+      "reward",
+      "expected success",
+      "runtime",
+      "cost",
+      "post-run labels"
+    ],
+    "claim_limit": "The selected task can test plumbing only and cannot support an accuracy, cost, policy, or benchmark claim."
+  },
+  "source_census_contract": {
+    "required": [
+      "tag and commit identity",
+      "Git tree identity and file count",
+      "license file identity and SPDX conclusion",
+      "package/version metadata",
+      "instance-image naming source",
+      "prediction patch input mechanics",
+      "repository reset mechanics",
+      "protected test and verifier mechanics",
+      "reward/grading mechanics",
+      "worker, timeout, cache, cleanup, and architecture controls",
+      "officially stated disk and RAM guidance or explicit unknown"
+    ],
+    "donor_execution": false,
+    "submodule_execution": false,
+    "import_execution": false
+  },
+  "resource_contract": {
+    "record_without_docker": [
+      "host OS and architecture",
+      "logical CPU count",
+      "total and available RAM",
+      "cache-volume free disk",
+      "official source-stated requirements",
+      "selected image tag derivation"
+    ],
+    "remain_unknown_until_later_gate": [
+      "container manifest digest",
+      "compressed and extracted selected-image bytes",
+      "actual peak RAM",
+      "actual verifier duration",
+      "actual Docker compatibility"
+    ],
+    "max_workers_for_follow_on": 1
+  },
+  "cheapest_disconfirmation": [
+    "Reject if either fetched Git revision differs from its frozen identity.",
+    "Reject if the harness tag does not peel to the frozen commit or its license is not MIT.",
+    "Reject if the Parquet object does not match its pinned LFS SHA-256 and size.",
+    "Reject if schema, split, row count, unique IDs, required fields, or test-list encodings differ.",
+    "Reject if selection changes under row reordering or if any input beyond seed and instance_id affects rank.",
+    "Reject if raw task content enters stdout, tracked evidence, logs, or the owner request.",
+    "Reject if the implementation executes donor code, Docker, a package installer, a model/provider request, or an unpinned endpoint.",
+    "Classify image digest, layer size, runtime RAM, and verifier duration as unknown unless directly observed under a later gate."
+  ],
+  "retained_outputs": [
+    "environment-observation.json",
+    "fetch-receipt.json",
+    "harness-source-census.json",
+    "dataset-census.json",
+    "dataset-task-index.json",
+    "calibration-selection.json",
+    "resource-census.json",
+    "adapter-probe-plan.json",
+    "owner-request.md",
+    "manifest.json"
+  ],
+  "allowed_surfaces": [
+    "config/e1-swe-bench-source-data-census-056.json",
+    "config/swe-bench-census-environment-lock-v1.json",
+    "fixtures/swe-bench-census-v1",
+    "lib/swe-bench-census*.mjs",
+    "scripts/census-swe-bench-source-data.mjs",
+    "scripts/read-swe-bench-parquet.py",
+    "test/swe-bench-census*.test.mjs",
+    "knowledge-packets/kp-002-delegation-economics/design/e1-056-swe-bench-source-data-census.md",
+    "knowledge-packets/kp-002-delegation-economics/evidence/swe-bench-census-v1",
+    "knowledge-packets/kp-002-delegation-economics/SUMMARY.md",
+    "knowledge-packets/kp-002-delegation-economics/checkpoint.md",
+    "docs/roadmap.md",
+    "docs/vision.md",
+    "draft papers/lift_tensor_methods.md",
+    "draft papers/transfer_signatures_v0_2.md",
+    "package.json"
+  ],
+  "forbidden": [
+    "modify historical evidence, archives, evaluators, rewards, costs, Phase 2, E1-053, E1-054, or E1-055",
+    "install, upgrade, vendor, import, or execute the SWE-bench harness or any dependency",
+    "use Docker daemon, registry, image pull, image build, container run, or benchmark verifier",
+    "make a model/provider request, solve a benchmark task, create a prediction patch, or report a benchmark score",
+    "change OMP, profile, route, model, effort, credential, retry, fallback, authority, or constitutional policy",
+    "admit SWE-bench Verified for claim-bearing execution, launch a cohort, promote a policy, fine-tune, publish, or take public action"
+  ],
+  "dispositions": {
+    "VERIFIED_CENSUS": "Every source/data identity, schema, frame, selection, and static mechanics gate passes; execution-only quantities remain explicitly unknown.",
+    "UNKNOWN": "An identity, license, schema, frame, image-tag derivation, verifier mechanic, architecture requirement, reset rule, or resource requirement cannot be frozen from allowed evidence.",
+    "INFRA_EXCLUDED": "An allowed fetch or local parser fails before scientific evidence can be established.",
+    "PROTOCOL_REJECTED": "The implementation crosses a forbidden surface or the frozen selection/verifier cannot be enforced."
+  },
+  "stopping_rule": "Commit this protocol before any upstream fetch or implementation. Preserve every deviation. After implementation, fetch only the pinned source/data, retain and independently verify the census, and return one exact owner request. Stop before Docker registry access, image pull/build/run, donor execution, model/provider use, benchmark scoring, dependency admission, or empirical collection."
+}

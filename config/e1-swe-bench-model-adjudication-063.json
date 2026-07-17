@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "kind": "swe-bench-single-model-adjudication-v1",
+  "experiment_id": "e1-063-swe-bench-single-model-adjudication",
+  "baseline_commit": "448dfed7a79bd1f2c32f996cfb6c3c3dc90ba4a0",
+  "purpose": "Adjudicate the preserved E1-062 bytes without another model request or verifier execution after the evaluator reset its sole owned test file.",
+  "classification": "post_hoc_mechanical_correction",
+  "predecessor": {
+    "protocol_ref": "config/e1-swe-bench-model-calibration-062.json",
+    "evidence_root": "knowledge-packets/kp-002-delegation-economics/evidence/swe-bench-model-calibration-v2",
+    "manifest_hash": "42e1bc9e6be05183be08198064328a407ccac707ac7bc5381316f2eb7632161a",
+    "observation_hash": "8a521ddd824bc3ffe4e7eaaf614eb975cdbbbe76c2f9ce38fae3fde82b9034c3",
+    "archive_root": "../MythiPiPhonenix-cache/e1-062/e1-062-model-attempt-001",
+    "archive_manifest_hash": "fac85c61d8d5e055ab2f4d46956ed26e21c55d62515f905d0c2cd2583dac52ee",
+    "failure_stage": "verifier_execution",
+    "failure_message": "verifier changed candidate state",
+    "model_requests": 1,
+    "outcome_retries": 0
+  },
+  "frozen_bindings": {
+    "instance_id": "django__django-14631",
+    "receipt_hash": "420322a708ebcdc12c654b6649a33a0efb27c3898abb1fa163e09fdf90748f78",
+    "candidate_diff_sha256": "8f5e5a41760d6fe75c47e4e1930aa931894a866e87312de79ffce7a83352fc8d",
+    "candidate_status_sha256": "584ef2cb281755c7c2f2db441e6d93245ef7717894e1f1ffe5787b9b8e29ab98",
+    "evaluated_diff_sha256": "75e897045496c68fa3873f2de73bbef4c2b65a33a021a24ce9bcf55c6c869468",
+    "evaluated_status_sha256": "b4ee85d7e076311690308ad6091979966950fa79b1c3ae711fb7d7ab97d9fb8c",
+    "test_patch_sha256": "e772038448f76dd6e393700751d8b84d4e607e6fd6ed1efcf6e030f3b401e20b",
+    "eval_script_sha256": "504d140351c2084cb13a032a5e79572b825ae1f978e780724c478e0a9f2fc1f2",
+    "combined_output_sha256": "ead885a68f329362425528ff816812ad5bc1df3e9b729786a56235d8b38c4193"
+  },
+  "adjudication_rule": {
+    "verifier_owned_paths_source": "derive_test_files_from_sealed_test_patch",
+    "verifier_owned_paths_count": 1,
+    "verifier_owned_paths_canonical_sha256": "15e4d68d75a67eec5b97cafc3eeedca6226cc4551899b7043f04444d6b93ba31",
+    "required_state_relation": "Post-verifier diff and status must equal the sealed pre-verifier candidate after removing exactly the derived verifier-owned paths; the post-verifier state must contain no verifier-owned path.",
+    "expected_fail_to_pass": { "success": 2, "failure": 0, "total": 2 },
+    "expected_pass_to_pass": { "success": 117, "failure": 0, "total": 117 },
+    "expected_reward": 1,
+    "multiple_model_requests_forbidden": true,
+    "verifier_rerun_forbidden": true
+  },
+  "interpretation_limits": {
+    "calibration_only": true,
+    "benchmark_score_claimed": false,
+    "capability_claim_forbidden": true,
+    "git_history_exposure_audit_required": true,
+    "expected_exposed_commit": "4be58fcc369a024bd7ac72bb09af7d230499cccb",
+    "reason": "The official image exposed post-base Git history and the model inspected a related later commit. The record can validate plumbing but not uncontaminated task-solving capability."
+  },
+  "output": {
+    "evidence_root": "knowledge-packets/kp-002-delegation-economics/evidence/swe-bench-model-adjudication-v1"
+  },
+  "hard_boundary": {
+    "model_requests": 0,
+    "docker_commands": 0,
+    "verifier_executions": 0,
+    "network_requests": 0,
+    "source_archive_mutation": false,
+    "source_evidence_mutation": false,
+    "reward_rule_change": false
+  },
+  "stopping_rule": "Fail closed on any archive, receipt, route, tool, candidate, owned-path, evaluator, grading, cost, cleanup, or replay disagreement. Never rerun the outcome."
+}

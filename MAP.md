@@ -195,4 +195,135 @@ backtick-delimited path in the table is a required repository-relative path.
 | `test/slice-orchestrator.test.mjs` | Byte-bound slice-orchestrator tests | current |
 | `test/schema-layer.test.mjs` | Direct schema, hostile, witness, and target tests | current |
 | `test/verify-law.test.mjs` | S1 law and verifier tests | current |
+| `config/e1-artifact-package-manifest-replay-successor-047.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-artifact-transfer-documentation-successor-043.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-artifact-transfer-throughput-bridge-053.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-artifact-transfer-zero-request-launch-package-044.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-benchmark-readiness-zero-request-055.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-controlled-egress-audit-018.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-durability-known-fixture-allowlist-046.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-durability-replay-successor-051.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-executable-task-admission-017.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-executable-task-admission-019.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-external-runtime-probe-016.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-forward-only-durability-fixture-successor-046.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-forward-only-durability-hardening-045.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-git-object-repack-048.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-logical-object-reconstruction-successor-052.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-swe-bench-calibration-probe-057.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-swe-bench-calibration-probe-057a.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-swe-bench-calibration-repair-058.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-swe-bench-calibration-repair-059.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-swe-bench-calibration-repair-060.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-swe-bench-model-adjudication-063.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-swe-bench-model-calibration-061.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-swe-bench-model-calibration-062.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/e1-swe-bench-source-data-census-056.json` | S4c admitted campaign or benchmark protocol | current |
+| `config/paper-lift-tensor-analysis-v1.json` | S4c admitted campaign or benchmark protocol | current |
+| `fixtures/artifact-transfer-synthetic-v1.json` | S4c admitted synthetic or historical fixture | current |
+| `fixtures/benchmark-readiness-v1/benchmark-adapter-fixtures.json` | S4c admitted synthetic or historical fixture | current |
+| `fixtures/benchmark-readiness-v1/qol-measurement.json` | S4c admitted synthetic or historical fixture | current |
+| `fixtures/s4c-durability/large-artifact-policy-v1.json` | S4c admitted synthetic or historical fixture | current |
+| `lib/admitted-source-bootstrap.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/artifact-transfer-projection.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/artifact-transfer-simulation.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/artifact-transfer-statistics.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/artifact-transfer-throughput.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/benchmark-readiness-adapter.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/benchmark-readiness-advisory.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/benchmark-readiness-omp.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/benchmark-readiness-qol.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/benchmark-readiness.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/controlled-egress-receipt.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/controlled-egress-replay.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/delegation-campaign-simulation.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/delegation-task-substrate.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/delegation-telemetry-candidate.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/durability-audit.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/executable-think-pair.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/executable-think-replay.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/external-attempt-audit-replay.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/external-attempt-audit.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/external-platform-receipt.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/external-platform-replay.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/external-task-admission-replay.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/external-task-admission.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/external-task-source.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/git-object-store.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/lift-tensor-simulation.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/lift-tensor-statistics.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/repository-policy.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/structured-worker-output.mjs` | S4c bounded structured-worker output extraction | current |
+| `lib/swe-bench-calibration-replay.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/swe-bench-calibration.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/swe-bench-census.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/swe-bench-model-adjudication.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/swe-bench-model-calibration.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/swe-workspace-sanitization.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `lib/verifier-owned-state.mjs` | S4c admitted campaign and benchmark runtime | current |
+| `scripts/adjudicate-swe-bench-model-calibration.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/audit-controlled-egress-probe.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/audit-executable-think-task.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/audit-external-platform-probe.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/audit-external-task-admission.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/bootstrap-admitted-source.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/build-artifact-transfer-launch-package.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/build-artifact-transfer-throughput-bridge.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/build-benchmark-readiness.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/build-delegation-instrumentation-candidate.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/build-delegation-task-substrate.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/build-durability-audit.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/census-swe-bench-source-data.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/controlled-egress-probe-client.py` | S4c admitted campaign and benchmark command | current |
+| `scripts/controlled-egress-proxy.py` | S4c admitted campaign and benchmark command | current |
+| `scripts/extract-swe-bench-calibration.py` | S4c admitted campaign and benchmark command | current |
+| `scripts/materialize-swe-task.py` | S4c admitted campaign and benchmark command | current |
+| `scripts/probe-controlled-egress.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/probe-external-platform.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/read-swe-bench-parquet.py` | S4c admitted campaign and benchmark command | current |
+| `scripts/repack-git-object-store.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/replay-swe-bench-calibration.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/run-artifact-transfer-block.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/run-executable-think-task.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/run-external-task-admission.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/run-lift-tensor-simulations.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/run-swe-bench-calibration.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/run-swe-bench-model-calibration.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/run-swe-workspace-sanitization.mjs` | S4c admitted campaign and benchmark command | current |
+| `scripts/verify-port-manifest.mjs` | Repository-wide source and target port-manifest verifier | current |
+| `scripts/verify-s4c-target.mjs` | S4c target provenance, adaptation, exclusion, and request-boundary verifier | current |
+| `test/admitted-source-bootstrap.test.mjs` | S4c admitted donor tests | current |
+| `test/artifact-transfer-simulation.test.mjs` | S4c admitted donor tests | current |
+| `test/artifact-transfer-statistics.test.mjs` | S4c admitted donor tests | current |
+| `test/artifact-transfer-throughput.test.mjs` | S4c admitted donor tests | current |
+| `test/benchmark-readiness-adapter.test.mjs` | S4c admitted donor tests | current |
+| `test/benchmark-readiness-advisory.test.mjs` | S4c admitted donor tests | current |
+| `test/benchmark-readiness-build.test.mjs` | S4c admitted donor tests | current |
+| `test/benchmark-readiness-omp.test.mjs` | S4c admitted donor tests | current |
+| `test/benchmark-readiness-policy.test.mjs` | S4c admitted donor tests | current |
+| `test/benchmark-readiness-qol.test.mjs` | S4c admitted donor tests | current |
+| `test/controlled-egress.test.mjs` | S4c admitted donor tests | current |
+| `test/delegation-campaign-simulation.test.mjs` | S4c admitted donor tests | current |
+| `test/delegation-telemetry-candidate.test.mjs` | S4c admitted donor tests | current |
+| `test/durability-audit.test.mjs` | S4c admitted donor tests | current |
+| `test/external-attempt-audit.test.mjs` | S4c admitted donor tests | current |
+| `test/external-platform-receipt.test.mjs` | S4c admitted donor tests | current |
+| `test/external-task-admission.test.mjs` | S4c admitted donor tests | current |
+| `test/git-object-store.test.mjs` | S4c admitted donor tests | current |
+| `test/lift-tensor-simulation.test.mjs` | S4c admitted donor tests | current |
+| `test/lift-tensor-statistics.test.mjs` | S4c admitted donor tests | current |
+| `test/repository-policy.test.mjs` | S4c admitted donor tests | current |
+| `test/s4c-artifact-transfer.test.mjs` | S4c target-owned synthetic boundary tests | current |
+| `test/s4c-boundaries.test.mjs` | S4c target-owned synthetic boundary tests | current |
+| `test/s4c-delegation-substrate.test.mjs` | S4c target-owned synthetic boundary tests | current |
+| `test/s4c-executable-think.test.mjs` | S4c target-owned synthetic boundary tests | current |
+| `test/s4c-swe-calibration.test.mjs` | S4c target-owned synthetic boundary tests | current |
+| `test/s4c-target.test.mjs` | S4c target and hostile-drift tests | current |
+| `test/swe-bench-calibration-replay.test.mjs` | S4c admitted donor tests | current |
+| `test/swe-bench-calibration-runner.test.mjs` | S4c admitted donor tests | current |
+| `test/swe-bench-census-core.test.mjs` | S4c admitted donor tests | current |
+| `test/swe-bench-census-runner.test.mjs` | S4c admitted donor tests | current |
+| `test/swe-bench-model-adjudication.test.mjs` | S4c admitted donor tests | current |
+| `test/swe-bench-model-calibration.test.mjs` | S4c admitted donor tests | current |
+| `test/swe-workspace-sanitization.test.mjs` | S4c admitted donor tests | current |
 | `vocabulary.json` | Governed enum and hash-field source | current |

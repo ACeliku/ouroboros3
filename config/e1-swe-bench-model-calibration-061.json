@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "kind": "swe-bench-single-model-calibration-v1",
+  "experiment_id": "e1-061-swe-bench-single-model-calibration",
+  "baseline_commit": "353f40f5a35bd8028fb2405d3068ce1208bc7f7c",
+  "purpose": "Obtain one receipt-bound model-bearing plumbing observation on the already frozen SWE-bench task; not a benchmark or capability estimate.",
+  "predecessor": {
+    "manifest_ref": "knowledge-packets/kp-002-delegation-economics/evidence/swe-bench-calibration-v4/manifest.json",
+    "manifest_hash": "595167733af19276e19ac1935434300ab533b37972036ac7cf29eb2e0c4e0e28",
+    "disposition": "VALID_ZERO_MODEL_PLUMBING",
+    "selected_instance_id": "django__django-14631",
+    "immutable_image_digest": "sha256:d94b6b8f16628752c95ddbbd97a303a905c3b6b695f49e83efdbb5e50979e2d3"
+  },
+  "task": {
+    "instance_id": "django__django-14631",
+    "repo": "django/django",
+    "version": "4.0",
+    "base_commit": "84400d2e9db7c51fee4e9bb04c028f665b8e7624",
+    "problem_statement_sha256": "1d3f964a6347e618040724052803c6e2011af7a3288f08293494b40da803118d",
+    "problem_statement_bytes": 1405,
+    "parquet_sha256": "a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd",
+    "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a"
+  },
+  "image": {
+    "tag": "swebench/sweb.eval.x86_64.django_1776_django-14631:latest",
+    "digest": "sha256:d94b6b8f16628752c95ddbbd97a303a905c3b6b695f49e83efdbb5e50979e2d3",
+    "immutable_ref": "swebench/sweb.eval.x86_64.django_1776_django-14631:latest@sha256:d94b6b8f16628752c95ddbbd97a303a905c3b6b695f49e83efdbb5e50979e2d3"
+  },
+  "model": {
+    "profile": "phoenix_implementer",
+    "profile_ref": ".omp/agents/phoenix_implementer.md",
+    "profile_sha256": "ea53265ed90f5e5d0417a7ef58225dcbf40b93051f2ec94539318b6e3450c64d",
+    "provider": "openai-codex",
+    "model": "gpt-5.6-luna",
+    "effort": "high",
+    "output_contract_ref": "knowledge-packets/kp-002-delegation-economics/contracts/worker-result.schema.json",
+    "output_contract_sha256": "4777a0f9a5baf6d0338d1597a13cf76c8171738ecaf28878e7eceff345a528ee",
+    "controller_extension_ref": "scripts/runtime-tool-wall.ts",
+    "controller_extension_sha256": "2119205757a371c1d263f7fcdb025e10393d105c9e0bbebcf44bd9edd3e5d408",
+    "runtime_config_sha256": "7a892bdbd868bd2e3c5907fe198cd892430eeec30168452be1b00820c5874d77",
+    "runtime": "omp/16.4.6"
+  },
+  "execution": {
+    "model_requests": 1,
+    "outcome_retries": 0,
+    "delegation_enabled": false,
+    "host_tools": ["container_exec"],
+    "container_exec_calls_max": 32,
+    "command_chars_max": 8000,
+    "tool_timeout_ms_max": 300000,
+    "model_timeout_ms": 1200000,
+    "output_target_chars": 6000,
+    "output_budget_chars": 12000,
+    "container_network": "none",
+    "cpus": 4,
+    "memory_bytes": 8589934592,
+    "pids": 4096,
+    "working_directory": "/testbed",
+    "verifier_timeout_seconds": 1800,
+    "minimum_free_disk_before_bytes": 53687091200,
+    "minimum_free_disk_after_bytes": 32212254720,
+    "max_additional_disk_bytes": 21474836480
+  },
+  "verifier": {
+    "test_patch_sha256": "e772038448f76dd6e393700751d8b84d4e607e6fd6ed1efcf6e030f3b401e20b",
+    "fail_to_pass_sha256": "9a606f7ed6973167fd5e56fbca2e490a1108f1c494ab5c2015456dadbe51f5af",
+    "fail_to_pass_count": 2,
+    "pass_to_pass_sha256": "7cad09f1bb6d29b5f5e90e6c05da3c08b20db2e902f60eb34a3b7b3ec833439a",
+    "pass_to_pass_count": 117,
+    "protected_until_model_completion": true
+  },
+  "cost": {
+    "normalized_policy_ref": "config/normalized-provider-cost-v1.json",
+    "normalized_policy_file_sha256": "ccd03b619440a72dcfc8729db4dfd08cd9dd25593953c0ac0ca77a7f3b77e344",
+    "normalized_policy_canonical_sha256": "f3e26e51b06952020a1db61e934f5b776c71780f4e6989ebf068fba1a2be5c46",
+    "actual_subscription_spend": "unknown",
+    "complete_total_cost": "unknown_unless_all_components_observed"
+  },
+  "archive": {
+    "evidence_root": "knowledge-packets/kp-002-delegation-economics/evidence/swe-bench-model-calibration-v1",
+    "external_root": "../MythiPiPhonenix-cache/e1-061",
+    "attempt_id": "e1-061-model-attempt-001",
+    "docker_backing_store": "B:\\DockerData\\wsl\\disk",
+    "global_prune": false
+  },
+  "stopping_rule": "Execute exactly one outcome-bearing model request. Never retry based on output or reward. Preserve empty, invalid, failing, negative, excluded, and successful outcomes."
+}

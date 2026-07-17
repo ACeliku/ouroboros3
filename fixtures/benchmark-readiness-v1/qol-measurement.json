@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "benchmark-readiness-qol-measurement-v1",
+  "measured_at": "2026-07-15T16:10:00Z",
+  "measurement_scope": "clean E1-055 pre-implementation baseline",
+  "commands": {
+    "full_test": "npm test",
+    "focused_coverage": "node --test --experimental-test-coverage test/benchmark-readiness-omp.test.mjs",
+    "repository_counts": "tracked-path and ripgrep census",
+    "git_storage": "git count-objects -vH"
+  },
+  "metrics": {
+    "full_test_wall_ms": 18013,
+    "full_test_count": 320,
+    "focused_coverage_wall_ms": 226,
+    "test_file_count": 50,
+    "schema_file_count": 34,
+    "hostile_assertion_count": 87,
+    "npm_script_count": 76,
+    "runner_file_count": 11,
+    "tracked_archive_count": 37,
+    "git_pack_mib": 145.54,
+    "dependency_count": 0,
+    "infrastructure_exclusion_count": 9
+  },
+  "limitations": [
+    "Wall time is an environment observation, not a deterministic acceptance threshold.",
+    "Counts describe the pre-implementation baseline and are not silently refreshed during regeneration.",
+    "The recursive runtime tree was excluded because historical plugin links include intentionally broken transient paths."
+  ]
+}

@@ -1,0 +1,567 @@
+{
+  "schema_version": 1,
+  "experiment_id": "e1-044-artifact-transfer-zero-request-launch-package",
+  "protocol_revision": 2,
+  "classification": "EXPERIMENT",
+  "recorded_at": "2026-07-15T10:22:39.2870316Z",
+  "baseline_commit": "9fe0f223019a16300727844944c8aed0d18b5bda",
+  "predecessor_protocol": {
+    "revision": 1,
+    "canonical_sha256": "6eb7a42228d8db36374d36eff985251ebc3021c8293b93ff9933498514b08629",
+    "raw_sha256": "2b94f0d54de183d3bd58f73c443359e45bc0a464bfeeacee7a3ce15deb4da548",
+    "bytes": 27380,
+    "preserved_in_commit": "9fe0f223019a16300727844944c8aed0d18b5bda"
+  },
+  "revision_2_correction": "Before implementation or output, revision 1 was found to omit the baseline logit center, numeric scenario overrides, simulation event definitions, gate mapping, and the tractable interval-coverage diagnostic. Revision 2 adds only those frozen details and an environment lock; all estimands, candidate task counts, selection ranking, gates, live prohibitions, and claim boundaries remain unchanged.",
+  "owner_goal_ref": "active persistent goal on 2026-07-15",
+  "checkpoint_ref": "knowledge-packets/kp-002-delegation-economics/checkpoint.md#e1-044-artifact-transfer-zero-request-launch-package-preregistration",
+  "observed_problem": "Phase 2 and the ten-pair product pilot are complete, and E1-043 now defines artifact transfer, policy joints, recipient factors, and tensor cells. Phoenix still lacks a frozen three-condition analysis, artifact and observation schemas, route census, deterministic crossed mapping, repeated-measures simulator, canonical projection, cost projection, hostile tests, and no-live launch command. Configured model or effort syntax is not an admitted common recipient contract.",
+  "hypothesis": "A dependency-free zero-request package can demonstrate that Phoenix can materialize and analyze matched, crossed, and null artifact blocks, quantify scenario-specific screening and confirmation behavior, expose unsupported routes and unknown costs, and render the intended paper outputs without making a model request, running a benchmark, changing Driver authority, or creating empirical artifact-transfer evidence.",
+  "source_bindings": {
+    "environment_lock": {
+      "ref": "config/artifact-transfer-environment-lock-v1.json",
+      "canonical_sha256": "73e75efab7704d0861c7ed06e4d5ac8baf2eabe6f5d87907ee6ded5c0c14cdcd",
+      "raw_sha256": "d56406d2ea83d06d57cc9581eef5d576b3066a208a62e804f37f5b0ff7294f2a",
+      "bytes": 452
+    },
+    "canonical_design": {
+      "ref": "knowledge-packets/kp-002-delegation-economics/design/artifact-transfer.md",
+      "raw_sha256": "640f7d007d3011ca56485d586bdf78edeac72a72cf05db8b9f6fcbe126120d9a",
+      "bytes": 11308
+    },
+    "driver_policy": {
+      "ref": "config/driver-runtime-policy.json",
+      "raw_sha256": "d11c799a3105f4ea7f2541184889398f41959e6eef18bddc1c7a8417307d3133",
+      "model": "gpt-5.6-sol",
+      "effort": "medium"
+    },
+    "normalized_tariff": {
+      "ref": "config/normalized-provider-cost-v1.json",
+      "raw_sha256": "ccd03b619440a72dcfc8729db4dfd08cd9dd25593953c0ac0ca77a7f3b77e344",
+      "actual_subscription_spend": "unknown"
+    },
+    "omp_thinking_documentation": {
+      "ref": "knowledge/omp-v16.4.6/docs/settings.md",
+      "raw_sha256": "6f79dff71d9c764d1b8540c61fe9b586bb1f0a7fa06f31c40932fd7b25e2ce44",
+      "syntax_values": ["low", "medium", "high", "xhigh"]
+    },
+    "final_product_manifest": {
+      "ref": "knowledge-packets/kp-002-delegation-economics/evidence/paper-product-pilot-projection-v1/manifest.json",
+      "raw_sha256": "2664401b6b0294b7c658867a085ea5d831b1d16c1a99331f382fefcf227bfc32",
+      "projection_hash": "6034859d0000d84f7bffab366d8c1ea162631c9f1bd8894f0928ddf44c181e5c",
+      "manifest_hash": "8dce7cd14872d1417279025e5aadcd5012badb05ca8a56d12fe7ebec0b070682"
+    },
+    "delegation_summary": {
+      "ref": "knowledge-packets/kp-002-delegation-economics/evidence/paper-product-pilot-projection-v1/delegation-summary.json",
+      "raw_sha256": "9e309875f26fcffe7f078fc8cbd5dd829df1b917e0ba885fec2dae77777f51e5",
+      "attested_routes": [
+        "phoenix_scout|gpt-5.6-luna|medium",
+        "phoenix_implementer|gpt-5.6-luna|high",
+        "phoenix_falsifier|gpt-5.6-terra|high"
+      ]
+    },
+    "profile_files": [
+      { "ref": ".omp/agents/phoenix_scout.md", "raw_sha256": "0f4a2b4affc5dfc1900da14f47dd920166a328ff87963a7e53c85f5c31b3b544" },
+      { "ref": ".omp/agents/phoenix_implementer.md", "raw_sha256": "ea53265ed90f5e5d0417a7ef58225dcbf40b93051f2ec94539318b6e3450c64d" },
+      { "ref": ".omp/agents/phoenix_falsifier.md", "raw_sha256": "1932789700731404a1acbb9b361977373ea27c024d7e41b80fb1d9ccd6f25c5c" },
+      { "ref": ".omp/agents/phoenix_test_adversary.md", "raw_sha256": "e3c09202dafb15f413b7dbc2b9776138f006a944f883d141320f8aed1ed30147" },
+      { "ref": ".omp/agents/phoenix_record_auditor.md", "raw_sha256": "f96dad912664a7d1e9e4e63bcda00036d080b537bbd0ad6f489e1b70ca60487a" },
+      { "ref": ".omp/agents/phoenix_omp_specialist.md", "raw_sha256": "aceb4552374ed3286a86bc7e6fb41dc724759584f7529fdf5b325c02b0ce9da5" }
+    ]
+  },
+  "scientific_object": {
+    "name": "receipt-bound artifact transfer",
+    "alternate_name": "externalized specialist information",
+    "forbidden_names": [
+      "hidden chain-of-thought access",
+      "chain-of-thought transplantation",
+      "chain-of-thought measurement"
+    ],
+    "fixed_donor": {
+      "profile": "phoenix_scout",
+      "model": "gpt-5.6-luna",
+      "effort": "medium",
+      "status": "configured_and_historically_receipt_attested_but_no_artifact_bank_exists"
+    },
+    "conditions": ["matched", "crossed", "null"],
+    "changed_joint": "D1 context admission",
+    "primary_contrast": "matched versus crossed artifact specificity",
+    "secondary_contrasts": [
+      "matched versus null total context effect",
+      "crossed versus null nonspecific context or negative-transfer effect"
+    ],
+    "claim_limit": "A fixed donor can test artifact specificity and recipient utilization, not donor-policy transfer or heritability."
+  },
+  "candidate_grid": {
+    "benchmark_slots": [
+      {
+        "id": "domain_a",
+        "status": "simulation_slot_only",
+        "possible_existing_source": "terminal-bench frozen source",
+        "artifact_task_cohort_status": "not_selected_or_live_authorized"
+      },
+      {
+        "id": "domain_b",
+        "status": "simulation_slot_only",
+        "benchmark_admission_status": "owner_gated_and_absent"
+      }
+    ],
+    "recipient_models": ["gpt-5.6-luna", "gpt-5.6-terra", "gpt-5.6-sol"],
+    "effort_values": ["low", "medium", "high", "xhigh"],
+    "candidate_cell_count": 12,
+    "recipient_factor_interpretation": "categorical recipient-system bundle unless one identical contract and authority surface is later admitted",
+    "capability_ordering": "none",
+    "task_is_independent_unit": true,
+    "within_task_observations_correlated": true,
+    "execution_count_is_sample_size": false
+  },
+  "route_census_contract": {
+    "dimensions": [
+      "OMP syntax support",
+      "configured project profile",
+      "historical receipt-attested route",
+      "common recipient-contract admission",
+      "live status"
+    ],
+    "configured_or_attested_bundles": [
+      { "model": "gpt-5.6-luna", "effort": "medium", "profile": "phoenix_scout", "authority": "read_only_scout" },
+      { "model": "gpt-5.6-luna", "effort": "high", "profile": "phoenix_implementer", "authority": "bounded_edit_implementer" },
+      { "model": "gpt-5.6-terra", "effort": "high", "profile": "phoenix_falsifier", "authority": "read_only_falsifier" },
+      { "model": "gpt-5.6-sol", "effort": "medium", "profile": "driver", "authority": "constitutional_driver" }
+    ],
+    "expected_current_result": "all twelve candidate cells are not_admitted_as_common_recipient",
+    "syntax_is_execution_evidence": false,
+    "configured_profile_is_execution_evidence": false,
+    "historical_route_is_recipient_admission": false,
+    "live_route_probe_authorized": false,
+    "silent_fallback_or_effort_coercion": "exclude_and_stop",
+    "sol_driver_substitution": "forbidden"
+  },
+  "artifact_contract": {
+    "format": "strict JSON object with additional properties forbidden",
+    "admitted_content_fields": [
+      "diagnosis",
+      "facts",
+      "constraints",
+      "evidence_handles",
+      "hypotheses",
+      "suggested_checks",
+      "uncertainties",
+      "unresolved_gaps"
+    ],
+    "required_bindings": [
+      "artifact_id",
+      "task_id",
+      "benchmark_id",
+      "task_checkpoint_hash",
+      "stable_donor_policy_id",
+      "exact_donor_protocol_ref_and_hash",
+      "actual_receipt_model_and_effort",
+      "contract_ref_and_hash",
+      "repository_commit",
+      "content_hash",
+      "token_count",
+      "receipt_ref_and_hash",
+      "archive_ref_and_hash",
+      "admission_disposition"
+    ],
+    "forbidden_content": [
+      "protected tests",
+      "verifier output or reward",
+      "finished patch",
+      "final executable answer",
+      "selected final command sequence",
+      "prior arm output",
+      "hidden chain-of-thought claim"
+    ],
+    "semantic_admission": "schema validation is necessary but not sufficient; a live artifact requires separate content admission before recipient execution"
+  },
+  "crossed_derangement": {
+    "partition": "within benchmark and analysis phase",
+    "minimum_tasks": 2,
+    "ordering": "ascending artifact binding hash, then task ID",
+    "seed_material": "protocol canonical SHA-256, benchmark ID, and phase ID",
+    "shift": "1 plus the first eight seed-hash hex digits modulo n minus 1",
+    "assignment": "task at index i receives artifact at index (i + shift) modulo n",
+    "reward_fields_read": false,
+    "required_properties": [
+      "deterministic",
+      "no fixed points",
+      "one-to-one",
+      "same artifact multiset as matched",
+      "task and artifact hashes immutable"
+    ]
+  },
+  "analysis_contract": {
+    "binary_outcome": "protected verified reward 0 or 1",
+    "complete_cost": "componentized normalized comparison cost with missing components unknown",
+    "contrast_specific_complete_pairs": true,
+    "primary_cell_summary": [
+      "n11",
+      "n10",
+      "n01",
+      "n00",
+      "marginal risk difference",
+      "exact two-sided McNemar p",
+      "paired discordance odds ratio",
+      "headroom-normalized lift",
+      "task-bootstrap uncertainty"
+    ],
+    "zero_cell_rule": "exact inference uses raw discordances; no discordance is uninformative; add 0.5 only for a finite display odds ratio when a discordant cell is zero",
+    "scale_fragility": "report marginal, discordance, headroom, and cost-frontier estimands separately",
+    "bootstrap": {
+      "method": "resample independent tasks within benchmark strata and retain every repeated recipient observation for the sampled task",
+      "replicates": 8192,
+      "interval": "percentile 95 percent",
+      "seed": 2751943517
+    },
+    "confirmation_primary_family": {
+      "test": "pooled raw discordances across the two fixed domains for each selected recipient cell",
+      "multiplicity": "Holm family-wise correction at alpha 0.05 across selected recipient cells",
+      "two_domain_consistency_label": "Holm-adjusted pooled p at most 0.05, positive pooled risk difference, and positive risk difference in each domain",
+      "reversal_label": "domain-specific risk differences have opposite nonzero signs",
+      "otherwise": "domain_heterogeneous_or_inconclusive"
+    },
+    "secondary_family": "Evaluate matched-null and crossed-null only after the corresponding cell passes the primary gate; apply a separate Holm correction and label results secondary.",
+    "benefit_label": "Confirmed specificity is not beneficial artifact value unless matched versus null is also positive; crossed harm remains separately labeled.",
+    "artifact_effort_substitution": "Within a selected adjacent-effort pair for one categorical model, compare lower-effort matched with higher-effort null on the same fresh tasks. Report task-bootstrap accuracy and complete-cost intervals; call strict substitution only when the accuracy interval lower bound is at least zero and the log-cost-ratio interval upper bound is below zero.",
+    "crossover": "Report sign or ordering changes without assuming effort monotonicity; call an estimated interaction only when the task-bootstrap interval for the difference in specificity excludes zero.",
+    "frontier": "report accuracy difference and log ratio of arithmetic mean complete costs without scalarization"
+  },
+  "screen_and_confirm_contract": {
+    "calibration_and_confirmation_tasks_disjoint": true,
+    "calibration_claim_status": "screening_only",
+    "candidate_units": "nine within-model adjacent-effort pairs: low-medium, medium-high, and high-xhigh for each categorical model",
+    "pair_integrity_gate": "all three conditions for both cells and both domains must pass route, artifact, verifier, replay, and cost-integrity checks on the frozen calibration tasks",
+    "selection_eligibility": [
+      "minimum matched-minus-crossed risk difference is positive across both cells and both domains",
+      "at least four pooled matched-crossed discordances across the four cell-domain strata"
+    ],
+    "selection_order": [
+      "descending minimum domain-cell matched-minus-crossed risk difference",
+      "descending mean matched-minus-crossed risk difference",
+      "descending mean lower-effort-matched minus higher-effort-null risk difference",
+      "ascending projected complete cost only when complete for every compared cell",
+      "ascending canonical adjacent-pair ID"
+    ],
+    "selected_adjacent_pairs": 1,
+    "selected_recipient_cells": 2,
+    "no_eligible_pair": "stop_without_confirmation",
+    "confirmation_uses_fresh_tasks_only": true,
+    "continuation_between_frozen_blocks": "integrity_only, never favorable outcome"
+  },
+  "simulation_contract": {
+    "environment_lock_ref": "config/artifact-transfer-environment-lock-v1.json",
+    "environment_lock_canonical_sha256": "73e75efab7704d0861c7ed06e4d5ac8baf2eabe6f5d87907ee6ded5c0c14cdcd",
+    "environment": {
+      "node": "v22.14.0",
+      "v8": "12.4.254.21-node.22",
+      "platform": "win32",
+      "architecture": "x64"
+    },
+    "rng": "xoshiro128starstar with splitmix32 state expansion",
+    "seed": 1195787588,
+    "replicates_per_design_scenario": 2048,
+    "rounding_decimal_places": 8,
+    "data_generating_process": {
+      "link": "logit",
+      "baseline_logit_center": -0.2,
+      "task_random_intercept_sd": 0.9,
+      "domain_logit_offsets": { "domain_a": -0.15, "domain_b": 0.1 },
+      "synthetic_model_offsets_not_capability_evidence": { "gpt-5.6-luna": -0.35, "gpt-5.6-terra": 0, "gpt-5.6-sol": 0.3 },
+      "synthetic_effort_offsets_not_ordering_evidence": { "low": -0.35, "medium": 0, "high": 0.22, "xhigh": 0.3 },
+      "null_logit": "baseline center plus domain, synthetic model, synthetic effort, task random intercept, and scenario cell-baseline override",
+      "crossed_logit": "null logit plus scenario crossed-context effect",
+      "matched_logit": "crossed logit plus scenario task-specificity effect",
+      "arm_draws": "conditionally independent Bernoulli draws given the shared task intercept and frozen cell effects",
+      "task_sets": "screen and confirmation task effects and Bernoulli draws are independently generated",
+      "cell_id": "model vertical-bar effort",
+      "adjacent_pair_id": "model vertical-bar lower effort vertical-bar higher effort"
+    },
+    "candidate_designs": [
+      { "id": "screen4-confirm32-pair1", "screen_tasks_per_domain": 4, "confirm_tasks_per_domain": 32, "selected_adjacent_pairs": 1 },
+      { "id": "screen6-confirm40-pair1", "screen_tasks_per_domain": 6, "confirm_tasks_per_domain": 40, "selected_adjacent_pairs": 1 },
+      { "id": "screen8-confirm40-pair1", "screen_tasks_per_domain": 8, "confirm_tasks_per_domain": 40, "selected_adjacent_pairs": 1 },
+      { "id": "screen8-confirm48-pair1", "screen_tasks_per_domain": 8, "confirm_tasks_per_domain": 48, "selected_adjacent_pairs": 1 },
+      { "id": "screen10-confirm60-pair1", "screen_tasks_per_domain": 10, "confirm_tasks_per_domain": 60, "selected_adjacent_pairs": 1 }
+    ],
+    "scenarios": [
+      {
+        "id": "global_null",
+        "purpose": "family-wise false confirmation",
+        "crossed_logit_effect": 0,
+        "specificity_logit_default": 0,
+        "specificity_overrides": [],
+        "baseline_logit_overrides": [],
+        "true_adjacent_pair_id": null
+      },
+      {
+        "id": "weak_consistent",
+        "purpose": "diagnostic low-effect sensitivity",
+        "crossed_logit_effect": 0.05,
+        "specificity_logit_default": 0.45,
+        "specificity_overrides": [],
+        "baseline_logit_overrides": [],
+        "true_adjacent_pair_id": null
+      },
+      {
+        "id": "broad_consistent",
+        "purpose": "recover a common moderate effect",
+        "crossed_logit_effect": 0.05,
+        "specificity_logit_default": 0.9,
+        "specificity_overrides": [],
+        "baseline_logit_overrides": [],
+        "true_adjacent_pair_id": null
+      },
+      {
+        "id": "recipient_window",
+        "purpose": "select one true adjacent recipient window",
+        "crossed_logit_effect": 0,
+        "specificity_logit_default": 0.05,
+        "specificity_overrides": [
+          { "domain": "*", "model": "gpt-5.6-terra", "effort": "medium", "value": 1.25 },
+          { "domain": "*", "model": "gpt-5.6-terra", "effort": "high", "value": 1 }
+        ],
+        "baseline_logit_overrides": [],
+        "true_adjacent_pair_id": "gpt-5.6-terra|medium|high"
+      },
+      {
+        "id": "domain_reversal",
+        "purpose": "avoid false two-domain consistency",
+        "crossed_logit_effect": 0,
+        "specificity_logit_default": 0,
+        "specificity_overrides": [
+          { "domain": "domain_a", "model": "gpt-5.6-terra", "effort": "medium", "value": 1.2 },
+          { "domain": "domain_a", "model": "gpt-5.6-terra", "effort": "high", "value": 1 },
+          { "domain": "domain_b", "model": "gpt-5.6-terra", "effort": "medium", "value": -1.2 },
+          { "domain": "domain_b", "model": "gpt-5.6-terra", "effort": "high", "value": -1 }
+        ],
+        "baseline_logit_overrides": [],
+        "true_adjacent_pair_id": "gpt-5.6-terra|medium|high"
+      },
+      {
+        "id": "placebo_context",
+        "purpose": "distinguish total context from specificity",
+        "crossed_logit_effect": 0.8,
+        "specificity_logit_default": 0,
+        "specificity_overrides": [],
+        "baseline_logit_overrides": [],
+        "true_adjacent_pair_id": null
+      },
+      {
+        "id": "crossed_harm",
+        "purpose": "separate specificity from beneficial value",
+        "crossed_logit_effect": -1,
+        "specificity_logit_default": 1,
+        "specificity_overrides": [],
+        "baseline_logit_overrides": [],
+        "true_adjacent_pair_id": null
+      },
+      {
+        "id": "ceiling_floor",
+        "purpose": "exercise boundary labeling",
+        "crossed_logit_effect": 0,
+        "specificity_logit_default": 0.9,
+        "specificity_overrides": [],
+        "baseline_logit_overrides": [
+          { "domain": "*", "model": "gpt-5.6-luna", "effort": "low", "value": -2.5 },
+          { "domain": "*", "model": "gpt-5.6-sol", "effort": "xhigh", "value": 2.5 }
+        ],
+        "true_adjacent_pair_id": null
+      }
+    ],
+    "simulation_event_definitions": {
+      "selection_rate": "fraction of replicates with one eligible adjacent pair selected",
+      "correct_adjacent_pair_selection_rate": "fraction selecting the scenario true_adjacent_pair_id; null when no unique true pair exists",
+      "confirmation_rate": "fraction with at least one selected recipient cell labeled two_domain_consistent on fresh confirmation tasks",
+      "recipient_window_confirmation_rate": "fraction selecting the exact true adjacent pair and confirming at least one of its two cells",
+      "false_two_domain_consistency_rate": "fraction with any selected cell labeled two_domain_consistent when the scenario has zero specificity or a domain reversal",
+      "domain_reversal_detection_rate": "fraction whose full-grid screen gives opposite nonzero domain signs for at least one cell in the true reversal pair",
+      "crossed_harm_label_rate": "fraction with a selected cell that confirms matched-over-crossed specificity while its matched-minus-null point estimate is nonpositive",
+      "zero_discordance_rate": "fraction of analyzed matched-crossed cell-domain summaries with no discordance",
+      "recipient_execution_count": "two domains times three conditions times twelve screen cells times screen tasks plus two domains times three conditions times two selected cells times confirmation tasks",
+      "donor_artifact_count": "two domains times the sum of screen and confirmation task counts"
+    },
+    "simulation_interval_coverage": {
+      "method": "stratified task-cluster normal diagnostic on fresh confirmation observations",
+      "critical_value": 1.959963984540054,
+      "target": "finite sampled-task mean of matched probability minus crossed probability for the selected cell",
+      "variance": "sum of domain-weight-squared sample variance of per-task matched-minus-crossed outcomes divided by domain task count",
+      "selection_independence": "confirmation tasks are fresh, so calibration selection does not reuse their outcomes",
+      "relationship_to_analysis": "diagnostic only; it does not replace the frozen 8192-replicate task-stratified percentile bootstrap for empirical reporting",
+      "coverage_gate_scenarios": ["weak_consistent", "broad_consistent", "recipient_window", "crossed_harm"]
+    },
+    "reported_metrics": [
+      "selection_rate",
+      "correct_adjacent_pair_selection_rate",
+      "confirmation_rate",
+      "false_two_domain_consistency_rate",
+      "domain_reversal_detection_rate",
+      "crossed_harm_label_rate",
+      "primary_interval_coverage",
+      "zero_discordance_rate",
+      "recipient_execution_count",
+      "donor_artifact_count"
+    ],
+    "adequacy_gates": {
+      "global_null_maximum_confirmation_rate": 0.06,
+      "placebo_context_maximum_confirmation_rate": 0.06,
+      "domain_reversal_maximum_false_consistency_rate": 0.06,
+      "recipient_window_minimum_correct_selection_rate": 0.65,
+      "recipient_window_minimum_confirmation_rate": 0.7,
+      "broad_consistent_minimum_confirmation_rate": 0.8,
+      "minimum_primary_interval_coverage": 0.9,
+      "crossed_harm_minimum_correct_label_rate": 0.7
+    },
+    "adequacy_gate_mapping": {
+      "global_null_maximum_confirmation_rate": "global_null.false_two_domain_consistency_rate",
+      "placebo_context_maximum_confirmation_rate": "placebo_context.false_two_domain_consistency_rate",
+      "domain_reversal_maximum_false_consistency_rate": "domain_reversal.false_two_domain_consistency_rate",
+      "recipient_window_minimum_correct_selection_rate": "recipient_window.correct_adjacent_pair_selection_rate",
+      "recipient_window_minimum_confirmation_rate": "recipient_window.recipient_window_confirmation_rate",
+      "broad_consistent_minimum_confirmation_rate": "broad_consistent.confirmation_rate",
+      "minimum_primary_interval_coverage": "minimum primary_interval_coverage over simulation_interval_coverage.coverage_gate_scenarios",
+      "crossed_harm_minimum_correct_label_rate": "crossed_harm.crossed_harm_label_rate"
+    },
+    "selection_rule": "Choose the candidate with the fewest recipient executions that passes every frozen mapped scenario gate; ties use fewer donor artifacts then canonical design ID. If none passes, recommend no live design. The weak-consistent and ceiling-floor scenarios are diagnostics and cannot be hidden."
+  },
+  "cost_projection_contract": {
+    "source": "recorded raw provider usage in the ten active product-pilot result records plus the frozen normalized tariff",
+    "historical_usage_is_proxy": true,
+    "proxy_classes": [
+      "Sol-medium orchestrator or native driver",
+      "Luna-medium scout donor",
+      "Luna-high implementer",
+      "Terra-high falsifier"
+    ],
+    "unobserved_route_or_effort": "unknown, with tariff-only same-usage sensitivity reported separately",
+    "reported": [
+      "recipient execution counts",
+      "donor artifact counts",
+      "recorded usage distribution by attested route",
+      "normalized provider-cost distribution by attested route",
+      "tariff-only same-usage sensitivity",
+      "known and unknown complete-cost components"
+    ],
+    "information_value_cost": "recipient cost only after an artifact exists",
+    "single_use_product_cost": "full donor generation plus recipient cost",
+    "experimental_reuse_amortization_as_deployment_claim": false,
+    "actual_subscription_spend": "unknown",
+    "quota_consumption": "separate non-monetary resource"
+  },
+  "canonical_observation_contract": {
+    "one_row_per": "task, recipient cell, and condition",
+    "required_bindings": [
+      "block_id",
+      "phase",
+      "task_id",
+      "benchmark_id",
+      "benchmark_stratum",
+      "condition",
+      "artifact_id_or_null",
+      "artifact_source_task_or_null",
+      "stable_treatment_policy_id",
+      "exact_protocol_ref_and_hash",
+      "recipient_contract_ref_and_hash",
+      "configured_model_and_effort",
+      "receipt_verified_model_and_effort",
+      "tools_and_delegation_disabled",
+      "budget_and_stopping_rule",
+      "checkpoint_and_verifier_hashes",
+      "binary_reward",
+      "exclusion_class",
+      "complete_cost_components",
+      "repository_commit",
+      "archive_ref_and_hash",
+      "independent_replay_disposition"
+    ],
+    "truth_source": "canonical immutable evidence only",
+    "projection_status": "rebuildable and disposable",
+    "solution_text_in_projection": false
+  },
+  "hostile_tests": [
+    "reject artifact protected-test, verifier, reward, final-answer, patch, command-sequence, prior-arm, unknown-field, hash, receipt, and task-binding drift",
+    "prove crossed mapping is deterministic, one-to-one, reward-blind, fixed-point-free, and multiset preserving; reject artifact mutation and own-task crossing",
+    "reject matched foreign artifacts, crossed own-task artifacts, null artifacts, missing conditions, duplicate conditions, task/checkpoint drift, verifier exposure, delegation enabled, and arm-order leakage",
+    "reject route fallback, effort coercion, profile drift, model substitution, constitutional Sol Driver substitution, and configured-only route claims",
+    "reject replay disagreement, archive drift, missing usage, omitted donor product cost, inferred actual spend, and experimental amortization as deployment cost",
+    "analytically verify exact McNemar, Holm adjustment, zero-discordance labeling, task-cluster bootstrap preservation, substitution, crossover, and frontier cases",
+    "verify calibration and confirmation task sets are disjoint and selected cells follow the frozen ranking only",
+    "verify no-live rejects --live before OMP, provider, Docker, benchmark, credential, or network activity",
+    "regenerate every retained output byte-for-byte and watermark all synthetic figures and tables as non-empirical"
+  ],
+  "retained_outputs": [
+    "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/manifest.json",
+    "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/route-census.json",
+    "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/design-simulation-raw.jsonl",
+    "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/design-simulation-summary.json",
+    "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/design-recommendation.json",
+    "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/cost-projection.json",
+    "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/crossed-derangement-fixture.json",
+    "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/synthetic-observations.jsonl",
+    "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/synthetic-analysis.json",
+    "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/headline-figure-synthetic.svg",
+    "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/manuscript-table.md"
+  ],
+  "implementation_boundary": {
+    "allowed_surfaces": [
+      "config/e1-artifact-transfer-zero-request-launch-package-044.json",
+      "config/artifact-transfer-environment-lock-v1.json",
+      "fixtures/artifact-transfer-synthetic-v1.json",
+      "knowledge-packets/kp-002-delegation-economics/contracts/artifact-transfer-artifact.schema.json",
+      "knowledge-packets/kp-002-delegation-economics/contracts/artifact-transfer-observation.schema.json",
+      "lib/artifact-transfer-statistics.mjs",
+      "lib/artifact-transfer-simulation.mjs",
+      "lib/artifact-transfer-projection.mjs",
+      "scripts/build-artifact-transfer-launch-package.mjs",
+      "test/artifact-transfer-statistics.test.mjs",
+      "test/artifact-transfer-simulation.test.mjs",
+      "test/artifact-transfer-projection.test.mjs",
+      "package.json",
+      "docs/roadmap.md",
+      "draft papers/lift_tensor_methods.md",
+      "draft papers/transfer_signatures_v0_2.md",
+      "draft papers/paper_claim_audit.md",
+      "knowledge-packets/kp-002-delegation-economics/design/artifact-transfer.md",
+      "knowledge-packets/kp-002-delegation-economics/checkpoint.md",
+      "knowledge-packets/kp-002-delegation-economics/SUMMARY.md",
+      "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/manifest.json",
+      "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/route-census.json",
+      "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/design-simulation-raw.jsonl",
+      "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/design-simulation-summary.json",
+      "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/design-recommendation.json",
+      "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/cost-projection.json",
+      "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/crossed-derangement-fixture.json",
+      "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/synthetic-observations.jsonl",
+      "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/synthetic-analysis.json",
+      "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/headline-figure-synthetic.svg",
+      "knowledge-packets/kp-002-delegation-economics/evidence/artifact-transfer-launch-package-v1/manuscript-table.md"
+    ],
+    "third_party_dependencies": 0,
+    "model_requests": 0,
+    "benchmark_runs": 0,
+    "network_requests": 0,
+    "docker_runs": 0,
+    "live_flag_behavior": "fail_closed"
+  },
+  "cheapest_disconfirmation": [
+    "Validate every source binding and prove the generated route census marks all twelve candidate cells not admitted as a common recipient.",
+    "Validate strict synthetic artifact and observation fixtures, then reject every hostile leakage, mapping, route, verifier, replay, and cost mutation.",
+    "Reproduce analytically checkable exact statistics and deterministic task-cluster bootstrap cases.",
+    "Run the frozen simulator and retain every replicate. If no candidate passes the frozen gates, recommend no live design rather than changing scenarios, thresholds, or code.",
+    "Build a synthetic three-condition projection, analysis table, and visibly watermarked figure with no solution text and no empirical claim.",
+    "Derive route-attested usage and normalized cost proxies from committed evidence; mark every unsupported recipient route or effort cost unknown.",
+    "Invoke the package twice and verify every retained byte, then run full repository verification."
+  ],
+  "hard_gates": [
+    "Commit this protocol and checkpoint preregistration before implementation or generated output.",
+    "Do not create or modify a profile, change Sol Driver authority, probe a route, accept fallback or effort coercion, or make a model request.",
+    "Do not select or admit a second benchmark, artifact task cohort, powered cohort, or live recipient run.",
+    "Do not change an estimator, scenario, threshold, task count, selection rule, seed, or stopping rule after simulation output exists.",
+    "Do not infer capability ordering from model labels, effort labels, synthetic offsets, tariffs, or success rates.",
+    "Do not call synthetic materialization empirical artifact transfer, policy transfer, broad benchmark transfer, heritability, or a product winner.",
+    "Do not add a dependency, dashboard, direct SQLite truth, Obsidian write-back, fine-tuning surface, policy promotion, publication, or external action."
+  ],
+  "stopping_rule": "After a committed protocol, implement only the allowed zero-request surfaces, run focused and full hostile verification, commit passing implementation before output, generate and byte-replay all retained outputs, reconcile the methods package, and commit the observation. Stop for owner judgment before any live Luna screen, second benchmark, recipient-profile admission, route substitution, powered run, or post-freeze statistical change.",
+  "claim_boundary": "E1-044 can establish an executable, deterministic, cost-aware artifact-transfer measurement package and scenario-specific design recommendation. It creates no artifact bank, live recipient result, admitted twelve-cell grid, second benchmark, measured artifact effect, capability ladder, policy transfer, or heritability evidence."
+}

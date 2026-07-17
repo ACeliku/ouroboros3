@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "kind": "swe-bench-zero-model-calibration-repair-v1",
+  "experiment_id": "e1-060-swe-bench-zero-model-calibration",
+  "baseline_commit": "5cb0ffa9ede7242374f8da361967c8e7e9462101",
+  "predecessor": {
+    "manifest_ref": "knowledge-packets/kp-002-delegation-economics/evidence/swe-bench-calibration-v3/manifest.json",
+    "manifest_hash": "d9e1b40e9d2fdaf61c4bfa9b7e7456c77522187963f5ac5e5bb408c5b6bc1778",
+    "disposition": "PROTOCOL_FAILURE",
+    "failure_stage": "candidate_execution",
+    "selected_instance_id": "django__django-14631",
+    "immutable_image_digest": "sha256:d94b6b8f16628752c95ddbbd97a303a905c3b6b695f49e83efdbb5e50979e2d3"
+  },
+  "repair": {
+    "observed": "The container helper enumerated only e1-057 and e1-058 labels, so it rejected the hash-bound e1-059 successor label before invoking Docker.",
+    "change": "Accept an e1-NNN container label supplied by the hash-bound run configuration, require the container name to use that exact prefix, and persist Docker create output before applying the unchanged success gate.",
+    "scope_expansion": false
+  },
+  "preserved": {
+    "task": "django__django-14631",
+    "arms": ["base", "reference", "oracle_replay"],
+    "candidate_patch_sha256": "69262a38ecda46e4919c388a92bb29beb563dab2625381708d355a98466834ec",
+    "test_patch_sha256": "e772038448f76dd6e393700751d8b84d4e607e6fd6ed1efcf6e030f3b401e20b",
+    "model_requests": 0,
+    "provider_requests": 0,
+    "parallel_containers": 1,
+    "container_network": "none",
+    "benchmark_score_claimed": false
+  },
+  "execution": {
+    "evidence_root": "knowledge-packets/kp-002-delegation-economics/evidence/swe-bench-calibration-v4",
+    "external_root": "../MythiPiPhonenix-cache/e1-060",
+    "attempt_id": "e1-060-probe-attempt-001",
+    "container_label": "e1-060",
+    "docker_backing_store": "B:\\DockerData\\wsl\\disk",
+    "commands": [
+      "npm run benchmark:swe-probe-060:static",
+      "npm run benchmark:swe-probe-060:resolve",
+      "npm run benchmark:swe-probe-060:run",
+      "npm run benchmark:swe-probe-060:verify"
+    ]
+  },
+  "stop": "Preserve any failure; do not alter task, image, arms, verifier, resources, or grading."
+}

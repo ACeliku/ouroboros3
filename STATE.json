@@ -8,7 +8,7 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S4",
-  "slice_status": "s4c-source-frozen",
+  "slice_status": "candidate-pass",
   "active_packet": "packets/kp-005-campaign-benchmark",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
@@ -82,7 +82,7 @@
     },
     "repository_policy": {
       "path": "registry/repository-policy.json",
-      "sha256": "4076ab0975346bf2fef811ac446dad6a929bf9141a33d14a6e00c0439ac612b3"
+      "sha256": "cf0adeea555026f90610524176d85dd5d2f5ed78dfa82504fa07f9bb456890e2"
     },
     "routes": {
       "path": "registry/routes.json",
@@ -312,7 +312,7 @@
       "zero_model_provider_worker_docker_experiment_requests": true
     },
     "s4": {
-      "status": "s4c-source-frozen",
+      "status": "candidate-pass",
       "active_sub_slice": "S4c",
       "completed_sub_slices": [
         "S4a",
@@ -462,6 +462,36 @@
           "git_fsck_strict": "pass",
           "reconstruction_unreachable_objects": 0,
           "source_unchanged": true
+        },
+        "implementation_candidate": {
+          "status": "candidate-pass",
+          "source_targets": 123,
+          "byte_targets": 101,
+          "adapted_targets": 22,
+          "donor_test_files": 28,
+          "donor_tests": 158,
+          "target_owned_test_files": 5,
+          "target_owned_tests": 25,
+          "fixture_files": 4,
+          "port_rows": 245,
+          "port_byte_rows": 189,
+          "port_adapted_rows": 56,
+          "source_local_imports": 214,
+          "local_imports": 217,
+          "deferred_targets": 0,
+          "excluded_targets": 0,
+          "source_pin_identifiers": 29,
+          "source_pin_occurrences": 104,
+          "focused_s4c_tests": 185,
+          "tests": 366,
+          "source_bootstrap_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+          "source_bootstrap_git_clones": 1,
+          "verify_chain": "pass",
+          "source_bound_port_manifest": "pass",
+          "source_bound_freeze": "pass",
+          "source_bound_target": "pass",
+          "whole_s4_admitted": false,
+          "zero_model_provider_worker_docker_experiment_requests": true
         },
         "whole_s4_admitted": false,
         "zero_model_provider_worker_docker_experiment_requests": true

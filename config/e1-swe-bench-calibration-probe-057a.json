@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "kind": "swe-bench-zero-model-calibration-successor-v1",
+  "experiment_id": "e1-057a-swe-bench-image-baseline-correction",
+  "classification": "EXPERIMENT",
+  "recorded_at": "2026-07-15T17:14:00.0000000Z",
+  "baseline_commit": "429660ea372fbc6dcc9df41d1989b64a6ed95b58",
+  "successor_of": {
+    "protocol_ref": "config/e1-swe-bench-calibration-probe-057.json",
+    "protocol_canonical_sha256": "055135f359c579824bb244617f7eba73644a7bce616d6ccf473b52282b15585a",
+    "preserved_experiment_id": "e1-057-swe-bench-zero-model-calibration"
+  },
+  "owner_authority": {
+    "basis": "The owner approved E1-057 and directed autonomous progress. This successor is a narrow source-backed implementation correction that preserves the selected task, zero-model intervention, image route, arms, verifier, resources, estimand, authority, and stopping rule.",
+    "scope_expansion": false
+  },
+  "observed_problem": "The frozen E1-057 protocol requires container HEAD to equal the dataset base commit. Pinned harness source constructs Python instance images by resetting to base_commit and then running git commit --allow-empty -am SWE-bench after setup. A valid official image may therefore have a source-built setup commit above base_commit.",
+  "source_evidence": {
+    "harness_commit": "726c5461e2ef52d83cf1ea2107870a8bb3328d57",
+    "path": "swebench/harness/test_spec/python.py",
+    "sha256": "bb66f607d1932db995a11fd6d6dc2f1c86a695257385bc88f98409582c0c469a",
+    "mechanic": "make_repo_script_list_py resets hard to base_commit, performs setup/install, configures the SWE-bench identity, then commits tracked setup changes with git commit --allow-empty -am SWE-bench."
+  },
+  "prediction_deviation": {
+    "level": 2,
+    "predicted": "A valid prebuilt image has HEAD exactly at the dataset base commit.",
+    "observed": "Pinned source specifies a possible deterministic setup successor commit.",
+    "live_requests_before_detection": 0,
+    "docker_requests_before_detection": 0
+  },
+  "replacement_freshness_contract": {
+    "dataset_base_commit": "84400d2e9db7c51fee4e9bb04c028f665b8e7624",
+    "base_commit_must_exist": true,
+    "base_commit_must_be_ancestor_of_image_head": true,
+    "image_head_must_be_identical_across_arms": true,
+    "initial_worktree_diff_against_image_head_must_be_empty": true,
+    "initial_untracked_files_must_be_empty": true,
+    "candidate_delta_baseline": "The clean image HEAD and initial tree, both receipt-bound before candidate execution.",
+    "protected_test_reset": "Continue using the pinned official eval-script behavior that checks protected test files out from the dataset base commit before and after verifier execution.",
+    "forbidden": [
+      "accept a dirty or task-mutated image tree",
+      "accept different image HEAD commits across arms",
+      "replace the dataset base commit",
+      "change candidate, verifier, grading, reward, resources, image route, or stopping rules"
+    ]
+  },
+  "cheapest_disconfirmation": [
+    "Reject an image where the dataset base commit object is absent or not an ancestor of image HEAD.",
+    "Reject any nonempty tracked or untracked initial worktree state.",
+    "Reject any image HEAD or initial-tree disagreement across arms.",
+    "Reject if candidate deltas are measured against the dataset base rather than the receipt-bound image baseline."
+  ],
+  "rollback": "If this correction fails hostile tests, retain the original protocol and classify E1-057 STATIC_REJECTED. No registry or Docker execution has occurred.",
+  "preserved": [
+    "owner license-risk ratification",
+    "reward-blind task and dataset/source identities",
+    "official swebench image namespace and linux/amd64 digest requirement",
+    "true no-patch base and duplicate gold-patch witnesses",
+    "protected verifier timing and official grading semantics",
+    "one-running-container serial schedule and resource ceilings",
+    "zero model/provider requests and no benchmark score claim",
+    "archive, replay, cleanup, and all stop boundaries"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "swe-bench-zero-model-calibration-repair-v1",
+  "experiment_id": "e1-059-swe-bench-zero-model-calibration",
+  "baseline_commit": "c0100c0a672694ab53efe8bb14e79aa794972291",
+  "predecessor": {
+    "manifest_ref": "knowledge-packets/kp-002-delegation-economics/evidence/swe-bench-calibration-v2/manifest.json",
+    "manifest_hash": "a96336f5a02d045112fa18d0d0acbced7ba9b0e655869fb152c46ebd4b4a2a0d",
+    "disposition": "PROTOCOL_FAILURE",
+    "failure_stage": "verifier_materialization",
+    "selected_instance_id": "django__django-14631",
+    "immutable_image_digest": "sha256:d94b6b8f16628752c95ddbbd97a303a905c3b6b695f49e83efdbb5e50979e2d3"
+  },
+  "repair": {
+    "observed": "The census hash for FAIL_TO_PASS and PASS_TO_PASS is over the canonical parsed string array, but the extractor compared it to raw whitespace-bearing JSON bytes.",
+    "change": "Bind raw field byte length, parse the string array, and compare its compact UTF-8 JSON serialization to the already frozen census hash.",
+    "test": "The real extractor self-test must distinguish raw JSON formatting from canonical parsed-array identity.",
+    "scope_expansion": false
+  },
+  "preserved": {
+    "task": "django__django-14631",
+    "arms": ["base", "reference", "oracle_replay"],
+    "candidate_patch_sha256": "69262a38ecda46e4919c388a92bb29beb563dab2625381708d355a98466834ec",
+    "test_patch_sha256": "e772038448f76dd6e393700751d8b84d4e607e6fd6ed1efcf6e030f3b401e20b",
+    "fail_to_pass_canonical_sha256": "9a606f7ed6973167fd5e56fbca2e490a1108f1c494ab5c2015456dadbe51f5af",
+    "pass_to_pass_canonical_sha256": "7cad09f1bb6d29b5f5e90e6c05da3c08b20db2e902f60eb34a3b7b3ec833439a",
+    "model_requests": 0,
+    "provider_requests": 0,
+    "parallel_containers": 1,
+    "container_network": "none",
+    "benchmark_score_claimed": false
+  },
+  "execution": {
+    "evidence_root": "knowledge-packets/kp-002-delegation-economics/evidence/swe-bench-calibration-v3",
+    "external_root": "../MythiPiPhonenix-cache/e1-059",
+    "attempt_id": "e1-059-probe-attempt-001",
+    "container_label": "e1-059",
+    "docker_backing_store": "B:\\DockerData\\wsl\\disk",
+    "commands": [
+      "npm run benchmark:swe-probe-059:static",
+      "npm run benchmark:swe-probe-059:resolve",
+      "npm run benchmark:swe-probe-059:run",
+      "npm run benchmark:swe-probe-059:verify"
+    ]
+  },
+  "stop": "Preserve any failure; do not alter task, image, arms, verifier, resources, or grading."
+}

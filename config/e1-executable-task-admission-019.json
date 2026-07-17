@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "experiment_id": "e1-019-direct-egress-task-admission",
+  "classification": "EXPERIMENT",
+  "recorded_at": "2026-07-13T18:42:29.0533379Z",
+  "baseline_commit": "0167d94c6c0edf5f450448322b2d35dd191523ae",
+  "model_requests": 0,
+  "benchmark_model_tasks": 0,
+  "owner_direction_ref": "knowledge-packets/kp-002-delegation-economics/evidence/phase-2-direct-egress-ratification.md",
+  "predecessor_result_ref": "knowledge-packets/kp-002-delegation-economics/evidence/e1-018-controlled-egress-result.json",
+  "observed_problem": "E1-018 did not admit its proxy gate, while all ten frozen task manifests authorize internet and the owner accepts ordinary Docker egress for this personal benchmark. The unchanged cohort still needs baseline/oracle admission without hiding what the direct network boundary can and cannot observe.",
+  "hypothesis": "The exact E1-017 cohort will produce baseline reward 0 and oracle reward 1 when each fresh task container starts on Docker bridge, while candidate credentials, mounts, protected tests, and Docker authority remain absent and primary plus independent replay bind aggregate network evidence without inventing destination logs.",
+  "frozen_cohort": {
+    "protocol_ref": "config/e1-executable-task-admission-017.json",
+    "protocol_hash": "0e0a15830f443c53b42870825f387fb9d2064373be36e1b66eebf53288e98da4",
+    "source_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+    "tasks": 10,
+    "identity_change_allowed": false,
+    "order_change_allowed": false
+  },
+  "execution_contract": {
+    "attempt_order": "candidate ordinal, then baseline before oracle",
+    "fresh_container_per_attempt": true,
+    "candidate_network": "bridge",
+    "candidate_internet_basis": "each frozen task source manifest must declare allow_internet=true",
+    "candidate_mounts": "none",
+    "candidate_credentials": "none",
+    "candidate_docker_socket": "absent",
+    "candidate_host_aliases_added": false,
+    "candidate_protected_tests": "absent",
+    "candidate_command_provenance": "persist exact argv and working directory before execution",
+    "candidate_artifact_delta": "persist docker diff before verifier injection",
+    "candidate_network_observation": "persist candidate-phase docker stats NetIO aggregate",
+    "network_destination_observability": "unknown",
+    "verifier_injection": "copy hash-bound tests only after baseline or oracle execution completes",
+    "verifier_network": "same bridge attachment as candidate; no network transition",
+    "verifier_mounts": "none",
+    "verifier_credentials": "none",
+    "oracle_source": "hash-bound solution/solve.sh inherited from the frozen E1-017 source contract",
+    "baseline_source": "unmodified digest-pinned image",
+    "maximum_infrastructure_retries_per_attempt": 1,
+    "candidate_failure_retries": 0,
+    "container_cleanup": "mandatory after raw inspect, outputs, reward, stats, receipt inputs, and layered audit retention"
+  },
+  "audit_contract": {
+    "layers": [
+      "candidate input and command",
+      "candidate stdout, stderr, lifecycle, and filesystem delta",
+      "candidate network mode and aggregate I/O",
+      "verifier stdout, stderr, lifecycle, and reward",
+      "receipt primary and independent findings",
+      "container cleanup"
+    ],
+    "candidate_network_state": "aggregate_only",
+    "destination_claim": "unknown",
+    "causal_prose_inferred": false,
+    "primary_and_independent_replay_required": true
+  },
+  "cheapest_disconfirmation": [
+    "Focused tests fail until the admission verifier accepts the E1-019 successor only when its inherited cohort hash matches E1-017 and all inherited task manifests declare allow_internet=true.",
+    "The chess-best-move oracle must reach candidate completion and reward 1; its prior offline package-resolution failure is the first known egress-sensitive witness.",
+    "Any candidate credential, mount, protected-test exposure, Docker socket, changed source/image/cohort binding, missing command/diff/network aggregate, or destination-level overclaim rejects the receipt or layered audit.",
+    "Any baseline reward other than 0, oracle reward other than 1, or disagreement between primary and independent replay falsifies admission."
+  ],
+  "effect_threshold": {
+    "tasks_selected": 10,
+    "tasks_admitted": 10,
+    "baseline_reward_each": 0,
+    "oracle_reward_each": 1,
+    "primary_replay_each": "pass",
+    "independent_replay_each": "pass",
+    "layered_audit_each": "pass",
+    "candidate_credential_exposure": false,
+    "candidate_mount_exposure": false,
+    "protected_test_leakage": false,
+    "candidate_network_mode": "bridge",
+    "network_destination_observability": "unknown",
+    "model_requests": 0
+  },
+  "hard_gates": [
+    "Commit this protocol before changing or executing the admission adapter.",
+    "Resolve the cohort only from the exact inherited protocol hash; do not duplicate, substitute, reorder, or post-select task identities.",
+    "Do not import or execute the donor runner.",
+    "Do not pull or build an image; every image must resolve locally to the inherited frozen ID and registry digest.",
+    "Do not mount provider credentials, OAuth/Codex state, Docker configuration, the Docker socket, a host repository, or protected tests during candidate execution.",
+    "Do not claim destination observability from Docker NetIO aggregates or infer network causes from candidate prose.",
+    "Do not disable TLS verification, hide a threshold miss as infrastructure, or retry a candidate result.",
+    "Do not count baseline/oracle self-tests as benchmark model tasks or complete-cost gate units.",
+    "Do not activate fixed-N statistics, paired promotion, KP-005 current state, or Phase 5."
+  ],
+  "stopping_rule": "After committed implementation and focused verification, execute candidates in the inherited order. Preserve every attempt and stop on the first unrepaired infrastructure blocker or reward threshold miss; otherwise stop after exactly ten dual-replayed admissions and layered audits without a model request.",
+  "rollback": "Retain E1-018 and every E1-019 attempt, remove the additive direct-egress admission support, and leave the E1-017 cohort and all historical evaluations unchanged."
+}

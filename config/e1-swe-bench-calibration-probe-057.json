@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "kind": "swe-bench-zero-model-calibration-protocol-v1",
+  "experiment_id": "e1-057-swe-bench-zero-model-calibration",
+  "classification": "EXPERIMENT",
+  "recorded_at": "2026-07-15T17:02:59.2530111Z",
+  "baseline_commit": "cd9f9392b69cfd5c5a7ed055247e4921263b2a12",
+  "owner_authority": {
+    "instruction": "Update the goal, and proceed.",
+    "recorded_date": "2026-07-15",
+    "interpretation": "Approval of E1-057 exactly as scoped in the E1-056 checkpoint, including private-research license-risk ratification.",
+    "license_risk_ratification": "The owner accepts private research use of the pinned SWE-bench_Verified revision despite its dataset card declaring no license. This is not a legal conclusion and authorizes neither redistribution nor publication.",
+    "scope_limit": "One selected task, zero models, three serial plumbing arms, and no benchmark score claim."
+  },
+  "observed_problem": "E1-056 selected one reward-blind SWE-bench Verified task but stopped UNKNOWN because image derivation missed a property-based source formula, retained verification regenerated volatile host resources, the dataset card declared no license, and the official CLI removes empty predictions instead of executing a true base arm.",
+  "hypothesis": "A prospective thin adapter can preserve official image, reset, protected-test, test-command, log-parsing, and binary-resolution semantics while adding a true no-patch base path and immutable receipt/replay evidence, without installing the donor harness or making a model request.",
+  "tier_rationale": "EXPERIMENT is required because the work resolves an external image, executes protected benchmark verification, and creates empirical plumbing evidence. A cheaper tier could let runtime outcomes redefine the adapter or verifier.",
+  "frozen_e1_056": {
+    "manifest_ref": "knowledge-packets/kp-002-delegation-economics/evidence/swe-bench-census-v1/manifest.json",
+    "manifest_hash": "8e9aa30bc7cefcd1f6ad1875eaab0161695dc9fd8855cdd2f0caa43e0dc2419b",
+    "protocol_canonical_sha256": "41a160fe734c9abf6a5a5b89c434e8f2354676659b9a8ab295eeb88c39385e9a",
+    "harness_commit": "726c5461e2ef52d83cf1ea2107870a8bb3328d57",
+    "dataset_revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+    "parquet_sha256": "a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd",
+    "parquet_bytes": 2096679,
+    "selection_ref": "knowledge-packets/kp-002-delegation-economics/evidence/swe-bench-census-v1/calibration-selection.json",
+    "selection_hash": "9e0e5eeaa55c1cf256b1f78f2e51569cf6016aa20d7423ee6f139cea776dabe6",
+    "selected_instance_id": "django__django-14631",
+    "selected_rank": "0007e51972a1f78df404e81f3015fd1ac90e8f7e0b3d3085213a414fe9c493d9",
+    "selected_repo": "django/django",
+    "selected_version": "4.0",
+    "selected_base_commit": "84400d2e9db7c51fee4e9bb04c028f665b8e7624",
+    "patch_sha256": "69262a38ecda46e4919c388a92bb29beb563dab2625381708d355a98466834ec",
+    "patch_bytes": 5201,
+    "test_patch_sha256": "e772038448f76dd6e393700751d8b84d4e607e6fd6ed1efcf6e030f3b401e20b",
+    "test_patch_bytes": 2421,
+    "fail_to_pass_sha256": "9a606f7ed6973167fd5e56fbca2e490a1108f1c494ab5c2015456dadbe51f5af",
+    "fail_to_pass_count": 2,
+    "pass_to_pass_sha256": "7cad09f1bb6d29b5f5e90e6c05da3c08b20db2e902f60eb34a3b7b3ec833439a",
+    "pass_to_pass_count": 117
+  },
+  "source_semantics": {
+    "image_tag": "swebench/sweb.eval.x86_64.django_1776_django-14631:latest",
+    "image_derivation": "TestSpec.instance_image_key builds sweb.eval.{arch}.{instance_id.lower()}:{tag}, prefixes the default namespace swebench, then replaces __ with _1776_.",
+    "workdir": "/testbed",
+    "user": "root",
+    "test_command_prefix": "./tests/runtests.py --verbosity 2 --settings=test_sqlite --parallel 1",
+    "source_file_bindings": [
+      {"path": "swebench/harness/test_spec/test_spec.py", "sha256": "f9ab368091b5770d2ab6e842e7d56161f87e70a20519576731c122e310820f4a"},
+      {"path": "swebench/harness/test_spec/python.py", "sha256": "bb66f607d1932db995a11fd6d6dc2f1c86a695257385bc88f98409582c0c469a"},
+      {"path": "swebench/harness/constants/python.py", "sha256": "ce4f0e0f0939745944d84c51356530f5da57f486ac839523556d7ffdb2f9072b"},
+      {"path": "swebench/harness/run_evaluation.py", "sha256": "6959f0b4e4eaf979771f529b88e3e9df1daa7fe86bc4291feec2e7d320bf7f2e"},
+      {"path": "swebench/harness/grading.py", "sha256": "88fc500ebaf692a53457149cec24dcf82dfa2d48f98021a894a087d275f61df4"},
+      {"path": "swebench/harness/log_parsers/python.py", "sha256": "42f564edfee3c21751739bbf09d60cf3a3ecdc58ac5cf45717dc6b47a85d7459"}
+    ],
+    "semantic_rule": "The adapter must be a selected-instance port of these pinned mechanics. It may not change protected tests, test directives, parser status rules, or FULL-resolution criteria."
+  },
+  "pre_spend_gates": [
+    "The worktree is clean and the implementation is committed after this protocol.",
+    "Every retained E1-056 artifact named by its manifest matches its retained byte hash; volatile observations are verified, not regenerated.",
+    "The cached harness and dataset identities and all selected-row content hashes match this protocol.",
+    "The missing dataset license is reported as owner-ratified private-research risk, never as a verified license.",
+    "The image tag is derived from the pinned source and resolves unambiguously to one linux/amd64 digest.",
+    "Docker is available with Linux containers, no selected probe container is already running, and no route substitution occurs.",
+    "The adapter's true base path performs no candidate patch copy or application.",
+    "Reference and oracle candidate bytes are independently extracted and each matches the frozen patch hash.",
+    "Verifier bytes are unavailable to the candidate phase and are materialized only after a candidate-completion seal.",
+    "Raw patches and scripts cross the Windows/Docker boundary by docker cp, never a host bind mount; LF bytes and SHA-256 must match again inside the container.",
+    "At least 50 GiB is free before pull, enforcing at most 20 GiB additional disk and at least 30 GiB free afterward.",
+    "All hostile and focused tests pass before registry access."
+  ],
+  "network_contract": {
+    "before_protocol_commit": "No network or Docker daemon access.",
+    "resolve": "Docker may contact only the registry/auth/CDN endpoints required to resolve the exact frozen Docker Hub tag. No layers may be pulled during resolve.",
+    "pull": "Pull only the immutable linux/amd64 digest selected during resolve.",
+    "container": "Every arm runs with --network none.",
+    "forbidden": ["model or provider endpoints", "package registries", "Git fetch", "dataset APIs", "task repository remotes", "arbitrary image tags"]
+  },
+  "adapter_contract": {
+    "implementation_version": "swe-bench-thin-adapter-v1",
+    "candidate_phase": {
+      "base": "Create and seal the empty candidate hash, but copy and apply no patch.",
+      "reference": "Extract and apply the frozen dataset patch after hash verification.",
+      "oracle_replay": "Independently extract and apply the same frozen dataset patch from the pinned Parquet bytes after hash verification.",
+      "completion": "Record candidate hash, base HEAD, pre-verifier diff hash, and completion time before verifier extraction."
+    },
+    "verifier_phase": {
+      "materialization": "After candidate completion, extract the frozen test patch and F2P/P2P identities into an untracked protected directory and generate the source-bound Django 4.0 evaluation script.",
+      "execution": "Reset test files to the frozen base commit, apply the protected test patch, run the exact Django test command with source-derived directives, retain marked output, then reset test files.",
+      "grading": "Use the pinned Django log-parser semantics and FULL iff every FAIL_TO_PASS and PASS_TO_PASS identity passes. Missing identities fail.",
+      "replay": "A separate implementation re-hashes protected inputs and reconstructs the binary disposition from the archived marked output."
+    },
+    "freshness": "Create a new container from the same immutable image digest for each arm; require HEAD at the frozen base commit and a clean initial tracked diff.",
+    "arm_order": ["base", "reference", "oracle_replay"],
+    "success_shape": "Reference and oracle_replay must both complete, resolve FULL, and agree exactly. Base disposition is observed but not assumed and supports no benchmark claim."
+  },
+  "resource_contract": {
+    "max_workers": 1,
+    "parallel_containers": 1,
+    "platform": "linux/amd64",
+    "cpu_count": 4,
+    "memory_bytes": 8589934592,
+    "pids": 4096,
+    "per_arm_timeout_seconds": 1800,
+    "max_additional_disk_bytes": 21474836480,
+    "minimum_free_disk_before_bytes": 53687091200,
+    "minimum_free_disk_after_bytes": 32212254720,
+    "container_network": "none",
+    "model_requests": 0,
+    "provider_requests": 0
+  },
+  "archive_contract": {
+    "external_root": "../MythiPiPhonenix-cache/e1-057",
+    "attempt_id": "e1-057-probe-attempt-001",
+    "tracked_raw_task_content": false,
+    "external_sensitive_material": ["reference and oracle patches", "test patch", "F2P/P2P names", "evaluation scripts", "raw test logs"],
+    "tracked_projection": "Only identities, hashes, counts, lifecycle/resource events, redacted verifier summaries, dispositions, cleanup, and archive manifest hash enter Git.",
+    "immutability": "Seal the external attempt manifest before cleanup; retain its path, byte count, and SHA-256 in tracked evidence.",
+    "cost_rule": "Record Docker CPU, memory, disk, latency, verification, cleanup, and human-attention fields as observed or unknown. Wall time is not monetary cost."
+  },
+  "hostile_tests": [
+    "E1-056 retained byte mutation or volatile-observation regeneration",
+    "dataset license misreported as verified",
+    "wrong task, revision, base commit, patch, test patch, or test-list hash",
+    "image formula, namespace, mutable tag, digest, or architecture drift",
+    "base arm copies or applies a marker, empty, or other candidate patch",
+    "reference/oracle extraction mismatch",
+    "protected verifier or test identity visible before candidate completion",
+    "Windows/WSL path conversion, CRLF mutation, bind-mount shadowing, or copied-byte hash mismatch",
+    "dirty initial reset, wrong HEAD, cross-arm state, or overlapping containers",
+    "network enabled in a container or resource limit omitted",
+    "timeout, memory, PID, disk, or cleanup ceiling breach",
+    "reference/oracle completion, FULL-resolution, report, or replay disagreement",
+    "raw protected content enters stdout, tracked evidence, or operator summary",
+    "archive, cost component, failure, exclusion, or cleanup omission"
+  ],
+  "dispositions": {
+    "VALID_ZERO_MODEL_PLUMBING": "Every static and execution gate passes; reference and oracle_replay independently agree at FULL resolution; replay and cleanup pass.",
+    "STATIC_REJECTED": "A source, data, license-ratification, adapter, identity, architecture, resource, or hostile-test gate fails before pull.",
+    "INFRA_EXCLUDED": "Registry, pull, Docker, timeout, resource, archive, or cleanup infrastructure prevents a valid observation.",
+    "PROTOCOL_FAILURE": "Protected-test lifecycle, reset, reference/oracle agreement, grading, or replay semantics fail.",
+    "UNKNOWN": "Required evidence is missing or ambiguous and no narrower classification is justified."
+  },
+  "cleanup_and_rollback": {
+    "containers": "Stop and remove only E1-057 containers on every path.",
+    "image": "After archive sealing, remove the selected digest only if E1-057 pulled it and it was not present before the probe.",
+    "global_prune": false,
+    "failure_rule": "Preserve external attempt bytes and tracked failure projection before cleanup.",
+    "rollback": "Delete only uncommitted E1-057 implementation files before execution, or prospectively supersede committed code. Never rewrite E1-056 or historical evidence."
+  },
+  "expected_surfaces": [
+    "config/e1-swe-bench-calibration-probe-057.json",
+    "config/swe-bench-calibration-environment-lock-v1.json",
+    "lib/swe-bench-calibration.mjs",
+    "lib/swe-bench-calibration-replay.mjs",
+    "scripts/extract-swe-bench-calibration.py",
+    "scripts/run-swe-bench-calibration.mjs",
+    "scripts/replay-swe-bench-calibration.mjs",
+    "test/swe-bench-calibration-core.test.mjs",
+    "test/swe-bench-calibration-runner.test.mjs",
+    "knowledge-packets/kp-002-delegation-economics/design/e1-057-swe-bench-calibration.md",
+    "knowledge-packets/kp-002-delegation-economics/evidence/swe-bench-calibration-v1/",
+    "knowledge-packets/kp-002-delegation-economics/checkpoint.md",
+    "knowledge-packets/kp-002-delegation-economics/SUMMARY.md",
+    "docs/roadmap.md",
+    "package.json"
+  ],
+  "frozen_commands": {
+    "test": "npm run benchmark:swe-probe:test",
+    "static": "npm run benchmark:swe-probe:static",
+    "resolve": "npm run benchmark:swe-probe:resolve",
+    "run": "npm run benchmark:swe-probe:run",
+    "verify": "npm run benchmark:swe-probe:verify"
+  },
+  "forbidden": [
+    "modify E1-056, E1-055, E1-053, Phase 2, historical evidence, rewards, costs, or evaluators",
+    "install, upgrade, vendor, or admit a package dependency",
+    "reuse the owner-provided MythicOuroborosReborn SWE-bench-Live environment, starryzhang image route, task frame, or reports as E1-057 execution evidence",
+    "make a model/provider request or produce a task solution",
+    "execute another task, report a benchmark score, or infer accuracy",
+    "admit a route, profile, model, effort, benchmark cohort, or powered design",
+    "run an artifact donor/recipient experiment, promote a policy, or fine-tune",
+    "redistribute the dataset, publish, take public action, change the constitution, or perform an irreversible action"
+  ],
+  "claim_limit": "A valid result establishes only that Phoenix can materialize, execute, archive, and independently replay one SWE-bench task through a true no-patch base and duplicate gold-patch plumbing witnesses. It establishes no model accuracy, product effect, artifact transfer, benchmark transfer, or general adapter validity."
+}

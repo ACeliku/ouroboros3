@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "policy_id": "forward-only-large-artifact-v1",
+  "protocol_ref": "config/e1-forward-only-durability-hardening-045.json",
+  "protocol_canonical_sha256": "379adfcf13400dd8f7dfb3354108898594dadde3bd0a2a80bd036e5a21052c22",
+  "grandfather_source_commit": "7c1de7136c4110673d8ed3541bb89cbd41b7557d",
+  "ordinary_git_max_bytes_exclusive": 10485760,
+  "governed_extensions": [
+    ".zip"
+  ],
+  "expected_grandfathered_file_count": 39,
+  "expected_grandfathered_zip_count": 37,
+  "expected_grandfathered_nonzip_count": 2,
+  "expected_grandfathered_bytes": 588019176,
+  "grandfather_rule": "At verification time derive every governed path, byte count, mode, and Git blob ID from the source commit. The current index and worktree must contain the same path and exact blob. No copied list is authoritative.",
+  "new_object_rule": "Reject a new or changed tracked ZIP of any size and any new or changed ordinary-Git file at or above 10 MiB.",
+  "existing_history": "immutable_and_unchanged",
+  "backend": {
+    "selected": null,
+    "git_lfs": "installed_but_not_admitted_or_configured",
+    "external_content_addressed_store": "not_selected_or_admitted"
+  },
+  "release_boundary": "Grandfathering permits private reconstruction only. It is not public-release, privacy, license, or publication clearance.",
+  "forbidden_operations": [
+    "git lfs migrate",
+    "filter-repo",
+    "rebase",
+    "force-push",
+    "history rewrite",
+    "archive recompression"
+  ]
+}

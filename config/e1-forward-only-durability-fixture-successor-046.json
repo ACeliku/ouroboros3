@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "experiment_id": "e1-046-forward-only-durability-fixture-successor",
+  "record_class": "EXPERIMENT",
+  "owner_approval": {
+    "date": "2026-07-15",
+    "scope": "Classify only the exact archive members and exact frozen-scanner finding multisets in the E1-046 allowlist as known non-live benchmark fixture or copied plugin example/test material; preserve and report every occurrence, reject all drift, and continue E1-045 durability work without changing any archive or history byte."
+  },
+  "predecessor": {
+    "protocol_ref": "config/e1-forward-only-durability-hardening-045.json",
+    "protocol_canonical_sha256": "379adfcf13400dd8f7dfb3354108898594dadde3bd0a2a80bd036e5a21052c22",
+    "failed_audit_implementation_commit": "5395a26",
+    "finding_record_commit": "d3a416e",
+    "diagnostic_hash": "ac2e4e7212be5acaf9b1ed48c1e83582a4bdfe6d257676d4313b38760af4115f"
+  },
+  "allowlist": {
+    "ref": "config/e1-durability-known-fixture-allowlist-046.json",
+    "raw_sha256": "90a2e80b943f9b940f84369e9a59d15061fc23cb29aee5e070dc6423abd69191",
+    "canonical_sha256": "84bc751983087f117c840c40c0ab51712c151ddd166945f26de3dede664ab0d9",
+    "allowlist_hash": "bbed19eac0a0dc6fda7dfa54cbdca986011ff8319ef8758dde27447b94718bc7",
+    "affected_archive_count": 11,
+    "affected_member_count": 55,
+    "distinct_value_hash_count": 10,
+    "expected_finding_occurrences": 1429
+  },
+  "observed_problem": "The unchanged frozen scanner correctly stopped on credential-shaped text, but every diagnosed match is bound to intentionally credential-bearing benchmark fixtures, regex or interpolation text, or copied plugin examples/tests. Treating those known non-live bytes as ambient credentials prevents private reconstruction while deleting or rewriting them would violate evidence integrity.",
+  "hypothesis": "An exact archive-SHA, member-path, member-SHA, and finding-multiset classifier can preserve every finding and remain fail-closed for real or changed credentials. No pattern is weakened and no unknown finding is accepted.",
+  "classification_contract": {
+    "current_tracked_text": "zero tolerance under the unchanged frozen scanner",
+    "reachable_history_text": "zero tolerance under the unchanged frozen scanner",
+    "archive_members": [
+      "Run the unchanged frozen scanner over every non-binary extracted member.",
+      "A member with no finding remains credential-clean.",
+      "A member with findings qualifies only when archive path and SHA-256, member path and SHA-256, member bytes, provenance class, and the complete multiset of pattern kind, assignment key, value SHA-256, value length, and occurrence count equal one allowlist record.",
+      "Every allowlisted occurrence remains reported as a known non-live fixture/example finding; it is never reported as absent or credential-clean.",
+      "Any extra, missing, changed, unlisted, binary, path-drifted, count-drifted, or hash-drifted finding rejects the audit."
+    ],
+    "raw_value_retention": "forbidden",
+    "allowed_provenance_classes": [
+      "pinned_benchmark_fixture_trace",
+      "copied_plugin_test",
+      "copied_plugin_example"
+    ],
+    "public_release_clearance": false,
+    "private_origin_only": true
+  },
+  "output_contract": {
+    "audit_status_on_exact_match": "pass_with_bound_nonlive_fixture_findings",
+    "archive_inventory_fields": [
+      "credential_clean_member_count",
+      "known_nonlive_finding_member_count",
+      "known_nonlive_finding_occurrence_count",
+      "known_nonlive_distinct_value_hash_count",
+      "provenance_class_counts",
+      "allowlist_hash"
+    ],
+    "claim_boundary": "A passing audit establishes that no unclassified credential-like text was found by the frozen scanner. It does not establish that archives contain no credential-shaped strings, that third-party material is public-release cleared, or that historical credentials could never have existed outside the scanned surfaces."
+  },
+  "cheapest_disconfirmation": [
+    "Accept a synthetic exact member only when every archive, member, byte, finding, count, and provenance binding matches.",
+    "Reject one-byte member mutation, archive hash drift, member-path drift, value-hash drift, value-length drift, kind/key drift, missing/extra occurrence, unknown provenance class, and an unlisted credential-like member.",
+    "Reproduce exactly 55 classified members, ten distinct value hashes, and 1,429 occurrences across the unchanged 37 archives.",
+    "Retain zero-tolerance failure for current tracked and reachable-history text."
+  ],
+  "hard_boundary": [
+    "Do not change scanSecretText or its patterns, placeholder rules, current-tree scope, history scope, archive path rules, link rules, extraction order, binding rules, large-object policy, archive bytes, history, origin visibility, or public-release boundary.",
+    "Do not print or retain raw matched values.",
+    "Do not clone or push until committed implementation, hostile tests, retained audit output, deterministic replay, all tests, paper regeneration, and full verification pass."
+  ],
+  "allowed_surfaces": [
+    "config/e1-forward-only-durability-fixture-successor-046.json",
+    "config/e1-durability-known-fixture-allowlist-046.json",
+    "lib/durability-audit.mjs",
+    "scripts/build-durability-audit.mjs",
+    "test/durability-audit.test.mjs",
+    "knowledge-packets/kp-002-delegation-economics/checkpoint.md",
+    "knowledge-packets/kp-002-delegation-economics/SUMMARY.md",
+    "knowledge-packets/kp-002-delegation-economics/evidence/durability-hardening-v1/audit.json",
+    "knowledge-packets/kp-002-delegation-economics/evidence/durability-hardening-v1/archive-inventory.json",
+    "knowledge-packets/kp-002-delegation-economics/evidence/durability-hardening-v1/large-object-inventory.json",
+    "knowledge-packets/kp-002-delegation-economics/evidence/durability-hardening-v1/manifest.json"
+  ],
+  "stopping_rule": "Commit this approved protocol and allowlist before implementation. Commit passing zero-output implementation before retained audit output. Stop on any allowlist or finding drift, any unclassified finding, any current/history finding, unsafe archive member, missing canonical binding, large-object drift, failed deterministic replay, dirty source/replica, non-private origin, or verification failure."
+}
