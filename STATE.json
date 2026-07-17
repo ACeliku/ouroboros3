@@ -8,7 +8,7 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S6",
-  "slice_status": "candidate-pass",
+  "slice_status": "pass",
   "active_packet": "packets/kp-007-phase-c-sanitizer-repair",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
@@ -130,7 +130,8 @@
     "S2",
     "S3",
     "S4",
-    "S5"
+    "S5",
+    "S6"
   ],
   "source_archive": {
     "binding": "archive.json",
@@ -143,7 +144,7 @@
       "source_packet": "kp-008-task-substrate",
       "repair_volume": "ouroboros3",
       "earliest_slice": "S6",
-      "status": "candidate-pass"
+      "status": "pass"
     }
   ],
   "owner_gates": {
@@ -887,7 +888,7 @@
       "zero_model_provider_worker_docker_experiment_benchmark_requests": true
     },
     "s6": {
-      "status": "candidate-pass",
+      "status": "pass",
       "source_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
       "source_closure_ref": "packets/kp-007-phase-c-sanitizer-repair/source-closure.json",
       "canonical_packet": "packets/kp-007-phase-c-sanitizer-repair",
@@ -1005,7 +1006,37 @@
         "raw_http_requests": "unknown",
         "source_unchanged": true
       },
-      "s6_admitted": false,
+      "closure": {
+        "status": "pass",
+        "candidate_commit": "b9d48630a18473b59cf1eb3a12ebc7caa6f7f4e4",
+        "candidate_reconstruction_record_commit": "18e405c7e54cddab3a9b9f5bef48a6aed420c689",
+        "clean_reconstruction": "pass",
+        "no_local_object_reuse": true,
+        "alternates_file_absent": true,
+        "reconstruction_setup_retries": 0,
+        "tests": 506,
+        "focused_s6_target_tests": 11,
+        "verify_chain": "pass",
+        "verify_stages": 26,
+        "source_bound_commands": 13,
+        "source_bound_port_manifest": "pass",
+        "source_bound_predecessors": "pass",
+        "source_bound_s6_freeze": "pass",
+        "campaign_substrate": "pass",
+        "campaign_sanitizer": "pass",
+        "packet_seal": "pass",
+        "closure_sha256": "94b31fa68187c3b4a08cb1500e797d89ca69b58e3aa7f550579344cb47640c9d",
+        "lfs_fsck": "pass",
+        "git_fsck_strict": "pass",
+        "local_unreachable_objects": 7,
+        "local_dangling_blobs": 6,
+        "local_dangling_commits": 1,
+        "reconstruction_unreachable_objects": 0,
+        "source_unchanged": true,
+        "closed_on": "2026-07-17",
+        "deviation_grade": "L2"
+      },
+      "s6_admitted": true,
       "zero_model_provider_worker_experiment_benchmark_live_omp_requests": true
     }
   }

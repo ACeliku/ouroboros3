@@ -1160,3 +1160,46 @@ transition and its own reconstruction pass.
 - `EVIDENCE-S6-RECONSTRUCTION-002`: passing clone-local npm, admitted-source,
   506-test, 26-stage verification, LFS, and strict Git stages; zero setup
   retries and explicit unknown unreported usage fields.
+
+## Closure disposition
+
+The independently reconstructed candidate is admitted as the prospective S6
+sanitizer repair. Canonical state records S6 and the blocked-repair disposition
+as `pass`, while the packet reaches atomized `complete` with S7 named only as
+its next slice. The six atoms, four-artifact registry, source closure, all fresh
+and preserved evidence, reasoning record, and summary are bound by
+`SEAL.json`.
+
+The closure transition must preserve the same 506-test suite, 26-stage default
+chain, thirteen source-bound commands, campaign substrate and sanitizer
+replays, packet seal, Git/LFS integrity, clean v1 status, frozen target hashes,
+and empty labeled-Docker census. A separately committed no-local reconstruction
+of the closure transition remains required before S7 can open.
+
+Prediction deviation is L2. The repair remained within the frozen milestone,
+but the preserved installer, stream-order, malformed-ref, fsck-control,
+Sphinx-network, vocabulary, and predecessor-total failures required bounded
+prospective adaptations. No definition of done, source task, protected grader,
+or archive byte was weakened. Unreported CPU, memory, energy, helper, and raw
+HTTP usage remains `unknown`.
+
+## CLAIMS
+
+- `CLAIM-S6-CLOSURE-001`: independently reconstructed candidate
+  `b9d48630a18473b59cf1eb3a12ebc7caa6f7f4e4` is admitted as the S6
+  prospective sanitizer repair with ten fresh receipts.
+- `CLAIM-S6-CLOSURE-002`: the canonical S6 packet is complete and seal-bound
+  without changing the immutable blocked kp-008 result or its substrate bytes.
+- `CLAIM-S6-CLOSURE-003`: S7 has not begun and all measurement, remote,
+  archive-notice, and cutover gates remain pending.
+
+## EVIDENCE
+
+- `EVIDENCE-S6-CLOSURE-001`: candidate and reconstruction records, 506/506
+  tests, default/source-bound/campaign verifiers, frozen hashes, clean v1, and
+  Git/LFS integrity results.
+- `EVIDENCE-S6-CLOSURE-002`: `packet.json`, `manifest.json`, `artifacts.json`,
+  six atom files, `source-closure.json`, evidence trees, `SUMMARY.md`, and
+  `SEAL.json`.
+- `EVIDENCE-S6-CLOSURE-003`: `STATE.json`, exact resource counters, pending
+  owner gates, and the required closure-transition reconstruction receipt.

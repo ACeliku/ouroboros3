@@ -147,8 +147,8 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-006-verify-chain-omp/packet.json` | Closed S4d packet metadata | current |
 | `packets/kp-006-verify-chain-omp/SUMMARY.md` | Closed S4d and whole-S4 outcome | current |
 | `packets/kp-006-verify-chain-omp/source-closure.json` | Frozen S4d verify-chain, OMP, deferral, and adaptation boundary | current |
-| `packets/kp-007-phase-c-sanitizer-repair/checkpoint.md` | S6 source reasoning, prior-art, failure, and verifier record | current |
-| `packets/kp-007-phase-c-sanitizer-repair/artifacts.json` | Empty S6 artifact registry | current |
+| `packets/kp-007-phase-c-sanitizer-repair/checkpoint.md` | Closed S6 reasoning, prior-art, failure, repair, and verifier record | current |
+| `packets/kp-007-phase-c-sanitizer-repair/artifacts.json` | Four-artifact S6 source and qualified-run registry | current |
 | `packets/kp-007-phase-c-sanitizer-repair/atoms/CONSTRAINT-007-001.json` | S6 isolated zero-model execution constraint | current |
 | `packets/kp-007-phase-c-sanitizer-repair/atoms/DECISION-007-001.json` | S6 prospective-only repair decision | current |
 | `packets/kp-007-phase-c-sanitizer-repair/atoms/GOAL-007-001.json` | S6 fresh sanitizer repair goal | current |
@@ -156,9 +156,10 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-007-phase-c-sanitizer-repair/atoms/OBSERVATION-007-001.json` | S6 fresh sanitizer execution observation | current |
 | `packets/kp-007-phase-c-sanitizer-repair/atoms/VERIFIER_FINDING-007-001.json` | S6 frozen target-verifier finding | current |
 | `packets/kp-007-phase-c-sanitizer-repair/manifest.json` | S6 atom manifest | current |
-| `packets/kp-007-phase-c-sanitizer-repair/packet.json` | Pre-open S6 prospective sanitizer repair metadata | current |
+| `packets/kp-007-phase-c-sanitizer-repair/packet.json` | Complete S6 prospective sanitizer repair metadata | current |
+| `packets/kp-007-phase-c-sanitizer-repair/SEAL.json` | S6 packet closure seal | current |
 | `packets/kp-007-phase-c-sanitizer-repair/source-closure.json` | Frozen S6 sealed-blocked archive, substrate, execution, and request boundary | current |
-| `packets/kp-007-phase-c-sanitizer-repair/SUMMARY.md` | Pre-open S6 source-boundary summary | current |
+| `packets/kp-007-phase-c-sanitizer-repair/SUMMARY.md` | Complete S6 prospective sanitizer repair outcome | current |
 | `PORT-MANIFEST.json` | Per-file v1 provenance | current |
 | `knowledge/omp-v16.4.6/README.md` | Byte-bound pinned OMP snapshot description | current |
 | `knowledge/omp-v16.4.6/manifest.json` | Byte-bound pinned OMP snapshot manifest | current |

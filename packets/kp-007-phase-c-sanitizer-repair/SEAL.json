@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "kind": "knowledge-packet-seal",
+  "kp_id": "kp-007-phase-c-sanitizer-repair",
+  "sealed_at": "2026-07-17T09:14:38.905Z",
+  "schema_binding": {
+    "version": 1,
+    "ref": "contracts/atom.schema.json",
+    "sha256": "28eb7f2837cd1fd6d9fea2ba3adbb6a588c18406c544a66bbbf74df30310be84"
+  },
+  "entries": [
+    {
+      "path": "artifacts.json",
+      "sha256": "fc9198a97d82eb2332fc4a5c5d38f4538f7fa28e9ed4d0afc4f04af415193244",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/CONSTRAINT-007-001.json",
+      "sha256": "8c1f8c167ed7e7252590c8ea01c42f5e15ec662786a318f78051d6f3f7daedbe",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/DECISION-007-001.json",
+      "sha256": "9e70e5c19090849667814f7dcc4244284dcc716df251a70582d008a205678143",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/GOAL-007-001.json",
+      "sha256": "d08aa91ccd2c0bc08a9f7c476ef02b9652da789c15c01594f59acb5a7c2335d0",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/INVARIANT-007-001.json",
+      "sha256": "f36e66c010a484df26c1c5d4cfe98045806119abdd9a4d67ab2743fa0f17564c",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/OBSERVATION-007-001.json",
+      "sha256": "4761df9600aa40995e1e408b03ae68fe7b8d8eeb41e83129b2c4b4cf266f8b57",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/VERIFIER_FINDING-007-001.json",
+      "sha256": "2268bd9aece4963079b12197fbdce37cd38427dfb64b8c1c61f0a9239c80cc8b",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "checkpoint.md",
+      "sha256": "2f4ced664bfc5d3db70d241af24f9b380bd79369020461a8af003946a09d401f",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/archive-kp-008/failure-manifest.json",
+      "sha256": "bda0850739bed7a6201ad10e6070bdf644f01be71158d36d84a1b46eb8ed2080",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/archive-kp-008/static-admission.json",
+      "sha256": "a0141669e5f7618d99b73bc83647147dc23376e23c0b54c0b880254db82dcaba",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/offline-build-tools-v1/manifest.json",
+      "sha256": "9c47dbb77f761ab485691c96196acb440108d5e051f28a55c1ec3a0b3b894bdd",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/astropy__astropy-14539-attempt-001-base-grade.json",
+      "sha256": "d8f4401eb4351eae84a371a4c19995c0d92bfc1d70436ae7ef1a2704c283748a",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/astropy__astropy-14539-attempt-001-gold-grade.json",
+      "sha256": "6b97284c8a89ff8f140478127817e1f2248fde46cbab5d69a1665b85f34b1344",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/astropy__astropy-14539-attempt-001-receipt.json",
+      "sha256": "964fd03fed291cd1d312a760b3d5ebb3da597853a15904e268265f2f8b523daa",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/astropy__astropy-14539-attempt-001-sequence.json",
+      "sha256": "481b35e4452abd9d28afa5426483f1295a18703e356af0416af891e1c76cb0ea",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/astropy__astropy-14539-attempt-002-base-grade.json",
+      "sha256": "0605cd20b7509c8448bf3ae386ea9a467c14303b7ea4408e3a11258c6d80fdef",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/astropy__astropy-14539-attempt-002-gold-grade.json",
+      "sha256": "125fb31397105b1c41aba100df22946b4d3161d1b9868846307589a30265491e",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/astropy__astropy-14539-attempt-002-receipt.json",
+      "sha256": "964fd03fed291cd1d312a760b3d5ebb3da597853a15904e268265f2f8b523daa",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/astropy__astropy-14539-attempt-003-base-grade.json",
+      "sha256": "c098878a880c64d3866ee9622335742e75805f74733eeded84e3d9203a840c70",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/astropy__astropy-14539-attempt-003-gold-grade.json",
+      "sha256": "a1d9a9ad0fcc1d46af0c9fb60cac8540a624e91ef2c334da5f2a1849ee8d24ab",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/astropy__astropy-14539-attempt-003-receipt.json",
+      "sha256": "964fd03fed291cd1d312a760b3d5ebb3da597853a15904e268265f2f8b523daa",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/astropy__astropy-14539-attempt-004-aborted.json",
+      "sha256": "b115dc5dcfb1ca328f7919d443fc8d24831fc77882ce626d7d94cdeaedf31e11",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/astropy__astropy-14539-collection-diagnostic-002.json",
+      "sha256": "22ff914d8291c6626f995d31175f53364876518524809121720b0a7ad4bb62fa",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/astropy__astropy-14539-dependency-diagnostic-001.json",
+      "sha256": "d778c2137fb46abd29e5402cac2e135a930874632b1886c6145f3f94edccb1f3",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/astropy__astropy-14539-offline-build-diagnostic-003.json",
+      "sha256": "6e1b0ab05b04f8369160290f376394f98827cceb56f5a5b20a36a2dc685bf7a1",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/astropy__astropy-14539-offline-build-diagnostic-004.json",
+      "sha256": "dd3d7b56a08ec891b97afdc0dfa359bddfe3dca9d9c909a2aedba9c10a47a9e1",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/astropy__astropy-14539-offline-build-diagnostic-005.json",
+      "sha256": "03d238016c201d6070ad33825f69a4311858469963d86ea1bbf1d77dc90b2131",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/django__django-16612-attempt-001.json",
+      "sha256": "46e9c6bb17a368dcd578d30b1fb5b99cfcf02cc9b8db8165876cf5743aecf916",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/django__django-16612-attempt-002-base-grade-replay.json",
+      "sha256": "a444bec16850acd0509743a96c3d62bb61a13c85d92b3d21b88ca03ad811762e",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/django__django-16612-attempt-002-gold-grade-replay.json",
+      "sha256": "dee54148887ab97809d0e362ed5b158a52d9bd7c48ba2e7e8f3a66567645cf50",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/django__django-16612-attempt-002-receipt.json",
+      "sha256": "5d9af8cdf21704a0ff404c818c89618c5bdd51c5dc04b1619ede21fbda1cb231",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/django__django-16612-attempt-002-sequence.json",
+      "sha256": "effef8ba34fdb3c074675bdeb2e77c49c459935e884bc2dbb2ab4db14c1b3768",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/scikit-learn__scikit-learn-14983-attempt-001.json",
+      "sha256": "fba90803c9b129747ce4a4f66a3c4f8c3aabffd4666476f933703d34fb5ed0bd",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/scikit-learn__scikit-learn-14983-attempt-002.json",
+      "sha256": "08367fd915b294c6fb580decef0104dd44856d8ee11b5851bedbb86533d96f4c",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/sphinx-doc__sphinx-7985-attempt-001-base-grade.json",
+      "sha256": "1135074fc8b5673532718150cb9b443e78c0956985aafec784ca71987f2e8503",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/sphinx-doc__sphinx-7985-attempt-001-gold-grade.json",
+      "sha256": "6e9c22fe5dd67b46f1b7ed44d51e49023a096507da2ba3563c17ba9fffdd75e1",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/sphinx-doc__sphinx-7985-attempt-001-receipt.json",
+      "sha256": "f009f3532a7f47d00bd0aa3e2a1235a5392addd9b1cdc95f005cffab825235a8",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/sphinx-doc__sphinx-7985-attempt-001-sequence.json",
+      "sha256": "0bcf65c42c4dbd928e07e97072be7b57902ea6ea2eacc6a8c676ff923bbde617",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/sphinx-doc__sphinx-7985-network-diagnostic-001.json",
+      "sha256": "36c5bb227fe56dd8619aaca83820cde2db36b7876a35fc9a2da7c4839108f299",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/repair-attempts/sphinx-doc__sphinx-7985-network-diagnostic-002.json",
+      "sha256": "640fa40d92254821449d946470ee90ea3218d895a093379ad5048e4ea9be0b1e",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/swe-sanitization-v2/admitted-slice.json",
+      "sha256": "c05efc11ae7e0fb53d86e9420a44fd0e8149b5298de1114b41d84b382d71451b",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/swe-sanitization-v2/execution-sequence.json",
+      "sha256": "bce0d5aac4ad2afa551048f4e7be32aa378a91160d3bdc7a7288d23e4859e26e",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/swe-sanitization-v2/manifest.json",
+      "sha256": "f2fdb28dadd0603f8e29c922921bfdaa177eae24761a93e205dfa009b270884f",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/swe-sanitization-v2/receipts/astropy__astropy-14539.json",
+      "sha256": "471e9bc404fceea470366d5d13eab1d76ab25c74d8ea06d7f0e98ff28400f39a",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/swe-sanitization-v2/receipts/django__django-11532.json",
+      "sha256": "772dda57578166835f6ac3cf2e16ca9b2dd5e525d7e0b3b53f18a28b21cc814f",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/swe-sanitization-v2/receipts/django__django-12308.json",
+      "sha256": "6b727a9e7411dfa4429d95a108aae47a4c8ac6354faa674a9fc51017e86c8bb0",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/swe-sanitization-v2/receipts/django__django-14765.json",
+      "sha256": "bfac47a8c047479f5b8f63693b0b87f587e713eb5a559b574747b2d50b2ac2aa",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/swe-sanitization-v2/receipts/django__django-16100.json",
+      "sha256": "86fb7231ebaa90619ad79059f1e0dd09122cfa853c3841f7b88541b1e4d6a00a",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/swe-sanitization-v2/receipts/django__django-16485.json",
+      "sha256": "33bbed3d4ff64e13c53824521bb23d023bc188291eefbc207b1c18415371e6b1",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/swe-sanitization-v2/receipts/django__django-16612.json",
+      "sha256": "da9fe5fafe08594d1165ac72b956ccf89eccc6528199c7945c1bc6e11d85aa0c",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/swe-sanitization-v2/receipts/scikit-learn__scikit-learn-14983.json",
+      "sha256": "116e6b817540a384681344bd01a6b6cef4f3b1c7bc09b5e64d97da5688f22c5e",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/swe-sanitization-v2/receipts/sphinx-doc__sphinx-7985.json",
+      "sha256": "46b038817cc9a362dd324fb7efc75476cf8a60385e795da7e0f73bdb53fdb9e8",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/swe-sanitization-v2/receipts/sympy__sympy-13647.json",
+      "sha256": "dcbe7d6a49f61ff464788c71c7bd0c97a87a3c3edb8cd6fa02c621b8ed0c47f8",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/swe-sanitization-v2/static-admission.json",
+      "sha256": "b3ee0c6dc9f338c7b5366eb08b96b63aa934dde93891e7cbb96b5e1d5f3f85e6",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/task-substrate-v1/manifest.json",
+      "sha256": "feb9207e1219374753fe33798b0cf9140519f38fe621c348de554ec0d525be8a",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/task-substrate-v1/recipient-route-census.json",
+      "sha256": "f1eaea961d489af37e24162fe4559fd204ca1bc698591b8af88e4620c6798efb",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/task-substrate-v1/swe-eligible-frame.json",
+      "sha256": "036abab72249d34a26824f5261eb93f2cbcf391835a5987b77c349873a3f6c99",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/task-substrate-v1/swe-slice.json",
+      "sha256": "a3d1114426fc2f024d597359c39ed49ac331ab9ec788355b9fc80a90e4ecf776",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/task-substrate-v1/tb-eligible-frame.json",
+      "sha256": "453e7e4f1c915c30c7979dd1950daefebc7abe1994685e07f3a5b15bb97ff3c2",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/task-substrate-v1/tb-slice.json",
+      "sha256": "8cbb95c62c9996934a02969be090265c13e58cb848ed287620a5b4271f212ceb",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "894205e5ce07925962498ba139f16a5706b55d031f54cc5fc08cd1834e172c8a",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "packet.json",
+      "sha256": "a51d2e5a97d807ad86b5d716d0f4fbf59971b84f96b9953ad9e172d0c87d4eec",
+      "transform": "canonical-json-with-null-closure_sha256"
+    },
+    {
+      "path": "source-closure.json",
+      "sha256": "d8f4af40ebabbb96d24e0372b5224d64aa75260e61665a098e35aa94833a44c9",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "SUMMARY.md",
+      "sha256": "df2ea22a106f3d672d48cf36b41a11599cb0a234142d4c281329c768539695d2",
+      "transform": "raw-bytes"
+    }
+  ],
+  "root_hash": "94b31fa68187c3b4a08cb1500e797d89ca69b58e3aa7f550579344cb47640c9d"
+}
