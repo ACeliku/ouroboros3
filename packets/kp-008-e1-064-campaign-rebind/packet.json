@@ -6,7 +6,7 @@
   "status": "active",
   "objective": "Rebind the approved D+E Q0 campaign as a schema-valid, unsigned, zero-request experiment skeleton without opening a measurement lane or changing the frozen task substrate.",
   "created_at": "2026-07-17T11:34:23+02:00",
-  "updated_at": "2026-07-17T11:34:33+02:00",
+  "updated_at": "2026-07-17T12:00:17+02:00",
   "source_commit": "4afff25bc7b4085e37ec6e868f46ab13b5301e75",
   "authority_ref": "../../i-think-the-repository-typed-harbor.md#s7--campaign-rebind-docs-only-zero-requests",
   "active_slice": "S7",

@@ -1,5 +1,27 @@
 {
   "schema_version": 1,
   "kp_id": "kp-008-e1-064-campaign-rebind",
-  "artifacts": []
+  "artifacts": [
+    {
+      "artifact_id": "ART-008-001",
+      "kind": "source",
+      "path": "evidence/document-bindings/experiment-record.json",
+      "sha256": "42e53899edfa3c52ffcbad0c9484ade050ae7a2394d87e90d31a3301aad88f2f",
+      "immutable": true
+    },
+    {
+      "artifact_id": "ART-008-002",
+      "kind": "source",
+      "path": "evidence/document-bindings/measurement-lanes.json",
+      "sha256": "1dd9f28d079daf1976d8590458a0ea4be835747316d2035988e0e1b4bbe585ee",
+      "immutable": true
+    },
+    {
+      "artifact_id": "ART-008-003",
+      "kind": "source",
+      "path": "evidence/document-bindings/owner-gates.json",
+      "sha256": "d1429f5429cf2cde3a2e601dff78f7f367809d78fbda19f63ef4a2d41cd992ab",
+      "immutable": true
+    }
+  ]
 }

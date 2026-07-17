@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "kind": "canonical-document-binding-v1",
+  "canonical_path": "docs/owner-gates.md",
+  "bytes": 1108,
+  "sha256": "30e786f9289132f5291df30a78b669da0011267b6bf767a9f9e00156b21fbc11",
+  "lifecycle": "owner-visible-ledger",
+  "recorded_on": "2026-07-17"
+}

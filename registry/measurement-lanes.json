@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "kind": "phoenix-measurement-lane-registry-v1",
+  "lane_schema": {
+    "ref": "contracts/measurement-lane.schema.json",
+    "sha256": "6fcf38627f7da32939f0eeb284608756cc53e8f6739667d061f4086948cac8e6"
+  },
+  "lanes": []
+}

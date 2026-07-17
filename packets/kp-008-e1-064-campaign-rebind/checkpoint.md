@@ -224,3 +224,96 @@ admit S7.
   alternates, passing clone-local npm/source/test/verify/LFS/fsck stages, zero
   unreachable objects, and clean final status.
 - Zero-request counters in the source closure and canonical state.
+
+## Materialization Candidate
+
+The candidate materializes one canonical `experiments/E1-064.md` record, an
+exact empty `registry/measurement-lanes.json`, and the owner-visible
+`docs/owner-gates.md` ledger. Three packet-local evidence manifests bind the
+canonical document path, byte count, and SHA-256 without copying document
+content into a second truth. Two result atoms and the packet indexes bind the
+zero-request observation and frozen-verifier finding.
+
+The experiment object is schema-valid and exact. It keeps protocol and
+verifier digests, lane ID, spend cap, registration time, and observation null;
+the lane registry and `registry/frozen.json` each contain zero entries. The
+owner ledger records the S7 plan review as approved while measurement, live
+freeze/spend, remote, archive-notice, and cutover gates remain pending. The
+admitted S6 execution pointer is unchanged.
+
+### Materialization Observations
+
+- The first direct document-only validation rejected four required phrases
+  split across Markdown line wraps. Removing only those four wraps made the
+  exact campaign markers pass; the embedded JSON object, empty lane registry,
+  and owner-gates ledger were already exact.
+- The first materialized frozen-target invocation passed. The first parallel
+  predecessor replay then failed because `s7Overlay` and `s7Materialized` were
+  scoped in S5 document validation but referenced from its async corpus
+  wrapper. Defining the same exact predicate in that scope restored S5 without
+  widening its pre-S7 acceptance.
+- The first full suite passed 535/536. The remaining deterministic failure was
+  the S4d target verifier's separate exact default-chain assertion, which had
+  not been included in the frozen source closure's two predicted predecessor
+  adaptations. A narrow copy of the same S7-overlay predicate now inserts the
+  S7 target only for materialized candidate/pass state. Frozen S4d source and
+  S7 target bytes were not changed.
+- A failure-only diagnostic rerun retained the S4d failure and also hit the
+  execution-runtime soft-steer timing assertion. That runtime test passed
+  immediately in isolation and in the final full suite; no runtime code was
+  changed. The final suite then passed 536/536 twice, in 18.9 and 19.6
+  seconds.
+
+### Candidate Verification
+
+- The frozen target passed with 14 source inputs, one archive input, four
+  primary sources, four control atoms, two result atoms, one experiment
+  record, zero admitted lanes, 20 planned donors, 60 planned main recipients,
+  and zero model requests. Its 30 focused tests passed.
+- The 27-stage default chain passed twice, in 41.6 and 43.1 seconds. The living
+  corpus rebuilt byte-identically at 3 atomized packets, 18 atoms, and 7 valid
+  artifacts; MAP covered 499 paths and canonical state bound 29 registries.
+- All 14 source-bound commands passed. The port manifest remains exactly 312
+  rows: 226 byte-identical and 86 adapted. Vocabulary, all 41 schemas,
+  repository policy, secrets, diff hygiene, Git LFS fsck, and strict Git fsck
+  passed; v1 remained clean.
+- Local strict unreachable inspection disclosed ten objects: six blobs, two
+  commits, and two trees. They are not candidate evidence. The required
+  no-local clean-clone reconstruction must contain zero unreachable objects.
+- No model, provider, worker, Docker, experiment, benchmark, or live OMP
+  request occurred. Raw HTTP usage remains `unknown`.
+
+Candidate document identities:
+
+- `experiments/E1-064.md`: `363a2f8f9389a26d1fe1925029f6ee1657db3fde33374db01823743a8ff4c542`
+- `registry/measurement-lanes.json`: `66207c996e31a991f434815bd9da4d7662ff5415ab7bb2015819ab30cb690641`
+- `docs/owner-gates.md`: `30e786f9289132f5291df30a78b669da0011267b6bf767a9f9e00156b21fbc11`
+
+Prediction deviation: L2. The representation and authority model survived,
+but the frozen blast-radius estimate omitted the S4d target's independent
+default-chain assertion. The transient runtime timing failure is preserved and
+did not reproduce in isolation or the final suite.
+
+## CLAIMS
+
+- `CLAIM-S7-CANDIDATE-001`: E1-064 is a schema-valid, owner-reviewable,
+  zero-request skeleton for Q0 with its donor, plumbing, main-screen,
+  contrast, integrity, and F1/F2/F3 boundaries explicit.
+- `CLAIM-S7-CANDIDATE-002`: the candidate opens no execution authority; the
+  lane and freeze registries are empty, authority-bearing experiment fields
+  are null, and all external-action and spend gates remain pending.
+- `CLAIM-S7-CANDIDATE-003`: the candidate passes the frozen S7 target and all
+  local regression/source/integrity checks but remains unadmitted until its
+  exact commit reconstructs and a separate sealed closure transition passes.
+
+## EVIDENCE
+
+- Canonical experiment, lane-registry, and owner-gates documents plus three
+  packet-local byte-binding manifests and their artifact registry entries.
+- `OBSERVATION-008-001`, `VERIFIER_FINDING-008-001`, and the six-row atom
+  manifest with schema-valid content hashes and locally resolving relations.
+- Frozen S7 target and 30/30 hostile tests; 536/536 full suite; 27-stage
+  default chain; 14/14 source-bound commands; byte-identical corpus rebuild.
+- 499-path MAP, 29 registry bindings, unchanged 312/226/86 port totals, clean
+  v1 status, passing secrets/LFS/strict-fsck checks, and disclosed local
+  unreachable-object census.

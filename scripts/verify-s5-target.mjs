@@ -213,6 +213,8 @@ export function validateS5TargetDocuments(documents, { sourceEvidence = null } =
 
   const s6Successor = hasS6Successor(state);
   const s6Materialized = s6Successor && ['candidate-pass', 'pass'].includes(state.verification.s6.status);
+  const s7Overlay = hasS7Overlay(state);
+  const s7Materialized = s7Overlay && ['candidate-pass', 'pass'].includes(state.verification.s7.status);
   const portRows = s6Materialized ? expectedS6PortRows : expectedPortRows;
   const portByteRows = s6Materialized ? expectedS6PortByteRows : expectedPortByteRows;
   const portAdaptedRows = s6Materialized ? expectedS6PortAdaptedRows : expectedPortAdaptedRows;
@@ -327,7 +329,8 @@ export function validateS5TargetDocuments(documents, { sourceEvidence = null } =
   for (const required of ['# Phoenix Ouroboros3 Roadmap', 'S5', 'S6', 'S7', 'S8', 'E1-064']) {
     if (!roadmap.includes(required)) errors.push(`S5 roadmap omits ${required}`);
   }
-  if (!same(documents.experiments, ['README.md']) || !documents.experimentReadme.includes('append-only')
+  const expectedExperiments = s7Materialized ? ['E1-064.md', 'README.md'] : ['README.md'];
+  if (!same(documents.experiments, expectedExperiments) || !documents.experimentReadme.includes('append-only')
       || !documents.experimentReadme.includes('E1-064') || !documents.experimentReadme.includes('No experiment record')) {
     errors.push('S5 experiments boundary differs');
   }

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "kind": "canonical-document-binding-v1",
+  "canonical_path": "experiments/E1-064.md",
+  "bytes": 6146,
+  "sha256": "363a2f8f9389a26d1fe1925029f6ee1657db3fde33374db01823743a8ff4c542",
+  "lifecycle": "unsigned-draft",
+  "recorded_on": "2026-07-17"
+}

@@ -85,6 +85,9 @@ test('S4d default verify chain has the frozen v2 order and exclusions', () => {
   if (s6Successor && ['candidate-pass', 'pass'].includes(state.verification.s6.status)) {
     expected.splice(expected.indexOf('npm run verify:s6-freeze') + 1, 0, 'npm run verify:s6-target');
   }
+  if (hasS7Overlay() && ['candidate-pass', 'pass'].includes(state.verification.s7.status)) {
+    expected.splice(expected.indexOf('npm run verify:s6-target') + 1, 0, 'npm run verify:s7-target');
+  }
   assert.deepEqual(scripts.verify.split(' && '), expected);
   assert.doesNotMatch(scripts.verify, /replay-(?:semantic-rubric|complete-cost)|projection:verify|verify-data-pipeline/);
 });

@@ -76,6 +76,19 @@ function hasS6Successor(state) {
     && blocker?.earliest_slice === 'S6' && blocker?.status === expectedBlocker;
 }
 
+function hasS7Overlay(state) {
+  const s7 = state.verification?.s7;
+  const admitted = s7?.status === 'pass';
+  return hasS6Successor(state) && state.verification?.s6?.status === 'pass'
+    && s7?.canonical_packet === 'packets/kp-008-e1-064-campaign-rebind'
+    && s7?.source_closure_ref === 'packets/kp-008-e1-064-campaign-rebind/source-closure.json'
+    && ['target-frozen', 'candidate-pass', 'pass'].includes(s7?.status)
+    && s7?.s7_admitted === admitted
+    && state.admitted_slices?.includes('S7') === admitted
+    && state.owner_gates?.s7_campaign_rebind_review === 'approved'
+    && state.owner_gates?.e1_064_measurement_lane === 'pending';
+}
+
 function hasS5KnowledgeTarget(state) {
   return (hasS5Successor(state) || hasS6Successor(state))
     && ['candidate-pass', 'pass'].includes(state.verification?.s5?.status)
@@ -215,6 +228,8 @@ export function validateS4dTargetDocuments(documents) {
   const s5KnowledgeTarget = hasS5KnowledgeTarget(state);
   const s6Materialized = hasS6Successor(state)
     && ['candidate-pass', 'pass'].includes(state.verification?.s6?.status);
+  const s7Materialized = hasS7Overlay(state)
+    && ['candidate-pass', 'pass'].includes(state.verification?.s7?.status);
   const expectedPortRows = s6Materialized ? EXPECTED_S6_PORT_ROWS
     : s5KnowledgeTarget ? EXPECTED_S5_PORT_ROWS : EXPECTED_PORT_ROWS;
   if (manifest.files.length !== expectedPortRows) errors.push('PORT-MANIFEST S4d row count differs');
@@ -290,6 +305,9 @@ export function validateS4dTargetDocuments(documents) {
     }
     if (s6Materialized) {
       expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s6-freeze') + 1, 0, 'npm run verify:s6-target');
+    }
+    if (s7Materialized) {
+      expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s6-target') + 1, 0, 'npm run verify:s7-target');
     }
   }
   if (scripts.verify !== expectedDefaultVerify.join(' && ')) errors.push('S4d default verify chain differs');

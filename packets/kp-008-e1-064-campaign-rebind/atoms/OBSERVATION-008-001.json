@@ -1,0 +1,55 @@
+{
+  "atom_id": "OBSERVATION-008-001",
+  "schema_version": 1,
+  "logical_key": "observation.campaign.s7-zero-request-skeleton",
+  "type": "observation",
+  "kp_id": "kp-008-e1-064-campaign-rebind",
+  "summary": "E1-064 is materialized as a schema-valid unsigned campaign skeleton with an empty measurement-lane registry.",
+  "body": "The canonical record binds Q0, the 20-artifact donor bank, two bounded Luna-medium plumbing blocks, the 60-run Sol-medium main screen, contrast order, integrity-only continuation, and F1/F2/F3 branches without creating execution or spend authority.",
+  "status": "active",
+  "confidence": 1,
+  "source_commit": "4afff25bc7b4085e37ec6e868f46ab13b5301e75",
+  "content_hash": "95f05b792069cf53605f08f76629719dd0daee64fd1eceee3662ba7ea0d6c508",
+  "provenance": {
+    "kind": "repository",
+    "actor": "Sol",
+    "recorded_at": "2026-07-17T12:00:16+02:00",
+    "source_ref": "experiments/E1-064.md"
+  },
+  "source_artifacts": [
+    "ART-008-001",
+    "ART-008-002",
+    "ART-008-003"
+  ],
+  "relations": [
+    {
+      "type": "depends_on",
+      "target": "CONSTRAINT-008-001"
+    },
+    {
+      "type": "derived_from",
+      "target": "INVARIANT-008-001"
+    },
+    {
+      "type": "supports",
+      "target": "GOAL-008-001"
+    }
+  ],
+  "details": {
+    "experiment_id": "E1-064",
+    "primary_question": "Q0",
+    "experiment_records": 1,
+    "admitted_lanes": 0,
+    "planned_donor_calls": 20,
+    "planned_plumbing_calls": 28,
+    "planned_main_recipient_calls": 60,
+    "model_requests": 0,
+    "provider_requests": 0,
+    "worker_requests": 0,
+    "docker_requests": 0,
+    "experiment_requests": 0,
+    "benchmark_requests": 0,
+    "live_omp_requests": 0,
+    "raw_http_requests": "unknown"
+  }
+}

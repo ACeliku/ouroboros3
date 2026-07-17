@@ -58,17 +58,24 @@ backtick-delimited path in the table is a required repository-relative path.
 | `docs/design/artifact-transfer.md` | Byte-bound v1 artifact-transfer design with archive provenance | current |
 | `docs/design/delegation-economics.md` | Byte-bound v1 delegation-economics design with archive provenance | current |
 | `docs/design/delegation-function-space.md` | Byte-bound delegation-function design and question source | current |
+| `docs/owner-gates.md` | S7 owner-visible authority ledger with unsigned downstream gates | current |
 | `docs/roadmap.md` | Adapted Ouroboros3 S5-S8 and E0-E4 roadmap | current |
 | `draft papers/lift_tensor_methods.md` | Byte-bound draft with claim status preserved | current |
 | `draft papers/paper_claim_audit.md` | Byte-bound paper claim-audit record | current |
 | `draft papers/transfer_signatures_v0_2.md` | Byte-bound draft with claim status preserved | current |
-| `experiments/README.md` | Append-only experiment ledger boundary and E1-064 reservation | current |
-| `packets/kp-008-e1-064-campaign-rebind/artifacts.json` | S7 empty target-freeze artifact registry | current |
+| `experiments/E1-064.md` | S7 schema-valid unsigned zero-request campaign skeleton | current |
+| `experiments/README.md` | Append-only experiment ledger boundary and E1-064 draft status | current |
+| `packets/kp-008-e1-064-campaign-rebind/artifacts.json` | S7 canonical-document binding artifact registry | current |
 | `packets/kp-008-e1-064-campaign-rebind/atoms/CONSTRAINT-008-001.json` | S7 zero-request-until-signature constraint | current |
 | `packets/kp-008-e1-064-campaign-rebind/atoms/DECISION-008-001.json` | S7 unsigned-lane-registry decision | current |
 | `packets/kp-008-e1-064-campaign-rebind/atoms/GOAL-008-001.json` | S7 campaign-rebind goal | current |
 | `packets/kp-008-e1-064-campaign-rebind/atoms/INVARIANT-008-001.json` | S7 task-blocked three-arm invariant | current |
+| `packets/kp-008-e1-064-campaign-rebind/atoms/OBSERVATION-008-001.json` | S7 zero-request skeleton observation | current |
+| `packets/kp-008-e1-064-campaign-rebind/atoms/VERIFIER_FINDING-008-001.json` | S7 frozen-target verifier finding | current |
 | `packets/kp-008-e1-064-campaign-rebind/checkpoint.md` | S7 frozen reasoning and CLAIMS/EVIDENCE checkpoint | current |
+| `packets/kp-008-e1-064-campaign-rebind/evidence/document-bindings/experiment-record.json` | S7 canonical experiment-record byte binding | current |
+| `packets/kp-008-e1-064-campaign-rebind/evidence/document-bindings/measurement-lanes.json` | S7 empty lane-registry byte binding | current |
+| `packets/kp-008-e1-064-campaign-rebind/evidence/document-bindings/owner-gates.json` | S7 owner-gates-ledger byte binding | current |
 | `packets/kp-008-e1-064-campaign-rebind/manifest.json` | S7 target-freeze atom manifest | current |
 | `packets/kp-008-e1-064-campaign-rebind/packet.json` | S7 unsigned campaign-rebind packet metadata | current |
 | `packets/kp-008-e1-064-campaign-rebind/source-closure.json` | S7 campaign source and prior-art closure | current |
@@ -194,6 +201,7 @@ backtick-delimited path in the table is a required repository-relative path.
 | `registry/driver-runtime-policy.json` | Adapted Driver runtime policy | current |
 | `registry/frozen.json` | Prospective protocol and law freeze ledger | current |
 | `registry/large-artifact-policy.json` | Prospective SHA-256 CAS and Git LFS law | current |
+| `registry/measurement-lanes.json` | S7 exact empty unsigned measurement-lane registry | current |
 | `registry/paired-driver-role.md` | Byte-bound paired Driver role law | current |
 | `registry/paper-lift-tensor-environment-lock-v1.json` | Byte-bound lift-tensor environment lock | current |
 | `registry/policy-joint-registry.json` | Generator-bound D1-D9 policy-joint registry | current |

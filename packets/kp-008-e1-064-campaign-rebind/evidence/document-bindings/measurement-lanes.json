@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "kind": "canonical-document-binding-v1",
+  "canonical_path": "registry/measurement-lanes.json",
+  "bytes": 249,
+  "sha256": "66207c996e31a991f434815bd9da4d7662ff5415ab7bb2015819ab30cb690641",
+  "lifecycle": "empty-unsigned-registry",
+  "recorded_on": "2026-07-17"
+}
