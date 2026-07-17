@@ -1216,6 +1216,45 @@
       },
       "s7_admitted": true,
       "zero_model_provider_worker_docker_experiment_benchmark_live_omp_requests": true
+    },
+    "s8": {
+      "status": "target-frozen",
+      "source_commit": "8c6eebc0d2bee1c1242c5796f628552a1e296d02",
+      "source_closure_ref": "packets/kp-009-cutover/source-closure.json",
+      "canonical_packet": "packets/kp-009-cutover",
+      "prior_art_sources": 5,
+      "source_bindings": 15,
+      "preflight_receipt": {
+        "path": "packets/kp-009-cutover/evidence/preflight.json",
+        "sha256": "4a9649e4f3c75cf2abfac6aa5e2d08f883c7aa1910d9b6365f2b3ace394524ae"
+      },
+      "target_verifier": {
+        "path": "scripts/verify-s8-target.mjs",
+        "sha256": "d62fdee8384fc7b84684ebf0c1154975d8fc528ff72f90ca9fdee392aecef7b1"
+      },
+      "target_test": {
+        "path": "test/s8-target.test.mjs",
+        "sha256": "2cc57243c19feff8e4d3702c2567b589fb7e8d5497fae5b32ebdf9b23a9246a9"
+      },
+      "target_freeze_commit": null,
+      "github_remote_and_first_push": "pending",
+      "v1_archive_notice": "pending",
+      "v1_remote_archive": "pending",
+      "vault_default_switch": "pending",
+      "cutover_declaration": "pending",
+      "measurement_lane_signed": false,
+      "live_spend_authorized": false,
+      "s8_admitted": false,
+      "request_boundary": {
+        "model_requests": 0,
+        "provider_requests": 0,
+        "worker_requests": 0,
+        "docker_requests": 0,
+        "experiment_requests": 0,
+        "benchmark_requests": 0,
+        "live_omp_requests": 0,
+        "raw_http_requests": "unknown"
+      }
     }
   }
 }

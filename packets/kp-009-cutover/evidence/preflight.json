@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "kind": "phoenix-cutover-preflight-v1",
+  "recorded_at": "2026-07-17T12:36:31+02:00",
+  "github": {
+    "actor": "ACeliku",
+    "authenticated": true,
+    "cli_version": "2.68.1",
+    "token_scopes": [
+      "gist",
+      "read:org",
+      "repo",
+      "workflow"
+    ],
+    "ouroboros3_repository": "ACeliku/ouroboros3",
+    "ouroboros3_exists": false,
+    "v1_repository": "ACeliku/MythicPiPhoenix",
+    "v1_visibility": "PRIVATE",
+    "v1_private": true,
+    "v1_archived": false,
+    "v1_default_branch": "main",
+    "v1_permission": "ADMIN"
+  },
+  "local": {
+    "ouroboros3_head": "8c6eebc0d2bee1c1242c5796f628552a1e296d02",
+    "ouroboros3_clean": true,
+    "ouroboros3_remotes": 0,
+    "v1_head": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+    "v1_clean": true,
+    "v1_origin_main": "72f62751370a41383f22f6f3c24e945a5e23efbe",
+    "v1_ahead": 4,
+    "vault_script": {
+      "path": "C:/Users/armir/PhoenixVault/refresh-vault.ps1",
+      "sha256": "ab7a649b376753a93c9b52c8c6e6acbb3c1c7bab61028aff9bb9b435179f9871"
+    },
+    "vault_default_repo": "B:/MythiPiPhonenix"
+  },
+  "request_boundary": {
+    "model_requests": 0,
+    "provider_requests": 0,
+    "worker_requests": 0,
+    "docker_requests": 0,
+    "experiment_requests": 0,
+    "benchmark_requests": 0,
+    "live_omp_requests": 0,
+    "raw_http_requests": "unknown"
+  },
+  "receipt_hash": "c85fd0ed196ebffc18870b53e6589376b279513695b529386f4c9e67cb068672"
+}

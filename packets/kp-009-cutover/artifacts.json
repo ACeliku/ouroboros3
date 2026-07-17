@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "kp_id": "kp-009-cutover",
+  "artifacts": [
+    {
+      "artifact_id": "ART-009-001",
+      "kind": "source",
+      "path": "evidence/preflight.json",
+      "sha256": "4a9649e4f3c75cf2abfac6aa5e2d08f883c7aa1910d9b6365f2b3ace394524ae",
+      "immutable": true
+    }
+  ]
+}

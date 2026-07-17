@@ -1,0 +1,28 @@
+{
+  "atom_id": "GOAL-009-001",
+  "schema_version": 1,
+  "logical_key": "goal.bootstrap.s8-verified-cutover",
+  "type": "goal",
+  "kp_id": "kp-009-cutover",
+  "summary": "Complete the Phoenix bootstrap by making the independently verified Ouroboros3 volume active.",
+  "body": "The S8 cutover must establish a private remote and green CI, preserve v1 behind an exact final anchor and executable read-only boundary, switch the disposable PhoenixVault projection, and admit the active volume without authorizing E1-064 execution or spend.",
+  "status": "active",
+  "confidence": null,
+  "source_commit": "8c6eebc0d2bee1c1242c5796f628552a1e296d02",
+  "content_hash": "3f5a1b1c469e44e6c9c50aaf75c25cbe811a047fbb068fbdd7c0983eaa512e21",
+  "provenance": {
+    "kind": "owner",
+    "actor": "Gatekeeper",
+    "recorded_at": "2026-07-17T12:36:31+02:00",
+    "source_ref": "packets/kp-009-cutover/checkpoint.md#owner-authorization"
+  },
+  "source_artifacts": [
+    "ART-009-001"
+  ],
+  "relations": [],
+  "details": {
+    "slice": "S8",
+    "active_volume": "B:/ouroboros3",
+    "external_actions_owner_approved": true
+  }
+}

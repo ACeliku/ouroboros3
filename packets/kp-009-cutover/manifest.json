@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kp_id": "kp-009-cutover",
+  "atoms": [
+    {
+      "atom_id": "CONSTRAINT-009-001",
+      "path": "atoms/CONSTRAINT-009-001.json",
+      "content_hash": "c68e843075f80baad2a72969ce821ce5451156cb1f924b7581bfeba117d64be8"
+    },
+    {
+      "atom_id": "DECISION-009-001",
+      "path": "atoms/DECISION-009-001.json",
+      "content_hash": "35f5fc12c3ccb706c1823056561e54bbb6e5d5060bd825145c8e935f2cf04c4d"
+    },
+    {
+      "atom_id": "GOAL-009-001",
+      "path": "atoms/GOAL-009-001.json",
+      "content_hash": "3f5a1b1c469e44e6c9c50aaf75c25cbe811a047fbb068fbdd7c0983eaa512e21"
+    },
+    {
+      "atom_id": "INVARIANT-009-001",
+      "path": "atoms/INVARIANT-009-001.json",
+      "content_hash": "db0b2500a30f1b3d9fab5f03d429e650b987b7d35bf35e60623edf0cf32613a1"
+    }
+  ]
+}

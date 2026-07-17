@@ -1,0 +1,34 @@
+{
+  "atom_id": "DECISION-009-001",
+  "schema_version": 1,
+  "logical_key": "decision.archive.v1-executable-read-only",
+  "type": "decision",
+  "kp_id": "kp-009-cutover",
+  "summary": "Archive the v1 GitHub repository after its exact final notice anchor is pushed.",
+  "body": "A prose notice alone does not enforce the charter's write-frozen definition of done. The selected strategy pushes one forward-only ARCHIVE.md anchor to private origin/main and then uses GitHub repository archival as the executable remote read-only boundary.",
+  "status": "active",
+  "confidence": 1,
+  "source_commit": "8c6eebc0d2bee1c1242c5796f628552a1e296d02",
+  "content_hash": "35f5fc12c3ccb706c1823056561e54bbb6e5d5060bd825145c8e935f2cf04c4d",
+  "provenance": {
+    "kind": "repository",
+    "actor": "Sol",
+    "recorded_at": "2026-07-17T12:36:31+02:00",
+    "source_ref": "packets/kp-009-cutover/source-closure.json#adaptation_contract"
+  },
+  "source_artifacts": [
+    "ART-009-001"
+  ],
+  "relations": [
+    {
+      "type": "depends_on",
+      "target": "GOAL-009-001"
+    }
+  ],
+  "details": {
+    "repository": "ACeliku/MythicPiPhoenix",
+    "notice_path": "ARCHIVE.md",
+    "push_refspec": "main:main",
+    "remote_end_state": "archived"
+  }
+}

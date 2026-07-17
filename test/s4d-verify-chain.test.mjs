@@ -43,6 +43,23 @@ function hasS7Overlay() {
     && state.owner_gates?.e1_064_measurement_lane === 'pending';
 }
 
+function hasS8Overlay() {
+  const s8 = state.verification?.s8;
+  const admitted = s8?.status === 'pass';
+  const frozenOverlay = s8?.status === 'target-frozen' && hasS7Overlay();
+  const activeCutover = ['candidate-pass', 'pass'].includes(s8?.status)
+    && state.current_slice === 'S8' && state.slice_status === s8.status
+    && state.active_packet === 'packets/kp-009-cutover'
+    && state.verification?.s7?.status === 'pass'
+    && state.verification?.s7?.s7_admitted === true
+    && state.admitted_slices?.includes('S7');
+  return (frozenOverlay || activeCutover)
+    && s8?.canonical_packet === 'packets/kp-009-cutover'
+    && s8?.source_closure_ref === 'packets/kp-009-cutover/source-closure.json'
+    && s8?.s8_admitted === admitted
+    && state.admitted_slices?.includes('S8') === admitted;
+}
+
 test('S4d default verify chain has the frozen v2 order and exclusions', () => {
   const scripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts;
   const expected = [
@@ -79,6 +96,7 @@ test('S4d default verify chain has the frozen v2 order and exclusions', () => {
     && state.verification?.s6?.s6_admitted === false && !state.admitted_slices?.includes('S6')
     && blocker?.earliest_slice === 'S6' && blocker?.status === 'blocked-until-s6';
   const s6Successor = hasS6Successor();
+  const s8Overlay = hasS8Overlay();
   if (s6Preopen || s6Successor) {
     expected.splice(expected.indexOf('npm run verify:s5-target') + 1, 0, 'npm run verify:s6-freeze');
   }
@@ -87,6 +105,9 @@ test('S4d default verify chain has the frozen v2 order and exclusions', () => {
   }
   if (hasS7Overlay() && ['candidate-pass', 'pass'].includes(state.verification.s7.status)) {
     expected.splice(expected.indexOf('npm run verify:s6-target') + 1, 0, 'npm run verify:s7-target');
+  }
+  if (s8Overlay && ['candidate-pass', 'pass'].includes(state.verification.s8.status)) {
+    expected.splice(expected.indexOf('npm run verify:s5-target') + 1, 0, 'npm run verify:s8-target');
   }
   assert.deepEqual(scripts.verify.split(' && '), expected);
   assert.doesNotMatch(scripts.verify, /replay-(?:semantic-rubric|complete-cost)|projection:verify|verify-data-pipeline/);
@@ -109,9 +130,16 @@ test('S4d living corpus verifier advances only at exact atomized successors', ()
   const s6Materialized = s6Successor
     && ['candidate-pass', 'pass'].includes(state.verification.s6.status);
   const s7Overlay = hasS7Overlay();
+  const s8Overlay = hasS8Overlay();
   const s7Materialized = s7Overlay
     && ['candidate-pass', 'pass'].includes(state.verification.s7.status);
-  const expectedCorpus = s7Overlay
+  const expectedCorpus = s8Overlay
+    ? {
+      atomized_packets: 4,
+      atoms: ['candidate-pass', 'pass'].includes(state.verification.s8.status) ? 24 : 22,
+      artifacts: ['candidate-pass', 'pass'].includes(state.verification.s8.status) ? 11 : 8,
+    }
+    : s7Overlay
     ? { atomized_packets: 3, atoms: s7Materialized ? 18 : 16, artifacts: s7Materialized ? 7 : 4 }
     : s6Successor
     ? { atomized_packets: 2, atoms: s6Materialized ? 12 : 10, artifacts: s6Materialized ? 4 : 0 }

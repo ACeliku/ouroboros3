@@ -89,8 +89,25 @@ function hasS7Overlay(state) {
     && state.owner_gates?.e1_064_measurement_lane === 'pending';
 }
 
+function hasS8Overlay(state) {
+  const s8 = state.verification?.s8;
+  const admitted = s8?.status === 'pass';
+  const frozenOverlay = s8?.status === 'target-frozen' && hasS7Overlay(state);
+  const activeCutover = ['candidate-pass', 'pass'].includes(s8?.status)
+    && state?.current_slice === 'S8' && state?.slice_status === s8.status
+    && state?.active_packet === 'packets/kp-009-cutover'
+    && state?.verification?.s7?.status === 'pass'
+    && state?.verification?.s7?.s7_admitted === true
+    && state?.admitted_slices?.includes('S7');
+  return (frozenOverlay || activeCutover)
+    && s8?.canonical_packet === 'packets/kp-009-cutover'
+    && s8?.source_closure_ref === 'packets/kp-009-cutover/source-closure.json'
+    && s8?.s8_admitted === admitted
+    && state?.admitted_slices?.includes('S8') === admitted;
+}
+
 function hasS5KnowledgeTarget(state) {
-  return (hasS5Successor(state) || hasS6Successor(state))
+  return (hasS5Successor(state) || hasS6Successor(state) || hasS8Overlay(state))
     && ['candidate-pass', 'pass'].includes(state.verification?.s5?.status)
     && state.verification?.s4?.s4d?.s5_snapshot_available === true;
 }
@@ -226,9 +243,10 @@ export function validateS4dTargetDocuments(documents) {
 
   if (new Set(manifestPaths).size !== manifestPaths.length) errors.push('PORT-MANIFEST has duplicate target paths');
   const s5KnowledgeTarget = hasS5KnowledgeTarget(state);
-  const s6Materialized = hasS6Successor(state)
+  const s8Overlay = hasS8Overlay(state);
+  const s6Materialized = (hasS6Successor(state) || s8Overlay)
     && ['candidate-pass', 'pass'].includes(state.verification?.s6?.status);
-  const s7Materialized = hasS7Overlay(state)
+  const s7Materialized = (hasS7Overlay(state) || s8Overlay)
     && ['candidate-pass', 'pass'].includes(state.verification?.s7?.status);
   const expectedPortRows = s6Materialized ? EXPECTED_S6_PORT_ROWS
     : s5KnowledgeTarget ? EXPECTED_S5_PORT_ROWS : EXPECTED_PORT_ROWS;
@@ -306,8 +324,11 @@ export function validateS4dTargetDocuments(documents) {
     if (s6Materialized) {
       expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s6-freeze') + 1, 0, 'npm run verify:s6-target');
     }
-    if (s7Materialized) {
+    if (hasS7Overlay(state) && ['candidate-pass', 'pass'].includes(state.verification?.s7?.status)) {
       expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s6-target') + 1, 0, 'npm run verify:s7-target');
+    }
+    if (s8Overlay && ['candidate-pass', 'pass'].includes(state.verification?.s8?.status)) {
+      expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s5-target') + 1, 0, 'npm run verify:s8-target');
     }
   }
   if (scripts.verify !== expectedDefaultVerify.join(' && ')) errors.push('S4d default verify chain differs');

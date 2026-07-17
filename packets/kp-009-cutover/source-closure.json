@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "slice": "S8",
+  "milestone": "owner-gated-cutover",
+  "captured_on": "2026-07-17",
+  "source_commit": "8c6eebc0d2bee1c1242c5796f628552a1e296d02",
+  "authority": {
+    "charter_ref": "i-think-the-repository-typed-harbor.md#s8--cutover",
+    "owner_authorization_ref": "checkpoint.md#owner-authorization",
+    "scope": "Create and privately push the Ouroboros3 repository, publish and archive the v1 anchor, switch the PhoenixVault default, and declare the verified volume active without opening an E1-064 measurement lane."
+  },
+  "prior_art": [
+    {
+      "source": "GitHub CLI gh repo create manual",
+      "url": "https://cli.github.com/manual/gh_repo_create",
+      "disposition": "adopt",
+      "reason": "Use the documented non-interactive private repository creation path from an existing local source, but keep the first push as a separately validated main:main operation."
+    },
+    {
+      "source": "GitHub REST workflow-runs documentation",
+      "url": "https://docs.github.com/en/rest/actions/workflow-runs",
+      "disposition": "adapt",
+      "reason": "Bind the push workflow run by head SHA and require completed/success rather than treating a queued run as evidence."
+    },
+    {
+      "source": "Git push documentation",
+      "url": "https://git-scm.com/docs/git-push",
+      "disposition": "adopt",
+      "reason": "Use the explicit main:main refspec and prohibit force, deletion, matching, all-refs, and mirror semantics."
+    },
+    {
+      "source": "GitHub repository archival documentation",
+      "url": "https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories",
+      "disposition": "adopt",
+      "reason": "Archive v1 after its final anchor push so the remote is read-only for all users; a prose-only notice is insufficient enforcement."
+    },
+    {
+      "source": "PowerShell advanced parameter documentation",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_functions_advanced_parameters?view=powershell-7.5",
+      "disposition": "adapt",
+      "reason": "Retain the optional Repo parameter and change only its declared default before executing the disposable projection."
+    }
+  ],
+  "source_bindings": [
+    {
+      "path": "constitution.md",
+      "bytes": 10432,
+      "sha256": "979117e3d864905665c36929d1d90f343afc58a9cb3b503b5b0f6120fc45724d"
+    },
+    {
+      "path": "i-think-the-repository-typed-harbor.md",
+      "bytes": 31726,
+      "sha256": "362aba80be910eef9c3c89b6dc6d487965707fc56806c4f9474695bcae18d082"
+    },
+    {
+      "path": "STATE.json",
+      "bytes": 46122,
+      "sha256": "19e2c9c782f0b0bfdb433327f24f426c1e8d716128e9b24dbc402124ef0d5dd6"
+    },
+    {
+      "path": "archive.json",
+      "bytes": 1817,
+      "sha256": "b740e2e0311420c5001984b6b8fe5d293d3b3c391aa221a65b8103f96c62734d"
+    },
+    {
+      "path": "contracts/archive-ref.schema.json",
+      "bytes": 3686,
+      "sha256": "375ef727331eec7f1fc734e643384a86aed3fce734aae4139ecb1ee797edd972"
+    },
+    {
+      "path": "docs/owner-gates.md",
+      "bytes": 1108,
+      "sha256": "30e786f9289132f5291df30a78b669da0011267b6bf767a9f9e00156b21fbc11"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "bytes": 3782,
+      "sha256": "194ae55611f313fe5452cc7f6fd5b9769f588d18e9e03645073d975e610a1834"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1289,
+      "sha256": "146c42b0b980d7eb170ef12cf460dbc151ad1d9a61960cc8739df8784a4b121c"
+    },
+    {
+      "path": "package.json",
+      "bytes": 10591,
+      "sha256": "f3eb474e7909d242a3e7137d69a56479e55965a8a42b142973278af336f6c797"
+    },
+    {
+      "path": "scripts/verify-s6-target.mjs",
+      "bytes": 25872,
+      "sha256": "b73ef2f0b3692792f4e54bd9c9102a83aaff252599646b70d02afb77ece32f06"
+    },
+    {
+      "path": "test/s6-target.test.mjs",
+      "bytes": 2885,
+      "sha256": "4dadb58386a41ab3a1d3bd644882e8a1a5c0ece2fa9b3d6199e8a1477866a609"
+    },
+    {
+      "path": "scripts/verify-s7-target.mjs",
+      "bytes": 20840,
+      "sha256": "e1efd5603f6d09d105934fb5f1025246d8a3ffee0bdeface8481675da7a4544c"
+    },
+    {
+      "path": "test/s7-target.test.mjs",
+      "bytes": 4450,
+      "sha256": "e3b491b954a3fa8551503449b6e32462f33d149d4af76add7495e2ea8de48f92"
+    },
+    {
+      "path": "packets/kp-008-e1-064-campaign-rebind/source-closure.json",
+      "bytes": 7170,
+      "sha256": "a763aad1f1eeedb132b15c87a964c1d349e1fc2defbfc65ee80be468be289105"
+    },
+    {
+      "path": "packets/kp-008-e1-064-campaign-rebind/SEAL.json",
+      "bytes": 3030,
+      "sha256": "4bdab6ddaf3cab2beaad4e079f10b3c6c071ed131cd13513920d853c992ffcaa"
+    }
+  ],
+  "preflight_receipt": {
+    "path": "packets/kp-009-cutover/evidence/preflight.json",
+    "sha256": "4a9649e4f3c75cf2abfac6aa5e2d08f883c7aa1910d9b6365f2b3ace394524ae"
+  },
+  "adaptation_contract": {
+    "tier": "THINK",
+    "selected_strategy": "forward-only-private-cutover-with-executable-v1-archive",
+    "active_repository": "https://github.com/ACeliku/ouroboros3",
+    "active_branch": "main",
+    "required_visibility": "PRIVATE",
+    "first_push_refspec": "main:main",
+    "v1_repository": "https://github.com/ACeliku/MythicPiPhoenix",
+    "v1_anchor_parent": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+    "v1_notice_path": "ARCHIVE.md",
+    "v1_remote_end_state": "archived",
+    "archive_binding_strategy": "retain archive_commit as imported source and add a final_anchor binding",
+    "vault_script": "C:/Users/armir/PhoenixVault/refresh-vault.ps1",
+    "vault_default_before": "B:/MythiPiPhonenix",
+    "vault_default_after": "B:/ouroboros3",
+    "historical_s7_transition": "replace current-tree S7 target invocation with S8 verification while preserving and checking the frozen S7 verifier/test bytes against Git history",
+    "claude_session_memory": "unavailable-no-admitted-connector",
+    "measurement_lane_transition": "none",
+    "live_spend_transition": "none"
+  },
+  "target_documents": [
+    "archive.json",
+    "contracts/archive-ref.schema.json",
+    "docs/cutover.md",
+    "docs/owner-gates.md",
+    "docs/roadmap.md",
+    "README.md",
+    "STATE.json",
+    "package.json",
+    "scripts/run-s8-tests.mjs",
+    "packets/kp-009-cutover/evidence/cutover-receipt.json",
+    "packets/kp-009-cutover/evidence/document-bindings/archive-binding.json",
+    "packets/kp-009-cutover/evidence/document-bindings/cutover-declaration.json"
+  ],
+  "external_targets": [
+    "B:/MythiPiPhonenix/ARCHIVE.md",
+    "C:/Users/armir/PhoenixVault/refresh-vault.ps1",
+    "github:ACeliku/ouroboros3",
+    "github:ACeliku/MythicPiPhoenix"
+  ],
+  "verifier_contract": {
+    "target": "scripts/verify-s8-target.mjs",
+    "target_sha256": "d62fdee8384fc7b84684ebf0c1154975d8fc528ff72f90ca9fdee392aecef7b1",
+    "test": "test/s8-target.test.mjs",
+    "verifier_tests_sha256": "2cc57243c19feff8e4d3702c2567b589fb7e8d5497fae5b32ebdf9b23a9246a9",
+    "hard_gates": [
+      "private Ouroboros3 origin with explicit main:main first push and successful matching CI",
+      "exact v1 archive notice anchor pushed before GitHub repository archival",
+      "PhoenixVault default and generated projection switched to B:/ouroboros3",
+      "S8 canonical admission and owner-visible cutover declaration",
+      "E1-064 lane and live-spend gates remain pending with zero model/provider/worker requests"
+    ],
+    "forbidden_moves": [
+      "force push",
+      "delete push",
+      "mirror push",
+      "history rewrite",
+      "public repository creation",
+      "measurement-lane signature",
+      "live model or provider request",
+      "mutation of frozen S7 verifier or test bytes"
+    ]
+  },
+  "request_boundary": {
+    "model_requests": 0,
+    "provider_requests": 0,
+    "worker_requests": 0,
+    "docker_requests": 0,
+    "experiment_requests": 0,
+    "benchmark_requests": 0,
+    "live_omp_requests": 0,
+    "raw_http_requests": "unknown"
+  }
+}

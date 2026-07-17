@@ -1,0 +1,40 @@
+{
+  "atom_id": "CONSTRAINT-009-001",
+  "schema_version": 1,
+  "logical_key": "constraint.cutover.forward-only-private-receipted",
+  "type": "constraint",
+  "kp_id": "kp-009-cutover",
+  "summary": "Every S8 external transition is private, forward-only, and receipt-bound.",
+  "body": "Only explicit main:main pushes to private origin are admissible. Force, delete, mirror, history rewrite, public creation, unobserved CI, prose-only archival, and unverified projection changes fail closed.",
+  "status": "active",
+  "confidence": 1,
+  "source_commit": "8c6eebc0d2bee1c1242c5796f628552a1e296d02",
+  "content_hash": "c68e843075f80baad2a72969ce821ce5451156cb1f924b7581bfeba117d64be8",
+  "provenance": {
+    "kind": "repository",
+    "actor": "Sol",
+    "recorded_at": "2026-07-17T12:36:31+02:00",
+    "source_ref": "packets/kp-009-cutover/source-closure.json#verifier_contract"
+  },
+  "source_artifacts": [
+    "ART-009-001"
+  ],
+  "relations": [
+    {
+      "type": "depends_on",
+      "target": "DECISION-009-001"
+    },
+    {
+      "type": "depends_on",
+      "target": "INVARIANT-009-001"
+    }
+  ],
+  "details": {
+    "required_visibility": "PRIVATE",
+    "allowed_remote": "origin",
+    "allowed_refspec": "main:main",
+    "force": false,
+    "delete": false,
+    "mirror": false
+  }
+}

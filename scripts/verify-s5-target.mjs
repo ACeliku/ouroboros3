@@ -160,6 +160,25 @@ function hasS7Overlay(state) {
     && state.owner_gates?.e1_064_measurement_lane === 'pending';
 }
 
+function hasS8Overlay(state) {
+  const s8 = state?.verification?.s8;
+  const admitted = s8?.status === 'pass';
+  const frozenOverlay = s8?.status === 'target-frozen' && hasS7Overlay(state);
+  const activeCutover = ['candidate-pass', 'pass'].includes(s8?.status)
+    && state?.current_slice === 'S8' && state?.slice_status === s8.status
+    && state?.active_packet === 'packets/kp-009-cutover'
+    && state?.verification?.s7?.status === 'pass'
+    && state?.verification?.s7?.s7_admitted === true
+    && state?.admitted_slices?.includes('S7');
+  return (frozenOverlay || activeCutover)
+    && s8?.canonical_packet === 'packets/kp-009-cutover'
+    && s8?.source_closure_ref === 'packets/kp-009-cutover/source-closure.json'
+    && s8?.s8_admitted === admitted
+    && state?.admitted_slices?.includes('S8') === admitted
+    && s8?.measurement_lane_signed === false
+    && s8?.live_spend_authorized === false;
+}
+
 function testCount(bytes) {
   return bytes ? (bytes.toString('utf8').match(/(?:^|\n)test\s*\(/g) || []).length : 0;
 }
@@ -212,9 +231,12 @@ export function validateS5TargetDocuments(documents, { sourceEvidence = null } =
   errors.push(...validateS5ClosureDocument(archive, closure, { sourceEvidence }).errors);
 
   const s6Successor = hasS6Successor(state);
-  const s6Materialized = s6Successor && ['candidate-pass', 'pass'].includes(state.verification.s6.status);
   const s7Overlay = hasS7Overlay(state);
-  const s7Materialized = s7Overlay && ['candidate-pass', 'pass'].includes(state.verification.s7.status);
+  const s8Overlay = hasS8Overlay(state);
+  const s6Materialized = (s6Successor || s8Overlay)
+    && ['candidate-pass', 'pass'].includes(state.verification.s6.status);
+  const s7Materialized = (s7Overlay || s8Overlay)
+    && ['candidate-pass', 'pass'].includes(state.verification.s7.status);
   const portRows = s6Materialized ? expectedS6PortRows : expectedPortRows;
   const portByteRows = s6Materialized ? expectedS6PortByteRows : expectedPortByteRows;
   const portAdaptedRows = s6Materialized ? expectedS6PortAdaptedRows : expectedPortAdaptedRows;
@@ -251,10 +273,10 @@ export function validateS5TargetDocuments(documents, { sourceEvidence = null } =
   const complete = packet?.status === 'complete'
     && state?.verification?.s5?.status === 'pass' && state?.verification?.s5?.s5_admitted === true
     && state?.admitted_slices?.includes('S5')
-    && ((state?.current_slice === 'S5' && state?.slice_status === 'pass') || s6Successor);
+    && ((state?.current_slice === 'S5' && state?.slice_status === 'pass') || s6Successor || s8Overlay);
   if (!candidate && !complete) errors.push('S5 target lifecycle differs');
   const s5Current = state?.current_slice === 'S5' && state?.active_packet === packetPath;
-  if ((!s5Current && !s6Successor)
+  if ((!s5Current && !s6Successor && !s8Overlay)
       || state?.next_experiment_id !== 'E1-064') errors.push('STATE S5 target identity differs');
   if (packet?.schema_version !== 1 || packet?.kp_id !== 'kp-000-ouroboros-foundation' || packet?.active_slice !== 'S5'
       || packet?.source_commit !== freezeCommit || packet?.artifact_registry !== 'artifacts.json'
@@ -415,12 +437,19 @@ export async function verifyS5Target(root, { sourceBound = false } = {}) {
   try {
     const corpus = await loadKnowledgeCorpus(path.join(root, 'packets'));
     const s6Successor = hasS6Successor(documents.state);
-    const s6Materialized = s6Successor
-      && ['candidate-pass', 'pass'].includes(documents.state.verification.s6.status);
     const s7Overlay = hasS7Overlay(documents.state);
-    const s7Materialized = s7Overlay
+    const s8Overlay = hasS8Overlay(documents.state);
+    const s6Materialized = (s6Successor || s8Overlay)
+      && ['candidate-pass', 'pass'].includes(documents.state.verification.s6.status);
+    const s7Materialized = (s7Overlay || s8Overlay)
       && ['candidate-pass', 'pass'].includes(documents.state.verification.s7.status);
-    const expectedCorpus = s7Overlay
+    const expectedCorpus = s8Overlay
+      ? {
+        packets: 4,
+        atoms: ['candidate-pass', 'pass'].includes(documents.state.verification.s8.status) ? 24 : 22,
+        artifacts: ['candidate-pass', 'pass'].includes(documents.state.verification.s8.status) ? 11 : 8,
+      }
+      : s7Overlay
       ? { packets: 3, atoms: s7Materialized ? 18 : 16, artifacts: s7Materialized ? 7 : 4 }
       : s6Successor
       ? { packets: 2, atoms: s6Materialized ? 12 : 10, artifacts: s6Materialized ? 4 : 0 }

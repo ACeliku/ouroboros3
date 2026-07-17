@@ -507,3 +507,15 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2/receipts/scikit-learn__scikit-learn-14983.json` | S6 admitted scikit-learn sanitizer receipt | current |
 | `packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2/receipts/sphinx-doc__sphinx-7985.json` | S6 admitted Sphinx sanitizer receipt | current |
 | `packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2/receipts/sympy__sympy-13647.json` | S6 admitted SymPy sanitizer receipt | current |
+| `packets/kp-009-cutover/artifacts.json` | S8 cutover artifact registry | current |
+| `packets/kp-009-cutover/atoms/CONSTRAINT-009-001.json` | S8 forward-only private cutover constraint | current |
+| `packets/kp-009-cutover/atoms/DECISION-009-001.json` | S8 executable v1 archive decision | current |
+| `packets/kp-009-cutover/atoms/GOAL-009-001.json` | S8 verified cutover goal | current |
+| `packets/kp-009-cutover/atoms/INVARIANT-009-001.json` | S8 no-spend-authority invariant | current |
+| `packets/kp-009-cutover/checkpoint.md` | S8 localization, verifier, and claims record | current |
+| `packets/kp-009-cutover/evidence/preflight.json` | S8 immutable external-action preflight | current |
+| `packets/kp-009-cutover/manifest.json` | S8 atom manifest | current |
+| `packets/kp-009-cutover/packet.json` | S8 cutover packet index | current |
+| `packets/kp-009-cutover/source-closure.json` | S8 frozen source and external-action contract | current |
+| `scripts/verify-s8-target.mjs` | S8 cutover source, target, and live verifier | current |
+| `test/s8-target.test.mjs` | S8 hostile cutover target tests | current |
