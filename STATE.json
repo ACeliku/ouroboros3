@@ -44,6 +44,10 @@
       "path": "packets/kp-007-phase-c-sanitizer-repair/source-closure.json",
       "sha256": "d8f4af40ebabbb96d24e0372b5224d64aa75260e61665a098e35aa94833a44c9"
     },
+    "s7_source_closure": {
+      "path": "packets/kp-008-e1-064-campaign-rebind/source-closure.json",
+      "sha256": "a763aad1f1eeedb132b15c87a964c1d349e1fc2defbfc65ee80be468be289105"
+    },
     "adaptive_driver_role": {
       "path": "registry/adaptive-driver-role.md",
       "sha256": "432bdb329bef87d47ed96d0fdeef1735fd0625c9e012060524b2e4ebad925a69"
@@ -151,6 +155,7 @@
     "build_charter": "approved",
     "phase_c_blocked_port": "approved",
     "s1_constitution": "approved",
+    "s7_campaign_rebind_review": "approved",
     "github_remote_and_first_push": "pending",
     "e1_064_measurement_lane": "pending",
     "v1_archive_notice": "pending",
@@ -1049,6 +1054,32 @@
       },
       "s6_admitted": true,
       "zero_model_provider_worker_experiment_benchmark_live_omp_requests": true
+    },
+    "s7": {
+      "status": "target-frozen",
+      "source_commit": "4afff25bc7b4085e37ec6e868f46ab13b5301e75",
+      "source_closure_ref": "packets/kp-008-e1-064-campaign-rebind/source-closure.json",
+      "canonical_packet": "packets/kp-008-e1-064-campaign-rebind",
+      "source_inputs": 14,
+      "archive_inputs": 1,
+      "external_primary_sources": 4,
+      "planned_donors": 20,
+      "planned_plumbing_requests": 28,
+      "planned_main_recipient_requests": 60,
+      "planned_max_model_requests": 108,
+      "owner_review": "approved-plan",
+      "measurement_lane_signed": false,
+      "zero_request_boundary": true,
+      "target_verifier": {
+        "path": "scripts/verify-s7-target.mjs",
+        "sha256": "e1efd5603f6d09d105934fb5f1025246d8a3ffee0bdeface8481675da7a4544c"
+      },
+      "target_test": {
+        "path": "test/s7-target.test.mjs",
+        "sha256": "e3b491b954a3fa8551503449b6e32462f33d149d4af76add7495e2ea8de48f92"
+      },
+      "s7_admitted": false,
+      "zero_model_provider_worker_docker_experiment_benchmark_live_omp_requests": true
     }
   }
 }

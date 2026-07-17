@@ -1,0 +1,32 @@
+{
+  "atom_id": "DECISION-008-001",
+  "schema_version": 1,
+  "logical_key": "decision.campaign.unsigned-lane-registry",
+  "type": "decision",
+  "kp_id": "kp-008-e1-064-campaign-rebind",
+  "summary": "Keep the S7 measurement-lane registry empty until an owner signs a fully hash-bound lane.",
+  "body": "The experiment record may name planned routes and campaign counts, but protocol and verifier digests, lane identity, spend cap, registration time, observation, and owner signature remain null or absent. S7 authorizes no execution.",
+  "status": "active",
+  "confidence": 1,
+  "source_commit": "4afff25bc7b4085e37ec6e868f46ab13b5301e75",
+  "content_hash": "31b97f5f181908703b2434ad049db5fa7c76502816506984c075fc94f3158251",
+  "provenance": {
+    "kind": "repository",
+    "actor": "Sol",
+    "recorded_at": "2026-07-17T11:34:31+02:00",
+    "source_ref": "packets/kp-008-e1-064-campaign-rebind/source-closure.json#adaptation_contract"
+  },
+  "source_artifacts": [],
+  "relations": [
+    {
+      "type": "supports",
+      "target": "GOAL-008-001"
+    }
+  ],
+  "details": {
+    "lane_registry": "registry/measurement-lanes.json",
+    "admitted_lanes": 0,
+    "owner_signature": null,
+    "spend_cap_usd": null
+  }
+}

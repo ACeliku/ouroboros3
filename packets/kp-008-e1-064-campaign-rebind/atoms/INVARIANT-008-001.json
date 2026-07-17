@@ -1,0 +1,43 @@
+{
+  "atom_id": "INVARIANT-008-001",
+  "schema_version": 1,
+  "logical_key": "invariant.campaign.task-blocked-three-arm-integrity",
+  "type": "invariant",
+  "kp_id": "kp-008-e1-064-campaign-rebind",
+  "summary": "Task is the independent unit and every main task retains null, crossed, and matched recipient arms.",
+  "body": "Generate and seal one schema-valid Luna-medium phoenix_scout artifact for each of 20 frozen main tasks before recipient outcomes. Derange crossed artifacts reward-blind within domain. Execute all eligible arms serially with continuation based only on integrity, never reward.",
+  "status": "active",
+  "confidence": 1,
+  "source_commit": "4afff25bc7b4085e37ec6e868f46ab13b5301e75",
+  "content_hash": "eaf7c2b9f3ce1c2a3708520eb39bb187dab4b9ae8d57f86b1bc1a331c3fc3386",
+  "provenance": {
+    "kind": "repository",
+    "actor": "Sol",
+    "recorded_at": "2026-07-17T11:34:32+02:00",
+    "source_ref": "packets/kp-008-e1-064-campaign-rebind/source-closure.json#campaign_boundary"
+  },
+  "source_artifacts": [],
+  "relations": [
+    {
+      "type": "depends_on",
+      "target": "DECISION-008-001"
+    },
+    {
+      "type": "supports",
+      "target": "GOAL-008-001"
+    }
+  ],
+  "details": {
+    "independent_unit": "task",
+    "domains": 2,
+    "main_tasks_per_domain": 10,
+    "donor_artifacts": 20,
+    "main_recipient_runs": 60,
+    "conditions": [
+      "null",
+      "crossed",
+      "matched"
+    ],
+    "continuation_basis": "integrity_only"
+  }
+}

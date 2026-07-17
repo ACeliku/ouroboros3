@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kp_id": "kp-008-e1-064-campaign-rebind",
+  "atoms": [
+    {
+      "atom_id": "CONSTRAINT-008-001",
+      "path": "atoms/CONSTRAINT-008-001.json",
+      "content_hash": "d12a06669ef9e75febf564ef2721ba06dd05f3aea226e3a9bfaf8916e677fda2"
+    },
+    {
+      "atom_id": "DECISION-008-001",
+      "path": "atoms/DECISION-008-001.json",
+      "content_hash": "31b97f5f181908703b2434ad049db5fa7c76502816506984c075fc94f3158251"
+    },
+    {
+      "atom_id": "GOAL-008-001",
+      "path": "atoms/GOAL-008-001.json",
+      "content_hash": "2af47c663eb54f046a4b9e3ee7e643ca8777c273149ba16a910e424d6d35d50c"
+    },
+    {
+      "atom_id": "INVARIANT-008-001",
+      "path": "atoms/INVARIANT-008-001.json",
+      "content_hash": "eaf7c2b9f3ce1c2a3708520eb39bb187dab4b9ae8d57f86b1bc1a331c3fc3386"
+    }
+  ]
+}

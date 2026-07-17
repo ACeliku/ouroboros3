@@ -30,6 +30,19 @@ function hasS6Successor() {
     && blocker?.earliest_slice === 'S6' && blocker?.status === expectedBlocker;
 }
 
+function hasS7Overlay() {
+  const s7 = state.verification?.s7;
+  const admitted = s7?.status === 'pass';
+  return hasS6Successor() && state.verification?.s6?.status === 'pass'
+    && s7?.canonical_packet === 'packets/kp-008-e1-064-campaign-rebind'
+    && s7?.source_closure_ref === 'packets/kp-008-e1-064-campaign-rebind/source-closure.json'
+    && ['target-frozen', 'candidate-pass', 'pass'].includes(s7?.status)
+    && s7?.s7_admitted === admitted
+    && state.admitted_slices?.includes('S7') === admitted
+    && state.owner_gates?.s7_campaign_rebind_review === 'approved'
+    && state.owner_gates?.e1_064_measurement_lane === 'pending';
+}
+
 test('S4d default verify chain has the frozen v2 order and exclusions', () => {
   const scripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts;
   const expected = [
@@ -92,7 +105,12 @@ test('S4d living corpus verifier advances only at exact atomized successors', ()
   const s6Successor = hasS6Successor();
   const s6Materialized = s6Successor
     && ['candidate-pass', 'pass'].includes(state.verification.s6.status);
-  const expectedCorpus = s6Successor
+  const s7Overlay = hasS7Overlay();
+  const s7Materialized = s7Overlay
+    && ['candidate-pass', 'pass'].includes(state.verification.s7.status);
+  const expectedCorpus = s7Overlay
+    ? { atomized_packets: 3, atoms: s7Materialized ? 18 : 16, artifacts: s7Materialized ? 7 : 4 }
+    : s6Successor
     ? { atomized_packets: 2, atoms: s6Materialized ? 12 : 10, artifacts: s6Materialized ? 4 : 0 }
     : ['candidate-pass', 'pass'].includes(state.verification?.s5?.status)
       ? { atomized_packets: 1, atoms: 6, artifacts: 0 }

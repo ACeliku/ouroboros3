@@ -1,0 +1,39 @@
+{
+  "atom_id": "CONSTRAINT-008-001",
+  "schema_version": 1,
+  "logical_key": "constraint.campaign.zero-request-until-signed",
+  "type": "constraint",
+  "kp_id": "kp-008-e1-064-campaign-rebind",
+  "summary": "S7 remains zero-request and cannot create spend or execution authority.",
+  "body": "No model, provider, worker, Docker, experiment, benchmark, or live OMP request may occur. The lane registry remains empty, registry/frozen.json remains empty, and all S8 external-action gates remain pending.",
+  "status": "active",
+  "confidence": 1,
+  "source_commit": "4afff25bc7b4085e37ec6e868f46ab13b5301e75",
+  "content_hash": "d12a06669ef9e75febf564ef2721ba06dd05f3aea226e3a9bfaf8916e677fda2",
+  "provenance": {
+    "kind": "repository",
+    "actor": "Sol",
+    "recorded_at": "2026-07-17T11:34:33+02:00",
+    "source_ref": "i-think-the-repository-typed-harbor.md#s7--campaign-rebind-docs-only-zero-requests"
+  },
+  "source_artifacts": [],
+  "relations": [
+    {
+      "type": "depends_on",
+      "target": "DECISION-008-001"
+    },
+    {
+      "type": "supports",
+      "target": "GOAL-008-001"
+    }
+  ],
+  "details": {
+    "model_requests": 0,
+    "provider_requests": 0,
+    "worker_requests": 0,
+    "docker_requests": 0,
+    "experiment_requests": 0,
+    "benchmark_requests": 0,
+    "live_omp_requests": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "atom_id": "GOAL-008-001",
+  "schema_version": 1,
+  "logical_key": "goal.campaign.e1-064-rebind",
+  "type": "goal",
+  "kp_id": "kp-008-e1-064-campaign-rebind",
+  "summary": "Rebind the approved D+E Q0 campaign as an unsigned, schema-valid, zero-request experiment skeleton.",
+  "body": "Preserve the frozen two-domain task substrate, 20-artifact donor bank, three-arm Sol-medium screen, Luna-medium plumbing boundary, contrast order, integrity-only continuation, and prespecified F1/F2/F3 branches without opening a measurement lane.",
+  "status": "active",
+  "confidence": null,
+  "source_commit": "4afff25bc7b4085e37ec6e868f46ab13b5301e75",
+  "content_hash": "2af47c663eb54f046a4b9e3ee7e643ca8777c273149ba16a910e424d6d35d50c",
+  "provenance": {
+    "kind": "owner",
+    "actor": "Gatekeeper",
+    "recorded_at": "2026-07-17T11:34:30+02:00",
+    "source_ref": "owner-session:2026-07-17/s7-plan-approved"
+  },
+  "source_artifacts": [],
+  "relations": [],
+  "details": {
+    "experiment_id": "E1-064",
+    "primary_question": "Q0",
+    "owner_review_scope": "plan-and-zero-request-skeleton",
+    "measurement_lane_signed": false
+  }
+}

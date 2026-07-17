@@ -63,6 +63,17 @@ backtick-delimited path in the table is a required repository-relative path.
 | `draft papers/paper_claim_audit.md` | Byte-bound paper claim-audit record | current |
 | `draft papers/transfer_signatures_v0_2.md` | Byte-bound draft with claim status preserved | current |
 | `experiments/README.md` | Append-only experiment ledger boundary and E1-064 reservation | current |
+| `packets/kp-008-e1-064-campaign-rebind/artifacts.json` | S7 empty target-freeze artifact registry | current |
+| `packets/kp-008-e1-064-campaign-rebind/atoms/CONSTRAINT-008-001.json` | S7 zero-request-until-signature constraint | current |
+| `packets/kp-008-e1-064-campaign-rebind/atoms/DECISION-008-001.json` | S7 unsigned-lane-registry decision | current |
+| `packets/kp-008-e1-064-campaign-rebind/atoms/GOAL-008-001.json` | S7 campaign-rebind goal | current |
+| `packets/kp-008-e1-064-campaign-rebind/atoms/INVARIANT-008-001.json` | S7 task-blocked three-arm invariant | current |
+| `packets/kp-008-e1-064-campaign-rebind/checkpoint.md` | S7 frozen reasoning and CLAIMS/EVIDENCE checkpoint | current |
+| `packets/kp-008-e1-064-campaign-rebind/manifest.json` | S7 target-freeze atom manifest | current |
+| `packets/kp-008-e1-064-campaign-rebind/packet.json` | S7 unsigned campaign-rebind packet metadata | current |
+| `packets/kp-008-e1-064-campaign-rebind/source-closure.json` | S7 campaign source and prior-art closure | current |
+| `scripts/verify-s7-target.mjs` | Frozen S7 source and target verifier | current |
+| `test/s7-target.test.mjs` | Frozen S7 hostile target-verifier tests | current |
 | `fixtures/kp-000-closure-integrity/expected.json` | Byte-bound closure-integrity expected outcome | current |
 | `fixtures/kp-000-closure-integrity/manifest.json` | Byte-bound closure-integrity fixture manifest | current |
 | `fixtures/kp-000-closure-integrity/source/claims.json` | Byte-bound closure-integrity claim source | current |

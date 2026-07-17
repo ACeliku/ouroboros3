@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kp_id": "kp-008-e1-064-campaign-rebind",
+  "title": "E1-064 Campaign Rebind",
+  "tier": "THINK",
+  "status": "active",
+  "objective": "Rebind the approved D+E Q0 campaign as a schema-valid, unsigned, zero-request experiment skeleton without opening a measurement lane or changing the frozen task substrate.",
+  "created_at": "2026-07-17T11:34:23+02:00",
+  "updated_at": "2026-07-17T11:34:33+02:00",
+  "source_commit": "4afff25bc7b4085e37ec6e868f46ab13b5301e75",
+  "authority_ref": "../../i-think-the-repository-typed-harbor.md#s7--campaign-rebind-docs-only-zero-requests",
+  "active_slice": "S7",
+  "completed_slices": [],
+  "next_slice": "S7",
+  "previous_packet_ref": "../kp-007-phase-c-sanitizer-repair/packet.json",
+  "source_closure_ref": "source-closure.json",
+  "activation_mode": "unsigned-docs-overlay",
+  "atom_format": "atoms/*.json",
+  "artifact_registry": "artifacts.json",
+  "atom_schema": {
+    "version": 1,
+    "ref": "contracts/atom.schema.json",
+    "sha256": "28eb7f2837cd1fd6d9fea2ba3adbb6a588c18406c544a66bbbf74df30310be84"
+  },
+  "closure_sha256": null,
+  "summary_ref": "SUMMARY.md"
+}

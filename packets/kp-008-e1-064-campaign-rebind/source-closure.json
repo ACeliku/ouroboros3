@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "kind": "s7-campaign-rebind-source-closure-v1",
+  "closure_id": "s7-campaign-rebind-source-closure-v1",
+  "source_commit": "4afff25bc7b4085e37ec6e868f46ab13b5301e75",
+  "created_at": "2026-07-17T11:34:23+02:00",
+  "authority_ref": "i-think-the-repository-typed-harbor.md#s7--campaign-rebind-docs-only-zero-requests",
+  "inputs": [
+    {
+      "path": "constitution.md",
+      "bytes": 10432,
+      "sha256": "979117e3d864905665c36929d1d90f343afc58a9cb3b503b5b0f6120fc45724d"
+    },
+    {
+      "path": "i-think-the-repository-typed-harbor.md",
+      "bytes": 31726,
+      "sha256": "362aba80be910eef9c3c89b6dc6d487965707fc56806c4f9474695bcae18d082"
+    },
+    {
+      "path": "QUESTIONS.md",
+      "bytes": 4629,
+      "sha256": "7090e0daf58d9c37af9d50a7a929554bfedd6f5d945ad23fe89cd57f4abbfc40"
+    },
+    {
+      "path": "contracts/experiment-record.schema.json",
+      "bytes": 4446,
+      "sha256": "03c0d39a94a0f9f32fa8ffa4c9826dc994c86656f77a7ab4b62b1119335be277"
+    },
+    {
+      "path": "contracts/measurement-lane.schema.json",
+      "bytes": 3591,
+      "sha256": "6fcf38627f7da32939f0eeb284608756cc53e8f6739667d061f4086948cac8e6"
+    },
+    {
+      "path": "docs/design/artifact-transfer.md",
+      "bytes": 11308,
+      "sha256": "640f7d007d3011ca56485d586bdf78edeac72a72cf05db8b9f6fcbe126120d9a"
+    },
+    {
+      "path": "registry/artifact-recipient-role-v1.md",
+      "bytes": 1891,
+      "sha256": "579b1f4b90267a9f79384ab673abe501f6f40f01ab2963335c9fad2aba18cec1"
+    },
+    {
+      "path": "registry/artifact-recipient-runtime-policy-v1.json",
+      "bytes": 1506,
+      "sha256": "8cf546cb37fee1a7d7c79354e99a3bc9d032200c16ad5f2d205bdfd8713d1485"
+    },
+    {
+      "path": "registry/frozen.json",
+      "bytes": 81,
+      "sha256": "5c1b4ef5217c7eb09c73c3776bc9bb2363c15a861de737509f4963715ea7c2a1"
+    },
+    {
+      "path": "packets/kp-007-phase-c-sanitizer-repair/evidence/task-substrate-v1/manifest.json",
+      "bytes": 1896,
+      "sha256": "feb9207e1219374753fe33798b0cf9140519f38fe621c348de554ec0d525be8a"
+    },
+    {
+      "path": "packets/kp-007-phase-c-sanitizer-repair/evidence/task-substrate-v1/swe-slice.json",
+      "bytes": 36547,
+      "sha256": "a3d1114426fc2f024d597359c39ed49ac331ab9ec788355b9fc80a90e4ecf776"
+    },
+    {
+      "path": "packets/kp-007-phase-c-sanitizer-repair/evidence/task-substrate-v1/tb-slice.json",
+      "bytes": 16389,
+      "sha256": "8cbb95c62c9996934a02969be090265c13e58cb848ed287620a5b4271f212ceb"
+    },
+    {
+      "path": "packets/kp-007-phase-c-sanitizer-repair/evidence/task-substrate-v1/recipient-route-census.json",
+      "bytes": 4851,
+      "sha256": "f1eaea961d489af37e24162fe4559fd204ca1bc698591b8af88e4620c6798efb"
+    },
+    {
+      "path": "packets/kp-000-ouroboros-foundation/checkpoint.md",
+      "bytes": 52784,
+      "sha256": "1606d59e4addd251866c43a0a1d1023bd945dbb99642e706952234583a49fb4b"
+    }
+  ],
+  "archive_inputs": [
+    {
+      "archive_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+      "path": "knowledge-packets/kp-002-delegation-economics/design/e1-054-artifact-transfer-calibration-amendment-proposal.md",
+      "bytes": 10136,
+      "sha256": "d7a0e8651b361ec6da9f78ae1a8f7773e25d0c150cb37ebd41e1d5f53f5233b0",
+      "disposition": "adapt",
+      "application": "Retain integrity-only continuation, serial arms, reward-blind crossed assignment, and explicit stop boundaries while retiring the four-task calibration scope in favor of E1-064."
+    }
+  ],
+  "prior_art": [
+    {
+      "url": "https://json-schema.org/draft/2020-12",
+      "authority": "JSON Schema",
+      "accessed_on": "2026-07-17",
+      "disposition": "adopt",
+      "application": "Validate the embedded experiment object and keep unsupported schema semantics out of the executable acceptance boundary."
+    },
+    {
+      "url": "https://help.osf.io/article/330-welcome-to-registrations",
+      "authority": "Center for Open Science",
+      "accessed_on": "2026-07-17",
+      "disposition": "adapt",
+      "application": "Separate an editable draft from the later owner-signed immutable freeze and require preregistration before outcome collection."
+    },
+    {
+      "url": "https://www.itl.nist.gov/div898/handbook/pri/section3/pri332.htm",
+      "authority": "NIST",
+      "accessed_on": "2026-07-17",
+      "disposition": "adapt",
+      "application": "Treat task as a block and compare all three context conditions within each fixed recipient/task block."
+    },
+    {
+      "url": "https://www.fda.gov/media/78495/download",
+      "authority": "U.S. Food and Drug Administration",
+      "accessed_on": "2026-07-17",
+      "disposition": "adapt",
+      "application": "Pre-specify stopping and branch rules, adapting only the integrity principle and making no clinical or regulatory claim."
+    }
+  ],
+  "campaign_boundary": {
+    "experiment_id": "E1-064",
+    "primary_question": "Q0",
+    "independent_unit": "task",
+    "domains": 2,
+    "main_tasks_per_domain": 10,
+    "ordered_reserves_per_domain": 10,
+    "donor_bank": {
+      "artifacts": 20,
+      "profile": "phoenix_scout",
+      "route": "luna",
+      "effort": "medium",
+      "schema_enforced": true,
+      "complete_before_recipient_outcomes": true
+    },
+    "plumbing_blocks": [
+      {
+        "ordinal": 1,
+        "max_model_requests": 12,
+        "route": "luna",
+        "composition_status": "must-be-frozen-before-signature"
+      },
+      {
+        "ordinal": 2,
+        "max_model_requests": 16,
+        "route": "luna",
+        "composition_status": "must-be-frozen-before-signature"
+      }
+    ],
+    "main_screen": {
+      "tasks": 20,
+      "conditions": [
+        "null",
+        "crossed",
+        "matched"
+      ],
+      "recipient_runs": 60,
+      "route": "sol",
+      "effort": "medium"
+    },
+    "planned_max_model_requests": 108,
+    "spend_cap_usd": null,
+    "measurement_lane_signed": false
+  },
+  "adaptation_contract": {
+    "experiment_record": "experiments/E1-064.md",
+    "experiment_representation": "one strict JSON object between named Markdown fence markers plus explanatory preregistration prose",
+    "measurement_lane_registry": "registry/measurement-lanes.json",
+    "measurement_lane_registry_state": "empty-until-owner-signature",
+    "owner_gates_ledger": "docs/owner-gates.md",
+    "active_execution_pointer": "retain-admitted-s6-until-s8-cutover",
+    "predecessor_lifecycle_adaptations": {
+      "scripts/verify-s5-target.mjs": "Recognize only the exact unsigned S7 overlay and advance living-corpus counts without changing S5 acceptance.",
+      "test/s4d-verify-chain.test.mjs": "Recognize the same exact S7 overlay and assert its pre- and post-materialization corpus counts."
+    },
+    "target_files_before_freeze_reconstruction": 0,
+    "protocol_digest_before_signature": null,
+    "verifier_digest_before_signature": null,
+    "owner_signature_before_signature": null
+  },
+  "request_boundary": {
+    "model_requests": 0,
+    "provider_requests": 0,
+    "worker_requests": 0,
+    "docker_requests": 0,
+    "experiment_requests": 0,
+    "benchmark_requests": 0,
+    "live_omp_requests": 0,
+    "raw_http_requests": "unknown"
+  }
+}
