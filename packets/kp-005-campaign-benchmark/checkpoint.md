@@ -108,6 +108,18 @@ and the all-zero project request boundary. Porting may begin only after both
 default and source-bound checks pass and the freeze commit reconstructs
 without local object reuse.
 
+## Freeze Reconstruction
+
+Freeze commit `279423bb8ca48d9e3c1879e693519c25dd4d79cf` was reconstructed at
+`C:\Users\armir\AppData\Local\Temp\ouroboros3-s4c-freeze-8ffc441474c64b5f963f51577573a95d`
+with `--no-local --no-hardlinks`. The clone had no alternates file, exact HEAD,
+and no setup retry. `npm ci` audited one package with zero vulnerabilities;
+181/181 tests, the complete default verifier, and source-bound S4c verification
+passed. The source-bound verifier observed 214 local imports and the exact 29
+identifier/104 occurrence source pin inventory. Git LFS fsck and strict full
+and unreachable Git fsck passed with zero reported unreachable objects. The
+reconstructed target and immutable v1 source both remained clean.
+
 ## CLAIMS
 
 - `CLAIM-S4C-FREEZE-001`: the exact S4c source, dependency, test, config, and
@@ -116,6 +128,8 @@ without local object reuse.
   the preserved runtime-absent failure and verified source bootstrap.
 - `CLAIM-S4C-FREEZE-003`: native/product/adaptive pilot code, historical v1
   evidence, S6 sanitizer execution, and whole-S4 admission remain excluded.
+- `CLAIM-S4C-FREEZE-004`: the exact committed freeze boundary reconstructs
+  without local object reuse and satisfies every frozen verifier.
 
 ## EVIDENCE
 
@@ -127,3 +141,6 @@ without local object reuse.
 - `EVIDENCE-S4C-FREEZE-003`: explicit deferred/excluded arrays, L2 extraction
   and repository-policy contracts, S6/S4d boundaries, and zero project
   request counters.
+- `EVIDENCE-S4C-FREEZE-004`: exact reconstruction HEAD, absent alternates,
+  npm/TAP/verifier outputs, source pin inventory, LFS/Git fsck results, and
+  clean reconstructed and source worktrees.
