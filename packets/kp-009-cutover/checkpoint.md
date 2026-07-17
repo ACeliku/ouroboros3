@@ -350,3 +350,38 @@ changing measurement or spend authority.
 - `archive.json`, `docs/cutover.md`, `STATE.json`, and PhoenixVault `Atlas.md`.
 - `npm test`, `npm run verify`, and `npm run verify:s8-target` candidate runs.
 - Frozen target hashes in `source-closure.json` and recorded historical commits.
+
+## Candidate Reconstruction
+
+Candidate commit `aeee8af77578b6b935c8c18bc2edab06f970492e` was
+reconstructed by the repository-owned clean-clone verifier in one 106.8-second
+invocation with zero setup retries. The disposable clone used `--no-local
+--no-hardlinks`, matched the exact source commit, reused no local objects, and
+had no alternates file.
+
+Install, admitted-source bootstrap and verification, all 563 tests, the
+25-stage default chain, Git LFS fsck, strict Git fsck, zero-unreachable
+inspection, and final clean status passed. The verifier removed the clone
+after completion.
+
+This receipt admits candidate reconstruction only. S8 remains active and
+unsealed until the exact candidate is pushed, hosted CI and the live verifier
+pass, and a separate closure transition binds the packet summary, six atoms,
+four artifacts, state admission, and packet seal. It does not sign the E1-064
+measurement lane or authorize a request or spend.
+
+## CLAIMS
+
+- `CLAIM-S8-RECONSTRUCTION-001`: exact candidate
+  `aeee8af77578b6b935c8c18bc2edab06f970492e` is reconstructable from
+  reachable Git and LFS history without local object reuse.
+- `CLAIM-S8-RECONSTRUCTION-002`: reconstruction preserves the unsigned,
+  zero-request boundary and does not itself admit S8.
+
+## EVIDENCE
+
+- `npm run clean-clone:verify` pass at candidate
+  `aeee8af77578b6b935c8c18bc2edab06f970492e`.
+- Clean-clone receipt fields: no alternates, zero unreachable objects, exact
+  source/clone identity, passing install, source, tests, verify, LFS, fsck, and
+  clean-status checks.
