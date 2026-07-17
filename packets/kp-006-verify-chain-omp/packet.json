@@ -1,0 +1,18 @@
+{
+  "schema_version": 0,
+  "kp_id": "kp-006-verify-chain-omp",
+  "title": "Ouroboros3 Verify Chain v2 and OMP Surface",
+  "tier": "THINK",
+  "status": "open",
+  "objective": "Port and verify the S4d v2 verification chain, governed OMP surface, clean-clone command, and bounded authoring utilities without importing v1 evidence claims, enabling live execution, or admitting S4 before clean reconstruction.",
+  "created_on": "2026-07-17",
+  "authority_ref": "../../i-think-the-repository-typed-harbor.md#s4--harness-port-the-big-slice-sub-sliced-test-gated-throughout",
+  "active_slice": "S4",
+  "completed_slices": [],
+  "completed_sub_slices": [],
+  "previous_packet_ref": "../kp-005-campaign-benchmark/packet.json",
+  "next_slice": "S4",
+  "next_sub_slice": "S4d",
+  "source_closure_ref": "source-closure.json",
+  "summary_ref": "SUMMARY.md"
+}

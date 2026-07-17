@@ -8,8 +8,8 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S4",
-  "slice_status": "s4c-pass",
-  "active_packet": "packets/kp-005-campaign-benchmark",
+  "slice_status": "s4d-source-frozen",
+  "active_packet": "packets/kp-006-verify-chain-omp",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
     "s2_source_closure": {
@@ -31,6 +31,10 @@
     "s4c_source_closure": {
       "path": "packets/kp-005-campaign-benchmark/source-closure.json",
       "sha256": "355ec1c43366255dbdbfb3db4cbfe5fb2373b28f89e3c0b514914ff988f42e90"
+    },
+    "s4d_source_closure": {
+      "path": "packets/kp-006-verify-chain-omp/source-closure.json",
+      "sha256": "847596b9466533cc70137937d147158323b0c375afcac1076ac0155b15d2823f"
     },
     "adaptive_driver_role": {
       "path": "registry/adaptive-driver-role.md",
@@ -312,8 +316,8 @@
       "zero_model_provider_worker_docker_experiment_requests": true
     },
     "s4": {
-      "status": "s4c-pass",
-      "active_sub_slice": "S4c",
+      "status": "s4d-source-frozen",
+      "active_sub_slice": "S4d",
       "completed_sub_slices": [
         "S4a",
         "S4b",
@@ -525,6 +529,51 @@
           "closed_on": "2026-07-17",
           "deviation_grade": "L2"
         },
+        "whole_s4_admitted": false,
+        "zero_model_provider_worker_docker_experiment_requests": true
+      },
+      "s4d": {
+        "status": "source-frozen",
+        "source_closure_ref": "packets/kp-006-verify-chain-omp/source-closure.json",
+        "admitted_files": 34,
+        "byte_targets": 17,
+        "adapted_targets": 17,
+        "source_verifier_files": 7,
+        "default_source_verifier_stages": 6,
+        "on_demand_projection_stages": 1,
+        "new_target_verifier_stages": 3,
+        "governed_runtime_scripts": 6,
+        "utility_scripts": 6,
+        "omp_surface_files": 12,
+        "canonical_skill_files": 3,
+        "source_local_imports": 92,
+        "inherited_local_imports": 32,
+        "deferred_v1_replay_stages": 2,
+        "deferred_s5_snapshot_files": 12,
+        "archive_only_protocols": 4,
+        "target_owned_test_files": 4,
+        "target_owned_tests": 25,
+        "source_control": {
+          "status": "pass",
+          "stages": 9,
+          "pass": 9,
+          "fail": 0,
+          "source_unchanged": true
+        },
+        "disposable_transplant": {
+          "status": "expected-fail",
+          "commands": 8,
+          "pass": 2,
+          "fail": 6
+        },
+        "source_pin_identifiers": 2,
+        "source_pin_occurrences": 4,
+        "target_new_code_sha256_identifiers": 0,
+        "projection_in_default_verify": false,
+        "s5_snapshot_available": false,
+        "authoring_admitted": false,
+        "live_execution_admitted": false,
+        "remote_ci_claimed": false,
         "whole_s4_admitted": false,
         "zero_model_provider_worker_docker_experiment_requests": true
       },

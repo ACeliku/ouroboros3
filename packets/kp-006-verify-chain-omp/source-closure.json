@@ -1,0 +1,795 @@
+{
+  "schema_version": 1,
+  "kind": "s4d-source-closure",
+  "archive_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+  "captured_on": "2026-07-17",
+  "counts": {
+    "admitted_files": 34,
+    "byte_targets": 17,
+    "adapted_targets": 17,
+    "canonical_skill_files": 3,
+    "omp_surface_files": 12,
+    "source_verifier_files": 7,
+    "default_source_verifier_stages": 6,
+    "on_demand_projection_stages": 1,
+    "new_target_verifier_stages": 3,
+    "governed_runtime_scripts": 6,
+    "utility_scripts": 6,
+    "source_local_import_occurrences": 92,
+    "source_unique_local_imports": 33,
+    "inherited_local_imports": 32,
+    "deferred_v1_replay_stages": 2,
+    "deferred_s5_snapshot_files": 12,
+    "archive_only_protocols": 4,
+    "excluded_adaptive_files": 4,
+    "target_owned_test_files": 4,
+    "target_owned_tests": 25,
+    "source_control_stages": 9,
+    "source_control_pass": 9,
+    "source_control_fail": 0,
+    "transplant_commands": 8,
+    "transplant_pass": 2,
+    "transplant_fail": 6,
+    "source_code_sha256_identifiers": 2,
+    "source_code_sha256_occurrences": 4,
+    "target_new_code_sha256_identifiers": 0
+  },
+  "admitted_files": [
+    {
+      "target_path": ".agents/skills/phoenix-think/SKILL.md",
+      "v1_path": ".agents/skills/phoenix-think/SKILL.md",
+      "v1_sha256": "8c44ee58f7e0dd76e1c0757b13264a4fb8ac20bbf0f2587ff0a9f48792e0d59b",
+      "v1_bytes": 3280,
+      "class": "adapted",
+      "reason": "Retarget the constitution path to the Ouroboros3 canonical root while preserving the canonical/mirror byte identity."
+    },
+    {
+      "target_path": ".agents/skills/phoenix-think/agents/openai.yaml",
+      "v1_path": ".agents/skills/phoenix-think/agents/openai.yaml",
+      "v1_sha256": "94481d6a175e621e4827161ffb67e0b831c2f1cd02154ee03c79e0d2923832da",
+      "v1_bytes": 225,
+      "class": "byte",
+      "reason": "Byte-identical canonical skill helper."
+    },
+    {
+      "target_path": ".agents/skills/phoenix-think/references/pipeline.md",
+      "v1_path": ".agents/skills/phoenix-think/references/pipeline.md",
+      "v1_sha256": "37f6f2cff32e8450e5716806bc0a8940155d32fc295a9c6df6dd7038fb75cb13",
+      "v1_bytes": 1284,
+      "class": "byte",
+      "reason": "Byte-identical canonical skill reference."
+    },
+    {
+      "target_path": ".omp/agents/phoenix_falsifier.md",
+      "v1_path": ".omp/agents/phoenix_falsifier.md",
+      "v1_sha256": "1932789700731404a1acbb9b361977373ea27c024d7e41b80fb1d9ccd6f25c5c",
+      "v1_bytes": 507,
+      "class": "byte",
+      "reason": "Byte-identical admitted OMP profile."
+    },
+    {
+      "target_path": ".omp/agents/phoenix_implementer.md",
+      "v1_path": ".omp/agents/phoenix_implementer.md",
+      "v1_sha256": "ea53265ed90f5e5d0417a7ef58225dcbf40b93051f2ec94539318b6e3450c64d",
+      "v1_bytes": 871,
+      "class": "byte",
+      "reason": "Byte-identical admitted OMP profile."
+    },
+    {
+      "target_path": ".omp/agents/phoenix_omp_specialist.md",
+      "v1_path": ".omp/agents/phoenix_omp_specialist.md",
+      "v1_sha256": "aceb4552374ed3286a86bc7e6fb41dc724759584f7529fdf5b325c02b0ce9da5",
+      "v1_bytes": 813,
+      "class": "byte",
+      "reason": "Byte-identical admitted OMP profile; its documentation input remains deferred to S5."
+    },
+    {
+      "target_path": ".omp/agents/phoenix_record_auditor.md",
+      "v1_path": ".omp/agents/phoenix_record_auditor.md",
+      "v1_sha256": "f96dad912664a7d1e9e4e63bcda00036d080b537bbd0ad6f489e1b70ca60487a",
+      "v1_bytes": 520,
+      "class": "byte",
+      "reason": "Byte-identical admitted OMP profile."
+    },
+    {
+      "target_path": ".omp/agents/phoenix_scout.md",
+      "v1_path": ".omp/agents/phoenix_scout.md",
+      "v1_sha256": "0f4a2b4affc5dfc1900da14f47dd920166a328ff87963a7e53c85f5c31b3b544",
+      "v1_bytes": 827,
+      "class": "byte",
+      "reason": "Byte-identical admitted OMP profile."
+    },
+    {
+      "target_path": ".omp/agents/phoenix_test_adversary.md",
+      "v1_path": ".omp/agents/phoenix_test_adversary.md",
+      "v1_sha256": "e3c09202dafb15f413b7dbc2b9776138f006a944f883d141320f8aed1ed30147",
+      "v1_bytes": 495,
+      "class": "byte",
+      "reason": "Byte-identical admitted OMP profile."
+    },
+    {
+      "target_path": ".omp/config.yml",
+      "v1_path": ".omp/config.yml",
+      "v1_sha256": "23e17166fe82e73cd42547e230a3b041dcf2b89acb20af168098eb4e7917f86d",
+      "v1_bytes": 554,
+      "class": "byte",
+      "reason": "Byte-identical OMP runtime configuration."
+    },
+    {
+      "target_path": ".omp/extensions/delegation-gate.ts",
+      "v1_path": ".omp/extensions/delegation-gate.ts",
+      "v1_sha256": "2182a0fbbcdc3121eef17a730487380360ed644a73eeb713d011271d0395fe97",
+      "v1_bytes": 506,
+      "class": "byte",
+      "reason": "Byte-identical project delegation gate."
+    },
+    {
+      "target_path": ".omp/extensions/runtime-tool-wall.ts",
+      "v1_path": "scripts/runtime-tool-wall.ts",
+      "v1_sha256": "2119205757a371c1d263f7fcdb025e10393d105c9e0bbebcf44bd9edd3e5d408",
+      "v1_bytes": 131,
+      "class": "byte",
+      "reason": "Byte-identical charter-required relocation into the OMP extension surface."
+    },
+    {
+      "target_path": ".omp/skills/phoenix-think/SKILL.md",
+      "v1_path": ".omp/skills/phoenix-think/SKILL.md",
+      "v1_sha256": "8c44ee58f7e0dd76e1c0757b13264a4fb8ac20bbf0f2587ff0a9f48792e0d59b",
+      "v1_bytes": 3280,
+      "class": "adapted",
+      "reason": "Apply the canonical skill path adaptation and keep the OMP mirror byte-identical."
+    },
+    {
+      "target_path": ".omp/skills/phoenix-think/agents/openai.yaml",
+      "v1_path": ".omp/skills/phoenix-think/agents/openai.yaml",
+      "v1_sha256": "94481d6a175e621e4827161ffb67e0b831c2f1cd02154ee03c79e0d2923832da",
+      "v1_bytes": 225,
+      "class": "byte",
+      "reason": "Byte-identical OMP skill helper mirror."
+    },
+    {
+      "target_path": ".omp/skills/phoenix-think/references/pipeline.md",
+      "v1_path": ".omp/skills/phoenix-think/references/pipeline.md",
+      "v1_sha256": "37f6f2cff32e8450e5716806bc0a8940155d32fc295a9c6df6dd7038fb75cb13",
+      "v1_bytes": 1284,
+      "class": "byte",
+      "reason": "Byte-identical OMP skill reference mirror."
+    },
+    {
+      "target_path": "scripts/audit-governed-run.mjs",
+      "v1_path": "scripts/audit-governed-run.mjs",
+      "v1_sha256": "5671c0048df27074399063fa8611e0cfdf4533079510c93a9706cb1560e4d277",
+      "v1_bytes": 11498,
+      "class": "adapted",
+      "reason": "Retarget packet, contract, registry, and projection paths while preserving receipt-first audit behavior."
+    },
+    {
+      "target_path": "scripts/audit-governed-scout-run.mjs",
+      "v1_path": "scripts/audit-governed-scout-run.mjs",
+      "v1_sha256": "0fcef7ce1308909ed3135d79be4ff3e20ff9b09cbc39db95c3119a90502aaccf",
+      "v1_bytes": 41767,
+      "class": "adapted",
+      "reason": "Retarget canonical paths and the relocated tool wall without admitting historical scout evidence."
+    },
+    {
+      "target_path": "scripts/audit-governed-think.mjs",
+      "v1_path": "scripts/audit-governed-think.mjs",
+      "v1_sha256": "cd965c078b6b6a81adb75379e733d89eb561bb195084a0cf149b8fc28047021c",
+      "v1_bytes": 17998,
+      "class": "adapted",
+      "reason": "Retarget canonical paths and the relocated tool wall without importing v1 THINK evidence."
+    },
+    {
+      "target_path": "scripts/author-atom.mjs",
+      "v1_path": "scripts/author-atom.mjs",
+      "v1_sha256": "4a02fff00dfa54a02d51d00a22f8f225758a2f4725eef71602c1bc1b0fa5b606",
+      "v1_bytes": 791,
+      "class": "adapted",
+      "reason": "Resolve the canonical packet through STATE and fail closed until S5 supplies a compatible atom corpus."
+    },
+    {
+      "target_path": "scripts/check-secrets.mjs",
+      "v1_path": "scripts/check-secrets.mjs",
+      "v1_sha256": "b1de6b23fbd4ca7d79df84f7b472d55279f59964d90194384a75a4afc55c1ba3",
+      "v1_bytes": 1170,
+      "class": "byte",
+      "reason": "Byte-identical repository secret-name scanner."
+    },
+    {
+      "target_path": "scripts/kp.mjs",
+      "v1_path": "scripts/kp.mjs",
+      "v1_sha256": "1b7d3fb6242d01881c767d7f0afcac1801fa0130cf2898b64575631d6a7bc4a6",
+      "v1_bytes": 2066,
+      "class": "adapted",
+      "reason": "Use STATE.active_packet and root packets without creating a second CURRENT truth or claiming pre-S5 authoring."
+    },
+    {
+      "target_path": "scripts/run-governed-scout.mjs",
+      "v1_path": "scripts/run-governed-scout.mjs",
+      "v1_sha256": "8a6356441058441f90d1a8c881f60972976bff713992317916699d8ca2fed597",
+      "v1_bytes": 43566,
+      "class": "adapted",
+      "reason": "Retarget canonical registries and require an explicit task; live execution remains lane-gated."
+    },
+    {
+      "target_path": "scripts/run-governed-slice.mjs",
+      "v1_path": "scripts/run-governed-slice.mjs",
+      "v1_sha256": "a0f10cdbc88cb8f505b8006a00d04c49104d9c4c6a0a5e734f99eab2167d4f2b",
+      "v1_bytes": 18352,
+      "class": "adapted",
+      "reason": "Retarget canonical registries and packet paths; live execution remains lane-gated."
+    },
+    {
+      "target_path": "scripts/run-governed-think.mjs",
+      "v1_path": "scripts/run-governed-think.mjs",
+      "v1_sha256": "8aaa066083eb788812fa4c936e332ff6051a52d0c357f30e75995fcc206f4ae5",
+      "v1_bytes": 18824,
+      "class": "adapted",
+      "reason": "Retarget canonical paths and the relocated tool wall, require an explicit protocol, and retain the lane gate."
+    },
+    {
+      "target_path": "scripts/run-omp.cmd",
+      "v1_path": "scripts/run-omp.cmd",
+      "v1_sha256": "d04b4b4c2abb41e394be6d946ad1f3abb128eb952c5be53f9856bc6f8177ee8e",
+      "v1_bytes": 85,
+      "class": "byte",
+      "reason": "Byte-identical LF-normalized Windows launcher."
+    },
+    {
+      "target_path": "scripts/run-omp.ps1",
+      "v1_path": "scripts/run-omp.ps1",
+      "v1_sha256": "3d21c59a2ba55e2eb298344e97564adaa14a2cabac06bfac0db62c067edc9d4c",
+      "v1_bytes": 961,
+      "class": "byte",
+      "reason": "Byte-identical exact-version OMP launcher; S4d does not invoke it."
+    },
+    {
+      "target_path": "scripts/verify-clean-clone.mjs",
+      "v1_path": "scripts/verify-clean-clone.mjs",
+      "v1_sha256": "960cca82b4749fc0cd2d743142b44e9b4a9e0cf7a474479c385cec4b0b1074cf",
+      "v1_bytes": 3416,
+      "class": "adapted",
+      "reason": "Verify a no-local/no-hardlink Ouroboros3 clone without requiring a pre-owner-gate origin or v1 paper regeneration."
+    },
+    {
+      "target_path": "scripts/verify-data-pipeline.mjs",
+      "v1_path": "scripts/verify-data-pipeline.mjs",
+      "v1_sha256": "b30cb2595bb9420b1881c3aa8d5d1bdc5530215971733ef8f51680e8bfe0c542",
+      "v1_bytes": 2935,
+      "class": "adapted",
+      "reason": "Retarget root contracts and packets and expose projection reconstruction only through projection:verify."
+    },
+    {
+      "target_path": "scripts/verify-delegation-contracts.mjs",
+      "v1_path": "scripts/verify-delegation-contracts.mjs",
+      "v1_sha256": "5f1059ef31cfd4e20368a0a31ac0ea8c9ae3280d91e99f091e2616e5036c08cf",
+      "v1_bytes": 8602,
+      "class": "adapted",
+      "reason": "Bind current root contracts and registries and replace historical E1 evidence checks with synthetic v2 witnesses."
+    },
+    {
+      "target_path": "scripts/verify-foundation.mjs",
+      "v1_path": "scripts/verify-foundation.mjs",
+      "v1_sha256": "a886dcd26ac0fc7f576529a531c861e181f0e4cdb16028d904ab970613dbba2f",
+      "v1_bytes": 7411,
+      "class": "adapted",
+      "reason": "Verify root packets, contracts, STATE, and current build law without claiming absent S5 atoms."
+    },
+    {
+      "target_path": "scripts/verify-living-corpus.mjs",
+      "v1_path": "scripts/verify-living-corpus.mjs",
+      "v1_sha256": "6135587374d76fa0de1ffab13d10fb5e58611ac7c13e56a5738ba521462677c5",
+      "v1_bytes": 3862,
+      "class": "adapted",
+      "reason": "Verify canonical build packets and an optional S5 atom corpus without importing v1 preserved-run claims."
+    },
+    {
+      "target_path": "scripts/verify-omp-orchestration.mjs",
+      "v1_path": "scripts/verify-omp-orchestration.mjs",
+      "v1_sha256": "6963038df323ecf543a28f1dd48b86ba82f6b1f450f657fef48156e91f09c39a",
+      "v1_bytes": 8246,
+      "class": "adapted",
+      "reason": "Verify executable OMP surfaces and mirrors without claiming the S5 snapshot or v1 cache-probe evidence."
+    },
+    {
+      "target_path": "scripts/verify-repository.mjs",
+      "v1_path": "scripts/verify-repository.mjs",
+      "v1_sha256": "bc134e2d05045209fef27ec443b68bd7c4372591d748d3e218fd4ba932733bdc",
+      "v1_bytes": 4106,
+      "class": "adapted",
+      "reason": "Use canonical registry law and prospective artifact checks, removing inherited historical policy pins."
+    },
+    {
+      "target_path": "scripts/verify-slice-contract.mjs",
+      "v1_path": "scripts/verify-slice-contract.mjs",
+      "v1_sha256": "4991b04c3749b4ed3763d0510194514102198c9358a533bae9da2fbfad4c76ca",
+      "v1_bytes": 1782,
+      "class": "byte",
+      "reason": "Byte-identical synthetic slice-contract verifier."
+    }
+  ],
+  "inherited_local_imports": [
+    "lib/audit-policy.mjs",
+    "lib/bounded-repair.mjs",
+    "lib/canonical.mjs",
+    "lib/complete-cost-input.mjs",
+    "lib/complete-cost-run-audit.mjs",
+    "lib/complete-cost.mjs",
+    "lib/context-authority.mjs",
+    "lib/contract-registry.mjs",
+    "lib/controlled-egress-receipt.mjs",
+    "lib/delegation-policy.mjs",
+    "lib/direct-comparator.mjs",
+    "lib/driver-usage.mjs",
+    "lib/durability-audit.mjs",
+    "lib/evaluator.mjs",
+    "lib/event-ledger.mjs",
+    "lib/execution-receipt.mjs",
+    "lib/execution-runtime.mjs",
+    "lib/external-task-source.mjs",
+    "lib/json-schema.mjs",
+    "lib/knowledge-authoring.mjs",
+    "lib/kp-seal.mjs",
+    "lib/omp-capacity.mjs",
+    "lib/paired-driver.mjs",
+    "lib/relational-foundation.mjs",
+    "lib/replay.mjs",
+    "lib/repo-scout-runner.mjs",
+    "lib/repo-scout-verifier.mjs",
+    "lib/repository-policy.mjs",
+    "lib/run-projection.mjs",
+    "lib/semantic-rubric.mjs",
+    "lib/slice-orchestrator.mjs",
+    "lib/think-pipeline.mjs"
+  ],
+  "deferred_v1_replays": [
+    {
+      "v1_path": "scripts/replay-semantic-rubric.mjs",
+      "v1_sha256": "1054968cf5d8eb731270406745baeed2d696da9b0c0c8099d6f844e7e258999a",
+      "v1_bytes": 14223,
+      "source_stage": 5,
+      "boundary": "fresh-v2-evidence",
+      "reason": "The command replays historical v1 semantic evidence and joins the v2 chain only after equivalent v2 evidence exists."
+    },
+    {
+      "v1_path": "scripts/replay-complete-cost.mjs",
+      "v1_sha256": "89b9636e506797fee41eb9437cb2aec22d30b0691305304fca3aac1af54a21a8",
+      "v1_bytes": 6142,
+      "source_stage": 6,
+      "boundary": "fresh-v2-evidence",
+      "reason": "The command replays historical v1 complete-cost evidence and joins the v2 chain only after equivalent v2 evidence exists."
+    }
+  ],
+  "deferred_s5_snapshot": [
+    {
+      "v1_path": "knowledge/omp-v16.4.6/README.md",
+      "v1_sha256": "e8ad30eabb828c84dc39c6bc6d2ce37d6e04eb0c7138658704cc66bc18ac7917",
+      "v1_bytes": 479
+    },
+    {
+      "v1_path": "knowledge/omp-v16.4.6/docs/auth-broker-gateway.md",
+      "v1_sha256": "8ecccc108f62370b90ed872f41859ed2b69dc791cb7c2b8d8917a252ca20f52d",
+      "v1_bytes": 20215
+    },
+    {
+      "v1_path": "knowledge/omp-v16.4.6/docs/config-usage.md",
+      "v1_sha256": "6e5220848395a4ad562f0350ff036c18d8404e53cbb306100c29a817ec6aa013",
+      "v1_bytes": 13338
+    },
+    {
+      "v1_path": "knowledge/omp-v16.4.6/docs/context-files.md",
+      "v1_sha256": "e739003c446fadcdb7914e43291fb35c92b2590bf75cf452961ef4e8187ec7da",
+      "v1_bytes": 16886
+    },
+    {
+      "v1_path": "knowledge/omp-v16.4.6/docs/extension-loading.md",
+      "v1_sha256": "5b98c96c6bea7bb092c17fb5c3782c0aa57646512a076d552de90c8fc46f3096",
+      "v1_bytes": 8321
+    },
+    {
+      "v1_path": "knowledge/omp-v16.4.6/docs/extensions.md",
+      "v1_sha256": "47035081a74ac9905e397c332ccacc9a9a7a163029a8fc2518b7e9d2b14c8f58",
+      "v1_bytes": 15536
+    },
+    {
+      "v1_path": "knowledge/omp-v16.4.6/docs/models.md",
+      "v1_sha256": "ed538f7b4517c79a03083d9f39788bd0343a720e052687ef2251977bfba95ef4",
+      "v1_bytes": 32571
+    },
+    {
+      "v1_path": "knowledge/omp-v16.4.6/docs/rpc.md",
+      "v1_sha256": "53dea9a23aa49eaefb02f677ea33a3837931e7f09a821c9425bd635402295b75",
+      "v1_bytes": 19359
+    },
+    {
+      "v1_path": "knowledge/omp-v16.4.6/docs/settings.md",
+      "v1_sha256": "6f79dff71d9c764d1b8540c61fe9b586bb1f0a7fa06f31c40932fd7b25e2ce44",
+      "v1_bytes": 39770
+    },
+    {
+      "v1_path": "knowledge/omp-v16.4.6/docs/system-prompt-customization.md",
+      "v1_sha256": "34293a03da90ec4c92e6d9e3f12a767bddb4539f8f3343911541f12173dbd9ea",
+      "v1_bytes": 12832
+    },
+    {
+      "v1_path": "knowledge/omp-v16.4.6/docs/task-agent-discovery.md",
+      "v1_sha256": "dc830dd3b51d85d2a91b2baec55652daa9eff12d4655484ef96345e42e79f680",
+      "v1_bytes": 8860
+    },
+    {
+      "v1_path": "knowledge/omp-v16.4.6/manifest.json",
+      "v1_sha256": "9801b0ff9ccb3c8b998e9210cdb75c38b0cce50ed0856f2b1893c133eaff8a82",
+      "v1_bytes": 1653
+    }
+  ],
+  "archive_only_protocols": [
+    {
+      "v1_path": "config/e1-admitted-source-bootstrap-successor-050.json",
+      "v1_sha256": "f82e4ba596cf42489f3644d5ce63768f888b93f47ba4636abf083e2085e1dbe1",
+      "v1_bytes": 3650,
+      "reason": "Historical clean-clone repair evidence remains archive-bound; executable source bootstrap already ports in S4c."
+    },
+    {
+      "v1_path": "config/e1-clean-clone-byte-fidelity-successor-049.json",
+      "v1_sha256": "46ef1ec2b4cbbbb7f1220fea117d5295a19ab94eb54433c529fbdb092733c4e0",
+      "v1_bytes": 3425,
+      "reason": "Historical v1 reconstruction repair remains archive-bound; target clean-clone law is prospective."
+    },
+    {
+      "v1_path": "config/e1-executable-think-pair-020-v2.json",
+      "v1_sha256": "a15b43b77b23555f9f3096c5def1ad59bc441fe02f5e882e1afce4db7dffa3c6",
+      "v1_bytes": 7686,
+      "reason": "Historical v1 execution protocol and evidence remain archive-bound and cannot authorize a v2 live run."
+    },
+    {
+      "v1_path": "config/e1-executable-think-pair-020.json",
+      "v1_sha256": "5d8ce6e46dbc49415db664ae1ae9b9c7f74537ef90ba89af52c16c77912bc43c",
+      "v1_bytes": 6881,
+      "reason": "Historical v1 execution protocol and evidence remain archive-bound and cannot authorize a v2 live run."
+    }
+  ],
+  "excluded_sources": [
+    {
+      "v1_path": "lib/adaptive-omp-calibration.mjs",
+      "v1_sha256": "26db8b771f24a5744db2fe1a08f9ea531c8a91b099418c345e65d8ca9dcfc0e3",
+      "v1_bytes": 62062,
+      "boundary": "native-codex-021-030",
+      "reason": "The pilot family remains excluded by the charter and the closed S4c boundary."
+    },
+    {
+      "v1_path": "scripts/audit-adaptive-omp-calibration.mjs",
+      "v1_sha256": "123e69ea14be609df7bf2c79153e3ca7b4eb234204551ec1ff68c3fd7a9a9f96",
+      "v1_bytes": 542,
+      "boundary": "native-codex-021-030",
+      "reason": "The pilot audit remains excluded with its native/adaptive family."
+    },
+    {
+      "v1_path": "scripts/run-adaptive-omp-calibration.mjs",
+      "v1_sha256": "3b5854f91ef8c6d9958edf3c80bf3f062103b0e1d85550a91dec96422faddb40",
+      "v1_bytes": 40421,
+      "boundary": "native-codex-021-030",
+      "reason": "The pilot runner remains excluded with its native/adaptive family."
+    },
+    {
+      "v1_path": "test/adaptive-omp-calibration.test.mjs",
+      "v1_sha256": "902e32e9b7f52b5eaf2c49b2806e22871d9dd01f7d84871248684c2b773ffb97",
+      "v1_bytes": 17261,
+      "boundary": "native-codex-021-030",
+      "reason": "The pilot test remains excluded with its native/adaptive family."
+    }
+  ],
+  "excluded_families": [
+    "config/e1-native-codex-*-021-through-030",
+    "config/e1-product-*-031-through-040",
+    "knowledge-packets/",
+    "lib/native-codex-*",
+    "lib/product-*",
+    "scripts/*native-codex*",
+    "scripts/*product*",
+    "test/native-codex-*",
+    "test/product-*"
+  ],
+  "target_owned_verifiers": [
+    {
+      "path": "test/s4d-boundaries.test.mjs",
+      "cases": 6,
+      "scope": "Deferral, authoring, remote, request, and whole-S4 fail-closed boundaries."
+    },
+    {
+      "path": "test/s4d-governed-runtime.test.mjs",
+      "cases": 6,
+      "scope": "Static and fake-runtime governed runner/auditor checks with no live request."
+    },
+    {
+      "path": "test/s4d-omp-surface.test.mjs",
+      "cases": 7,
+      "scope": "OMP config, profiles, gate, wall, launchers, registries, and skill mirror."
+    },
+    {
+      "path": "test/s4d-verify-chain.test.mjs",
+      "cases": 6,
+      "scope": "Default v2 order, synthetic verifier witnesses, on-demand projection, and repository law."
+    }
+  ],
+  "adaptation_contract": {
+    "source_stage_dispositions": [
+      {
+        "stage": 1,
+        "path": "scripts/verify-foundation.mjs",
+        "target_mode": "default-adapted"
+      },
+      {
+        "stage": 2,
+        "path": "scripts/verify-living-corpus.mjs",
+        "target_mode": "default-adapted"
+      },
+      {
+        "stage": 3,
+        "path": "scripts/verify-slice-contract.mjs",
+        "target_mode": "default-byte"
+      },
+      {
+        "stage": 4,
+        "path": "scripts/verify-delegation-contracts.mjs",
+        "target_mode": "default-adapted"
+      },
+      {
+        "stage": 5,
+        "path": "scripts/replay-semantic-rubric.mjs",
+        "target_mode": "deferred-v2-evidence"
+      },
+      {
+        "stage": 6,
+        "path": "scripts/replay-complete-cost.mjs",
+        "target_mode": "deferred-v2-evidence"
+      },
+      {
+        "stage": 7,
+        "path": "scripts/verify-data-pipeline.mjs",
+        "target_mode": "on-demand-projection-verify"
+      },
+      {
+        "stage": 8,
+        "path": "scripts/verify-omp-orchestration.mjs",
+        "target_mode": "default-adapted"
+      },
+      {
+        "stage": 9,
+        "path": "scripts/verify-repository.mjs",
+        "target_mode": "default-adapted"
+      }
+    ],
+    "new_default_preflight": [
+      "scripts/verify-vocabulary.mjs",
+      "scripts/verify-schema-subset.mjs",
+      "scripts/verify-map.mjs"
+    ],
+    "canonical_paths": {
+      "constitution": "constitution.md",
+      "contracts_root": "contracts/",
+      "packet_root": "packets/",
+      "packet_index": "STATE.json#active_packet",
+      "registry_root": "registry/",
+      "forbidden_packet_root": "knowledge-packets/"
+    },
+    "projection": {
+      "script": "scripts/verify-data-pipeline.mjs",
+      "ddl": "contracts/sqlite-v1.sql",
+      "package_command": "projection:verify",
+      "in_default_verify": false,
+      "canonical_projection": false
+    },
+    "omp_surface": {
+      "config": ".omp/config.yml",
+      "profiles": [
+        "phoenix_falsifier",
+        "phoenix_implementer",
+        "phoenix_omp_specialist",
+        "phoenix_record_auditor",
+        "phoenix_scout",
+        "phoenix_test_adversary"
+      ],
+      "delegation_gate": ".omp/extensions/delegation-gate.ts",
+      "tool_wall": ".omp/extensions/runtime-tool-wall.ts",
+      "canonical_skill": ".agents/skills/phoenix-think",
+      "mirror_skill": ".omp/skills/phoenix-think",
+      "mirror_rule": "byte-identical",
+      "s5_snapshot_available": false,
+      "live_omp_verified": false
+    },
+    "tool_wall_reference_updates": [
+      "config/e1-swe-bench-model-calibration-061.json",
+      "config/e1-swe-bench-model-calibration-062.json",
+      "lib/benchmark-readiness-omp.mjs",
+      "scripts/audit-governed-scout-run.mjs",
+      "scripts/audit-governed-think.mjs",
+      "scripts/run-executable-think-task.mjs",
+      "scripts/run-governed-think.mjs"
+    ],
+    "governed_runtime": {
+      "static_and_fake_runtime_only": true,
+      "explicit_scout_task_required": true,
+      "explicit_think_protocol_required": true,
+      "signed_measurement_lane_required": true,
+      "measurement_lane_status": "pending",
+      "owner_gate": "e1_064_measurement_lane",
+      "live_requests": 0
+    },
+    "packet_authoring": {
+      "canonical_index": "STATE.json#active_packet",
+      "duplicate_current_file_allowed": false,
+      "s5_atom_corpus_available": false,
+      "authoring_admitted": false,
+      "required_behavior": "fail-closed-before-s5"
+    },
+    "clean_clone": {
+      "clone_flags": [
+        "--no-local",
+        "--no-hardlinks"
+      ],
+      "origin_required": false,
+      "steps": [
+        "npm ci",
+        "npm run source:bootstrap",
+        "npm run source:verify",
+        "npm test",
+        "npm run verify",
+        "git lfs fsck",
+        "git fsck --full --strict",
+        "clean status"
+      ],
+      "remote_ci_claim_allowed": false,
+      "remote_owner_gate": "github_remote_and_first_push"
+    },
+    "code_pin_policy": {
+      "source_identifiers": [
+        "LARGE_ARTIFACT_POLICY_CANONICAL_SHA256",
+        "LARGE_ARTIFACT_POLICY_RAW_SHA256"
+      ],
+      "source_occurrences": 4,
+      "remove_in_target": true,
+      "new_identifier_allowed": false,
+      "frozen_ledger_ref": "registry/frozen.json"
+    },
+    "whole_s4_admitted": false
+  },
+  "external_primary_sources": [
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+      "disposition": "adapt",
+      "use": "Define a least-authority static workflow while withholding a green-CI claim until the remote owner gate closes."
+    },
+    {
+      "url": "https://docs.npmjs.com/cli/v8/commands/npm-ci/",
+      "disposition": "adopt",
+      "use": "Require a lockfile-exact clean install in reconstruction."
+    },
+    {
+      "url": "https://git-scm.com/docs/git-clone.html",
+      "disposition": "adopt",
+      "use": "Require no-local and no-hardlink independent reconstruction."
+    },
+    {
+      "url": "https://github.com/can1357/oh-my-pi/blob/20c0a2e4101d8507e7cbbaf547baa4f9f2340b73/docs/extensions.md",
+      "disposition": "adopt",
+      "use": "Bind exact-version extension hooks and loading semantics beneath the stricter project gate."
+    },
+    {
+      "url": "https://github.com/can1357/oh-my-pi/blob/20c0a2e4101d8507e7cbbaf547baa4f9f2340b73/docs/task-agent-discovery.md",
+      "disposition": "adapt",
+      "use": "Bind exact profile discovery while rejecting generic, aliased, recursive, or unattested delegation."
+    }
+  ],
+  "source_control": {
+    "head": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+    "worktree_before": "clean",
+    "worktree_after": "clean",
+    "command": "npm run verify",
+    "exit_code": 0,
+    "elapsed_seconds": 14.1,
+    "stages": [
+      {
+        "stage": 1,
+        "command": "scripts/verify-foundation.mjs",
+        "status": "pass"
+      },
+      {
+        "stage": 2,
+        "command": "scripts/verify-living-corpus.mjs",
+        "status": "pass"
+      },
+      {
+        "stage": 3,
+        "command": "scripts/verify-slice-contract.mjs",
+        "status": "pass"
+      },
+      {
+        "stage": 4,
+        "command": "scripts/verify-delegation-contracts.mjs",
+        "status": "pass"
+      },
+      {
+        "stage": 5,
+        "command": "scripts/replay-semantic-rubric.mjs",
+        "status": "pass-source-control-only"
+      },
+      {
+        "stage": 6,
+        "command": "scripts/replay-complete-cost.mjs",
+        "status": "pass-source-control-only"
+      },
+      {
+        "stage": 7,
+        "command": "scripts/verify-data-pipeline.mjs",
+        "status": "pass-source-control-only"
+      },
+      {
+        "stage": 8,
+        "command": "scripts/verify-omp-orchestration.mjs",
+        "status": "pass"
+      },
+      {
+        "stage": 9,
+        "command": "scripts/verify-repository.mjs",
+        "status": "pass"
+      }
+    ],
+    "disposable_transplant": {
+      "root": "C:/Users/armir/AppData/Local/Temp/ouroboros3-s4d-disconfirm-ba869988af08442e86600b7784581315",
+      "commands": 8,
+      "pass": 2,
+      "fail": 6,
+      "passing": [
+        "scripts/check-secrets.mjs",
+        "scripts/verify-slice-contract.mjs"
+      ],
+      "failures": [
+        {
+          "path": "scripts/verify-foundation.mjs",
+          "seam": "knowledge-packets-to-root-packets"
+        },
+        {
+          "path": "scripts/verify-living-corpus.mjs",
+          "seam": "knowledge-packets-to-root-packets"
+        },
+        {
+          "path": "scripts/verify-delegation-contracts.mjs",
+          "seam": "historical-config-and-evidence-to-canonical-registry-and-synthetic-witnesses"
+        },
+        {
+          "path": "scripts/verify-data-pipeline.mjs",
+          "seam": "v1-ddl-path-followed-by-ebusy-cleanup"
+        },
+        {
+          "path": "scripts/verify-omp-orchestration.mjs",
+          "seam": "s5-reference-snapshot-and-v1-cache-probe"
+        },
+        {
+          "path": "scripts/verify-repository.mjs",
+          "seam": "v1-policy-paths-and-historical-policy-pins"
+        }
+      ]
+    },
+    "inventory_probe": {
+      "initial_status": "failed-powershell-regex-quoting",
+      "retry_status": "pass",
+      "local_import_occurrences": 92,
+      "unique_local_imports": 33
+    },
+    "source_unchanged": true
+  },
+  "request_boundary": {
+    "model_requests": 0,
+    "provider_requests": 0,
+    "worker_requests": 0,
+    "docker_requests": 0,
+    "experiment_requests": 0,
+    "benchmark_requests": 0,
+    "live_omp_requests": 0,
+    "web_tool_calls": 3,
+    "git_remote_probes": 0,
+    "underlying_http_requests": "unknown",
+    "driver_resource_telemetry": "unknown",
+    "helper_command_resource_telemetry": "unknown"
+  }
+}
