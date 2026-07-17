@@ -1078,6 +1078,22 @@
         "path": "test/s7-target.test.mjs",
         "sha256": "e3b491b954a3fa8551503449b6e32462f33d149d4af76add7495e2ea8de48f92"
       },
+      "target_freeze_commit": "a382396eb5c5ce06728a5c910525ed731fa70e9d",
+      "target_freeze_reconstruction": {
+        "status": "pass",
+        "no_local_object_reuse": true,
+        "alternates_file_absent": true,
+        "setup_retries": 0,
+        "npm_ci": "pass",
+        "admitted_source": "pass",
+        "npm_test": "pass",
+        "npm_verify": "pass",
+        "lfs_fsck": "pass",
+        "git_fsck_strict": "pass",
+        "unreachable_objects": 0,
+        "clone_clean": true,
+        "source_unchanged": true
+      },
       "s7_admitted": false,
       "zero_model_provider_worker_docker_experiment_benchmark_live_omp_requests": true
     }

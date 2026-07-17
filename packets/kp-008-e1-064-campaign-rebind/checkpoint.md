@@ -176,6 +176,25 @@ Frozen candidate identities:
 Prediction deviation: L1. The representation and authority model survived;
 only the pre-freeze synthetic fixture duplicated branch labels.
 
+## Target Freeze Reconstruction
+
+Commit `a382396eb5c5ce06728a5c910525ed731fa70e9d` freezes the S7 source
+closure, target verifier/test, control atoms, and unsigned-overlay lifecycle.
+The repository-owned clean-clone verifier reconstructed that exact commit in
+one 91.9-second invocation with zero setup retries. Source and clone commits
+matched; the clone used `--no-local --no-hardlinks`, had no alternates file,
+and reused no local objects.
+
+Clone-local `npm ci`, admitted-source bootstrap and verification, all 536
+tests, the unchanged 26-stage default verifier, Git LFS fsck, strict Git fsck,
+zero-unreachable inspection, and final clean status passed. The disposable
+clone was removed after completion.
+
+This receipt authorizes implementation only against the frozen S7 target. It
+does not sign a measurement lane, choose a spend cap, freeze the future live
+protocol or verifier, authorize any request, advance an S8 owner gate, or
+admit S7.
+
 ## CLAIMS
 
 - `CLAIM-S7-FREEZE-001`: the S7 source boundary binds existing law, Q0, the
@@ -186,6 +205,10 @@ only the pre-freeze synthetic fixture duplicated branch labels.
   required to remain empty.
 - `CLAIM-S7-FREEZE-003`: implementation is not yet admitted and must be
   disconfirmed by the frozen target verifier before any target file exists.
+- `CLAIM-S7-FREEZE-004`: exact freeze commit
+  `a382396eb5c5ce06728a5c910525ed731fa70e9d` is independently
+  reconstructable from reachable Git and LFS history with zero unreachable
+  clone objects.
 
 ## EVIDENCE
 
@@ -196,4 +219,8 @@ only the pre-freeze synthetic fixture duplicated branch labels.
 - `scripts/verify-s7-target.mjs` and `test/s7-target.test.mjs` after freeze.
 - Focused 30/30, full 536/536, unchanged 26-stage default verifier, and 14/14
   source-bound verifier results recorded above.
+- Structured clean-clone receipt binding source and clone commit
+  `a382396eb5c5ce06728a5c910525ed731fa70e9d`, no local object reuse, absent
+  alternates, passing clone-local npm/source/test/verify/LFS/fsck stages, zero
+  unreachable objects, and clean final status.
 - Zero-request counters in the source closure and canonical state.
