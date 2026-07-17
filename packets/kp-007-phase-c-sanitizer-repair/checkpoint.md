@@ -1120,3 +1120,43 @@ benchmark, and live OMP request counts remain zero; raw HTTP remains `unknown`.
   v1 status before and after, frozen verifier hashes, passing LFS and strict Git
   fsck, seven disclosed local dangling objects, and empty labeled Docker
   container/image censuses.
+
+## Candidate reconstruction
+
+Candidate commit `b9d48630a18473b59cf1eb3a12ebc7caa6f7f4e4` was reconstructed
+by the repository-owned clean-clone verifier in one 96.8-second invocation.
+The disposable clone used `--no-local --no-hardlinks`, matched the exact source
+commit, had no alternates file, and passed exact npm installation, admitted
+source bootstrap and verification, all tests, the default verification chain,
+Git LFS fsck, strict Git fsck, zero-unreachable inspection, and final clean
+status. The verifier removed the clone after completion.
+
+There was no orchestration retry. The structured receipt does not expose npm
+audit vulnerability detail, source-bootstrap Git attempts or clone counts,
+CPU, memory, energy, network, or helper usage; those values remain `unknown`.
+The first state-recording patch used an insufficiently specific context and
+placed the candidate commit in the historical S2 candidate block. An explicit
+post-edit grep caught the error before staging or commit; the field was removed
+from S2, inserted into S6, and the complete default chain then passed.
+This receipt admits candidate reconstruction only. The packet remains active,
+unsealed, and `s6_admitted: false` until a separately committed closure
+transition and its own reconstruction pass.
+
+## CLAIMS
+
+- `CLAIM-S6-RECONSTRUCTION-001`: the exact S6 implementation candidate is
+  independently reconstructable from reachable Git and LFS history with zero
+  unreachable clone objects.
+- `CLAIM-S6-RECONSTRUCTION-002`: reconstruction preserves all candidate gates
+  without admitting S6 or opening S7, measurement, remote, archive, or cutover
+  authority.
+
+## EVIDENCE
+
+- `EVIDENCE-S6-RECONSTRUCTION-001`: structured clean-clone receipt binding
+  source and clone commit `b9d48630a18473b59cf1eb3a12ebc7caa6f7f4e4`,
+  no local object reuse, absent alternates, zero unreachable objects, and clean
+  final status.
+- `EVIDENCE-S6-RECONSTRUCTION-002`: passing clone-local npm, admitted-source,
+  506-test, 26-stage verification, LFS, and strict Git stages; zero setup
+  retries and explicit unknown unreported usage fields.
