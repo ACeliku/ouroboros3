@@ -7,9 +7,9 @@
     "sha256": "362aba80be910eef9c3c89b6dc6d487965707fc56806c4f9474695bcae18d082",
     "owner_approved_on": "2026-07-16"
   },
-  "current_slice": "S6",
-  "slice_status": "pass",
-  "active_packet": "packets/kp-007-phase-c-sanitizer-repair",
+  "current_slice": "S8",
+  "slice_status": "candidate-pass",
+  "active_packet": "packets/kp-009-cutover",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
     "s2_source_closure": {
@@ -161,11 +161,11 @@
     "phase_c_blocked_port": "approved",
     "s1_constitution": "approved",
     "s7_campaign_rebind_review": "approved",
-    "github_remote_and_first_push": "pending",
+    "github_remote_and_first_push": "approved",
     "e1_064_measurement_lane": "pending",
     "e1_064_live_freeze_and_spend": "pending",
-    "v1_archive_notice": "pending",
-    "cutover_declaration": "pending"
+    "v1_archive_notice": "approved",
+    "cutover_declaration": "approved"
   },
   "owner_gate_policy": {
     "handoff_silence": {
@@ -1218,7 +1218,7 @@
       "zero_model_provider_worker_docker_experiment_benchmark_live_omp_requests": true
     },
     "s8": {
-      "status": "target-frozen",
+      "status": "candidate-pass",
       "source_commit": "8c6eebc0d2bee1c1242c5796f628552a1e296d02",
       "source_closure_ref": "packets/kp-009-cutover/source-closure.json",
       "canonical_packet": "packets/kp-009-cutover",
@@ -1253,11 +1253,59 @@
         "clone_clean": true,
         "setup_retries": 0
       },
-      "github_remote_and_first_push": "pending",
-      "v1_archive_notice": "pending",
-      "v1_remote_archive": "pending",
-      "vault_default_switch": "pending",
-      "cutover_declaration": "pending",
+      "github_remote_and_first_push": "pass",
+      "first_push_commit": "018040c3bec41c6486024263ad19756121e2c941",
+      "first_push_ci_database_id": 29576202530,
+      "first_push_ci_attempt": 2,
+      "v1_archive_notice": "pass",
+      "v1_anchor_commit": "c9b13cfc621f8464a7d32ce84f34f9da356bb001",
+      "v1_remote_archive": "pass",
+      "vault_default_switch": "pass",
+      "vault_projection": "pass",
+      "cutover_declaration": "pass",
+      "failed_ci_attempts": 2,
+      "deviation_grade": "L2",
+      "implementation_candidate": {
+        "status": "candidate-pass",
+        "first_push_commit": "018040c3bec41c6486024263ad19756121e2c941",
+        "first_push_ci_database_id": 29576202530,
+        "first_push_ci_attempt": 2,
+        "v1_anchor_commit": "c9b13cfc621f8464a7d32ce84f34f9da356bb001",
+        "vault_projection": {
+          "script": {
+            "sha256": "801a74192f320ea376c4ae0cec23cafc5d827187e5dcccdd11504a046d88dce6"
+          },
+          "atlas": {
+            "sha256": "fbfcee78f6c9c5526114ac6f4e2f40cad3124f6e34ff381ab3bc647e2b1e46c5"
+          },
+          "packet_notes": 4,
+          "atom_notes": 24,
+          "artifact_notes": 11
+        },
+        "failed_ci_attempts": 2,
+        "current_tree_tests": 495,
+        "historical_s6_target_tests": 11,
+        "historical_s7_target_tests": 30,
+        "historical_s8_target_tests": 27,
+        "tests": 563,
+        "verify_chain": "pass",
+        "verify_stages": 25,
+        "map_paths": 520,
+        "atomized_packets": 4,
+        "atoms": 24,
+        "artifacts": 11,
+        "corpus_rebuild": "byte-identical",
+        "target_verifier": "pass",
+        "frozen_target_verifier_unchanged": true,
+        "model_requests": 0,
+        "provider_requests": 0,
+        "worker_requests": 0,
+        "docker_requests": 0,
+        "experiment_requests": 0,
+        "benchmark_requests": 0,
+        "live_omp_requests": 0,
+        "raw_http_requests": "unknown"
+      },
       "measurement_lane_signed": false,
       "live_spend_authorized": false,
       "s8_admitted": false,

@@ -313,7 +313,7 @@ export function validateS4dTargetDocuments(documents) {
 
   const scripts = documents.package.scripts || {};
   const expectedDefaultVerify = [...EXPECTED_DEFAULT_VERIFY];
-  if (hasS5Successor(state) || hasS6Successor(state)) {
+  if (hasS5Successor(state) || hasS6Successor(state) || s8Overlay) {
     expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s4d-freeze') + 1, 0, 'npm run verify:s5-freeze');
     if (s5KnowledgeTarget) {
       expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s5-freeze') + 1, 0, 'npm run verify:s5-target');
@@ -321,7 +321,7 @@ export function validateS4dTargetDocuments(documents) {
     if (hasS6PreopenSuccessor(state) || hasS6Successor(state)) {
       expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s5-target') + 1, 0, 'npm run verify:s6-freeze');
     }
-    if (s6Materialized) {
+    if (s6Materialized && !s8Overlay) {
       expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s6-freeze') + 1, 0, 'npm run verify:s6-target');
     }
     if (hasS7Overlay(state) && ['candidate-pass', 'pass'].includes(state.verification?.s7?.status)) {
@@ -495,18 +495,19 @@ export function validateS4dTargetDocuments(documents) {
     && s4?.status === 'pass' && s4?.completed_sub_slices?.includes('S4d')
     && s4d?.status === 'pass' && s4d?.whole_s4_admitted === true
     && state.admitted_slices?.includes('S4');
-  const successor = (hasS5Successor(state) || hasS6Successor(state)) && closed;
+  const successor = (hasS5Successor(state) || hasS6Successor(state) || s8Overlay) && closed;
   if ((state.current_slice !== 'S4' && !successor) || (!candidate && !closed)) {
     errors.push('STATE S4d candidate/closure transition differs');
   }
   if (state.owner_gates?.e1_064_measurement_lane !== 'pending' || s4d?.live_execution_admitted !== false) {
     errors.push('STATE S4d live-execution boundary differs');
   }
-  if (state.owner_gates?.github_remote_and_first_push !== 'pending' || s4d?.remote_ci_claimed !== false) {
+  const expectedRemoteGate = s8Overlay ? 'approved' : 'pending';
+  if (state.owner_gates?.github_remote_and_first_push !== expectedRemoteGate || s4d?.remote_ci_claimed !== false) {
     errors.push('STATE S4d remote-CI boundary differs');
   }
   const blocker = state.blocked_repairs?.find(row => row.id === 'phase-c-swe-workspace-sanitizer');
-  const blockerStatus = hasS6Successor(state)
+  const blockerStatus = (hasS6Successor(state) || s8Overlay)
     ? (state.verification.s6.status === 'target-frozen' ? 'repair-in-progress'
       : state.verification.s6.status === 'candidate-pass' ? 'candidate-pass' : 'pass')
     : 'blocked-until-s6';

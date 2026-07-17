@@ -519,3 +519,10 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-009-cutover/source-closure.json` | S8 frozen source and external-action contract | current |
 | `scripts/verify-s8-target.mjs` | S8 cutover source, target, and live verifier | current |
 | `test/s8-target.test.mjs` | S8 hostile cutover target tests | current |
+| `docs/cutover.md` | S8 active-volume and authority declaration | current |
+| `packets/kp-009-cutover/atoms/OBSERVATION-009-001.json` | S8 external cutover-state observation | current |
+| `packets/kp-009-cutover/atoms/VERIFIER_FINDING-009-001.json` | S8 frozen-target admission finding | current |
+| `packets/kp-009-cutover/evidence/cutover-receipt.json` | S8 external-action and zero-request receipt | current |
+| `packets/kp-009-cutover/evidence/document-bindings/archive-binding.json` | S8 final archive document binding | current |
+| `packets/kp-009-cutover/evidence/document-bindings/cutover-declaration.json` | S8 cutover declaration binding | current |
+| `scripts/run-s8-tests.mjs` | Current tests plus historical frozen lifecycle suites | current |

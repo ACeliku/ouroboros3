@@ -1,0 +1,56 @@
+{
+  "atom_id": "VERIFIER_FINDING-009-001",
+  "schema_version": 1,
+  "logical_key": "verifier.cutover.s8-admission",
+  "type": "verifier_finding",
+  "kp_id": "kp-009-cutover",
+  "summary": "The frozen S8 target admits the receipted cutover while leaving measurement and spend authority closed.",
+  "body": "The candidate binds exact private remote and CI state, the v1 final anchor and archive lock, the switched disposable vault projection, canonical cutover documents, 24 atoms, and 11 artifacts. The measurement-lane and live-spend gates remain pending with zero governed requests.",
+  "status": "active",
+  "confidence": 1,
+  "source_commit": "8c6eebc0d2bee1c1242c5796f628552a1e296d02",
+  "content_hash": "a2e24da2bc1a6d07b1d18c663c8e8fd2544e123b76cd45ffbd8c6eee8eea3909",
+  "provenance": {
+    "kind": "execution",
+    "actor": "Sol",
+    "recorded_at": "2026-07-17T13:36:07+02:00",
+    "source_ref": "scripts/verify-s8-target.mjs"
+  },
+  "source_artifacts": [
+    "ART-009-001",
+    "ART-009-002",
+    "ART-009-003",
+    "ART-009-004"
+  ],
+  "relations": [
+    {
+      "type": "evaluates",
+      "target": "OBSERVATION-009-001"
+    },
+    {
+      "type": "supports",
+      "target": "GOAL-009-001"
+    },
+    {
+      "type": "derived_from",
+      "target": "INVARIANT-009-001"
+    }
+  ],
+  "details": {
+    "target_verifier": "pass",
+    "live_verifier": "pass",
+    "target_verifier_frozen": true,
+    "private_remote": true,
+    "v1_remote_archived": true,
+    "measurement_lane_signed": false,
+    "live_spend_authorized": false,
+    "model_requests": 0,
+    "provider_requests": 0,
+    "worker_requests": 0,
+    "docker_requests": 0,
+    "experiment_requests": 0,
+    "benchmark_requests": 0,
+    "live_omp_requests": 0,
+    "raw_http_requests": "unknown"
+  }
+}

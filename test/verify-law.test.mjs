@@ -158,7 +158,11 @@ test('packet summary law recognizes only exact atomized lifecycle extensions', (
     && ((packet.status === 'active'
       && ['target-frozen', 'candidate-pass'].includes(state.verification?.s6?.status))
       || (packet.status === 'complete' && state.verification?.s6?.status === 'pass'));
-  assert.ok(['open', 'closed'].includes(packet.status) || s5Atomized || s6Atomized);
+  const s8Atomized = state.current_slice === 'S8'
+    && state.active_packet === 'packets/kp-009-cutover'
+    && ((packet.status === 'active' && state.verification?.s8?.status === 'candidate-pass')
+      || (packet.status === 'complete' && state.verification?.s8?.status === 'pass'));
+  assert.ok(['open', 'closed'].includes(packet.status) || s5Atomized || s6Atomized || s8Atomized);
   if (packet.status === 'closed') {
     const activeSubSlice = state.verification?.[state.current_slice.toLowerCase()]?.active_sub_slice;
     assert.ok(packet.completed_slices.includes(state.current_slice)

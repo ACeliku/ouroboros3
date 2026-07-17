@@ -12,8 +12,13 @@ const s6Successor = state.current_slice === 'S6'
   && state.active_packet === 'packets/kp-007-phase-c-sanitizer-repair'
   && ['target-frozen', 'candidate-pass', 'pass'].includes(s6Status)
   && state.slice_status === s6Status;
+const s8Status = state.verification?.s8?.status;
+const s8Successor = state.current_slice === 'S8'
+  && state.active_packet === 'packets/kp-009-cutover'
+  && ['candidate-pass', 'pass'].includes(s8Status)
+  && state.slice_status === s8Status;
 const s5KnowledgeTarget = (state.current_slice === 'S5' && ['candidate-pass', 'pass'].includes(s5Status))
-  || s6Successor;
+  || s6Successor || s8Successor;
 
 function run(relative, args = []) {
   return spawnSync(process.execPath, [relative, ...args], {
@@ -41,7 +46,13 @@ test('S4d OMP reference snapshot persists through exact successors', () => {
 test('S4d packet verification follows the active atomized lifecycle', () => {
   const result = run('scripts/kp.mjs', ['verify']);
   const observed = JSON.parse(result.stdout);
-  if (s6Successor && ['target-frozen', 'candidate-pass'].includes(s6Status)) {
+  if (s8Successor && s8Status === 'candidate-pass') {
+    assert.equal(result.status, 0);
+    assert.deepEqual(observed, { status: 'active', kp_id: 'kp-009-cutover', sealed: false });
+  } else if (s8Successor && s8Status === 'pass') {
+    assert.equal(result.status, 0);
+    assert.deepEqual(observed, { status: 'pass', kp_id: 'kp-009-cutover', sealed: true, errors: [] });
+  } else if (s6Successor && ['target-frozen', 'candidate-pass'].includes(s6Status)) {
     assert.equal(result.status, 0);
     assert.deepEqual(observed, { status: 'active', kp_id: 'kp-007-phase-c-sanitizer-repair', sealed: false });
   } else if (s6Successor && s6Status === 'pass') {
@@ -63,7 +74,8 @@ test('S4d atom authoring opens only for an active atomized packet', () => {
   const result = run('scripts/author-atom.mjs', ['not-read-before-s5.json']);
   assert.equal(result.status, 1);
   const activeAtomized = s5Status === 'candidate-pass'
-    || (s6Successor && ['target-frozen', 'candidate-pass'].includes(s6Status));
+    || (s6Successor && ['target-frozen', 'candidate-pass'].includes(s6Status))
+    || (s8Successor && s8Status === 'candidate-pass');
   if (activeAtomized) {
     assert.match(result.stderr, /ENOENT/);
     assert.doesNotMatch(result.stderr, /atom authoring is unavailable until S5/);
@@ -84,7 +96,7 @@ test('S4d CI is static and cannot be reported as remotely executed', () => {
     'npm run verify',
   ]) assert.ok(workflow.includes(required));
   const state = JSON.parse(readFileSync('STATE.json', 'utf8'));
-  assert.equal(state.owner_gates.github_remote_and_first_push, 'pending');
+  assert.equal(state.owner_gates.github_remote_and_first_push, s8Successor ? 'approved' : 'pending');
   assert.equal(state.verification.s4.s4d.remote_ci_claimed, false);
 });
 

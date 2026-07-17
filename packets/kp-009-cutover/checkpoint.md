@@ -226,3 +226,127 @@ or make configured GitHub state evidence before creation and push execute.
 - Owner-approved charter and continuation in the active 2026-07-17 session.
 - Five external primary sources with dispositions above.
 - Frozen verifier and hostile tests once committed.
+
+## External Cutover Observation
+
+The first hosted failure was repaired locally and committed as
+`018040c3bec41c6486024263ad19756121e2c941`. A fresh private canonical
+`ACeliku/ouroboros3` repository received that exact commit through explicit
+`origin main:main`; three LFS objects uploaded and remote `main` matched.
+
+Canonical GitHub Actions run `29576202530` failed on attempt 1 before tests.
+The read-only deploy key authenticated, but the second checkout could not fetch
+`a2e4c1950aaf0a1f302c891ae292d18ef8d517f5` because the four local v1 commits
+had never reached the v1 remote. This was a second L2 ordering error: the plan
+incorrectly assumed a local-only object was remotely fetchable. The failed
+attempt remains available under the same run ID.
+
+The minimal forward-only repair changed no Ouroboros3 commit. In v1, Sol added
+only `ARCHIVE.md` as commit
+`c9b13cfc621f8464a7d32ce84f34f9da356bb001`, whose sole parent is
+`a2e4c1950aaf0a1f302c891ae292d18ef8d517f5`, validated the private
+`origin main:main` request, and pushed without force, deletion, or mirror
+semantics. Attempt 2 of run `29576202530` then passed the exact archive
+checkout, source bootstrap and verification, all 563 tests, and the complete
+default verifier chain in 3m47s on first-push commit `018040c3...`.
+
+Only after that success was `ACeliku/MythicPiPhoenix` archived through GitHub.
+The repository is private, archived, clean, and remote `main` equals
+`c9b13cfc...`; `ARCHIVE.md` has SHA-256
+`c30045654a5ad740cf3868e33eb67d4b09bf1a9bf42cec500f0479f7c1d740f5`.
+The read-only deploy key still read the archived remote before its temporary
+local private/public files were deleted. The encrypted Ouroboros3 Actions
+secret and v1 public deploy key remain to support future hosted verification.
+
+PhoenixVault's documented default and parameter now name `B:/ouroboros3`.
+The final projection hash is recorded only after the 24-atom, 11-artifact S8
+candidate exists. No model, provider, worker, Docker, experiment, benchmark,
+or live OMP request occurred; raw HTTP usage remains `unknown`.
+
+Prediction deviation: L2. Two distinct hosted-only assumptions failed and are
+preserved; neither was repaired by weakening the frozen target or hiding a
+failed run.
+
+## CLAIMS
+
+- `CLAIM-S8-EXTERNAL-001`: canonical first-push commit `018040c3...` has
+  successful matching hosted CI under run `29576202530`, attempt 2.
+- `CLAIM-S8-EXTERNAL-002`: v1 final anchor `c9b13cfc...` is the sole child of
+  the imported source commit and the private remote is archive-locked.
+- `CLAIM-S8-EXTERNAL-003`: both failed CI paths remain visible and no request
+  or spend authority changed.
+
+## EVIDENCE
+
+- GitHub Actions runs `29575450145` and `29576202530`.
+- Git refs `018040c3bec41c6486024263ad19756121e2c941` and
+  `c9b13cfc621f8464a7d32ce84f34f9da356bb001`.
+- GitHub repository metadata for `ACeliku/ouroboros3`,
+  `ACeliku/ouroboros3-bootstrap-failed-20260717`, and
+  `ACeliku/MythicPiPhoenix`.
+- `B:/MythiPiPhonenix/ARCHIVE.md` and the switched PhoenixVault script.
+
+## Candidate Materialization
+
+The S8 candidate retains `archive_commit` at imported source
+`a2e4c1950aaf0a1f302c891ae292d18ef8d517f5` and adds a separate final-anchor
+binding for `c9b13cfc...`. The receipt binds canonical first-push run
+`29576202530`, both failed attempts, v1 archive state, zero request counts, and
+the external vault witness. Archive and cutover documents are independently
+byte-bound in packet-local evidence; the packet now contains six atoms and four
+artifacts, bringing the canonical corpus to four packets, 24 atoms, and 11
+artifacts.
+
+PhoenixVault's switched default run exited zero and generated four packet
+notes, 24 atom notes, 11 artifact notes, and five shared-hash nodes. The script
+SHA-256 is
+`801a74192f320ea376c4ae0cec23cafc5d827187e5dcccdd11504a046d88dce6`;
+the observed Atlas SHA-256 is
+`fbfcee78f6c9c5526114ac6f4e2f40cad3124f6e34ff381ab3bc647e2b1e46c5`.
+The vault remains disposable and non-authoritative.
+
+The first current-tree candidate run failed 15 of 495 tests. Four failures
+were localized immediately to S4d/S5/S6 and packet-map successor laws. After
+those repairs, the 66-test focused suite passed, while the next complete run
+retained 11 failures in S3/S4 predecessor verifiers. Every remaining failure
+had one cause: final S6 expectations were selected only while
+`current_slice === S6`, so the valid S8 pointer selected obsolete pre-S6
+counts, reasons, and blocker state. No expected count, hash, adaptation reason,
+or authority boundary was relaxed. Mutable successor predicates were extended
+to require a valid S8 candidate/pass overlay plus admitted S6 and S7 state.
+
+The repaired focused predecessor suite passed 24/24. The final test runner
+passed 495 current-tree tests, then checked frozen bytes and executed 11 S6,
+30 S7, and 27 S8 target tests in detached worktrees at their recorded closure
+or freeze commits: 563 total tests, zero failures. Worktrees were removed after
+execution. The full 25-stage default chain then passed with 520 MAP paths, 312
+port rows, 41 schemas, four atomized packets, 24 atoms, 11 artifacts,
+byte-identical corpus reconstruction, 29 registry bindings, and zero live OMP
+requests.
+
+`verify:s8-live` remains intentionally deferred until the candidate commit is
+clean and pushed, because its frozen contract requires local HEAD, remote
+`main`, and worktree cleanliness to agree. Frozen S6, S7, and S8 target
+verifier/test bytes remain unchanged.
+
+Prediction deviation: L2. Hosted ordering assumptions caused two preserved CI
+failures; local lifecycle coverage also required explicit S8 successor
+adapters. The final executable evidence matches the frozen target without
+changing measurement or spend authority.
+
+## CLAIMS
+
+- `CLAIM-S8-CANDIDATE-001`: the materialized S8 candidate passes 563 tests and
+  the 25-stage default chain while preserving all frozen target bytes.
+- `CLAIM-S8-CANDIDATE-002`: the cutover receipt binds successful external
+  state, both failures, exact archive and vault witnesses, and zero governed
+  requests.
+- `CLAIM-S8-CANDIDATE-003`: E1-064 remains unsigned and no live-spend gate was
+  opened by S8 materialization.
+
+## EVIDENCE
+
+- `evidence/cutover-receipt.json` and `evidence/document-bindings/`.
+- `archive.json`, `docs/cutover.md`, `STATE.json`, and PhoenixVault `Atlas.md`.
+- `npm test`, `npm run verify`, and `npm run verify:s8-target` candidate runs.
+- Frozen target hashes in `source-closure.json` and recorded historical commits.

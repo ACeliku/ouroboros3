@@ -55,7 +55,7 @@ test('structured worker extraction exports only the two admitted helper function
 
 test('sanitizer code preserves the prospective S6 repair lifecycle', () => {
   const state = JSON.parse(readFileSync('STATE.json', 'utf8'));
-  const s6Status = state.current_slice === 'S6' ? state.verification?.s6?.status : null;
+  const s6Status = state.verification?.s6?.status;
   const blockerStatus = s6Status === 'target-frozen' ? 'repair-in-progress'
     : s6Status === 'candidate-pass' ? 'candidate-pass'
       : s6Status === 'pass' ? 'pass' : 'blocked-until-s6';

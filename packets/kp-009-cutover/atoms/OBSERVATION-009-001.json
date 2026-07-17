@@ -1,0 +1,55 @@
+{
+  "atom_id": "OBSERVATION-009-001",
+  "schema_version": 1,
+  "logical_key": "observation.cutover.s8-external-state",
+  "type": "observation",
+  "kp_id": "kp-009-cutover",
+  "summary": "The private Ouroboros3 remote, successful first-push CI, v1 archive lock, and PhoenixVault switch are directly observed.",
+  "body": "The exact first-push commit passed hosted source verification, all tests, and the default verifier chain on retry attempt 2. The v1 notice commit is the sole child of the imported source anchor, its private GitHub repository is archived, and both earlier CI failures remain preserved as L2 ordering errors.",
+  "status": "active",
+  "confidence": 1,
+  "source_commit": "8c6eebc0d2bee1c1242c5796f628552a1e296d02",
+  "content_hash": "1ebf7990db1ef912dc1f9b74435840a386ff9e2eab229ad3c639970ec20b88b3",
+  "provenance": {
+    "kind": "execution",
+    "actor": "Sol",
+    "recorded_at": "2026-07-17T13:36:06+02:00",
+    "source_ref": "packets/kp-009-cutover/evidence/cutover-receipt.json"
+  },
+  "source_artifacts": [
+    "ART-009-001",
+    "ART-009-002",
+    "ART-009-003",
+    "ART-009-004"
+  ],
+  "relations": [
+    {
+      "type": "depends_on",
+      "target": "CONSTRAINT-009-001"
+    },
+    {
+      "type": "supports",
+      "target": "GOAL-009-001"
+    },
+    {
+      "type": "derived_from",
+      "target": "DECISION-009-001"
+    }
+  ],
+  "details": {
+    "first_push_commit": "018040c3bec41c6486024263ad19756121e2c941",
+    "first_push_ci_database_id": 29576202530,
+    "first_push_ci_attempt": 2,
+    "v1_anchor_commit": "c9b13cfc621f8464a7d32ce84f34f9da356bb001",
+    "failed_ci_attempts": 2,
+    "vault_default_repo": "B:/ouroboros3",
+    "model_requests": 0,
+    "provider_requests": 0,
+    "worker_requests": 0,
+    "docker_requests": 0,
+    "experiment_requests": 0,
+    "benchmark_requests": 0,
+    "live_omp_requests": 0,
+    "raw_http_requests": "unknown"
+  }
+}

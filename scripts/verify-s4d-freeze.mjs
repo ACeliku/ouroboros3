@@ -169,6 +169,19 @@ function hashFile(file) {
   return digest(readFileSync(file));
 }
 
+function hasS8Successor(state) {
+  const s8 = state.verification?.s8;
+  const admitted = s8?.status === 'pass';
+  return ['candidate-pass', 'pass'].includes(s8?.status)
+    && state.current_slice === 'S8' && state.slice_status === s8.status
+    && state.active_packet === 'packets/kp-009-cutover'
+    && s8.canonical_packet === 'packets/kp-009-cutover'
+    && s8.source_closure_ref === 'packets/kp-009-cutover/source-closure.json'
+    && s8.s8_admitted === admitted && state.admitted_slices?.includes('S8') === admitted
+    && state.verification?.s7?.status === 'pass' && state.verification?.s7?.s7_admitted === true
+    && state.admitted_slices?.includes('S7');
+}
+
 function hasS6Successor(state) {
   const s6 = state.verification?.s6;
   const blocker = state.blocked_repairs?.find(row => row.id === 'phase-c-swe-workspace-sanitizer');
@@ -176,8 +189,9 @@ function hasS6Successor(state) {
     : s6?.status === 'candidate-pass' ? 'candidate-pass'
       : s6?.status === 'pass' ? 'pass' : null;
   const admitted = s6?.status === 'pass';
-  return state.current_slice === 'S6' && state.slice_status === s6?.status
-    && state.active_packet === 'packets/kp-007-phase-c-sanitizer-repair'
+  const currentS6 = state.current_slice === 'S6' && state.slice_status === s6?.status
+    && state.active_packet === 'packets/kp-007-phase-c-sanitizer-repair';
+  return (currentS6 || hasS8Successor(state))
     && s6?.canonical_packet === 'packets/kp-007-phase-c-sanitizer-repair'
     && s6?.source_closure_ref === 'packets/kp-007-phase-c-sanitizer-repair/source-closure.json'
     && expectedBlocker !== null && s6?.s6_admitted === admitted

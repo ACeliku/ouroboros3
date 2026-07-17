@@ -96,6 +96,18 @@ function hasS6Successor(state) {
     && blocker?.earliest_slice === 'S6' && blocker?.status === expectedBlocker;
 }
 
+function hasS8Successor(state) {
+  const s8 = state.verification?.s8;
+  const admitted = s8?.status === 'pass';
+  return ['candidate-pass', 'pass'].includes(s8?.status)
+    && state.current_slice === 'S8' && state.slice_status === s8.status
+    && state.active_packet === 'packets/kp-009-cutover'
+    && state.verification?.s6?.status === 'pass' && state.verification?.s6?.s6_admitted === true
+    && state.verification?.s7?.status === 'pass' && state.verification?.s7?.s7_admitted === true
+    && state.admitted_slices?.includes('S6') && state.admitted_slices?.includes('S7')
+    && s8.s8_admitted === admitted && state.admitted_slices?.includes('S8') === admitted;
+}
+
 function testCount(bytes) {
   return (bytes.toString('utf8').match(/(?:^|\n)test\s*\(/g) || []).length;
 }
@@ -212,7 +224,12 @@ export function validateS5ClosureDocument(archive, closure, { sourceEvidence = n
       || requestKeys.some(key => closure.request_boundary[key] !== 0)) errors.push('S5 request boundary differs');
 
   if (sourceEvidence) {
-    if (sourceEvidence.head !== archive.archive_commit || sourceEvidence.status !== '') errors.push('S5 source Git boundary differs');
+    const expectedHead = archive.final_anchor?.commit || archive.archive_commit;
+    if (sourceEvidence.head !== expectedHead || sourceEvidence.status !== '') errors.push('S5 source Git boundary differs');
+    if (archive.final_anchor) {
+      const parent = execFileSync('git', ['-C', archive.local_path, 'rev-parse', `${expectedHead}^`], { encoding: 'utf8' }).trim();
+      if (parent !== archive.archive_commit) errors.push('S5 final archive anchor parent differs');
+    }
     for (const row of rows) {
       const bytes = sourceEvidence.blobs.get(row.v1_path);
       if (!bytes || bytes.length !== row.v1_bytes || sha256(bytes) !== row.v1_sha256) {
@@ -271,11 +288,13 @@ export function verifyS5Freeze(root, { sourceBound = false } = {}) {
   const candidate = state.slice_status === 'candidate-pass' && s5?.status === 'candidate-pass'
     && !state.admitted_slices?.includes('S5');
   const s6Successor = hasS6Successor(state);
+  const s8Successor = hasS8Successor(state);
+  const successor = s6Successor || s8Successor;
   const complete = s5?.status === 'pass' && state.admitted_slices?.includes('S5')
-    && ((state.current_slice === 'S5' && state.slice_status === 'pass') || s6Successor);
+    && ((state.current_slice === 'S5' && state.slice_status === 'pass') || successor);
   const s5Current = state.current_slice === 'S5'
     && state.active_packet === 'packets/kp-000-ouroboros-foundation';
-  if ((!s5Current && !s6Successor)
+  if ((!s5Current && !successor)
       || s5?.source_closure_ref !== CLOSURE_PATH || !state.admitted_slices?.includes('S4')
       || (!sourceFrozen && !candidate && !complete)) {
     errors.push('STATE S5 freeze lifecycle differs');
@@ -310,12 +329,13 @@ export function verifyS5Freeze(root, { sourceBound = false } = {}) {
       }
     }
   }
+  const expectedCutoverGate = s8Successor ? 'approved' : 'pending';
   if (state.verification?.s4?.s4d?.s5_snapshot_available !== !sourceFrozen
       || state.owner_gates?.e1_064_measurement_lane !== 'pending'
-      || state.owner_gates?.github_remote_and_first_push !== 'pending'
-      || state.owner_gates?.cutover_declaration !== 'pending') errors.push('S5 pending owner gates differ');
+      || state.owner_gates?.github_remote_and_first_push !== expectedCutoverGate
+      || state.owner_gates?.cutover_declaration !== expectedCutoverGate) errors.push('S5 pending owner gates differ');
   const blocker = state.blocked_repairs?.find(row => row.id === 'phase-c-swe-workspace-sanitizer');
-  const blockerStatus = s6Successor
+  const blockerStatus = successor
     ? (state.verification.s6.status === 'target-frozen' ? 'repair-in-progress'
       : state.verification.s6.status === 'candidate-pass' ? 'candidate-pass' : 'pass')
     : 'blocked-until-s6';

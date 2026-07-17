@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "kind": "phoenix-cutover-receipt-v1",
+  "cutover_id": "s8-ouroboros3-2026-07-17",
+  "recorded_at": "2026-07-17T13:36:05+02:00",
+  "authority": {
+    "owner": "Gatekeeper",
+    "github_actor": "ACeliku",
+    "approval_ref": "packets/kp-009-cutover/checkpoint.md#owner-authorization"
+  },
+  "ouroboros3": {
+    "repository": "ACeliku/ouroboros3",
+    "remote_url": "https://github.com/ACeliku/ouroboros3",
+    "visibility": "PRIVATE",
+    "private": true,
+    "archived": false,
+    "default_branch": "main",
+    "remote": "origin",
+    "first_push_commit": "018040c3bec41c6486024263ad19756121e2c941",
+    "first_push_remote_main": "018040c3bec41c6486024263ad19756121e2c941",
+    "first_push_refspec": "main:main",
+    "force": false,
+    "delete": false,
+    "mirror": false,
+    "first_push_ci": {
+      "database_id": 29576202530,
+      "attempt": 2,
+      "workflow": "verify",
+      "event": "push",
+      "head_sha": "018040c3bec41c6486024263ad19756121e2c941",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/ACeliku/ouroboros3/actions/runs/29576202530"
+    }
+  },
+  "v1": {
+    "repository": "ACeliku/MythicPiPhoenix",
+    "remote_url": "https://github.com/ACeliku/MythicPiPhoenix",
+    "visibility": "PRIVATE",
+    "private": true,
+    "archived": true,
+    "default_branch": "main",
+    "anchor_parent": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+    "anchor_commit": "c9b13cfc621f8464a7d32ce84f34f9da356bb001",
+    "remote_main": "c9b13cfc621f8464a7d32ce84f34f9da356bb001",
+    "notice": {
+      "path": "ARCHIVE.md",
+      "sha256": "c30045654a5ad740cf3868e33eb67d4b09bf1a9bf42cec500f0479f7c1d740f5"
+    },
+    "remote": "origin",
+    "push_refspec": "main:main",
+    "force": false,
+    "delete": false,
+    "mirror": false
+  },
+  "vault": {
+    "script": {
+      "path": "C:/Users/armir/PhoenixVault/refresh-vault.ps1",
+      "sha256": "801a74192f320ea376c4ae0cec23cafc5d827187e5dcccdd11504a046d88dce6"
+    },
+    "default_repo": "B:/ouroboros3",
+    "projection": {
+      "atlas": {
+        "path": "C:/Users/armir/PhoenixVault/Atlas.md",
+        "sha256": "fbfcee78f6c9c5526114ac6f4e2f40cad3124f6e34ff381ab3bc647e2b1e46c5"
+      },
+      "packet_notes": 4,
+      "atom_notes": 24,
+      "artifact_notes": 11,
+      "exit_code": 0
+    }
+  },
+  "failed_attempts": [
+    {
+      "repository": "ACeliku/ouroboros3-bootstrap-failed-20260717",
+      "commit": "4e44b37b8cfd60c722eaaf77dc8c701fbb46596d",
+      "database_id": 29575450145,
+      "attempt": 1,
+      "conclusion": "failure",
+      "deviation_grade": "L2",
+      "cause": "Hosted runner lacked the private v1 archive at B:/MythiPiPhonenix."
+    },
+    {
+      "repository": "ACeliku/ouroboros3",
+      "commit": "018040c3bec41c6486024263ad19756121e2c941",
+      "database_id": 29576202530,
+      "attempt": 1,
+      "conclusion": "failure",
+      "deviation_grade": "L2",
+      "cause": "The exact v1 source commit was not remotely reachable before the final anchor push."
+    }
+  ],
+  "request_boundary": {
+    "model_requests": 0,
+    "provider_requests": 0,
+    "worker_requests": 0,
+    "docker_requests": 0,
+    "experiment_requests": 0,
+    "benchmark_requests": 0,
+    "live_omp_requests": 0,
+    "raw_http_requests": "unknown"
+  },
+  "receipt_hash": "9503ec5977585b4a63253a9b9ce81c1f41d437951699bc0823bf59b427fb6e47"
+}

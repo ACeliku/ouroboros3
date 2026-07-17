@@ -13,6 +13,20 @@
     "manifest_bytes": "raw-command-stdout",
     "manifest_sha256": "5fc0315a337cada27a93e8df86ae219b686276e137a008e8d06e38cb5aea56c7"
   },
+  "final_anchor": {
+    "remote_url": "https://github.com/ACeliku/MythicPiPhoenix",
+    "commit": "c9b13cfc621f8464a7d32ce84f34f9da356bb001",
+    "notice": {
+      "path": "ARCHIVE.md",
+      "sha256": "c30045654a5ad740cf3868e33eb67d4b09bf1a9bf42cec500f0479f7c1d740f5"
+    },
+    "remote_visibility": "PRIVATE",
+    "remote_archived": true,
+    "receipt": {
+      "ref": "packets/kp-009-cutover/evidence/cutover-receipt.json",
+      "sha256": "9503ec5977585b4a63253a9b9ce81c1f41d437951699bc0823bf59b427fb6e47"
+    }
+  },
   "source_registry_bindings": [
     {
       "registry_id": "policy-joint-registry-v1",

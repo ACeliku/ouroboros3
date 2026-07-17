@@ -8,6 +8,27 @@
       "path": "evidence/preflight.json",
       "sha256": "4a9649e4f3c75cf2abfac6aa5e2d08f883c7aa1910d9b6365f2b3ace394524ae",
       "immutable": true
+    },
+    {
+      "artifact_id": "ART-009-002",
+      "kind": "observation",
+      "path": "evidence/cutover-receipt.json",
+      "sha256": "f047880f85cf946b93f4e1af0b348a60d260d7dd070c100c7d303b2a10f22741",
+      "immutable": true
+    },
+    {
+      "artifact_id": "ART-009-003",
+      "kind": "source",
+      "path": "evidence/document-bindings/archive-binding.json",
+      "sha256": "aaefb2532f37198450c0bc75de9799839400a450f990484839b336ac42ac21ed",
+      "immutable": true
+    },
+    {
+      "artifact_id": "ART-009-004",
+      "kind": "source",
+      "path": "evidence/document-bindings/cutover-declaration.json",
+      "sha256": "53eb6173f6ff4f912aeb7bea1e4a0be1f0e73a12c4c0c9163669484bb8fa9e94",
+      "immutable": true
     }
   ]
 }

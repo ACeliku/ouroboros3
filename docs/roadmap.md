@@ -1,9 +1,9 @@
 # Phoenix Ouroboros3 Roadmap
 
-Status: S5 knowledge seed complete; prospective S6 repair has not begun. This
-roadmap distills the v1 E0-E4 trajectory into the owner-approved Ouroboros3
-slice order. The build charter remains authoritative when this summary omits
-detail.
+Status: S8 cutover completed. S0-S7 definitions of done remain admitted, v1 is
+write-frozen, and Ouroboros3 is the active Phoenix volume. This roadmap
+distills the v1 E0-E4 trajectory into the owner-approved Ouroboros3 slice
+order. The build charter remains authoritative when this summary omits detail.
 
 ## Operating Objective
 
@@ -37,26 +37,25 @@ not open any downstream owner gate.
 
 ## S6 Prospective Phase-C Repair
 
-S6 remains blocked on the immutable kp-008 Phase-C input. Ouroboros3 must
-repair and freshly verify the workspace sanitizer prospectively; it may not
-rewrite v1, regenerate frozen task slices, or reinterpret `docker_runs: 0` as
-success. Only after fresh evidence may the bounded Phase-C data enter current
-state.
+S6 repaired and freshly verified the workspace sanitizer prospectively while
+retaining immutable kp-008 as blocked input. Ten fresh receipts passed without
+rewriting v1, regenerating frozen task slices, or reinterpreting
+`docker_runs: 0` as success.
 
 ## S7 E1-064 Measurement Package
 
-S7 prepares the Q0 three-arm screen as a schema-valid, zero-request experiment
+S7 prepared the Q0 three-arm screen as a schema-valid, zero-request experiment
 skeleton. `registry/measurement-lanes.json` stays empty until the owner signs a
 lane that fixes eligible protocols, tasks, routes, spend cap, stopping rule,
-and verifier. No model or provider call is implied by creating the package.
+and verifier. No model or provider call was made by creating the package.
 
 ## S8 Owner-Gated Cutover
 
-S8 requires every prior definition of done plus explicit owner approval. The
-owner creates the remote and first push, authorizes the v1 archive notice,
-switches PhoenixVault's default repository, and declares Ouroboros3 active.
-Until then `B:\MythiPiPhonenix` remains the active read-only archive input and
-Ouroboros3 remains a candidate volume.
+S8 cutover completed after every prior definition of done and explicit owner
+approval. The private remote and exact first push have successful matching CI,
+v1 has a final notice anchor and executable GitHub archive lock, PhoenixVault
+defaults to Ouroboros3, and the cutover declaration identifies `B:\ouroboros3`
+as active. Measurement-lane and live-spend gates remain pending.
 
 ## E0-E4 Campaign Continuity
 

@@ -62,7 +62,11 @@ export function verifyMapRepository(root = DEFAULT_ROOT) {
       && ((packet.status === 'active'
         && ['target-frozen', 'candidate-pass'].includes(state.verification?.s6?.status))
         || (packet.status === 'complete' && state.verification?.s6?.status === 'pass'));
-    if (!['open', 'closed'].includes(packet.status) && !s5Atomized && !s6Atomized) {
+    const s8Atomized = state.current_slice === 'S8'
+      && state.active_packet === 'packets/kp-009-cutover'
+      && ((packet.status === 'active' && state.verification?.s8?.status === 'candidate-pass')
+        || (packet.status === 'complete' && state.verification?.s8?.status === 'pass'));
+    if (!['open', 'closed'].includes(packet.status) && !s5Atomized && !s6Atomized && !s8Atomized) {
       errors.push('active packet status is invalid');
     }
     if (!packet.summary_ref) errors.push('active packet summary reference is missing');

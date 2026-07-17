@@ -40,6 +40,35 @@
         "manifest_sha256": { "$ref": "#/definitions/hash" }
       }
     },
+    "final_anchor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["remote_url", "commit", "notice", "remote_visibility", "remote_archived", "receipt"],
+      "properties": {
+        "remote_url": { "type": "string", "pattern": "^https://" },
+        "commit": { "$ref": "#/definitions/commit" },
+        "notice": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "sha256"],
+          "properties": {
+            "path": { "const": "ARCHIVE.md" },
+            "sha256": { "$ref": "#/definitions/hash" }
+          }
+        },
+        "remote_visibility": { "const": "PRIVATE" },
+        "remote_archived": { "const": true },
+        "receipt": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ref", "sha256"],
+          "properties": {
+            "ref": { "type": "string", "minLength": 1, "maxLength": 500 },
+            "sha256": { "$ref": "#/definitions/hash" }
+          }
+        }
+      }
+    },
     "source_registry_bindings": {
       "type": "array",
       "minItems": 1,

@@ -375,11 +375,12 @@ export function validateS5TargetDocuments(documents, { sourceEvidence = null } =
       || state?.verification?.s4?.s4d?.live_execution_admitted !== false) {
     errors.push('STATE S5 successor capability boundary differs');
   }
+  const expectedCutoverGate = s8Overlay ? 'approved' : 'pending';
   if (state?.owner_gates?.e1_064_measurement_lane !== 'pending'
-      || state?.owner_gates?.github_remote_and_first_push !== 'pending'
-      || state?.owner_gates?.cutover_declaration !== 'pending') errors.push('S5 downstream owner gates differ');
+      || state?.owner_gates?.github_remote_and_first_push !== expectedCutoverGate
+      || state?.owner_gates?.cutover_declaration !== expectedCutoverGate) errors.push('S5 downstream owner gates differ');
   const blocker = state?.blocked_repairs?.find(row => row.id === 'phase-c-swe-workspace-sanitizer');
-  const blockerStatus = s6Successor
+  const blockerStatus = (s6Successor || s8Overlay)
     ? (state.verification.s6.status === 'target-frozen' ? 'repair-in-progress'
       : state.verification.s6.status === 'candidate-pass' ? 'candidate-pass' : 'pass')
     : 'blocked-until-s6';

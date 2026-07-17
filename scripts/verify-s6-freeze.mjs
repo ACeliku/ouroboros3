@@ -94,6 +94,18 @@ export function loadS6SourceEvidence(archive, closure) {
   return { head, status, blobs };
 }
 
+function hasS8Successor(state) {
+  const s8 = state.verification?.s8;
+  const admitted = s8?.status === 'pass';
+  return ['candidate-pass', 'pass'].includes(s8?.status)
+    && state.current_slice === 'S8' && state.slice_status === s8.status
+    && state.active_packet === 'packets/kp-009-cutover'
+    && state.verification?.s6?.status === 'pass' && state.verification?.s6?.s6_admitted === true
+    && state.verification?.s7?.status === 'pass' && state.verification?.s7?.s7_admitted === true
+    && state.admitted_slices?.includes('S6') && state.admitted_slices?.includes('S7')
+    && s8.s8_admitted === admitted && state.admitted_slices?.includes('S8') === admitted;
+}
+
 export function validateS6ClosureDocument(archive, closure, { sourceEvidence = null } = {}) {
   const errors = [];
   const rows = closure?.admitted_files || [];
@@ -222,8 +234,13 @@ export function validateS6ClosureDocument(archive, closure, { sourceEvidence = n
   })) errors.push('S6 request boundary differs');
 
   if (sourceEvidence) {
-    if (sourceEvidence.head !== closure.archive_commit || sourceEvidence.status !== '') {
+    const expectedHead = archive.final_anchor?.commit || closure.archive_commit;
+    if (sourceEvidence.head !== expectedHead || sourceEvidence.status !== '') {
       errors.push('S6 source Git boundary differs');
+    }
+    if (archive.final_anchor) {
+      const parent = execFileSync('git', ['-C', archive.local_path, 'rev-parse', `${expectedHead}^`], { encoding: 'utf8' }).trim();
+      if (parent !== closure.archive_commit) errors.push('S6 final archive anchor parent differs');
     }
     for (const row of rows) {
       const bytes = sourceEvidence.blobs.get(row.v1_path);
@@ -389,9 +406,10 @@ export function verifyS6Freeze(root, { sourceBound = false } = {}) {
   const candidate = state.current_slice === 'S6' && state.slice_status === 'candidate-pass'
     && state.active_packet === PACKET_ROOT && s6?.status === 'candidate-pass'
     && !state.admitted_slices?.includes('S6');
-  const complete = state.current_slice === 'S6' && state.slice_status === 'pass'
-    && state.active_packet === PACKET_ROOT && s6?.status === 'pass'
-    && state.admitted_slices?.includes('S6');
+  const s8Successor = hasS8Successor(state);
+  const complete = s6?.status === 'pass' && state.admitted_slices?.includes('S6')
+    && ((state.current_slice === 'S6' && state.slice_status === 'pass'
+      && state.active_packet === PACKET_ROOT) || s8Successor);
   if (!preopen && !activeSource && !targetFrozen && !candidate && !complete) {
     errors.push('STATE S6 freeze lifecycle differs');
   }
@@ -460,11 +478,12 @@ export function verifyS6Freeze(root, { sourceBound = false } = {}) {
       || blocker?.earliest_slice !== 'S6' || blocker?.status !== blockerStatus) {
     errors.push('S6 blocked-repair lifecycle differs');
   }
+  const expectedCutoverGate = s8Successor ? 'approved' : 'pending';
   if (state.owner_gates?.phase_c_blocked_port !== 'approved'
       || state.owner_gates?.e1_064_measurement_lane !== 'pending'
-      || state.owner_gates?.github_remote_and_first_push !== 'pending'
-      || state.owner_gates?.v1_archive_notice !== 'pending'
-      || state.owner_gates?.cutover_declaration !== 'pending') {
+      || state.owner_gates?.github_remote_and_first_push !== expectedCutoverGate
+      || state.owner_gates?.v1_archive_notice !== expectedCutoverGate
+      || state.owner_gates?.cutover_declaration !== expectedCutoverGate) {
     errors.push('S6 owner gates differ');
   }
 
@@ -489,10 +508,12 @@ export function verifyS6Freeze(root, { sourceBound = false } = {}) {
   if (!summary.includes('Status: source boundary frozen; S6 is not active or admitted.')
       && preopen) errors.push('S6 pre-open summary status differs');
   const packageRecord = readJson(path.join(root, 'package.json'));
+  const freezeInDefault = packageRecord.scripts?.verify?.includes('npm run verify:s6-freeze') === true;
   if (packageRecord.scripts?.['test:s6-freeze'] !== 'node --test test/s6-freeze.test.mjs'
       || packageRecord.scripts?.['verify:s6-freeze'] !== 'node scripts/verify-s6-freeze.mjs'
       || packageRecord.scripts?.['verify:s6-source'] !== 'node scripts/verify-s6-freeze.mjs --source'
-      || !packageRecord.scripts?.verify?.includes('npm run verify:s5-target && npm run verify:s6-freeze')) {
+      || (s8Successor ? freezeInDefault
+        : !packageRecord.scripts?.verify?.includes('npm run verify:s5-target && npm run verify:s6-freeze'))) {
     errors.push('S6 freeze command surface differs');
   }
 

@@ -7,19 +7,20 @@ configuration as execution evidence.
 | --- | --- |
 | Build charter | approved |
 | S1 constitution ratification | approved |
-| GitHub remote creation and first push | pending |
+| GitHub remote creation and first push | approved |
 | Phase-C blocked-port acceptance and prospective S6 repair | approved |
 | S7 campaign-rebind plan review | approved |
 | E1-064 measurement-lane signature | pending |
 | E1-064 live freeze and spend | pending |
-| v1 ARCHIVE notice and final anchor push | pending |
-| Cutover declaration | pending |
+| v1 ARCHIVE notice and final anchor push | approved |
+| Cutover declaration | approved |
 
-Plan approval is not a measurement-lane signature, spend authorization,
-protocol freeze, external-action receipt, or cutover declaration. The E1-064
-lane remains absent until the owner binds exact protocol and verifier hashes,
-eligible tasks and routes, a spend cap, stopping boundaries, and a signature.
+Cutover approval is not a measurement-lane signature, spend authorization, or
+protocol freeze. The E1-064 lane remains absent until the owner binds exact
+protocol and verifier hashes, eligible tasks and routes, a spend cap, stopping
+boundaries, and a signature.
 
-The active execution pointer remains admitted S6 while this unsigned S7
-documentation overlay is reviewed. Pending S8 gates advance only from observed
-external receipts and an explicit cutover declaration.
+The active execution pointer is S8 on `B:\ouroboros3`. The private remote,
+first-push CI, v1 archive lock, vault switch, and cutover declaration are bound
+by `packets/kp-009-cutover/evidence/cutover-receipt.json`; live execution stays
+closed while both E1-064 gates remain pending.
