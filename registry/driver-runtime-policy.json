@@ -20,6 +20,6 @@
   "extension_discovery": false,
   "model_fallback": false,
   "auto_retry": false,
-  "role_contract": "config/paired-driver-role.md",
+  "role_contract": "registry/paired-driver-role.md",
   "controller_extension": ".omp/extensions/runtime-tool-wall.ts"
 }

@@ -400,13 +400,18 @@ export function validateS4dClosure(root = DEFAULT_ROOT, { sourceBound = false } 
   const s4d = state.verification?.s4?.s4d;
   const s4dActive = state.active_packet === 'packets/kp-006-verify-chain-omp'
     && state.verification?.s4?.active_sub_slice === 'S4d' && s4d?.status === 'source-frozen';
+  const s4dCandidate = state.active_packet === 'packets/kp-006-verify-chain-omp'
+    && state.verification?.s4?.active_sub_slice === 'S4d' && s4d?.status === 'candidate-pass';
   const s4dSucceeded = s4d?.status === 'pass' && state.verification?.s4?.completed_sub_slices?.includes('S4d');
-  if (state.current_slice !== 'S4' || (!s4dActive && !s4dSucceeded)) {
-    errors.push('STATE identifies neither active nor completed S4d');
+  if (state.current_slice !== 'S4' || (!s4dActive && !s4dCandidate && !s4dSucceeded)) {
+    errors.push('STATE identifies neither active, candidate, nor completed S4d');
   }
+  const wholeS4Pending = !state.admitted_slices?.includes('S4') && s4d?.whole_s4_admitted === false;
+  const wholeS4Closed = s4dSucceeded && state.verification?.s4?.status === 'pass'
+    && state.admitted_slices?.includes('S4') && s4d?.whole_s4_admitted === true;
   if (!['S4a', 'S4b', 'S4c'].every(slice => state.verification?.s4?.completed_sub_slices?.includes(slice))
-      || state.admitted_slices?.includes('S4') || s4d?.whole_s4_admitted !== false) {
-    errors.push('STATE S4d boundary loses completed predecessors or admits whole S4');
+      || (!wholeS4Pending && !wholeS4Closed)) {
+    errors.push('STATE S4d boundary loses completed predecessors or has an invalid whole-S4 transition');
   }
   const blocked = state.blocked_repairs?.find(row => row.id === 'phase-c-swe-workspace-sanitizer');
   if (blocked?.earliest_slice !== 'S6' || blocked?.status !== 'blocked-until-s6') {

@@ -44,7 +44,7 @@
     "effort": "high",
     "output_contract_ref": "knowledge-packets/kp-002-delegation-economics/contracts/worker-result.schema.json",
     "output_contract_sha256": "4777a0f9a5baf6d0338d1597a13cf76c8171738ecaf28878e7eceff345a528ee",
-    "controller_extension_ref": "scripts/runtime-tool-wall.ts",
+    "controller_extension_ref": ".omp/extensions/runtime-tool-wall.ts",
     "controller_extension_sha256": "2119205757a371c1d263f7fcdb025e10393d105c9e0bbebcf44bd9edd3e5d408",
     "runtime_config_sha256": "7a892bdbd868bd2e3c5907fe198cd892430eeec30168452be1b00820c5874d77",
     "runtime": "omp/16.4.6"

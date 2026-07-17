@@ -333,3 +333,43 @@ backtick-delimited path in the table is a required repository-relative path.
 | `test/swe-bench-model-calibration.test.mjs` | S4c admitted donor tests | current |
 | `test/swe-workspace-sanitization.test.mjs` | S4c admitted donor tests | current |
 | `vocabulary.json` | Governed enum and hash-field source | current |
+| `.agents/skills/phoenix-think/SKILL.md` | Canonical adapted phoenix-think skill | current |
+| `.agents/skills/phoenix-think/agents/openai.yaml` | Byte-bound phoenix-think helper metadata | current |
+| `.agents/skills/phoenix-think/references/pipeline.md` | Byte-bound phoenix-think pipeline reference | current |
+| `.omp/agents/phoenix_falsifier.md` | Byte-bound admitted OMP falsifier profile | current |
+| `.omp/agents/phoenix_implementer.md` | Byte-bound admitted OMP implementer profile | current |
+| `.omp/agents/phoenix_omp_specialist.md` | Byte-bound admitted OMP specialist profile | current |
+| `.omp/agents/phoenix_record_auditor.md` | Byte-bound admitted OMP record-auditor profile | current |
+| `.omp/agents/phoenix_scout.md` | Byte-bound admitted OMP scout profile | current |
+| `.omp/agents/phoenix_test_adversary.md` | Byte-bound admitted OMP test-adversary profile | current |
+| `.omp/config.yml` | Byte-bound governed OMP runtime configuration | current |
+| `.omp/extensions/delegation-gate.ts` | Byte-bound project delegation gate | current |
+| `.omp/extensions/runtime-tool-wall.ts` | Byte-bound governed RPC host-tool wall | current |
+| `.omp/skills/phoenix-think/SKILL.md` | Byte-identical OMP mirror of the canonical skill | current |
+| `.omp/skills/phoenix-think/agents/openai.yaml` | Byte-identical OMP helper mirror | current |
+| `.omp/skills/phoenix-think/references/pipeline.md` | Byte-identical OMP pipeline-reference mirror | current |
+| `scripts/audit-governed-run.mjs` | Adapted governed slice-run auditor | current |
+| `scripts/audit-governed-scout-run.mjs` | Adapted governed scout-run auditor | current |
+| `scripts/audit-governed-think.mjs` | Adapted governed THINK-run auditor | current |
+| `scripts/author-atom.mjs` | Pre-S5 fail-closed atom-authoring utility | current |
+| `scripts/check-secrets.mjs` | Byte-bound repository secret-name scanner | current |
+| `scripts/kp.mjs` | STATE-indexed packet lifecycle utility | current |
+| `scripts/run-governed-scout.mjs` | Explicit-input, lane-gated scout runner | current |
+| `scripts/run-governed-slice.mjs` | Explicit-preregistration, lane-gated slice runner | current |
+| `scripts/run-governed-think.mjs` | Explicit-protocol, lane-gated THINK runner | current |
+| `scripts/run-omp.cmd` | Byte-bound Windows OMP launcher shim | current |
+| `scripts/run-omp.ps1` | Byte-bound exact-version OMP launcher | current |
+| `scripts/verify-clean-clone.mjs` | No-local/no-hardlink clean reconstruction verifier | current |
+| `scripts/verify-data-pipeline.mjs` | On-demand disposable projection verifier | current |
+| `scripts/verify-delegation-contracts.mjs` | Current synthetic delegation-contract verifier | current |
+| `scripts/verify-foundation.mjs` | Root packet, registry, contract, and DDL verifier | current |
+| `scripts/verify-living-corpus.mjs` | Build-packet and optional atom-corpus verifier | current |
+| `scripts/verify-omp-orchestration.mjs` | Static governed OMP surface verifier | current |
+| `scripts/verify-repository.mjs` | Prospective repository and CI-law verifier | current |
+| `scripts/verify-slice-contract.mjs` | Byte-bound synthetic slice-contract verifier | current |
+| `scripts/verify-s4d-target.mjs` | S4d target provenance, authority, deferral, and admission verifier | current |
+| `test/s4d-boundaries.test.mjs` | S4d fail-closed deferral and admission tests | current |
+| `test/s4d-governed-runtime.test.mjs` | S4d governed runner and auditor boundary tests | current |
+| `test/s4d-omp-surface.test.mjs` | S4d OMP config, profile, gate, wall, and mirror tests | current |
+| `test/s4d-target.test.mjs` | S4d target and hostile-drift tests | current |
+| `test/s4d-verify-chain.test.mjs` | S4d default-chain and on-demand projection tests | current |

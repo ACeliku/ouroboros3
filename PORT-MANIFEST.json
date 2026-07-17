@@ -8,6 +8,30 @@
   },
   "files": [
     {
+      "target_path": ".agents/skills/phoenix-think/agents/openai.yaml",
+      "v1_path": ".agents/skills/phoenix-think/agents/openai.yaml",
+      "v1_sha256": "94481d6a175e621e4827161ffb67e0b831c2f1cd02154ee03c79e0d2923832da",
+      "target_sha256": "94481d6a175e621e4827161ffb67e0b831c2f1cd02154ee03c79e0d2923832da",
+      "class": "byte",
+      "reason": "Byte-identical canonical skill helper."
+    },
+    {
+      "target_path": ".agents/skills/phoenix-think/references/pipeline.md",
+      "v1_path": ".agents/skills/phoenix-think/references/pipeline.md",
+      "v1_sha256": "37f6f2cff32e8450e5716806bc0a8940155d32fc295a9c6df6dd7038fb75cb13",
+      "target_sha256": "37f6f2cff32e8450e5716806bc0a8940155d32fc295a9c6df6dd7038fb75cb13",
+      "class": "byte",
+      "reason": "Byte-identical canonical skill reference."
+    },
+    {
+      "target_path": ".agents/skills/phoenix-think/SKILL.md",
+      "v1_path": ".agents/skills/phoenix-think/SKILL.md",
+      "v1_sha256": "8c44ee58f7e0dd76e1c0757b13264a4fb8ac20bbf0f2587ff0a9f48792e0d59b",
+      "target_sha256": "b8b3bc49ac43c33fc8cc2b00ad479e428914ea74c13e707bf13596de0a6dc578",
+      "class": "adapted",
+      "reason": "Retarget the constitution path to the Ouroboros3 canonical root while preserving the canonical/mirror byte identity."
+    },
+    {
       "target_path": ".gitattributes",
       "v1_path": ".gitattributes",
       "v1_sha256": "b0ab0358be0276175062671600742c12d7bf542a11c1a7f518cd472fd2164f9b",
@@ -19,9 +43,9 @@
       "target_path": ".github/workflows/ci.yml",
       "v1_path": ".github/workflows/ci.yml",
       "v1_sha256": "8767333279143dafbb9dda2905164936d3d558af508a037fc0c2e686f738b68d",
-      "target_sha256": "2502dccd2b76ba814d4d24bafb43b164bded3a66d5dac623dd8de55f477a5211",
+      "target_sha256": "5c5726f7ab4e528b745a1bb1317bc936ae45d867febbb905a25d57528ca69a90",
       "class": "adapted",
-      "reason": "Retain the v1 Windows/Node pipeline and enable LFS checkout."
+      "reason": "Retain the Windows/Node pipeline and LFS checkout; add exact source verification before the v2 test and verifier chains."
     },
     {
       "target_path": ".gitignore",
@@ -30,6 +54,102 @@
       "target_sha256": "5339575af4e8e4ad0d99d24e004671e83bddf6a23770258ddafdafe17c0de780",
       "class": "adapted",
       "reason": "Retain v1 exclusions and add cas/tmp/."
+    },
+    {
+      "target_path": ".omp/agents/phoenix_falsifier.md",
+      "v1_path": ".omp/agents/phoenix_falsifier.md",
+      "v1_sha256": "1932789700731404a1acbb9b361977373ea27c024d7e41b80fb1d9ccd6f25c5c",
+      "target_sha256": "1932789700731404a1acbb9b361977373ea27c024d7e41b80fb1d9ccd6f25c5c",
+      "class": "byte",
+      "reason": "Byte-identical admitted OMP profile."
+    },
+    {
+      "target_path": ".omp/agents/phoenix_implementer.md",
+      "v1_path": ".omp/agents/phoenix_implementer.md",
+      "v1_sha256": "ea53265ed90f5e5d0417a7ef58225dcbf40b93051f2ec94539318b6e3450c64d",
+      "target_sha256": "ea53265ed90f5e5d0417a7ef58225dcbf40b93051f2ec94539318b6e3450c64d",
+      "class": "byte",
+      "reason": "Byte-identical admitted OMP profile."
+    },
+    {
+      "target_path": ".omp/agents/phoenix_omp_specialist.md",
+      "v1_path": ".omp/agents/phoenix_omp_specialist.md",
+      "v1_sha256": "aceb4552374ed3286a86bc7e6fb41dc724759584f7529fdf5b325c02b0ce9da5",
+      "target_sha256": "aceb4552374ed3286a86bc7e6fb41dc724759584f7529fdf5b325c02b0ce9da5",
+      "class": "byte",
+      "reason": "Byte-identical admitted OMP profile; its documentation input remains deferred to S5."
+    },
+    {
+      "target_path": ".omp/agents/phoenix_record_auditor.md",
+      "v1_path": ".omp/agents/phoenix_record_auditor.md",
+      "v1_sha256": "f96dad912664a7d1e9e4e63bcda00036d080b537bbd0ad6f489e1b70ca60487a",
+      "target_sha256": "f96dad912664a7d1e9e4e63bcda00036d080b537bbd0ad6f489e1b70ca60487a",
+      "class": "byte",
+      "reason": "Byte-identical admitted OMP profile."
+    },
+    {
+      "target_path": ".omp/agents/phoenix_scout.md",
+      "v1_path": ".omp/agents/phoenix_scout.md",
+      "v1_sha256": "0f4a2b4affc5dfc1900da14f47dd920166a328ff87963a7e53c85f5c31b3b544",
+      "target_sha256": "0f4a2b4affc5dfc1900da14f47dd920166a328ff87963a7e53c85f5c31b3b544",
+      "class": "byte",
+      "reason": "Byte-identical admitted OMP profile."
+    },
+    {
+      "target_path": ".omp/agents/phoenix_test_adversary.md",
+      "v1_path": ".omp/agents/phoenix_test_adversary.md",
+      "v1_sha256": "e3c09202dafb15f413b7dbc2b9776138f006a944f883d141320f8aed1ed30147",
+      "target_sha256": "e3c09202dafb15f413b7dbc2b9776138f006a944f883d141320f8aed1ed30147",
+      "class": "byte",
+      "reason": "Byte-identical admitted OMP profile."
+    },
+    {
+      "target_path": ".omp/config.yml",
+      "v1_path": ".omp/config.yml",
+      "v1_sha256": "23e17166fe82e73cd42547e230a3b041dcf2b89acb20af168098eb4e7917f86d",
+      "target_sha256": "23e17166fe82e73cd42547e230a3b041dcf2b89acb20af168098eb4e7917f86d",
+      "class": "byte",
+      "reason": "Byte-identical OMP runtime configuration."
+    },
+    {
+      "target_path": ".omp/extensions/delegation-gate.ts",
+      "v1_path": ".omp/extensions/delegation-gate.ts",
+      "v1_sha256": "2182a0fbbcdc3121eef17a730487380360ed644a73eeb713d011271d0395fe97",
+      "target_sha256": "2182a0fbbcdc3121eef17a730487380360ed644a73eeb713d011271d0395fe97",
+      "class": "byte",
+      "reason": "Byte-identical project delegation gate."
+    },
+    {
+      "target_path": ".omp/extensions/runtime-tool-wall.ts",
+      "v1_path": "scripts/runtime-tool-wall.ts",
+      "v1_sha256": "2119205757a371c1d263f7fcdb025e10393d105c9e0bbebcf44bd9edd3e5d408",
+      "target_sha256": "2119205757a371c1d263f7fcdb025e10393d105c9e0bbebcf44bd9edd3e5d408",
+      "class": "byte",
+      "reason": "Byte-identical charter-required relocation into the OMP extension surface."
+    },
+    {
+      "target_path": ".omp/skills/phoenix-think/agents/openai.yaml",
+      "v1_path": ".omp/skills/phoenix-think/agents/openai.yaml",
+      "v1_sha256": "94481d6a175e621e4827161ffb67e0b831c2f1cd02154ee03c79e0d2923832da",
+      "target_sha256": "94481d6a175e621e4827161ffb67e0b831c2f1cd02154ee03c79e0d2923832da",
+      "class": "byte",
+      "reason": "Byte-identical OMP skill helper mirror."
+    },
+    {
+      "target_path": ".omp/skills/phoenix-think/references/pipeline.md",
+      "v1_path": ".omp/skills/phoenix-think/references/pipeline.md",
+      "v1_sha256": "37f6f2cff32e8450e5716806bc0a8940155d32fc295a9c6df6dd7038fb75cb13",
+      "target_sha256": "37f6f2cff32e8450e5716806bc0a8940155d32fc295a9c6df6dd7038fb75cb13",
+      "class": "byte",
+      "reason": "Byte-identical OMP skill reference mirror."
+    },
+    {
+      "target_path": ".omp/skills/phoenix-think/SKILL.md",
+      "v1_path": ".omp/skills/phoenix-think/SKILL.md",
+      "v1_sha256": "8c44ee58f7e0dd76e1c0757b13264a4fb8ac20bbf0f2587ff0a9f48792e0d59b",
+      "target_sha256": "b8b3bc49ac43c33fc8cc2b00ad479e428914ea74c13e707bf13596de0a6dc578",
+      "class": "adapted",
+      "reason": "Apply the canonical skill path adaptation and keep the OMP mirror byte-identical."
     },
     {
       "target_path": "config/e1-artifact-package-manifest-replay-successor-047.json",
@@ -211,17 +331,17 @@
       "target_path": "config/e1-swe-bench-model-calibration-061.json",
       "v1_path": "config/e1-swe-bench-model-calibration-061.json",
       "v1_sha256": "bb4d6947f341320dfd2437d433b6d9f072c90ea8896a93718e663eb58a923752",
-      "target_sha256": "bb4d6947f341320dfd2437d433b6d9f072c90ea8896a93718e663eb58a923752",
-      "class": "byte",
-      "reason": "Port byte-for-byte from the frozen S4c source closure."
+      "target_sha256": "ab62456b7818c777f1efc26655b5e5d9c135b0a30f09c5f421c88555c196ce26",
+      "class": "adapted",
+      "reason": "Retarget the frozen controller extension reference to the S4d OMP tool-wall relocation without changing its bound hash."
     },
     {
       "target_path": "config/e1-swe-bench-model-calibration-062.json",
       "v1_path": "config/e1-swe-bench-model-calibration-062.json",
       "v1_sha256": "4b7a2024e5716451b87cc33e464446abc123f98287e8b3566551d640be42ffc0",
-      "target_sha256": "4b7a2024e5716451b87cc33e464446abc123f98287e8b3566551d640be42ffc0",
-      "class": "byte",
-      "reason": "Port byte-for-byte from the frozen S4c source closure."
+      "target_sha256": "b7c8d7308891aee25423a6797528f4d16a82906d12942ea7eb5fb670a5f54f2d",
+      "class": "adapted",
+      "reason": "Retarget the frozen controller extension reference to the S4d OMP tool-wall relocation without changing its bound hash."
     },
     {
       "target_path": "config/e1-swe-bench-source-data-census-056.json",
@@ -707,17 +827,17 @@
       "target_path": "lib/benchmark-readiness-omp.mjs",
       "v1_path": "lib/benchmark-readiness-omp.mjs",
       "v1_sha256": "3e3e499bd7bc5c349e8f2b43d5cd240bd2d8bca6db03aabc5fadd384ea77a564",
-      "target_sha256": "b9ee7749d37e9e19304a4765b43402d71eeafa91565a037284ac92e59847f1f8",
+      "target_sha256": "9cca9c854cfa3fe9408177b9f3af2d449fc6dff9af81332cf13124b9f9f0649c",
       "class": "adapted",
-      "reason": "Retarget current project-configuration evidence references from config to canonical registry while leaving S4d OMP files and historical evidence archive-bound."
+      "reason": "Retain the S4c registry adaptation and retarget tool-wall evidence to the S4d OMP extension."
     },
     {
       "target_path": "lib/benchmark-readiness-policy.mjs",
       "v1_path": "lib/benchmark-readiness-policy.mjs",
       "v1_sha256": "6ebf6cbef2e85a37ca65f289eca04b37e849b26c4b198aeabd19139e578b4808",
-      "target_sha256": "afad45834f65897bf1d5d4942f71c107e5ac43c8331f798f09fe48cd944864ee",
+      "target_sha256": "435176a7f5f8b20a55e1a7f1146067c5ff09e8bb5aa574e11d4f7c22c71a7458",
       "class": "adapted",
-      "reason": "Retarget driver and paired-role bindings, including the inherited driver-policy hash, to canonical S3 registry successors."
+      "reason": "Refresh the S4c canonical Driver-policy binding after the S4d Driver role-contract relocation."
     },
     {
       "target_path": "lib/benchmark-readiness-qol.mjs",
@@ -803,9 +923,9 @@
       "target_path": "lib/contract-registry.mjs",
       "v1_path": "lib/contract-registry.mjs",
       "v1_sha256": "92fb56f0f9bcaab34a5439d034b115dc8f23d8cb623ba265857d41dc7c8b8d32",
-      "target_sha256": "538cbce18415c0fbb5466a5935da8649e97254b6b9da6ad306501b410090d99b",
+      "target_sha256": "b7cb3d21dd4fbcb1ff87763f0f4621cc77971beefc7d92d4aaaabd909a42e4b2",
       "class": "adapted",
-      "reason": "Retarget only default schema, registry, and exact legacy output-schema references to the S2/S3 root locations while preserving registry definition bytes and contract hashes."
+      "reason": "Retain the S4a root relocations and accept only canonical contracts/ output-schema references."
     },
     {
       "target_path": "lib/controlled-egress-receipt.mjs",
@@ -1059,9 +1179,9 @@
       "target_path": "lib/relational-foundation.mjs",
       "v1_path": "lib/relational-foundation.mjs",
       "v1_sha256": "2042e34e554a40880b7cb3f79019fbe5cdf33565bd9011f68731cfe7b3939603",
-      "target_sha256": "4289401cc32565bc620968ccf31b42e6d6b5f0fd0fc9413b00e8880390d09fef",
+      "target_sha256": "de4d09ba58aa3f0653c217e1f4c74ca3c6ae1f35347db5ce4c5aeb785366546e",
       "class": "adapted",
-      "reason": "Remove only the obsolete effective_status atom insert value and read that derived status through atom_effective_status so closure-fixture rebuild matches the admitted DDL and the module's existing corpus rebuild path."
+      "reason": "Retain the S4a DDL repair, skip non-atomized build packets, and emit canonical packets/ projection references."
     },
     {
       "target_path": "lib/replay.mjs",
@@ -1258,9 +1378,9 @@
       "target_path": "registry/contract-registry.json",
       "v1_path": "config/contract-registry.json",
       "v1_sha256": "dd094b4fba74737f69f0b5226238ba003c0221f39b7152e351ae34377e3153ac",
-      "target_sha256": "dd094b4fba74737f69f0b5226238ba003c0221f39b7152e351ae34377e3153ac",
-      "class": "byte",
-      "reason": "Port byte-for-byte from the frozen S3 source closure."
+      "target_sha256": "55f5e291c8e58ea655dca540608cfc15b658aeb71715c1d199141103fb7cd127",
+      "class": "adapted",
+      "reason": "Retarget contract output-schema references to the canonical root contracts for S4d."
     },
     {
       "target_path": "registry/cost-policy.json",
@@ -1274,9 +1394,9 @@
       "target_path": "registry/driver-runtime-policy.json",
       "v1_path": "config/driver-runtime-policy.json",
       "v1_sha256": "d11c799a3105f4ea7f2541184889398f41959e6eef18bddc1c7a8417307d3133",
-      "target_sha256": "3412bbfbd18d43e3205dda402aa852aa6a9b55d4855e86a61edf34426fa9c365",
+      "target_sha256": "c2094350c67322c9edadefd8977b1846f67f03a9eaf8ef852ecf2a6abd0cd342",
       "class": "adapted",
-      "reason": "Change only controller_extension from scripts/runtime-tool-wall.ts to .omp/extensions/runtime-tool-wall.ts."
+      "reason": "Retain the S3 OMP tool wall and retarget the Driver role contract to canonical registry law."
     },
     {
       "target_path": "registry/large-artifact-policy.json",
@@ -1391,6 +1511,38 @@
       "reason": "Port byte-for-byte from the frozen S4c source closure."
     },
     {
+      "target_path": "scripts/audit-governed-run.mjs",
+      "v1_path": "scripts/audit-governed-run.mjs",
+      "v1_sha256": "5671c0048df27074399063fa8611e0cfdf4533079510c93a9706cb1560e4d277",
+      "target_sha256": "bd14ddae58123f3e1bfd090f00195d9b001511218abf1ee6b6e34dbf7080ab08",
+      "class": "adapted",
+      "reason": "Retarget packet, contract, registry, and projection paths while preserving receipt-first audit behavior."
+    },
+    {
+      "target_path": "scripts/audit-governed-scout-run.mjs",
+      "v1_path": "scripts/audit-governed-scout-run.mjs",
+      "v1_sha256": "0fcef7ce1308909ed3135d79be4ff3e20ff9b09cbc39db95c3119a90502aaccf",
+      "target_sha256": "b2c47af961017315d372739e65fd5862f6c8026730f53bee36445a04b5d5ea73",
+      "class": "adapted",
+      "reason": "Retarget canonical paths and the relocated tool wall without admitting historical scout evidence."
+    },
+    {
+      "target_path": "scripts/audit-governed-think.mjs",
+      "v1_path": "scripts/audit-governed-think.mjs",
+      "v1_sha256": "cd965c078b6b6a81adb75379e733d89eb561bb195084a0cf149b8fc28047021c",
+      "target_sha256": "99b3bdda11e882977e2cbf8c925aeb69359e67f7ee620f1d79f87e07cf99cc14",
+      "class": "adapted",
+      "reason": "Retarget canonical paths and the relocated tool wall without importing v1 THINK evidence."
+    },
+    {
+      "target_path": "scripts/author-atom.mjs",
+      "v1_path": "scripts/author-atom.mjs",
+      "v1_sha256": "4a02fff00dfa54a02d51d00a22f8f225758a2f4725eef71602c1bc1b0fa5b606",
+      "target_sha256": "b345c3c22dea774dcae2045dddac21a8d4dc953d46a282f305db997b97855b91",
+      "class": "adapted",
+      "reason": "Resolve the canonical packet through STATE and fail closed until S5 supplies a compatible atom corpus."
+    },
+    {
       "target_path": "scripts/bootstrap-admitted-source.mjs",
       "v1_path": "scripts/bootstrap-admitted-source.mjs",
       "v1_sha256": "bfe9e2142b39ff6e005f0b2404375ba22aad3d039a1cdc32a47afbe0cdd17603",
@@ -1455,6 +1607,14 @@
       "reason": "Resolve the byte-identical SWE census environment lock through canonical registry while preserving its legacy protocol identity."
     },
     {
+      "target_path": "scripts/check-secrets.mjs",
+      "v1_path": "scripts/check-secrets.mjs",
+      "v1_sha256": "b1de6b23fbd4ca7d79df84f7b472d55279f59964d90194384a75a4afc55c1ba3",
+      "target_sha256": "b1de6b23fbd4ca7d79df84f7b472d55279f59964d90194384a75a4afc55c1ba3",
+      "class": "byte",
+      "reason": "Byte-identical repository secret-name scanner."
+    },
+    {
       "target_path": "scripts/controlled-egress-probe-client.py",
       "v1_path": "scripts/controlled-egress-probe-client.py",
       "v1_sha256": "edc0cd12eed712bc914af833d002fb1b7d3846391123820fc000b20478406d6d",
@@ -1477,6 +1637,14 @@
       "target_sha256": "7c700c6bc56e8869c7ae1089f9f3163f2d04f084c21fffb6e618cf5705d20adc",
       "class": "byte",
       "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/kp.mjs",
+      "v1_path": "scripts/kp.mjs",
+      "v1_sha256": "1b7d3fb6242d01881c767d7f0afcac1801fa0130cf2898b64575631d6a7bc4a6",
+      "target_sha256": "a6563b191a324a7562190fe030cf1247525d1355868f3051765ed127b0c56276",
+      "class": "adapted",
+      "reason": "Use STATE.active_packet and root packets without creating a second CURRENT truth or claiming pre-S5 authoring."
     },
     {
       "target_path": "scripts/materialize-swe-task.py",
@@ -1538,9 +1706,9 @@
       "target_path": "scripts/run-executable-think-task.mjs",
       "v1_path": "scripts/run-executable-think-task.mjs",
       "v1_sha256": "14f4a08dbd024f8254a383c8706539d82d2ae5b1381fe6722a90355530945327",
-      "target_sha256": "14f4a08dbd024f8254a383c8706539d82d2ae5b1381fe6722a90355530945327",
-      "class": "byte",
-      "reason": "Port byte-for-byte from the frozen S4c source closure."
+      "target_sha256": "7b02df1b5eaa070a61e49bfc0801eb64aa9059c8851af1476a0284f1bcecc378",
+      "class": "adapted",
+      "reason": "Retarget the executable THINK controller extension to the S4d OMP tool-wall relocation."
     },
     {
       "target_path": "scripts/run-external-task-admission.mjs",
@@ -1551,12 +1719,52 @@
       "reason": "Port byte-for-byte from the frozen S4c source closure."
     },
     {
+      "target_path": "scripts/run-governed-scout.mjs",
+      "v1_path": "scripts/run-governed-scout.mjs",
+      "v1_sha256": "8a6356441058441f90d1a8c881f60972976bff713992317916699d8ca2fed597",
+      "target_sha256": "834f76074338fe341692fcb0f5cfe0cc7a5b5d5af7b8ecfd4805a911d046ab01",
+      "class": "adapted",
+      "reason": "Retarget canonical registries and require an explicit task; live execution remains lane-gated."
+    },
+    {
+      "target_path": "scripts/run-governed-slice.mjs",
+      "v1_path": "scripts/run-governed-slice.mjs",
+      "v1_sha256": "a0f10cdbc88cb8f505b8006a00d04c49104d9c4c6a0a5e734f99eab2167d4f2b",
+      "target_sha256": "3791ecdf99dbe40af3e5aca2a83433d3deec84c1f6356bf539fe7b0e733eb249",
+      "class": "adapted",
+      "reason": "Retarget canonical registries and packet paths; live execution remains lane-gated."
+    },
+    {
+      "target_path": "scripts/run-governed-think.mjs",
+      "v1_path": "scripts/run-governed-think.mjs",
+      "v1_sha256": "8aaa066083eb788812fa4c936e332ff6051a52d0c357f30e75995fcc206f4ae5",
+      "target_sha256": "fd9d90c997cd6759041ad3cabb2f659a4e076c5e6ffb4ab8966b199b40be8bb3",
+      "class": "adapted",
+      "reason": "Retarget canonical paths and the relocated tool wall, require an explicit protocol, and retain the lane gate."
+    },
+    {
       "target_path": "scripts/run-lift-tensor-simulations.mjs",
       "v1_path": "scripts/run-lift-tensor-simulations.mjs",
       "v1_sha256": "b56ebd1d39717aea605c311db6adc7e0b967e1c51a14f427f222fb7a627acdcf",
       "target_sha256": "5ef089c1d4efc64767c83217cee6f3d1a92269b4335620efd0d8dfa1bd5c32d0",
       "class": "adapted",
       "reason": "Resolve the byte-identical lift-tensor environment lock through canonical registry while preserving its legacy protocol identity."
+    },
+    {
+      "target_path": "scripts/run-omp.cmd",
+      "v1_path": "scripts/run-omp.cmd",
+      "v1_sha256": "d04b4b4c2abb41e394be6d946ad1f3abb128eb952c5be53f9856bc6f8177ee8e",
+      "target_sha256": "d04b4b4c2abb41e394be6d946ad1f3abb128eb952c5be53f9856bc6f8177ee8e",
+      "class": "byte",
+      "reason": "Byte-identical LF-normalized Windows launcher."
+    },
+    {
+      "target_path": "scripts/run-omp.ps1",
+      "v1_path": "scripts/run-omp.ps1",
+      "v1_sha256": "3d21c59a2ba55e2eb298344e97564adaa14a2cabac06bfac0db62c067edc9d4c",
+      "target_sha256": "3d21c59a2ba55e2eb298344e97564adaa14a2cabac06bfac0db62c067edc9d4c",
+      "class": "byte",
+      "reason": "Byte-identical exact-version OMP launcher; S4d does not invoke it."
     },
     {
       "target_path": "scripts/run-swe-bench-calibration.mjs",
@@ -1581,6 +1789,70 @@
       "target_sha256": "8e3c6aa845dd3c306d92386409e0f049156481f19508b0b984d669b841f0dc5f",
       "class": "byte",
       "reason": "Port byte-for-byte from the frozen S4c source closure."
+    },
+    {
+      "target_path": "scripts/verify-clean-clone.mjs",
+      "v1_path": "scripts/verify-clean-clone.mjs",
+      "v1_sha256": "960cca82b4749fc0cd2d743142b44e9b4a9e0cf7a474479c385cec4b0b1074cf",
+      "target_sha256": "7c58b6f5b5ccc70f8e8ef814e830dcb001bc30560ee8d9fbf6ef797c4278d78a",
+      "class": "adapted",
+      "reason": "Verify a no-local/no-hardlink Ouroboros3 clone without requiring a pre-owner-gate origin or v1 paper regeneration."
+    },
+    {
+      "target_path": "scripts/verify-data-pipeline.mjs",
+      "v1_path": "scripts/verify-data-pipeline.mjs",
+      "v1_sha256": "b30cb2595bb9420b1881c3aa8d5d1bdc5530215971733ef8f51680e8bfe0c542",
+      "target_sha256": "5b966600a00b7034a9ec8636910d97ec84cd660f6f1083c174202ec180111ebf",
+      "class": "adapted",
+      "reason": "Retarget root contracts and packets and expose projection reconstruction only through projection:verify."
+    },
+    {
+      "target_path": "scripts/verify-delegation-contracts.mjs",
+      "v1_path": "scripts/verify-delegation-contracts.mjs",
+      "v1_sha256": "5f1059ef31cfd4e20368a0a31ac0ea8c9ae3280d91e99f091e2616e5036c08cf",
+      "target_sha256": "8a4465b4f1afac487b1149b0aa836ab2644b1b8dc7c01ff0d3aa329f16cfd0a1",
+      "class": "adapted",
+      "reason": "Bind current root contracts and registries and replace historical E1 evidence checks with synthetic v2 witnesses."
+    },
+    {
+      "target_path": "scripts/verify-foundation.mjs",
+      "v1_path": "scripts/verify-foundation.mjs",
+      "v1_sha256": "a886dcd26ac0fc7f576529a531c861e181f0e4cdb16028d904ab970613dbba2f",
+      "target_sha256": "7caad94fedddde35d4f1bedf5940f859b188c89c1b593d0ab47c8183a619b9a6",
+      "class": "adapted",
+      "reason": "Verify root packets, contracts, STATE, and current build law without claiming absent S5 atoms."
+    },
+    {
+      "target_path": "scripts/verify-living-corpus.mjs",
+      "v1_path": "scripts/verify-living-corpus.mjs",
+      "v1_sha256": "6135587374d76fa0de1ffab13d10fb5e58611ac7c13e56a5738ba521462677c5",
+      "target_sha256": "1535903c0a8dd4b69bf87e1aa12abb9b5f644f787bba66144bf13f42246e1cce",
+      "class": "adapted",
+      "reason": "Verify canonical build packets and an optional S5 atom corpus without importing v1 preserved-run claims."
+    },
+    {
+      "target_path": "scripts/verify-omp-orchestration.mjs",
+      "v1_path": "scripts/verify-omp-orchestration.mjs",
+      "v1_sha256": "6963038df323ecf543a28f1dd48b86ba82f6b1f450f657fef48156e91f09c39a",
+      "target_sha256": "0728aebd8a5e6b8f86ab2b6ea9bab5d69a0279924f6f2d27b00505821761f111",
+      "class": "adapted",
+      "reason": "Verify executable OMP surfaces and mirrors without claiming the S5 snapshot or v1 cache-probe evidence."
+    },
+    {
+      "target_path": "scripts/verify-repository.mjs",
+      "v1_path": "scripts/verify-repository.mjs",
+      "v1_sha256": "bc134e2d05045209fef27ec443b68bd7c4372591d748d3e218fd4ba932733bdc",
+      "target_sha256": "700cf31e963759c9802ddd62a6c6227d6f9ce1a2c18f4eaa384d290b51db764c",
+      "class": "adapted",
+      "reason": "Use canonical registry law and prospective artifact checks, removing inherited historical policy pins."
+    },
+    {
+      "target_path": "scripts/verify-slice-contract.mjs",
+      "v1_path": "scripts/verify-slice-contract.mjs",
+      "v1_sha256": "4991b04c3749b4ed3763d0510194514102198c9358a533bae9da2fbfad4c76ca",
+      "target_sha256": "4991b04c3749b4ed3763d0510194514102198c9358a533bae9da2fbfad4c76ca",
+      "class": "byte",
+      "reason": "Byte-identical synthetic slice-contract verifier."
     },
     {
       "target_path": "SECURITY.md",

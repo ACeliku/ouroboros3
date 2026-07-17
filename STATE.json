@@ -8,7 +8,7 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S4",
-  "slice_status": "s4d-source-frozen",
+  "slice_status": "candidate-pass",
   "active_packet": "packets/kp-006-verify-chain-omp",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
@@ -54,7 +54,7 @@
     },
     "contract_registry": {
       "path": "registry/contract-registry.json",
-      "sha256": "dd094b4fba74737f69f0b5226238ba003c0221f39b7152e351ae34377e3153ac"
+      "sha256": "55f5e291c8e58ea655dca540608cfc15b658aeb71715c1d199141103fb7cd127"
     },
     "cost_policy": {
       "path": "registry/cost-policy.json",
@@ -62,7 +62,7 @@
     },
     "driver_runtime_policy": {
       "path": "registry/driver-runtime-policy.json",
-      "sha256": "3412bbfbd18d43e3205dda402aa852aa6a9b55d4855e86a61edf34426fa9c365"
+      "sha256": "c2094350c67322c9edadefd8977b1846f67f03a9eaf8ef852ecf2a6abd0cd342"
     },
     "frozen": {
       "path": "registry/frozen.json",
@@ -316,7 +316,7 @@
       "zero_model_provider_worker_docker_experiment_requests": true
     },
     "s4": {
-      "status": "s4d-source-frozen",
+      "status": "candidate-pass",
       "active_sub_slice": "S4d",
       "completed_sub_slices": [
         "S4a",
@@ -533,7 +533,7 @@
         "zero_model_provider_worker_docker_experiment_requests": true
       },
       "s4d": {
-        "status": "source-frozen",
+        "status": "candidate-pass",
         "source_closure_ref": "packets/kp-006-verify-chain-omp/source-closure.json",
         "admitted_files": 34,
         "byte_targets": 17,
@@ -596,6 +596,34 @@
         "authoring_admitted": false,
         "live_execution_admitted": false,
         "remote_ci_claimed": false,
+        "implementation_candidate": {
+          "status": "candidate-pass",
+          "source_targets": 34,
+          "byte_targets": 17,
+          "adapted_targets": 17,
+          "inherited_successors": 10,
+          "target_owned_test_files": 4,
+          "target_owned_tests": 25,
+          "port_rows": 279,
+          "port_byte_rows": 202,
+          "port_adapted_rows": 77,
+          "source_local_imports": 92,
+          "local_imports": 90,
+          "unique_local_imports": 32,
+          "code_hash_pins": 0,
+          "omp_profiles": 6,
+          "deferred_targets": 0,
+          "excluded_targets": 0,
+          "focused_s4d_tests": 57,
+          "tests": 423,
+          "verify_chain": "pass",
+          "source_bound_port_manifest": "pass",
+          "source_bound_freeze": "pass",
+          "source_bound_target": "pass",
+          "source_unchanged": true,
+          "whole_s4_admitted": false,
+          "zero_model_provider_worker_docker_experiment_benchmark_requests": true
+        },
         "whole_s4_admitted": false,
         "zero_model_provider_worker_docker_experiment_requests": true
       },

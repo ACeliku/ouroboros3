@@ -178,3 +178,105 @@ boundary only; S4d and whole S4 remain unadmitted.
 - `EVIDENCE-S4D-RECONSTRUCTION-003`: `STATE.json` retains
   `status: source-frozen`, `whole_s4_admitted: false`, and admitted slices
   S2/S3 only.
+
+## Implementation Candidate
+
+The target materializes all 34 frozen S4d files: 17 byte ports and 17 bounded
+adaptations. The default verifier now adds current root-foundation,
+living-corpus, synthetic slice-contract, delegation-contract, static OMP, and
+repository-law stages after the prior slice chain. Historical semantic and
+complete-cost replays remain absent. Projection reconstruction is available
+only through `projection:verify` and is not canonical state.
+
+The OMP surface contains exactly six admitted profiles, the project delegation
+gate, the relocated empty host-tool wall, exact-version launchers, and a
+byte-identical canonical/mirror phoenix-think skill. Governed scout, THINK, and
+slice runners are non-live by default, require explicit task/protocol/
+preregistration input, and stop at `SIGNED_MEASUREMENT_LANE_REQUIRED` before
+checking OMP or provider state. Packet and atom utilities resolve through
+`STATE.active_packet` and fail closed until S5 supplies atomized packet
+metadata. The hosted workflow is verified as static configuration only.
+
+Ten inherited files have exact S4d successor provenance. Nine were planned:
+the workflow, two calibration configs, three inherited libraries, two
+registries, and the executable THINK runner. Predecessor replay exposed a
+tenth causal dependency: `lib/benchmark-readiness-policy.mjs` embeds the
+canonical Driver-policy content hash and had to refresh that binding after the
+Driver role-contract relocation. This is an L2 dependency correction, not a
+new source port or a new code-level hash identifier.
+
+`PORT-MANIFEST.json` now has 279 sorted rows: 202 byte and 77 adapted, covering
+278 unique v1 blobs. The S4d target import graph has 90 occurrences and 32
+unique paths, with no escape and no new `*_SHA256` identifier. The source graph
+remains the frozen 92 occurrences and 33 unique paths. MAP contains all 34
+ports, four focused test files, the target verifier, and its hostile test.
+
+## Preserved Implementation Failures
+
+- One combined PowerShell inventory probe failed on quoting before reading any
+  repository data. The narrowed retry succeeded.
+- The first 25-case target run passed 21 and failed four. Two failures were the
+  deliberately stale registry hashes. The other two exposed test assumptions:
+  an experimental SQLite warning on stderr, the worker role being the admitted
+  scout profile, and `verify-slice-contract` reporting `valid`. The assumptions
+  were corrected without weakening implementation behavior.
+- The first S3/S4a/S4c predecessor replay failed on exact successor
+  provenance. It also exposed the omitted Driver-policy hash dependency above.
+  Exact S4d successor reconstruction was added; S4b was unaffected and passed
+  throughout.
+- A manually transcribed Driver-policy hash had two adjacent characters in the
+  wrong order. A direct file/hash comparison caught it before behavioral
+  verification; the value was corrected and no passing result used the typo.
+- The first S4d target-verifier run failed on the intentionally unfinished
+  manifest, MAP, STATE hashes, and lifecycle. After those bindings were
+  materialized, its only remaining failure was the still-frozen lifecycle; the
+  candidate transition removed that final expected failure.
+
+## Candidate Verification
+
+The frozen focused surface passes 25/25 cases. The complete S4d wildcard suite
+passes 57/57 including 28 source-freeze hostile subtests and the target hostile
+mutations. The complete repository suite passes 423/423. The default verifier
+passes all prior freeze/target stages plus the current v2 stages; it reports 41
+schemas, 23 STATE registry bindings, seven build packets, zero atomized
+packets, zero preserved runs, six OMP profiles, a deferred S5 snapshot, zero
+live requests, and no remote CI execution claim. On-demand projection replay
+passes independently.
+
+Source-bound port-manifest, S3, S4a, S4c, S4d-freeze, and S4d-target replay all
+pass against immutable v1 blobs. The admitted Terminal-Bench source verifies
+the existing detached clean checkout at
+`2fd12b88aafdd04a52c298e3940bcb189f9766d6`, with zero model requests and zero
+benchmark runs. Secret scanning passes across 367 candidate files;
+`git diff --check` passes; v1 remains clean at
+`a2e4c1950aaf0a1f302c891ae292d18ef8d517f5`.
+
+No project model, provider, worker, Docker, experiment, benchmark, live OMP,
+remote-Git, or source-clone request occurred during implementation. The three
+web tool calls remain the previously recorded primary-source lookup. Raw
+underlying HTTP, CPU, memory, energy, and helper resource telemetry is unknown,
+not zero. Whole S4 remains unadmitted until this candidate reconstructs from a
+no-local/no-hardlink clone.
+
+## CLAIMS
+
+- `CLAIM-S4D-CANDIDATE-001`: the S4d target exactly implements the frozen
+  verify-chain, OMP, runtime, utility, deferral, and provenance boundary.
+- `CLAIM-S4D-CANDIDATE-002`: focused, full, default-chain, on-demand
+  projection, and source-bound verification all pass without a live request.
+- `CLAIM-S4D-CANDIDATE-003`: the candidate does not admit pre-S5 authoring,
+  the S5 OMP snapshot, historical replay evidence, remote CI, live execution,
+  the S6 sanitizer repair, S4d closure, or whole S4.
+
+## EVIDENCE
+
+- `EVIDENCE-S4D-CANDIDATE-001`: 279-row port manifest, exact MAP/STATE
+  bindings, 90/32 target import replay, zero target code pins, six profiles,
+  mirror identity, and exact predecessor-successor reconstruction.
+- `EVIDENCE-S4D-CANDIDATE-002`: 25/25 frozen focused cases, 57/57 S4d cases,
+  423/423 repository tests, passing default verifier, passing on-demand
+  projection, and six passing source-bound replay commands.
+- `EVIDENCE-S4D-CANDIDATE-003`: explicit lane guards, unavailable authoring,
+  absent deferred/excluded targets, pending owner gates, static-only workflow,
+  clean immutable source, zero project request counters, and
+  `whole_s4_admitted: false`.

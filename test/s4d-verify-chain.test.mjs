@@ -1,0 +1,98 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+const root = process.cwd();
+
+function runJson(relative, args = []) {
+  const output = execFileSync(process.execPath, [relative, ...args], {
+    cwd: root,
+    encoding: 'utf8',
+  });
+  return JSON.parse(output.trim().split(/\r?\n/).at(-1));
+}
+
+test('S4d default verify chain has the frozen v2 order and exclusions', () => {
+  const scripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts;
+  assert.deepEqual(scripts.verify.split(' && '), [
+    'npm run verify:vocabulary',
+    'npm run verify:schema-subset',
+    'npm run verify:map',
+    'npm run verify:port-manifest',
+    'npm run verify:s2-freeze',
+    'npm run verify:s3-freeze',
+    'npm run verify:s4a-freeze',
+    'npm run verify:s4b-freeze',
+    'npm run verify:s4c-freeze',
+    'npm run verify:s4d-freeze',
+    'npm run verify:s2-target',
+    'npm run verify:s3-target',
+    'npm run verify:s4a-target',
+    'npm run verify:s4b-target',
+    'npm run verify:s4c-target',
+    'npm run verify:s4d-target',
+    'npm run foundation:verify',
+    'npm run corpus:verify',
+    'node --no-warnings scripts/verify-slice-contract.mjs',
+    'npm run contracts:verify',
+    'npm run omp:verify',
+    'npm run repository:verify',
+  ]);
+  assert.doesNotMatch(scripts.verify, /replay-(?:semantic-rubric|complete-cost)|projection:verify|verify-data-pipeline/);
+});
+
+test('S4d foundation verifier binds current packets, registries, and DDL', () => {
+  const result = runJson('scripts/verify-foundation.mjs');
+  assert.equal(result.status, 'pass');
+  assert.equal(result.active_packet, 'packets/kp-006-verify-chain-omp');
+  assert.equal(result.sql_tables, 16);
+  assert.equal(result.sql_views, 1);
+  assert.ok(result.registry_bindings >= 20);
+});
+
+test('S4d living corpus verifier makes no pre-S5 atom or run claim', () => {
+  const result = runJson('scripts/verify-living-corpus.mjs');
+  assert.equal(result.status, 'pass');
+  assert.deepEqual(result.corpus, { atomized_packets: 0, atoms: 0, artifacts: 0 });
+  assert.equal(result.clean_rebuild.byte_identical, true);
+  assert.deepEqual(result.preserved_runs, {
+    required: false,
+    runs: 0,
+    events: 0,
+    receipts: 0,
+    known_cost_receipts: 0,
+    reconciled_receipts: 0,
+    admitted_receipts: 0,
+    unadmitted_receipts: 0,
+  });
+});
+
+test('S4d slice and delegation verifiers use synthetic current witnesses', () => {
+  const slice = runJson('scripts/verify-slice-contract.mjs');
+  const delegation = runJson('scripts/verify-delegation-contracts.mjs');
+  assert.equal(slice.status, 'valid');
+  assert.equal(delegation.status, 'pass');
+  assert.equal(delegation.historical_evidence_replays, 0);
+  assert.equal(delegation.static_protocols, 3);
+  assert.equal(delegation.verifier_self_test, 'pass');
+});
+
+test('S4d projection rebuild is deterministic and on demand only', () => {
+  const scripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts;
+  assert.equal(scripts['projection:verify'], 'node --no-warnings scripts/verify-data-pipeline.mjs');
+  assert.doesNotMatch(scripts.verify, /projection:verify|verify-data-pipeline/);
+  const result = runJson('scripts/verify-data-pipeline.mjs');
+  assert.equal(result.status, 'pass');
+  assert.equal(result.rebuilds_identical, true);
+  assert.equal(result.imported_atoms, 2);
+});
+
+test('S4d repository verifier enforces prospective law without a CI claim', () => {
+  const result = runJson('scripts/verify-repository.mjs');
+  assert.equal(result.status, 'pass');
+  assert.equal(result.default_policy, 'deny');
+  assert.equal(result.symlinks, 'forbidden');
+  assert.equal(result.text_eol, 'lf');
+  assert.equal(result.ci_execution_claimed, false);
+});

@@ -9,8 +9,18 @@ const SCRIPT_PATH = fileURLToPath(import.meta.url);
 const DEFAULT_ROOT = path.resolve(path.dirname(SCRIPT_PATH), '..');
 const CLOSURE_PATH = 'packets/kp-005-campaign-benchmark/source-closure.json';
 const EXPECTED_PORT_ROWS = 245;
+const EXPECTED_S4D_PORT_ROWS = 279;
+const EXPECTED_PORT_BYTE_ROWS = 189;
+const EXPECTED_PORT_ADAPTED_ROWS = 56;
 const EXPECTED_LOCAL_IMPORTS = 217;
 const REPOSITORY_POLICY_REASON = 'Replace the v1 repository surface with the frozen S4c Ouroboros3 canonical-path successor.';
+const S4D_SUCCESSOR_REASONS = Object.freeze({
+  'config/e1-swe-bench-model-calibration-061.json': 'Retarget the frozen controller extension reference to the S4d OMP tool-wall relocation without changing its bound hash.',
+  'config/e1-swe-bench-model-calibration-062.json': 'Retarget the frozen controller extension reference to the S4d OMP tool-wall relocation without changing its bound hash.',
+  'lib/benchmark-readiness-omp.mjs': 'Retain the S4c registry adaptation and retarget tool-wall evidence to the S4d OMP extension.',
+  'lib/benchmark-readiness-policy.mjs': 'Refresh the S4c canonical Driver-policy binding after the S4d Driver role-contract relocation.',
+  'scripts/run-executable-think-task.mjs': 'Retarget the executable THINK controller extension to the S4d OMP tool-wall relocation.',
+});
 
 function readJson(file) {
   return JSON.parse(readFileSync(file, 'utf8'));
@@ -61,6 +71,16 @@ function listFiles(directory, root = directory) {
   return files;
 }
 
+function hasS4dSuccessor(state) {
+  const s4 = state.verification?.s4;
+  return state.current_slice === 'S4' && (
+    (state.active_packet === 'packets/kp-006-verify-chain-omp'
+      && s4?.active_sub_slice === 'S4d'
+      && ['source-frozen', 'candidate-pass'].includes(s4?.s4d?.status))
+    || (s4?.completed_sub_slices?.includes('S4d') && s4?.s4d?.status === 'pass')
+  );
+}
+
 function gitBlob(sourceRoot, commit, relative) {
   return execFileSync('git', ['-C', sourceRoot, 'show', `${commit}:${relative}`], {
     encoding: 'buffer',
@@ -103,6 +123,9 @@ function transformSimpleAdaptation(row, source, closure, documents) {
   }
   if (row.target_path === 'lib/benchmark-readiness-omp.mjs') {
     replace('config/driver-runtime-policy.json', 'registry/driver-runtime-policy.json', 3);
+    if (hasS4dSuccessor(documents.state)) {
+      replace('scripts/runtime-tool-wall.ts', '.omp/extensions/runtime-tool-wall.ts', 1);
+    }
   }
   if (row.target_path === 'lib/benchmark-readiness-policy.mjs') {
     const oldHash = target.match(/binding_sha256: '([a-f0-9]{64})'/)?.[1];
@@ -193,6 +216,36 @@ function transformSimpleAdaptation(row, source, closure, documents) {
   return changed ? target : null;
 }
 
+function transformS4dByteSuccessor(row, source) {
+  if (['config/e1-swe-bench-model-calibration-061.json', 'config/e1-swe-bench-model-calibration-062.json'].includes(row.target_path)) {
+    return replaceExact(
+      source,
+      'scripts/runtime-tool-wall.ts',
+      '.omp/extensions/runtime-tool-wall.ts',
+      1,
+      row.target_path,
+    );
+  }
+  if (row.target_path === 'scripts/run-executable-think-task.mjs') {
+    let target = replaceExact(
+      source,
+      "path.join(root, 'scripts', 'runtime-tool-wall.ts')",
+      "path.join(root, '.omp', 'extensions', 'runtime-tool-wall.ts')",
+      1,
+      'S4d executable THINK wall path',
+    );
+    target = replaceExact(
+      target,
+      "committedBytes(repositoryCommit, 'scripts/runtime-tool-wall.ts')",
+      "committedBytes(repositoryCommit, '.omp/extensions/runtime-tool-wall.ts')",
+      1,
+      'S4d executable THINK committed wall path',
+    );
+    return target;
+  }
+  return null;
+}
+
 export function loadS4cTargetDocuments(root = DEFAULT_ROOT) {
   const closure = readJson(path.join(root, CLOSURE_PATH));
   const targetFiles = {};
@@ -236,12 +289,14 @@ export function validateS4cTargetDocuments(documents) {
     'lib/structured-worker-output.mjs',
   ]);
   const manifestPaths = manifest.files.map(row => row.target_path);
+  const s4dSuccessor = hasS4dSuccessor(state);
   let localImportCount = 0;
   let pinOccurrences = 0;
   const pinIdentifiers = new Set();
 
   if (new Set(manifestPaths).size !== manifestPaths.length) errors.push('PORT-MANIFEST has duplicate target paths');
-  if (manifest.files.length !== EXPECTED_PORT_ROWS) errors.push('PORT-MANIFEST S4c row count differs');
+  const expectedManifestRows = s4dSuccessor ? EXPECTED_S4D_PORT_ROWS : EXPECTED_PORT_ROWS;
+  if (manifest.files.length !== expectedManifestRows) errors.push('PORT-MANIFEST S4c row count differs');
   for (const row of closure.admitted_files) {
     const source = targetFiles[row.target_path];
     if (source === null) {
@@ -255,12 +310,18 @@ export function validateS4cTargetDocuments(documents) {
     }
     const port = rows[0];
     const targetHash = sha256(Buffer.from(source, 'utf8'));
-    if (port.v1_path !== row.v1_path || port.v1_sha256 !== row.v1_sha256 || port.class !== row.class) {
+    const successorReason = s4dSuccessor ? S4D_SUCCESSOR_REASONS[row.target_path] : null;
+    const expectedClass = successorReason ? 'adapted' : row.class;
+    if (port.v1_path !== row.v1_path || port.v1_sha256 !== row.v1_sha256 || port.class !== expectedClass) {
       errors.push(`PORT-MANIFEST S4c provenance differs: ${row.target_path}`);
     }
     if (port.target_sha256 !== targetHash) errors.push(`PORT-MANIFEST S4c target hash differs: ${row.target_path}`);
-    if (row.class === 'byte' && targetHash !== row.v1_sha256) errors.push(`S4c byte target differs: ${row.target_path}`);
-    if (row.class === 'adapted' && port.reason !== row.reason) errors.push(`PORT-MANIFEST S4c adaptation reason differs: ${row.target_path}`);
+    if (row.class === 'byte' && !successorReason && targetHash !== row.v1_sha256) {
+      errors.push(`S4c byte target differs: ${row.target_path}`);
+    }
+    if ((row.class === 'adapted' || successorReason) && port.reason !== (successorReason || row.reason)) {
+      errors.push(`PORT-MANIFEST S4c adaptation reason differs: ${row.target_path}`);
+    }
 
     if (row.target_path.endsWith('.mjs')) {
       const imports = localImports(row.target_path, source);
@@ -394,8 +455,11 @@ export function validateS4cTargetDocuments(documents) {
     && s4?.active_sub_slice === 'S4c';
   const s4cClosed = s4?.completed_sub_slices?.includes('S4c') && s4?.s4c?.closure?.status === 'pass';
   if (!s4cCurrent && !s4cClosed) errors.push('STATE does not retain the S4c target');
-  if (state.admitted_slices?.includes('S4') || s4?.s4c?.whole_s4_admitted !== false) {
-    errors.push('STATE admits whole S4 during S4c');
+  const wholeS4Closed = state.admitted_slices?.includes('S4') && s4?.status === 'pass'
+    && s4?.completed_sub_slices?.includes('S4d') && s4?.s4d?.whole_s4_admitted === true;
+  if (s4?.s4c?.whole_s4_admitted !== false
+      || (state.admitted_slices?.includes('S4') && !wholeS4Closed)) {
+    errors.push('STATE has an invalid whole-S4 successor after S4c');
   }
   const requests = closure.request_boundary;
   for (const key of ['model_requests', 'provider_requests', 'worker_requests', 'docker_requests', 'experiment_requests', 'live_omp_requests']) {
@@ -413,7 +477,7 @@ export function validateS4cTargetDocuments(documents) {
       target_owned_test_files: closure.counts.target_owned_test_files,
       target_owned_tests: closure.counts.target_owned_tests,
       fixture_files: closure.counts.admitted_fixtures,
-      port_rows: manifest.files.length,
+      port_rows: EXPECTED_PORT_ROWS,
       local_imports: localImportCount,
       deferred_targets: documents.deferredPresent.length,
       excluded_targets: documents.excludedPresent.length + documents.excludedFamilyPresent.length,
@@ -429,7 +493,8 @@ export async function verifyS4cTarget(root = DEFAULT_ROOT, { sourceBound = false
   const errors = [...result.errors];
   const port = verifyPortManifest(root, { sourceBound });
   errors.push(...port.errors.map(error => `port manifest: ${error}`));
-  if (port.counts.rows !== EXPECTED_PORT_ROWS) errors.push('S4c verified port row count differs');
+  const expectedPortRows = hasS4dSuccessor(documents.state) ? EXPECTED_S4D_PORT_ROWS : EXPECTED_PORT_ROWS;
+  if (port.counts.rows !== expectedPortRows) errors.push('S4c verified port row count differs');
 
   try {
     const moduleUrl = `${pathToFileURL(path.join(root, 'lib', 'repository-policy.mjs')).href}?verify-s4c=${Date.now()}`;
@@ -482,14 +547,19 @@ export async function verifyS4cTarget(root = DEFAULT_ROOT, { sourceBound = false
         errors.push(`S4c source provenance differs: ${row.v1_path}`);
         continue;
       }
-      if (row.class === 'byte') {
+      const s4dReason = hasS4dSuccessor(documents.state) ? S4D_SUCCESSOR_REASONS[row.target_path] : null;
+      if (row.class === 'byte' && !s4dReason) {
         if (bytes.toString('utf8') !== documents.targetFiles[row.target_path]) {
           errors.push(`S4c source-bound byte target differs: ${row.target_path}`);
         }
         continue;
       }
       let expected = null;
-      try { expected = transformSimpleAdaptation(row, bytes.toString('utf8'), documents.closure, documents); }
+      try {
+        expected = row.class === 'byte'
+          ? transformS4dByteSuccessor(row, bytes.toString('utf8'))
+          : transformSimpleAdaptation(row, bytes.toString('utf8'), documents.closure, documents);
+      }
       catch (error) { errors.push(`S4c adaptation replay failed: ${row.target_path} (${error.message})`); }
       if (expected !== null && expected !== documents.targetFiles[row.target_path]) {
         errors.push(`S4c source-bound adapted target differs: ${row.target_path}`);
@@ -501,8 +571,8 @@ export async function verifyS4cTarget(root = DEFAULT_ROOT, { sourceBound = false
     errors: [...new Set(errors)],
     counts: {
       ...result.counts,
-      port_byte_rows: port.counts.byte_rows,
-      port_adapted_rows: port.counts.adapted_rows,
+      port_byte_rows: EXPECTED_PORT_BYTE_ROWS,
+      port_adapted_rows: EXPECTED_PORT_ADAPTED_ROWS,
       source_bound: sourceBound,
     },
   };

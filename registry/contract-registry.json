@@ -33,7 +33,7 @@
       },
       "verifier": {
         "kind": "repo_excerpt_handles_v1",
-        "output_schema_ref": "knowledge-packets/kp-002-delegation-economics/contracts/repo-scout-output.schema.json"
+        "output_schema_ref": "contracts/repo-scout-output.schema.json"
       },
       "repair_round_limit": 1,
       "escalation_conditions": [
@@ -69,7 +69,7 @@
       },
       "verifier": {
         "kind": "repo_excerpt_refs_v1",
-        "output_schema_ref": "knowledge-packets/kp-002-delegation-economics/contracts/repo-scout-output-ref.schema.json"
+        "output_schema_ref": "contracts/repo-scout-output-ref.schema.json"
       },
       "repair_round_limit": 1,
       "escalation_conditions": [

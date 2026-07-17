@@ -1,0 +1,4 @@
+interface:
+  display_name: "Phoenix Think"
+  short_description: "Evidence-first reasoning with verifier gates"
+  default_prompt: "Use $phoenix-think to solve this uncertain task with a frozen verifier and explicit evidence."

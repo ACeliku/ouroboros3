@@ -209,8 +209,8 @@ await record('decision_recorded', 'decomposition', {
 
 const runtimeConfig = buildOmpRuntimeConfig();
 const runtimeConfigHash = sha256(runtimeConfig);
-const controllerExtensionFile = path.join(root, 'scripts', 'runtime-tool-wall.ts');
-const controllerExtensionHash = sha256(committedBytes(repositoryCommit, 'scripts/runtime-tool-wall.ts'));
+const controllerExtensionFile = path.join(root, '.omp', 'extensions', 'runtime-tool-wall.ts');
+const controllerExtensionHash = sha256(committedBytes(repositoryCommit, '.omp/extensions/runtime-tool-wall.ts'));
 const agentsBytes = committedBytes(repositoryCommit, 'AGENTS.md');
 const childEnv = { ...process.env };
 delete childEnv.OPENAI_API_KEY;

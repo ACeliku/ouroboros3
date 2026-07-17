@@ -6,6 +6,10 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 const DEFAULT_ROOT = path.resolve(path.dirname(SCRIPT_PATH), '..');
 const CLOSURE_PATH = 'packets/kp-003-core-execution-harness/source-closure.json';
+const S4D_SUCCESSOR_REASONS = Object.freeze({
+  'lib/contract-registry.mjs': 'Retain the S4a root relocations and accept only canonical contracts/ output-schema references.',
+  'lib/relational-foundation.mjs': 'Retain the S4a DDL repair, skip non-atomized build packets, and emit canonical packets/ projection references.',
+});
 
 function readJson(file) {
   return JSON.parse(readFileSync(file, 'utf8'));
@@ -46,6 +50,16 @@ function localImports(relative, source) {
     imports.push(path.posix.normalize(path.posix.join(path.posix.dirname(relative), match[1])));
   }
   return imports;
+}
+
+function hasS4dSuccessor(state) {
+  const s4 = state.verification?.s4;
+  return state.current_slice === 'S4' && (
+    (state.active_packet === 'packets/kp-006-verify-chain-omp'
+      && s4?.active_sub_slice === 'S4d'
+      && ['source-frozen', 'candidate-pass'].includes(s4?.s4d?.status))
+    || (s4?.completed_sub_slices?.includes('S4d') && s4?.s4d?.status === 'pass')
+  );
 }
 
 function transformContractRegistry(source) {
@@ -98,12 +112,47 @@ function transformRelationalFoundation(source) {
   return target;
 }
 
-function expectedAdaptedSource(row, source, closure) {
+function applyS4dSuccessor(row, source) {
+  let target = source;
+  if (row.target_path === 'lib/contract-registry.mjs') {
+    target = exactReplace(
+      target,
+      "const legacyOutputSchemaPrefix = 'knowledge-packets/kp-002-delegation-economics/contracts/';",
+      "const outputSchemaPrefix = 'contracts/';",
+      'S4d contract registry prefix',
+    );
+    if (occurrences(target, 'legacyOutputSchemaPrefix') !== 2) {
+      throw new Error('S4d contract registry prefix usage count differs');
+    }
+    return target.split('legacyOutputSchemaPrefix').join('outputSchemaPrefix');
+  }
+  if (row.target_path === 'lib/relational-foundation.mjs') {
+    target = exactReplace(
+      target,
+      "    const packetRoot = path.join(knowledgeRoot, entry.name);\n    const packet = await readJson(path.join(packetRoot, 'packet.json'));",
+      "    const packetRoot = path.join(knowledgeRoot, entry.name);\n    const packetFiles = new Set(await readdir(packetRoot));\n    const hasManifest = packetFiles.has('manifest.json');\n    const hasRegistry = packetFiles.has('artifacts.json');\n    if (!hasManifest && !hasRegistry) continue;\n    if (!hasManifest || !hasRegistry) throw new Error(`partial atomic packet metadata: ${entry.name}`);\n    const packet = await readJson(path.join(packetRoot, 'packet.json'));",
+      'S4d optional atom packet boundary',
+    );
+    return exactReplace(
+      target,
+      '`knowledge-packets/${packet.kp_id}`',
+      '`packets/${packet.kp_id}`',
+      'S4d packet projection URI',
+    );
+  }
+  return target;
+}
+
+function expectedAdaptedSource(row, source, closure, state) {
   const schema = closure.adaptation_contract.schema_urls.find(item => item.target_path === row.target_path);
-  if (schema) return exactReplace(source, schema.from, schema.to, row.target_path);
-  if (row.target_path === 'lib/contract-registry.mjs') return transformContractRegistry(source);
-  if (row.target_path === 'lib/relational-foundation.mjs') return transformRelationalFoundation(source);
-  throw new Error(`no S4a adaptation transform for ${row.target_path}`);
+  let target;
+  if (schema) target = exactReplace(source, schema.from, schema.to, row.target_path);
+  else if (row.target_path === 'lib/contract-registry.mjs') target = transformContractRegistry(source);
+  else if (row.target_path === 'lib/relational-foundation.mjs') target = transformRelationalFoundation(source);
+  else throw new Error(`no S4a adaptation transform for ${row.target_path}`);
+  return hasS4dSuccessor(state) && S4D_SUCCESSOR_REASONS[row.target_path]
+    ? applyS4dSuccessor(row, target)
+    : target;
 }
 
 export function loadS4aTargetDocuments(root = DEFAULT_ROOT) {
@@ -140,6 +189,7 @@ export function validateS4aTargetDocuments(documents) {
   ]);
   let localImportCount = 0;
   let codeHashPins = 0;
+  const s4dSuccessor = hasS4dSuccessor(state);
 
   const manifestPaths = manifest.files.map(row => row.target_path);
   if (new Set(manifestPaths).size !== manifestPaths.length) errors.push('PORT-MANIFEST has duplicate target paths');
@@ -161,7 +211,10 @@ export function validateS4aTargetDocuments(documents) {
     }
     if (port.target_sha256 !== targetHash) errors.push(`PORT-MANIFEST S4a target hash differs: ${row.target_path}`);
     if (row.class === 'byte' && targetHash !== row.v1_sha256) errors.push(`S4a byte target differs: ${row.target_path}`);
-    if (row.class === 'adapted' && port.reason !== row.reason) errors.push(`PORT-MANIFEST S4a adaptation reason differs: ${row.target_path}`);
+    const successorReason = s4dSuccessor ? S4D_SUCCESSOR_REASONS[row.target_path] : null;
+    if (row.class === 'adapted' && port.reason !== (successorReason || row.reason)) {
+      errors.push(`PORT-MANIFEST S4a adaptation reason differs: ${row.target_path}`);
+    }
 
     if (row.target_path.endsWith('.mjs')) {
       const imports = localImports(row.target_path, source);
@@ -181,19 +234,31 @@ export function validateS4aTargetDocuments(documents) {
   }
   const contractRegistry = targetFiles['lib/contract-registry.mjs'] || '';
   for (const required of [
-    "const legacyOutputSchemaPrefix = 'knowledge-packets/kp-002-delegation-economics/contracts/';",
     "path.join(root, 'contracts', 'contract-registry.schema.json')",
     "path.join(root, 'registry', 'contract-registry.json')",
-    'if (!reference.startsWith(legacyOutputSchemaPrefix))',
     "filename.includes('/') || filename.includes('\\\\')",
     'output_schema_path: localOutputSchemaPath(definition.verifier.output_schema_ref)',
   ]) if (!contractRegistry.includes(required)) errors.push(`S4a contract registry target omits ${required}`);
+  const expectedPrefix = s4dSuccessor
+    ? ["const outputSchemaPrefix = 'contracts/';", 'if (!reference.startsWith(outputSchemaPrefix))']
+    : [
+      "const legacyOutputSchemaPrefix = 'knowledge-packets/kp-002-delegation-economics/contracts/';",
+      'if (!reference.startsWith(legacyOutputSchemaPrefix))',
+    ];
+  for (const required of expectedPrefix) {
+    if (!contractRegistry.includes(required)) errors.push(`S4a contract registry target omits ${required}`);
+  }
 
   const relational = targetFiles['lib/relational-foundation.mjs'] || '';
   if (relational.includes('atom.status, atom.effective_status, atom.confidence')) errors.push('S4a relational insert retains stored effective_status');
   if (!relational.includes("INSERT INTO atom VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
       || !relational.includes('FROM atom JOIN atom_effective_status status USING (atom_id)')) {
     errors.push('S4a relational projection adaptation differs');
+  }
+  if (s4dSuccessor && (!relational.includes("packetFiles.has('manifest.json')")
+      || !relational.includes("packetFiles.has('artifacts.json')")
+      || !relational.includes('`packets/${packet.kp_id}`'))) {
+    errors.push('S4a relational S4d successor differs');
   }
 
   const executionTest = targetFiles['test/execution-runtime.test.mjs'] || '';
@@ -280,7 +345,9 @@ export async function verifyS4aTarget(root = DEFAULT_ROOT, { sourceBound = false
       const source = readFileSync(sourcePath, 'utf8');
       let expected = source;
       try {
-        if (row.class === 'adapted') expected = expectedAdaptedSource(row, source, documents.closure);
+        if (row.class === 'adapted') {
+          expected = expectedAdaptedSource(row, source, documents.closure, documents.state);
+        }
       } catch (error) {
         errors.push(`S4a adaptation replay failed: ${error.message}`);
         continue;

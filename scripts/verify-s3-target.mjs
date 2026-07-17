@@ -45,6 +45,12 @@ const S3_REGISTRY_BINDINGS = Object.freeze({
   swe_bench_census_environment_lock_v1: 'registry/swe-bench-census-environment-lock-v1.json',
 });
 
+const S4D_SUCCESSOR_REASONS = Object.freeze({
+  'lib/benchmark-readiness-policy.mjs': 'Refresh the S4c canonical Driver-policy binding after the S4d Driver role-contract relocation.',
+  'registry/contract-registry.json': 'Retarget contract output-schema references to the canonical root contracts for S4d.',
+  'registry/driver-runtime-policy.json': 'Retain the S3 OMP tool wall and retarget the Driver role contract to canonical registry law.',
+});
+
 function readJson(file) {
   return JSON.parse(readFileSync(file, 'utf8'));
 }
@@ -94,6 +100,16 @@ function sourceRow(closure, targetPath) {
   return closure.admitted_files.find(row => row.target_path === targetPath);
 }
 
+function hasS4dSuccessor(state) {
+  const s4 = state.verification?.s4;
+  return state.current_slice === 'S4' && (
+    (state.active_packet === 'packets/kp-006-verify-chain-omp'
+      && s4?.active_sub_slice === 'S4d'
+      && ['source-frozen', 'candidate-pass'].includes(s4?.s4d?.status))
+    || (s4?.completed_sub_slices?.includes('S4d') && s4?.s4d?.status === 'pass')
+  );
+}
+
 function activeS4cClosure(root, state) {
   try {
     const s4 = state.verification?.s4;
@@ -101,7 +117,7 @@ function activeS4cClosure(root, state) {
       && state.active_packet === 'packets/kp-005-campaign-benchmark'
       && s4?.active_sub_slice === 'S4c';
     const s4cCompleted = s4?.completed_sub_slices?.includes('S4c');
-    if ((!s4cCurrent && !s4cCompleted) || state.admitted_slices?.includes('S4')) return null;
+    if (!s4cCurrent && !s4cCompleted) return null;
     return readJson(path.join(
       root,
       'packets/kp-005-campaign-benchmark/source-closure.json',
@@ -136,8 +152,44 @@ function exactS4cSuccessorRow(root, state, s3Source, s4cClosure) {
   return expected === readFileSync(path.join(root, s3Source.target_path), 'utf8') ? successor : null;
 }
 
-function reconstructRuntimeSource(target, closure, targetPath) {
+function exactS4dSuccessorRow(root, state, s3Source) {
+  const reason = S4D_SUCCESSOR_REASONS[s3Source.target_path];
+  if (!reason || !hasS4dSuccessor(state)) return null;
+  const archive = readJson(path.join(root, 'archive.json'));
+  const sourcePath = path.join(archive.local_path, s3Source.v1_path);
+  let expected = readFileSync(sourcePath, 'utf8');
+  if (s3Source.target_path === 'registry/contract-registry.json') {
+    const from = 'knowledge-packets/kp-002-delegation-economics/contracts/';
+    if (expected.split(from).length !== 3) return null;
+    expected = expected.split(from).join('contracts/');
+  } else if (s3Source.target_path === 'registry/driver-runtime-policy.json') {
+    const value = JSON.parse(expected);
+    value.controller_extension = '.omp/extensions/runtime-tool-wall.ts';
+    value.role_contract = 'registry/paired-driver-role.md';
+    expected = serializeJson(value);
+  } else {
+    const currentDriverHash = hashFile(path.join(root, 'registry/driver-runtime-policy.json'));
+    const replacements = [
+      ['config/driver-runtime-policy.json', 'registry/driver-runtime-policy.json'],
+      [expected.match(/binding_sha256: '([a-f0-9]{64})'/)?.[1], currentDriverHash],
+      ['config/paired-driver-role.md', 'registry/paired-driver-role.md'],
+    ];
+    for (const [from, to] of replacements) {
+      if (!from || expected.split(from).length !== 2) return null;
+      expected = expected.replace(from, to);
+    }
+  }
+  return expected === readFileSync(path.join(root, s3Source.target_path), 'utf8')
+    ? { class: 'adapted', reason }
+    : null;
+}
+
+function reconstructRuntimeSource(target, closure, targetPath, state) {
   const reconstructed = structuredClone(target);
+  if (targetPath === 'registry/driver-runtime-policy.json' && hasS4dSuccessor(state)) {
+    if (reconstructed.role_contract !== 'registry/paired-driver-role.md') return null;
+    reconstructed.role_contract = 'config/paired-driver-role.md';
+  }
   reconstructed.controller_extension = closure.adaptation_contract.runtime_tool_wall.source;
   return sha256(serializeJson(reconstructed));
 }
@@ -217,7 +269,7 @@ export function validateS3TargetDocuments(documents) {
     ['runtime-policy.json', runtime, 'registry/runtime-policy.json'],
   ]) {
     if (value.controller_extension !== targetToolWall) errors.push(`${label} tool-wall path differs`);
-    if (reconstructRuntimeSource(value, closure, targetPath) !== sourceRow(closure, targetPath).v1_sha256) {
+    if (reconstructRuntimeSource(value, closure, targetPath, state) !== sourceRow(closure, targetPath).v1_sha256) {
       errors.push(`${label} changes more than controller_extension`);
     }
   }
@@ -338,9 +390,14 @@ export async function verifyS3Target(root = DEFAULT_ROOT, { sourceBound = false 
   const s4cSuccessors = new Map(closure.admitted_files
     .map(source => [source.target_path, exactS4cSuccessorRow(root, documents.state, source, s4cClosure)])
     .filter(([, successor]) => successor));
+  const successors = new Map(s4cSuccessors);
+  for (const source of closure.admitted_files) {
+    const successor = exactS4dSuccessorRow(root, documents.state, source);
+    if (successor) successors.set(source.target_path, successor);
+  }
 
   for (const row of closure.admitted_files.filter(item => item.class === 'byte')) {
-    if (s4cSuccessors.has(row.target_path)) continue;
+    if (successors.has(row.target_path)) continue;
     if (hashFile(path.join(root, row.target_path)) !== row.v1_sha256) {
       errors.push(`S3 byte target differs: ${row.target_path}`);
     }
@@ -358,16 +415,16 @@ export async function verifyS3Target(root = DEFAULT_ROOT, { sourceBound = false 
       continue;
     }
     const row = rows[0];
-    const s4cSuccessor = s4cSuccessors.get(source.target_path);
+    const successor = successors.get(source.target_path);
     if (row.v1_path !== source.v1_path || row.v1_sha256 !== source.v1_sha256
-        || (!s4cSuccessor && row.class !== source.class)
-        || (s4cSuccessor && (row.class !== s4cSuccessor.class || row.reason !== s4cSuccessor.reason))) {
+        || (!successor && row.class !== source.class)
+        || (successor && (row.class !== successor.class || row.reason !== successor.reason))) {
       errors.push(`PORT-MANIFEST S3 provenance differs: ${source.target_path}`);
     }
     if (row.target_sha256 !== hashFile(path.join(root, source.target_path))) {
       errors.push(`PORT-MANIFEST S3 target hash differs: ${source.target_path}`);
     }
-    if (source.class === 'adapted' && row.reason !== source.reason) {
+    if (source.class === 'adapted' && row.reason !== (successor?.reason || source.reason)) {
       errors.push(`PORT-MANIFEST S3 adaptation reason differs: ${source.target_path}`);
     }
   }

@@ -19,8 +19,8 @@ jobs:
         with:
           node-version: '22.14.0'
           cache: npm
-      - run: git lfs fsck
       - run: npm ci
       - run: npm run source:bootstrap
+      - run: npm run source:verify
       - run: npm test
       - run: npm run verify

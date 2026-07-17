@@ -1,0 +1,32 @@
+display:
+  showTokenUsage: true
+  cacheMissMarker: true
+
+includeWorkspaceTree: false
+
+task:
+  batch: false
+  eager: default
+  maxConcurrency: 3
+  maxRecursionDepth: 1
+  maxRuntimeMs: 900000
+  softRequestBudget: 40
+  softRequestBudgetNotice: true
+  showResolvedModelBadge: true
+  enableLsp: true
+  isolation:
+    mode: worktree
+    merge: patch
+    commits: generic
+
+retry:
+  modelFallback: false
+
+enabledModels:
+  - openai-codex/gpt-5.6-sol
+  - openai-codex/gpt-5.6-luna
+  - openai-codex/gpt-5.6-terra
+
+startup:
+  checkUpdate: false
+  setupWizard: false
