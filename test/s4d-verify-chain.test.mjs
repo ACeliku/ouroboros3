@@ -16,7 +16,7 @@ function runJson(relative, args = []) {
 
 test('S4d default verify chain has the frozen v2 order and exclusions', () => {
   const scripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts;
-  assert.deepEqual(scripts.verify.split(' && '), [
+  const expected = [
     'npm run verify:vocabulary',
     'npm run verify:schema-subset',
     'npm run verify:map',
@@ -41,7 +41,16 @@ test('S4d default verify chain has the frozen v2 order and exclusions', () => {
     'npm run contracts:verify',
     'npm run omp:verify',
     'npm run repository:verify',
-  ]);
+  ];
+  const blocker = state.blocked_repairs?.find(row => row.id === 'phase-c-swe-workspace-sanitizer');
+  const s6Preopen = state.current_slice === 'S5' && state.slice_status === 'pass'
+    && state.active_packet === 'packets/kp-000-ouroboros-foundation'
+    && state.verification?.s5?.status === 'pass' && state.verification?.s5?.s5_admitted === true
+    && state.verification?.s6?.status === 'source-frozen'
+    && state.verification?.s6?.s6_admitted === false && !state.admitted_slices?.includes('S6')
+    && blocker?.earliest_slice === 'S6' && blocker?.status === 'blocked-until-s6';
+  if (s6Preopen) expected.splice(expected.indexOf('npm run verify:s5-target') + 1, 0, 'npm run verify:s6-freeze');
+  assert.deepEqual(scripts.verify.split(' && '), expected);
   assert.doesNotMatch(scripts.verify, /replay-(?:semantic-rubric|complete-cost)|projection:verify|verify-data-pipeline/);
 });
 

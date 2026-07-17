@@ -60,6 +60,17 @@ function hasS5KnowledgeTarget(state) {
     && state.verification?.s4?.s4d?.s5_snapshot_available === true;
 }
 
+function hasS6PreopenSuccessor(state) {
+  const blocker = state.blocked_repairs?.find(row => row.id === 'phase-c-swe-workspace-sanitizer');
+  return hasS5Successor(state)
+    && state.slice_status === 'pass' && state.verification?.s5?.status === 'pass'
+    && state.verification?.s5?.s5_admitted === true && state.admitted_slices?.includes('S5')
+    && state.verification?.s6?.status === 'source-frozen'
+    && state.verification?.s6?.s6_admitted === false && !state.admitted_slices?.includes('S6')
+    && state.owner_gates?.phase_c_blocked_port === 'approved'
+    && blocker?.earliest_slice === 'S6' && blocker?.status === 'blocked-until-s6';
+}
+
 const INHERITED_SUCCESSORS = Object.freeze({
   '.github/workflows/ci.yml': 'Retain the Windows/Node pipeline and LFS checkout; add exact source verification before the v2 test and verifier chains.',
   'config/e1-swe-bench-model-calibration-061.json': 'Retarget the frozen controller extension reference to the S4d OMP tool-wall relocation without changing its bound hash.',
@@ -246,6 +257,9 @@ export function validateS4dTargetDocuments(documents) {
     expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s4d-freeze') + 1, 0, 'npm run verify:s5-freeze');
     if (s5KnowledgeTarget) {
       expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s5-freeze') + 1, 0, 'npm run verify:s5-target');
+    }
+    if (hasS6PreopenSuccessor(state)) {
+      expectedDefaultVerify.splice(expectedDefaultVerify.indexOf('npm run verify:s5-target') + 1, 0, 'npm run verify:s6-freeze');
     }
   }
   if (scripts.verify !== expectedDefaultVerify.join(' && ')) errors.push('S4d default verify chain differs');

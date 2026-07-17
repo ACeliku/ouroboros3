@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "kind": "s6-source-closure",
+  "slice": "S6",
+  "captured_on": "2026-07-17",
+  "archive_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+  "archive_packet": {
+    "kp_id": "kp-008-task-substrate",
+    "packet_path": "knowledge-packets/kp-008-task-substrate/packet.json",
+    "summary_path": "knowledge-packets/kp-008-task-substrate/SUMMARY.md",
+    "seal_path": "knowledge-packets/kp-008-task-substrate/SEAL.json",
+    "seal_file_sha256": "8cf9a897e3a6e99ed32a12bc4a271415f52a902a36f1671c08c8b65c3d94533c",
+    "closure_sha256": "e8f34820b6647a8ed34d10d4a681a9f9a739e57b77c7db188955185e44c590a5",
+    "disposition": "complete-seal-blocked-scientific-result",
+    "admitted_receipts": 0,
+    "attempts": 7
+  },
+  "owner_amendment": {
+    "charter_v1_completion_precondition": "superseded",
+    "kp008_is_immutable_blocked_input": true,
+    "repair_volume": "ouroboros3",
+    "fresh_execution_required": true,
+    "retroactive_success_allowed": false,
+    "authority_refs": [
+      "AGENTS.md#slice-discipline",
+      "packets/kp-000-ouroboros-foundation/checkpoint.md#deviations"
+    ]
+  },
+  "admitted_files": [
+    {
+      "target_path": "packets/kp-007-phase-c-sanitizer-repair/evidence/archive-kp-008/failure-manifest.json",
+      "v1_path": "knowledge-packets/kp-008-task-substrate/evidence/swe-sanitization-v1/failure-manifest.json",
+      "v1_sha256": "bda0850739bed7a6201ad10e6070bdf644f01be71158d36d84a1b46eb8ed2080",
+      "v1_bytes": 3356,
+      "class": "byte",
+      "closure_sha256": "e8f34820b6647a8ed34d10d4a681a9f9a739e57b77c7db188955185e44c590a5",
+      "reason": "Preserve the seven failed v1 attempts and unexecuted repair as explicitly blocked archive input."
+    },
+    {
+      "target_path": "packets/kp-007-phase-c-sanitizer-repair/evidence/archive-kp-008/static-admission.json",
+      "v1_path": "knowledge-packets/kp-008-task-substrate/evidence/swe-sanitization-v1/static-admission.json",
+      "v1_sha256": "a0141669e5f7618d99b73bc83647147dc23376e23c0b54c0b880254db82dcaba",
+      "v1_bytes": 1038,
+      "class": "byte",
+      "closure_sha256": "e8f34820b6647a8ed34d10d4a681a9f9a739e57b77c7db188955185e44c590a5",
+      "reason": "Preserve the admitted static preflight with docker_runs zero without treating it as execution evidence."
+    },
+    {
+      "target_path": "packets/kp-007-phase-c-sanitizer-repair/evidence/task-substrate-v1/manifest.json",
+      "v1_path": "knowledge-packets/kp-008-task-substrate/evidence/task-substrate-v1/manifest.json",
+      "v1_sha256": "feb9207e1219374753fe33798b0cf9140519f38fe621c348de554ec0d525be8a",
+      "v1_bytes": 1896,
+      "class": "byte",
+      "closure_sha256": "e8f34820b6647a8ed34d10d4a681a9f9a739e57b77c7db188955185e44c590a5",
+      "reason": "Port the immutable task-substrate manifest without changing the campaign seed or source bindings."
+    },
+    {
+      "target_path": "packets/kp-007-phase-c-sanitizer-repair/evidence/task-substrate-v1/recipient-route-census.json",
+      "v1_path": "knowledge-packets/kp-008-task-substrate/evidence/task-substrate-v1/recipient-route-census.json",
+      "v1_sha256": "f1eaea961d489af37e24162fe4559fd204ca1bc698591b8af88e4620c6798efb",
+      "v1_bytes": 4851,
+      "class": "byte",
+      "closure_sha256": "e8f34820b6647a8ed34d10d4a681a9f9a739e57b77c7db188955185e44c590a5",
+      "reason": "Port the static 2-of-12 recipient census while retaining that it is not live route evidence."
+    },
+    {
+      "target_path": "packets/kp-007-phase-c-sanitizer-repair/evidence/task-substrate-v1/swe-eligible-frame.json",
+      "v1_path": "knowledge-packets/kp-008-task-substrate/evidence/task-substrate-v1/swe-eligible-frame.json",
+      "v1_sha256": "036abab72249d34a26824f5261eb93f2cbcf391835a5987b77c349873a3f6c99",
+      "v1_bytes": 791094,
+      "class": "byte",
+      "closure_sha256": "e8f34820b6647a8ed34d10d4a681a9f9a739e57b77c7db188955185e44c590a5",
+      "reason": "Port the complete 500-task solution-free SWE eligible frame byte-for-byte."
+    },
+    {
+      "target_path": "packets/kp-007-phase-c-sanitizer-repair/evidence/task-substrate-v1/swe-slice.json",
+      "v1_path": "knowledge-packets/kp-008-task-substrate/evidence/task-substrate-v1/swe-slice.json",
+      "v1_sha256": "a3d1114426fc2f024d597359c39ed49ac331ab9ec788355b9fc80a90e4ecf776",
+      "v1_bytes": 36547,
+      "class": "byte",
+      "closure_sha256": "e8f34820b6647a8ed34d10d4a681a9f9a739e57b77c7db188955185e44c590a5",
+      "reason": "Port the fixed 10-main plus 10-reserve SWE slice without changing its seed or content."
+    },
+    {
+      "target_path": "packets/kp-007-phase-c-sanitizer-repair/evidence/task-substrate-v1/tb-eligible-frame.json",
+      "v1_path": "knowledge-packets/kp-008-task-substrate/evidence/task-substrate-v1/tb-eligible-frame.json",
+      "v1_sha256": "453e7e4f1c915c30c7979dd1950daefebc7abe1994685e07f3a5b15bb97ff3c2",
+      "v1_bytes": 49030,
+      "class": "byte",
+      "closure_sha256": "e8f34820b6647a8ed34d10d4a681a9f9a739e57b77c7db188955185e44c590a5",
+      "reason": "Port the complete 89-task Terminal-Bench eligible frame byte-for-byte."
+    },
+    {
+      "target_path": "packets/kp-007-phase-c-sanitizer-repair/evidence/task-substrate-v1/tb-slice.json",
+      "v1_path": "knowledge-packets/kp-008-task-substrate/evidence/task-substrate-v1/tb-slice.json",
+      "v1_sha256": "8cbb95c62c9996934a02969be090265c13e58cb848ed287620a5b4271f212ceb",
+      "v1_bytes": 16389,
+      "class": "byte",
+      "closure_sha256": "e8f34820b6647a8ed34d10d4a681a9f9a739e57b77c7db188955185e44c590a5",
+      "reason": "Port the fixed 10-main plus 10-reserve Terminal-Bench slice without changing its seed or content."
+    },
+    {
+      "target_path": "registry/artifact-recipient-role-v1.md",
+      "v1_path": "config/artifact-recipient-role-v1.md",
+      "v1_sha256": "579b1f4b90267a9f79384ab673abe501f6f40f01ab2963335c9fad2aba18cec1",
+      "v1_bytes": 1891,
+      "class": "byte",
+      "closure_sha256": "e8f34820b6647a8ed34d10d4a681a9f9a739e57b77c7db188955185e44c590a5",
+      "reason": "Move the exact static recipient role contract into the canonical root registry."
+    },
+    {
+      "target_path": "registry/artifact-recipient-runtime-policy-v1.json",
+      "v1_path": "config/artifact-recipient-runtime-policy-v1.json",
+      "v1_sha256": "8cf546cb37fee1a7d7c79354e99a3bc9d032200c16ad5f2d205bdfd8713d1485",
+      "v1_bytes": 1506,
+      "class": "byte",
+      "closure_sha256": "e8f34820b6647a8ed34d10d4a681a9f9a739e57b77c7db188955185e44c590a5",
+      "reason": "Move the exact 12-cell static runtime policy into the canonical root registry."
+    },
+    {
+      "target_path": "test/delegation-task-substrate.test.mjs",
+      "v1_path": "test/delegation-task-substrate.test.mjs",
+      "v1_sha256": "63310aede374cb6651c2b54f4beb3429f7d6dfe1fca4b2c21d3c579dd65c3424",
+      "v1_bytes": 4289,
+      "class": "adapted",
+      "closure_sha256": "e8f34820b6647a8ed34d10d4a681a9f9a739e57b77c7db188955185e44c590a5",
+      "source_tests": 6,
+      "reason": "Retarget the deferred donor test from v1 evidence/config paths to the ported frame and root registry."
+    }
+  ],
+  "adaptation_contract": {
+    "target_packet": "packets/kp-007-phase-c-sanitizer-repair",
+    "task_substrate_root": "packets/kp-007-phase-c-sanitizer-repair/evidence/task-substrate-v1",
+    "blocked_archive_root": "packets/kp-007-phase-c-sanitizer-repair/evidence/archive-kp-008",
+    "fresh_evidence_root": "packets/kp-007-phase-c-sanitizer-repair/evidence/swe-sanitization-v2",
+    "runtime_root": "runtime/s6-swe-sanitization",
+    "source_sanitizer_version": "swe-workspace-sanitizer-v1",
+    "target_sanitizer_version": "swe-workspace-sanitizer-v2",
+    "builder": {
+      "script": "scripts/build-delegation-task-substrate.mjs",
+      "mode": "verify-only",
+      "reproduces_slice_hashes_from_ported_frames": true,
+      "regenerates_seed_or_slice_content": false,
+      "required_recipient_cells": 2,
+      "total_recipient_cells": 12
+    },
+    "sanitizer": {
+      "script": "scripts/run-swe-workspace-sanitization.mjs",
+      "one_task_disconfirmation_first": true,
+      "required_admitted_receipts": 10,
+      "container_concurrency": 1,
+      "container_network": "none",
+      "image_identity": "linux-amd64-digest",
+      "protected_material_before_candidate_seal": false,
+      "global_docker_prune": false,
+      "archive_receipts_count_as_fresh": false
+    },
+    "planned_control_atoms": [
+      "GOAL-007-001",
+      "DECISION-007-001",
+      "INVARIANT-007-001",
+      "CONSTRAINT-007-001"
+    ],
+    "planned_result_atoms": [
+      "OBSERVATION-007-001",
+      "VERIFIER_FINDING-007-001"
+    ],
+    "downstream_gates": {
+      "s7_measurement_lane": "pending",
+      "remote_ci": "pending",
+      "archive_notice": "pending",
+      "cutover": "pending"
+    }
+  },
+  "external_primary_sources": [
+    {
+      "source": "https://git-scm.com/docs/git-symbolic-ref",
+      "authority": "Git",
+      "disposition": "adopt",
+      "application": "Delete symbolic refs with Git plumbing before deleting their ordinary targets."
+    },
+    {
+      "source": "https://git-scm.com/docs/git-worktree.html",
+      "authority": "Git",
+      "disposition": "adapt",
+      "application": "Resolve linked-worktree private and common administrative paths through Git instead of assuming a .git directory layout."
+    },
+    {
+      "source": "https://git-scm.com/docs/git-fsck",
+      "authority": "Git",
+      "disposition": "adopt",
+      "application": "Require strict object validity and an empty no-reflog unreachable-object observation after sanitization."
+    },
+    {
+      "source": "https://docs.docker.com/engine/network/drivers/none/",
+      "authority": "Docker",
+      "disposition": "adopt",
+      "application": "Run each verifier container serially with the none network driver and no global prune."
+    },
+    {
+      "source": "https://docs.docker.com/dhi/core-concepts/digests/",
+      "authority": "Docker",
+      "disposition": "adopt",
+      "application": "Resolve each mutable task-image tag to a platform-specific immutable SHA-256 digest before execution."
+    }
+  ],
+  "request_boundary_at_freeze": {
+    "model_requests": 0,
+    "provider_requests": 0,
+    "worker_requests": 0,
+    "docker_runs": 0,
+    "docker_registry_tool_calls": 0,
+    "experiment_requests": 0,
+    "benchmark_requests": 0,
+    "live_omp_requests": 0,
+    "raw_http_requests": "unknown"
+  },
+  "counts": {
+    "admitted_files": 11,
+    "byte_targets": 10,
+    "adapted_targets": 1,
+    "task_substrate_files": 6,
+    "blocked_archive_records": 2,
+    "registry_files": 2,
+    "restored_test_files": 1,
+    "restored_source_tests": 6,
+    "external_primary_sources": 5
+  }
+}

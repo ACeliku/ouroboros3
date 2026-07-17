@@ -147,6 +147,10 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-006-verify-chain-omp/packet.json` | Closed S4d packet metadata | current |
 | `packets/kp-006-verify-chain-omp/SUMMARY.md` | Closed S4d and whole-S4 outcome | current |
 | `packets/kp-006-verify-chain-omp/source-closure.json` | Frozen S4d verify-chain, OMP, deferral, and adaptation boundary | current |
+| `packets/kp-007-phase-c-sanitizer-repair/checkpoint.md` | S6 source reasoning, prior-art, failure, and verifier record | current |
+| `packets/kp-007-phase-c-sanitizer-repair/packet.json` | Pre-open S6 prospective sanitizer repair metadata | current |
+| `packets/kp-007-phase-c-sanitizer-repair/source-closure.json` | Frozen S6 sealed-blocked archive, substrate, execution, and request boundary | current |
+| `packets/kp-007-phase-c-sanitizer-repair/SUMMARY.md` | Pre-open S6 source-boundary summary | current |
 | `PORT-MANIFEST.json` | Per-file v1 provenance | current |
 | `knowledge/omp-v16.4.6/README.md` | Byte-bound pinned OMP snapshot description | current |
 | `knowledge/omp-v16.4.6/manifest.json` | Byte-bound pinned OMP snapshot manifest | current |
@@ -191,6 +195,7 @@ backtick-delimited path in the table is a required repository-relative path.
 | `scripts/verify-s4d-freeze.mjs` | S4d source-closure, verify-chain, OMP, deferral, and request-boundary verifier | current |
 | `scripts/verify-s5-freeze.mjs` | S5 source, packet migration, corpus, projection, and gate verifier | current |
 | `scripts/verify-s5-target.mjs` | S5 target, atom corpus, packet seal, vault evidence, and gate verifier | current |
+| `scripts/verify-s6-freeze.mjs` | S6 archive seal, blocked disposition, immutable substrate, lifecycle, and request-boundary verifier | current |
 | `scripts/verify-s4b-target.mjs` | S4b target provenance, D6, cost, semantic, and deferral verifier | current |
 | `scripts/verify-schema-subset.mjs` | Fail-closed root schema subset guard | current |
 | `scripts/verify-vocabulary.mjs` | Governed vocabulary and source-binding verifier | current |
@@ -207,6 +212,7 @@ backtick-delimited path in the table is a required repository-relative path.
 | `test/s4d-freeze.test.mjs` | S4d source-freeze and hostile-boundary tests | current |
 | `test/s5-freeze.test.mjs` | S5 source-freeze and hostile-boundary tests | current |
 | `test/s5-target.test.mjs` | S5 target and hostile-drift tests | current |
+| `test/s6-freeze.test.mjs` | S6 sealed-blocked source-freeze and hostile-boundary tests | current |
 | `test/audit-policy.test.mjs` | Byte-bound branch-audit tests | current |
 | `test/bounded-repair.test.mjs` | Byte-bound bounded-repair tests | current |
 | `test/complete-cost-vector.test.mjs` | Adapted complete-cost vector tests | current |

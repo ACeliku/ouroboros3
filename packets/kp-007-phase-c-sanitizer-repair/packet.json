@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kp_id": "kp-007-phase-c-sanitizer-repair",
+  "title": "Prospective Phase-C Sanitizer Repair",
+  "tier": "THINK",
+  "status": "open",
+  "objective": "Treat sealed kp-008 as immutable blocked input, preserve its reward-blind task substrate, and produce fresh zero-model sanitizer execution evidence in ouroboros3.",
+  "created_at": "2026-07-17T05:58:00+02:00",
+  "updated_at": "2026-07-17T05:58:00+02:00",
+  "source_commit": "bd41d890a6a035c1d04dac19a501a21fba2fa6d3",
+  "authority_ref": "../../i-think-the-repository-typed-harbor.md",
+  "active_slice": "S6",
+  "completed_slices": [],
+  "next_slice": "S6",
+  "previous_packet_ref": "../kp-000-ouroboros-foundation/packet.json",
+  "source_closure_ref": "source-closure.json",
+  "atom_format": "atoms/*.json",
+  "artifact_registry": "artifacts.json",
+  "atom_schema": {
+    "version": 1,
+    "ref": "contracts/atom.schema.json",
+    "sha256": "28eb7f2837cd1fd6d9fea2ba3adbb6a588c18406c544a66bbbf74df30310be84"
+  },
+  "closure_sha256": null,
+  "summary_ref": "SUMMARY.md"
+}

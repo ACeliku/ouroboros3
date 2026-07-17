@@ -40,6 +40,10 @@
       "path": "packets/kp-000-ouroboros-foundation/s5-source-closure.json",
       "sha256": "0b9cbc67be5a65da3d8f4d5c9acee7da852648c8be1da0d1959b142ea09cbafd"
     },
+    "s6_source_closure": {
+      "path": "packets/kp-007-phase-c-sanitizer-repair/source-closure.json",
+      "sha256": "d8f4af40ebabbb96d24e0372b5224d64aa75260e61665a098e35aa94833a44c9"
+    },
     "adaptive_driver_role": {
       "path": "registry/adaptive-driver-role.md",
       "sha256": "432bdb329bef87d47ed96d0fdeef1735fd0625c9e012060524b2e4ebad925a69"
@@ -873,6 +877,26 @@
       },
       "s5_admitted": true,
       "zero_model_provider_worker_docker_experiment_benchmark_requests": true
+    },
+    "s6": {
+      "status": "source-frozen",
+      "source_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+      "source_closure_ref": "packets/kp-007-phase-c-sanitizer-repair/source-closure.json",
+      "canonical_packet": "packets/kp-007-phase-c-sanitizer-repair",
+      "admitted_files": 11,
+      "byte_targets": 10,
+      "adapted_targets": 1,
+      "task_substrate_files": 6,
+      "blocked_archive_records": 2,
+      "registry_files": 2,
+      "restored_test_files": 1,
+      "restored_source_tests": 6,
+      "external_primary_sources": 5,
+      "archive_packet": "kp-008-task-substrate",
+      "closure_sha256": "e8f34820b6647a8ed34d10d4a681a9f9a739e57b77c7db188955185e44c590a5",
+      "target_sanitizer_version": "swe-workspace-sanitizer-v2",
+      "s6_admitted": false,
+      "zero_model_provider_worker_experiment_benchmark_live_omp_requests": true
     }
   }
 }
