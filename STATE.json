@@ -139,7 +139,8 @@
     "S3",
     "S4",
     "S5",
-    "S6"
+    "S6",
+    "S7"
   ],
   "source_archive": {
     "binding": "archive.json",
@@ -1062,7 +1063,7 @@
       "zero_model_provider_worker_experiment_benchmark_live_omp_requests": true
     },
     "s7": {
-      "status": "candidate-pass",
+      "status": "pass",
       "source_commit": "4afff25bc7b4085e37ec6e868f46ab13b5301e75",
       "source_closure_ref": "packets/kp-008-e1-064-campaign-rebind/source-closure.json",
       "canonical_packet": "packets/kp-008-e1-064-campaign-rebind",
@@ -1164,7 +1165,45 @@
         "source_unchanged": true,
         "deviation_grade": "L2"
       },
-      "s7_admitted": false,
+      "closure": {
+        "status": "pass",
+        "candidate_commit": "c120908e5d20bbf74475f98938cfa14cb7ac24c7",
+        "candidate_reconstruction_record_commit": "c4c05ed0dddd8f4396d6cf293472d46b67c153e5",
+        "clean_reconstruction": "pass",
+        "no_local_object_reuse": true,
+        "alternates_file_absent": true,
+        "reconstruction_setup_retries": 0,
+        "tests": 536,
+        "focused_s7_tests": 30,
+        "verify_chain": "pass",
+        "verify_stages": 27,
+        "source_bound_commands": 14,
+        "document_bindings": "pass",
+        "corpus_rebuild": "byte-identical",
+        "packet_seal": "pass",
+        "closure_sha256": "1011c7a43cb018b9901e64bda71b4adfc2ccb146c2a8eced4ed7b038d307a551",
+        "map_paths": 501,
+        "registry_bindings": 29,
+        "lfs_fsck": "pass",
+        "git_fsck_strict": "pass",
+        "local_unreachable_objects": 15,
+        "local_unreachable_blobs": 11,
+        "local_unreachable_commits": 2,
+        "local_unreachable_trees": 2,
+        "reconstruction_unreachable_objects": 0,
+        "model_requests": 0,
+        "provider_requests": 0,
+        "worker_requests": 0,
+        "docker_requests": 0,
+        "experiment_requests": 0,
+        "benchmark_requests": 0,
+        "live_omp_requests": 0,
+        "raw_http_requests": "unknown",
+        "source_unchanged": true,
+        "closed_on": "2026-07-17",
+        "deviation_grade": "L2"
+      },
+      "s7_admitted": true,
       "zero_model_provider_worker_docker_experiment_benchmark_live_omp_requests": true
     }
   }

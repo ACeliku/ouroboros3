@@ -349,3 +349,47 @@ lane, authorize a request or spend, or advance any S8 external-action gate.
 - Structured clean-clone receipt with matching source and clone commit, absent
   alternates, passing npm/source/test/verify/LFS/strict-fsck stages, zero
   unreachable objects, and clean final status.
+
+## Closure Disposition
+
+Independently reconstructed candidate
+`c120908e5d20bbf74475f98938cfa14cb7ac24c7`, recorded by commit
+`c4c05ed0dddd8f4396d6cf293472d46b67c153e5`, is admitted as the S7
+documentation milestone. The packet closes with six atoms, three artifact
+bindings, its source closure, this reasoning record, and `SUMMARY.md` under a
+repository-owned seal.
+
+Canonical state admits S7 without moving the active execution pointer away
+from S6. That historical-pointer exception is explicit and remains until S8
+owns the cutover transition. The lane registry and freeze ledger remain empty;
+measurement signature, live freeze/spend, remote, archive-notice, and cutover
+gates remain pending.
+
+The closure transition must preserve the 536-test suite, 27-stage default
+chain, fourteen source-bound commands, frozen S7 hashes, packet seal, exact
+document bindings, byte-identical corpus rebuild, Git/LFS integrity, clean v1
+status, and zero governed request counts. A separately committed no-local
+reconstruction of the closure transition remains required before S8 opens.
+
+Prediction deviation remains L2. Closure adds no new causal deviation beyond
+the retained materialization seams and transient timing failure.
+
+## CLAIMS
+
+- `CLAIM-S7-CLOSURE-001`: independently reconstructed candidate
+  `c120908e5d20bbf74475f98938cfa14cb7ac24c7` is admitted as the unsigned
+  E1-064 S7 documentation milestone.
+- `CLAIM-S7-CLOSURE-002`: the canonical S7 packet is complete and seal-bound
+  with six atoms and three valid document-binding artifacts.
+- `CLAIM-S7-CLOSURE-003`: admission opens no lane, request, spend, remote,
+  archive, or cutover authority and preserves S6 as the active execution
+  pointer.
+
+## EVIDENCE
+
+- Candidate commit and clean-clone reconstruction receipt; 536/536 tests;
+  default, source-bound, target, corpus, binding, and integrity verifiers.
+- `packet.json`, `manifest.json`, `artifacts.json`, six atom files,
+  `source-closure.json`, `SUMMARY.md`, and the repository-owned packet seal.
+- Canonical state with admitted S7 overlay, empty lane/freeze registries,
+  pending downstream owner gates, and zero governed request counters.

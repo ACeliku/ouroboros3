@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "kind": "knowledge-packet-seal",
+  "kp_id": "kp-008-e1-064-campaign-rebind",
+  "sealed_at": "2026-07-17T10:20:35.223Z",
+  "schema_binding": {
+    "version": 1,
+    "ref": "contracts/atom.schema.json",
+    "sha256": "28eb7f2837cd1fd6d9fea2ba3adbb6a588c18406c544a66bbbf74df30310be84"
+  },
+  "entries": [
+    {
+      "path": "artifacts.json",
+      "sha256": "09f9d1e8d416847313d4137d187604a35749e54124bbde7d30caa429ba86e0a8",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/CONSTRAINT-008-001.json",
+      "sha256": "e92c789af03d3613c6432e62aa9f73c052a73f81a8f052de1c49f776a8a44886",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/DECISION-008-001.json",
+      "sha256": "aac41f54ed14bb52cc601a0acc6d51f7969f852149ae5cf54805244a81c6c926",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/GOAL-008-001.json",
+      "sha256": "4eb359bfd9c37047070bbf85b7e3fb153d4fe1c3de7176ba6a16931ae2617b2d",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/INVARIANT-008-001.json",
+      "sha256": "24aa4bfbdde77df0e260442971f5909401305a0e0808c5a0a58e422605e9ed47",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/OBSERVATION-008-001.json",
+      "sha256": "6428bc03b2a9c5cbb0b9fcb09ce68930df66893e31756d3161529b077745dc25",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "atoms/VERIFIER_FINDING-008-001.json",
+      "sha256": "cd795054927b6f2dbc1d9d19cd561935b10acf043c79c42a1cd1b1f7244e973d",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "checkpoint.md",
+      "sha256": "b2a9ddc773b0b5b2805875f09562ee0b8c60e362ccc2b97b8fbe18dcf1febbe6",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/document-bindings/experiment-record.json",
+      "sha256": "42e53899edfa3c52ffcbad0c9484ade050ae7a2394d87e90d31a3301aad88f2f",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/document-bindings/measurement-lanes.json",
+      "sha256": "1dd9f28d079daf1976d8590458a0ea4be835747316d2035988e0e1b4bbe585ee",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "evidence/document-bindings/owner-gates.json",
+      "sha256": "d1429f5429cf2cde3a2e601dff78f7f367809d78fbda19f63ef4a2d41cd992ab",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "b6194b401cdd8e9691010919b217551bcaa3b695d3fbb87827ce4f8044942d22",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "packet.json",
+      "sha256": "969b76100b3c8a44ea1643d19bfa6f9aac749ebb900b48c9c5f81191c8a674ca",
+      "transform": "canonical-json-with-null-closure_sha256"
+    },
+    {
+      "path": "source-closure.json",
+      "sha256": "a763aad1f1eeedb132b15c87a964c1d349e1fc2defbfc65ee80be468be289105",
+      "transform": "raw-bytes"
+    },
+    {
+      "path": "SUMMARY.md",
+      "sha256": "e468c6eba2d9254d0f8a07aa3ae4f3cf4dbb72d96537b82170b4c8d96bfc72d3",
+      "transform": "raw-bytes"
+    }
+  ],
+  "root_hash": "1011c7a43cb018b9901e64bda71b4adfc2ccb146c2a8eced4ed7b038d307a551"
+}

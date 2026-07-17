@@ -78,7 +78,9 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-008-e1-064-campaign-rebind/evidence/document-bindings/owner-gates.json` | S7 owner-gates-ledger byte binding | current |
 | `packets/kp-008-e1-064-campaign-rebind/manifest.json` | S7 target-freeze atom manifest | current |
 | `packets/kp-008-e1-064-campaign-rebind/packet.json` | S7 unsigned campaign-rebind packet metadata | current |
+| `packets/kp-008-e1-064-campaign-rebind/SEAL.json` | S7 repository-owned packet closure seal | current |
 | `packets/kp-008-e1-064-campaign-rebind/source-closure.json` | S7 campaign source and prior-art closure | current |
+| `packets/kp-008-e1-064-campaign-rebind/SUMMARY.md` | S7 closed-milestone CLAIMS/EVIDENCE summary | current |
 | `scripts/verify-s7-target.mjs` | Frozen S7 source and target verifier | current |
 | `test/s7-target.test.mjs` | Frozen S7 hostile target-verifier tests | current |
 | `fixtures/kp-000-closure-integrity/expected.json` | Byte-bound closure-integrity expected outcome | current |
