@@ -763,3 +763,40 @@ recorded above. The successful rerun does not erase that diagnostic history.
   S4d tests, 442/442 repository tests, and passing default verification output.
 - `EVIDENCE-S5-FREEZE-CANDIDATE-002`: passing fail-fast source-bound replay,
   disposable projection output, clean v1 status, and zero request counters.
+
+## S5 Freeze Reconstruction
+
+Commit `abea7740206c426ceef446aa7208f29999aa54f0` records the frozen S5 boundary.
+The repository-owned clean-clone verifier reconstructed that exact commit with
+`--no-local --no-hardlinks` semantics and reported no local object reuse, no
+alternates file, zero unreachable objects, and a clean clone.
+
+Clone-local dependency setup, admitted-source verification, the full test
+suite, the default verification chain, Git LFS fsck, and strict Git fsck all
+passed. The structured verifier did not expose package count, audit
+vulnerability count, or source-bootstrap Git attempt/clone counts, so those
+values remain `unknown`; setup retries were zero because the single verifier
+invocation completed successfully. v1 remained clean at
+`a2e4c1950aaf0a1f302c891ae292d18ef8d517f5`.
+
+This reconstruction freezes the implementation boundary. It does not admit S5,
+materialize a target, open S6, sign a measurement lane, or authorize a live
+request.
+
+### S5 Freeze Reconstruction CLAIMS
+
+- `CLAIM-S5-FREEZE-RECONSTRUCTION-001`: the exact S5 freeze commit is
+  independently reconstructable without local object reuse or repository
+  divergence.
+- `CLAIM-S5-FREEZE-RECONSTRUCTION-002`: S5 remains unadmitted and all
+  downstream execution and owner gates remain pending.
+
+### S5 Freeze Reconstruction EVIDENCE
+
+- `EVIDENCE-S5-FREEZE-RECONSTRUCTION-001`: repository-owned clean-clone output
+  binding source and clone commit
+  `abea7740206c426ceef446aa7208f29999aa54f0`, no alternates, zero unreachable
+  objects, and clean status.
+- `EVIDENCE-S5-FREEZE-RECONSTRUCTION-002`: passing clone-local npm setup,
+  admitted-source, test, default verification, Git LFS fsck, and strict Git
+  fsck stages; explicit unknown fields for unreported usage details.

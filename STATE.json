@@ -757,6 +757,25 @@
       "legacy_packet_migration": "closed-to-open-to-active-to-complete",
       "archive_relation_policy": "provenance-and-details-no-ghost-atoms",
       "vault_projection": "pending-target-materialization",
+      "freeze_commit": "abea7740206c426ceef446aa7208f29999aa54f0",
+      "freeze_reconstruction": {
+        "status": "pass",
+        "no_local_object_reuse": true,
+        "alternates_file_absent": true,
+        "setup_retries": 0,
+        "npm_ci": "pass",
+        "npm_audit_vulnerabilities": "unknown",
+        "admitted_source": "pass",
+        "source_bootstrap_git_attempts": "unknown",
+        "source_bootstrap_git_clones": "unknown",
+        "npm_test": "pass",
+        "npm_verify": "pass",
+        "lfs_fsck": "pass",
+        "git_fsck_strict": "pass",
+        "reconstruction_unreachable_objects": 0,
+        "clone_clean": true,
+        "source_unchanged": true
+      },
       "s5_admitted": false,
       "zero_model_provider_worker_docker_experiment_benchmark_requests": true
     }
