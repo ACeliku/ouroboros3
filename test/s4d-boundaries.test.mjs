@@ -60,7 +60,7 @@ test('S4d CI is static and cannot be reported as remotely executed', () => {
   assert.equal(state.verification.s4.s4d.remote_ci_claimed, false);
 });
 
-test('S4d preserves zero requests, the S6 repair block, and unadmitted S4', () => {
+test('S4d preserves zero requests, the S6 repair block, and exact S4 admission', () => {
   const state = JSON.parse(readFileSync('STATE.json', 'utf8'));
   for (const name of [
     'model_requests', 'provider_requests', 'worker_requests', 'docker_requests',

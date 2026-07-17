@@ -333,3 +333,54 @@ HTTP and resource telemetry remains unknown.
 - `EVIDENCE-S4D-CLOSURE-003`: preserved transition failures, unchanged pending
   owner/downstream gates, zero project request counters, and explicit unknown
   raw helper/resource fields.
+
+## Closure Transition Reconstruction
+
+Closure transition commit `3b0944e57cbfb3e9145bd73164ef7a55f1496bfd`
+was independently reconstructed with `--no-local --no-hardlinks`, exact HEAD,
+no alternates file, and no orchestration retry. The structured receipt reports
+passing npm install, admitted-source bootstrap and verification, complete test
+and default-verifier commands, Git LFS fsck, strict Git fsck, zero unreachable
+objects, and clean final clone status. The disposable clone was removed after
+verification.
+
+The observed command wall time was 87.1 seconds. Captured child output did not
+expose npm vulnerability counts, source-bootstrap Git attempts or clones, CPU,
+memory, energy, HTTP, or helper resource usage; those values remain unknown,
+not zero. No model, provider, worker, Docker, experiment, benchmark, or live
+OMP request occurred. This evidence-only recording leaves the packet closed,
+whole S4 admitted, and all S5, S6, S7, and remote owner gates unchanged.
+
+Two post-record text searches used Windows-incompatible inline globs and exited
+nonzero on their literal path operands. Corrected ripgrep `-g` queries found
+one stale test title saying S4 was unadmitted even though its assertion already
+enforced the exact closed-S4 lifecycle; only that title was corrected. The
+second corrected query recovered the exact source-bound replay commands.
+
+The first attempt to batch those nine replays passed each npm argument array as
+one PowerShell string. Npm rejected the resulting unknown command before any
+verifier ran. The explicit fail-fast rerun passed source-bound port manifest,
+S3 target, S4a target, S4b freeze and target, S4c freeze and target, and S4d
+freeze and target verification against unchanged v1.
+
+## CLAIMS
+
+- `CLAIM-S4D-TRANSITION-001`: the exact whole-S4 admission transition
+  reconstructs independently and preserves every closure gate.
+- `CLAIM-S4D-TRANSITION-002`: the reconstruction completed in one invocation
+  while unexposed cost and source-bootstrap details remain unknown.
+- `CLAIM-S4D-TRANSITION-003`: transition reconstruction does not open or
+  authorize any downstream or live-execution gate.
+
+## EVIDENCE
+
+- `EVIDENCE-S4D-TRANSITION-001`: exact transition commit and structured
+  no-local/no-hardlink HEAD, alternates, npm, source, test, verifier, LFS, Git,
+  unreachable-object, and clean-status receipt; nine passing source-bound
+  provenance replays.
+- `EVIDENCE-S4D-TRANSITION-002`: one 87.1-second command invocation, zero
+  orchestration retries, explicit unknown raw resource and source-Git fields,
+  zero governed live-request counters, and preserved search/batch-wrapper
+  command-construction failures.
+- `EVIDENCE-S4D-TRANSITION-003`: closed packet metadata, admitted S4 state,
+  and unchanged downstream owner gates.

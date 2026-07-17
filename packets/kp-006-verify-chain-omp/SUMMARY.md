@@ -15,6 +15,12 @@ satisfies the charter's S4 admission boundary, so whole S4 is admitted. The
 admission covers the verified harness only; it does not authorize live model,
 provider, worker, benchmark, Docker, experiment, or OMP execution.
 
+The exact admission transition at
+`3b0944e57cbfb3e9145bd73164ef7a55f1496bfd` also reconstructs independently.
+Its no-local/no-hardlink clone has the exact transition HEAD, no alternates,
+passing install, admitted-source, test, verifier, LFS, and strict Git checks,
+zero unreachable objects, and clean final status.
+
 ## Boundaries
 
 - Historical semantic and complete-cost replays remain deferred until fresh v2
@@ -35,12 +41,17 @@ reports exact candidate/clone commits, no local object reuse, no alternates,
 passing npm install, admitted source, tests, verifier, LFS fsck, strict Git
 fsck, zero unreachable objects, and a clean final clone.
 
+The same clean-clone verifier passes against the exact closure-transition
+commit. Its observed wall time was 87.1 seconds with zero orchestration retries.
+The captured receipt did not expose npm vulnerability counts, source-bootstrap
+Git counts, CPU, memory, energy, HTTP, or helper usage; these remain unknown.
+
 ## CLAIMS
 
 - `CLAIM-S4D-SUMMARY-001`: S4d closes with exact provenance, all frozen gates
   passing, and no live request.
 - `CLAIM-S4D-SUMMARY-002`: S4a through S4d jointly satisfy the whole-S4
-  admission boundary.
+  admission boundary, and the exact admission transition reconstructs.
 - `CLAIM-S4D-SUMMARY-003`: S5 authoring/snapshot work, the S6 sanitizer repair,
   S7 live execution, historical v2 replay evidence, and remote CI remain
   unavailable.
@@ -52,6 +63,7 @@ fsck, zero unreachable objects, and a clean final clone.
   verifier outputs.
 - `EVIDENCE-S4D-SUMMARY-002`: candidate clean-clone result with exact HEAD,
   no-local/no-hardlink isolation, admitted source, test/verifier, LFS/Git
-  integrity, zero unreachable objects, and clean final status.
+  integrity, zero unreachable objects, and clean final status; exact transition
+  reconstruction with the same passing receipt.
 - `EVIDENCE-S4D-SUMMARY-003`: exact STATE transition admitting S4 while all
   downstream owner, S5, S6, and S7 gates remain explicit.

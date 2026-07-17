@@ -630,7 +630,12 @@
         "closure": {
           "status": "pass",
           "candidate_commit": "c117e2a29a06e8b9b5ac55ab98935618d4d5dbae",
+          "closure_transition_commit": "3b0944e57cbfb3e9145bd73164ef7a55f1496bfd",
           "clean_reconstruction": "pass",
+          "closure_transition_reconstruction": "pass",
+          "closure_transition_setup_retries": 0,
+          "closure_transition_source_bootstrap_git_attempts": "unknown",
+          "closure_transition_source_bootstrap_git_clones": "unknown",
           "no_local_object_reuse": true,
           "alternates_file_absent": true,
           "reconstruction_setup_retries": 0,
