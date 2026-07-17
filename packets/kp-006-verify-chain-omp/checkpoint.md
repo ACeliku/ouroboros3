@@ -129,3 +129,52 @@ remains unadmitted during that transition.
   nine-stage command, and the preserved 2-pass/6-fail disposable transplant.
 - `EVIDENCE-S4D-FREEZE-003`: explicit stage dispositions, S5/S7/remote owner
   gates, all-zero project request counters, and `whole_s4_admitted: false`.
+
+## Freeze Reconstruction
+
+Freeze commit `05f898e6edb1109adeaf5880006ce00b1117ced5` was reconstructed at
+`C:/Users/armir/AppData/Local/Temp/ouroboros3-s4d-freeze-204f028730b44a98940d9e354ac10b3d`
+with `--no-local --no-hardlinks`. The clone had exact HEAD, no alternates,
+and a clean initial worktree. `npm ci` audited one package with zero reported
+vulnerabilities. The first and only source-bootstrap attempt cloned and
+verified exact detached Terminal-Bench commit
+`2fd12b88aafdd04a52c298e3940bcb189f9766d6`; source verification reported
+zero model requests and zero benchmark runs.
+
+The clone passed 396/396 tests, the complete default verifier, source-bound
+port-manifest verification, and source-bound S4d freeze verification. The
+source-bound check replayed all 92 local imports and the exact two-identifier,
+four-occurrence source pin inventory. Git LFS fsck, strict full Git fsck, and
+strict unreachable Git fsck passed with zero unreachable output. The two raw
+command logs created for capture were moved outside the clone to
+`C:/Users/armir/AppData/Local/Temp/ouroboros3-s4d-freeze-204f028730b44a98940d9e354ac10b3d-logs`
+before the final status check; the reconstructed clone, original target, and
+immutable v1 source all ended clean.
+
+There was no setup retry and one external Git attempt produced one verified
+source clone. No project model, provider, worker, Docker, experiment,
+benchmark, or live OMP request occurred. Underlying HTTP and helper resource
+usage remains unknown. This evidence admits implementation against the frozen
+boundary only; S4d and whole S4 remain unadmitted.
+
+## CLAIMS
+
+- `CLAIM-S4D-RECONSTRUCTION-001`: the exact S4d freeze commit reconstructs
+  without local target-object reuse and satisfies every frozen gate.
+- `CLAIM-S4D-RECONSTRUCTION-002`: setup and external-source bootstrap complete
+  without retry or concealed failure, while all project request counters stay
+  zero.
+- `CLAIM-S4D-RECONSTRUCTION-003`: successful freeze reconstruction authorizes
+  bounded S4d porting but does not admit S4d or whole S4.
+
+## EVIDENCE
+
+- `EVIDENCE-S4D-RECONSTRUCTION-001`: exact clone path and HEAD, absent
+  alternates, npm/TAP/verifier outputs, source-bound import/pin replay,
+  LFS/Git fsck, zero unreachable output, and clean final worktrees.
+- `EVIDENCE-S4D-RECONSTRUCTION-002`: zero setup retries, one external Git
+  attempt, one verified source clone, zero project request counters, and
+  unknown underlying helper resource usage.
+- `EVIDENCE-S4D-RECONSTRUCTION-003`: `STATE.json` retains
+  `status: source-frozen`, `whole_s4_admitted: false`, and admitted slices
+  S2/S3 only.

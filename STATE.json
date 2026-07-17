@@ -560,6 +560,28 @@
           "fail": 0,
           "source_unchanged": true
         },
+        "freeze_commit": "05f898e6edb1109adeaf5880006ce00b1117ced5",
+        "freeze_reconstruction": {
+          "status": "pass",
+          "no_local_object_reuse": true,
+          "setup_retries": 0,
+          "npm_ci_packages": 1,
+          "npm_audit_vulnerabilities": 0,
+          "source_bootstrap_git_attempts": 1,
+          "source_bootstrap_git_clones": 1,
+          "source_bootstrap_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+          "tests": 396,
+          "verify_chain": "pass",
+          "source_bound_port_manifest": "pass",
+          "source_bound_freeze": "pass",
+          "local_imports": 92,
+          "source_pin_identifiers": 2,
+          "source_pin_occurrences": 4,
+          "lfs_fsck": "pass",
+          "git_fsck_strict": "pass",
+          "reconstruction_unreachable_objects": 0,
+          "source_unchanged": true
+        },
         "disposable_transplant": {
           "status": "expected-fail",
           "commands": 8,
