@@ -385,3 +385,45 @@ measurement lane or authorize a request or spend.
 - Clean-clone receipt fields: no alternates, zero unreachable objects, exact
   source/clone identity, passing install, source, tests, verify, LFS, fsck, and
   clean-status checks.
+
+## Candidate Hosted CI Failure
+
+Exact-head GitHub Actions run `29579401064` executed record commit
+`bdd6f61ffaca26b0b3e4752ebdf36b2b0c267f87` and failed during `npm test` after
+source bootstrap and source verification passed. The current-tree suite
+reported five failures among 495 tests; the later default verifier stage did
+not run.
+
+All five failures had one cause. Hosted CI intentionally mounts v1 at imported
+source commit `a2e4c195...`, while the local write-frozen v1 archive is at its
+sole-child notice anchor `c9b13cfc...`. S5 and S6 source-evidence adapters had
+been changed to require only the final anchor whenever `archive.final_anchor`
+was present. A direct synthetic-head replay reproduced `S5 source Git boundary
+differs` and `S6 source Git boundary differs` before repair.
+
+The bounded repair admits exactly the imported source commit or its recorded
+final archive anchor. It still rejects a dirty checkout and every other head,
+and it verifies the anchor's parent when the anchor is the observed head.
+Existing S5 and S6 source-bound tests now exercise both admitted heads and an
+unadmitted head. No frozen S6, S7, or S8 target verifier or target test changed.
+
+Prediction deviation: L2. Candidate reconstruction exercised the local final
+anchor but not the hosted imported-source mount. The hosted failure is retained
+and does not admit S8.
+
+## CLAIMS
+
+- `CLAIM-S8-CI-FAILURE-001`: run `29579401064` failed five source-bound tests
+  because the two governed v1 checkout heads were incorrectly collapsed into
+  one local-only expectation.
+- `CLAIM-S8-CI-FAILURE-002`: the repair preserves exact source and anchor
+  identities, dirty-state rejection, anchor-parent verification, and frozen
+  S6-S8 target bytes.
+
+## EVIDENCE
+
+- GitHub Actions run `29579401064`, job `87881231226`, failed `npm test` with
+  490 passes and five failures.
+- Direct pre-repair synthetic-head replay returned the S5 and S6 source Git
+  boundary errors for exact imported commit `a2e4c195...`.
+- `test/s5-freeze.test.mjs` and `test/s6-freeze.test.mjs` exact-head cases.

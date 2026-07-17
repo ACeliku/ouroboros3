@@ -18,6 +18,10 @@ const sourceEvidence = loadS6SourceEvidence(archive, closure);
 test('S6 source closure freezes the sealed blocked Phase-C boundary', () => {
   const result = validateS6ClosureDocument(archive, closure, { sourceEvidence });
   assert.deepEqual(result.errors, []);
+  const importedSource = { ...sourceEvidence, head: archive.archive_commit };
+  assert.deepEqual(validateS6ClosureDocument(archive, closure, { sourceEvidence: importedSource }).errors, []);
+  const wrongSource = { ...sourceEvidence, head: '0'.repeat(40) };
+  assert.match(validateS6ClosureDocument(archive, closure, { sourceEvidence: wrongSource }).errors.join(';'), /source Git boundary/);
   assert.deepEqual(result.counts, {
     admitted_files: 11,
     byte_targets: 10,

@@ -224,10 +224,11 @@ export function validateS5ClosureDocument(archive, closure, { sourceEvidence = n
       || requestKeys.some(key => closure.request_boundary[key] !== 0)) errors.push('S5 request boundary differs');
 
   if (sourceEvidence) {
-    const expectedHead = archive.final_anchor?.commit || archive.archive_commit;
-    if (sourceEvidence.head !== expectedHead || sourceEvidence.status !== '') errors.push('S5 source Git boundary differs');
-    if (archive.final_anchor) {
-      const parent = execFileSync('git', ['-C', archive.local_path, 'rev-parse', `${expectedHead}^`], { encoding: 'utf8' }).trim();
+    const finalAnchor = archive.final_anchor?.commit;
+    const admittedHeads = [archive.archive_commit, finalAnchor].filter(Boolean);
+    if (!admittedHeads.includes(sourceEvidence.head) || sourceEvidence.status !== '') errors.push('S5 source Git boundary differs');
+    if (finalAnchor && sourceEvidence.head === finalAnchor) {
+      const parent = execFileSync('git', ['-C', archive.local_path, 'rev-parse', `${finalAnchor}^`], { encoding: 'utf8' }).trim();
       if (parent !== archive.archive_commit) errors.push('S5 final archive anchor parent differs');
     }
     for (const row of rows) {

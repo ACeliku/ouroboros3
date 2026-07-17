@@ -234,12 +234,13 @@ export function validateS6ClosureDocument(archive, closure, { sourceEvidence = n
   })) errors.push('S6 request boundary differs');
 
   if (sourceEvidence) {
-    const expectedHead = archive.final_anchor?.commit || closure.archive_commit;
-    if (sourceEvidence.head !== expectedHead || sourceEvidence.status !== '') {
+    const finalAnchor = archive.final_anchor?.commit;
+    const admittedHeads = [closure.archive_commit, finalAnchor].filter(Boolean);
+    if (!admittedHeads.includes(sourceEvidence.head) || sourceEvidence.status !== '') {
       errors.push('S6 source Git boundary differs');
     }
-    if (archive.final_anchor) {
-      const parent = execFileSync('git', ['-C', archive.local_path, 'rev-parse', `${expectedHead}^`], { encoding: 'utf8' }).trim();
+    if (finalAnchor && sourceEvidence.head === finalAnchor) {
+      const parent = execFileSync('git', ['-C', archive.local_path, 'rev-parse', `${finalAnchor}^`], { encoding: 'utf8' }).trim();
       if (parent !== closure.archive_commit) errors.push('S6 final archive anchor parent differs');
     }
     for (const row of rows) {

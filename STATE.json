@@ -1154,6 +1154,15 @@
         "reconstruction_git_fsck_strict": "pass",
         "reconstruction_unreachable_objects": 0,
         "reconstruction_clone_clean": true,
+        "hosted_validation": {
+          "attempts": 1,
+          "failures": 1,
+          "latest_run_database_id": 29579401064,
+          "latest_head": "bdd6f61ffaca26b0b3e4752ebdf36b2b0c267f87",
+          "latest_conclusion": "failure",
+          "failure_stage": "npm test",
+          "failed_tests": 5
+        },
         "model_requests": 0,
         "provider_requests": 0,
         "worker_requests": 0,

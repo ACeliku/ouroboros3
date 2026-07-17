@@ -18,6 +18,10 @@ const sourceEvidence = loadS5SourceEvidence(archive, closure);
 test('S5 source closure freezes the exact knowledge-seed boundary', () => {
   const result = validateS5ClosureDocument(archive, closure, { sourceEvidence });
   assert.deepEqual(result.errors, []);
+  const importedSource = { ...sourceEvidence, head: archive.archive_commit };
+  assert.deepEqual(validateS5ClosureDocument(archive, closure, { sourceEvidence: importedSource }).errors, []);
+  const wrongSource = { ...sourceEvidence, head: '0'.repeat(40) };
+  assert.match(validateS5ClosureDocument(archive, closure, { sourceEvidence: wrongSource }).errors.join(';'), /source Git boundary/);
   assert.deepEqual(result.counts, {
     admitted_files: 22,
     byte_targets: 18,
