@@ -1,0 +1,1528 @@
+{
+  "schema_version": 1,
+  "kind": "s4c-source-closure",
+  "archive_commit": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+  "captured_on": "2026-07-17",
+  "counts": {
+    "charter_modules": 38,
+    "inherited_files": 13,
+    "admitted_runtime_modules": 37,
+    "admitted_js_scripts": 24,
+    "admitted_python_scripts": 5,
+    "admitted_protocol_configs": 25,
+    "admitted_fixtures": 4,
+    "admitted_files": 123,
+    "byte_targets": 101,
+    "adapted_targets": 22,
+    "donor_test_files": 28,
+    "donor_tests": 158,
+    "deferred_donor_test_files": 5,
+    "deferred_donor_tests": 48,
+    "excluded_donor_test_files": 1,
+    "excluded_donor_tests": 13,
+    "target_owned_test_files": 5,
+    "target_owned_tests": 25,
+    "source_control_test_files": 34,
+    "source_control_tests": 219,
+    "source_code_sha256_identifiers": 29,
+    "source_code_sha256_occurrences": 104,
+    "target_new_code_sha256_identifiers": 0
+  },
+  "inherited_files": [
+    {
+      "target_path": "lib/canonical.mjs",
+      "v1_path": "lib/canonical.mjs",
+      "v1_sha256": "d1a6b817793585745cbdb7012d74a053b983f3aebd387b99e361dca9ed2f3cec",
+      "v1_bytes": 1437,
+      "target_sha256": "d1a6b817793585745cbdb7012d74a053b983f3aebd387b99e361dca9ed2f3cec",
+      "admitted_by": "S2"
+    },
+    {
+      "target_path": "lib/json-schema.mjs",
+      "v1_path": "lib/json-schema.mjs",
+      "v1_sha256": "a58dc5d4595a91e400180c4461b5d101f3c1b5889f5c0924e037e89a4197dd04",
+      "v1_bytes": 4139,
+      "target_sha256": "d66833ef97db7e0df2081c78593cc9b6bdee1040f85d49152e4cc8b2b49d1a42",
+      "admitted_by": "S2"
+    },
+    {
+      "target_path": "lib/complete-cost.mjs",
+      "v1_path": "lib/complete-cost.mjs",
+      "v1_sha256": "981abd2cee49e45cb94a40f2ad04049e1978e8e01535f6e3bd1a1a09a7854c19",
+      "v1_bytes": 14128,
+      "target_sha256": "65332b972a2bda1a57d3c2d98880c2ac7eef2d79506a4a307bf396801ff2e33c",
+      "admitted_by": "S4b"
+    },
+    {
+      "target_path": "lib/complete-cost-replay.mjs",
+      "v1_path": "lib/complete-cost-replay.mjs",
+      "v1_sha256": "c8d47d7c85443db58bb2184aaf8039a1cba9d7c8dfec7946ae3cc686035280d0",
+      "v1_bytes": 8675,
+      "target_sha256": "c8d47d7c85443db58bb2184aaf8039a1cba9d7c8dfec7946ae3cc686035280d0",
+      "admitted_by": "S4b"
+    },
+    {
+      "target_path": "lib/complete-cost-vector.mjs",
+      "v1_path": "lib/complete-cost-vector.mjs",
+      "v1_sha256": "b6df113d709977f9b9c51ae3c7de00e3214426479354dcb095063c1bc5f04ace",
+      "v1_bytes": 10692,
+      "target_sha256": "b6df113d709977f9b9c51ae3c7de00e3214426479354dcb095063c1bc5f04ace",
+      "admitted_by": "S4b"
+    },
+    {
+      "target_path": "lib/context-authority.mjs",
+      "v1_path": "lib/context-authority.mjs",
+      "v1_sha256": "8e568e12c0ae3f57715cb4698ddd133a71c73b14104dfb63a510fb7e839132ce",
+      "v1_bytes": 3686,
+      "target_sha256": "8e568e12c0ae3f57715cb4698ddd133a71c73b14104dfb63a510fb7e839132ce",
+      "admitted_by": "S4a"
+    },
+    {
+      "target_path": "lib/evaluator.mjs",
+      "v1_path": "lib/evaluator.mjs",
+      "v1_sha256": "5be68517d777174c9f50655a9465f1249884f88d86972cd0f85988dc697fa69d",
+      "v1_bytes": 2852,
+      "target_sha256": "5be68517d777174c9f50655a9465f1249884f88d86972cd0f85988dc697fa69d",
+      "admitted_by": "S4a"
+    },
+    {
+      "target_path": "lib/event-ledger.mjs",
+      "v1_path": "lib/event-ledger.mjs",
+      "v1_sha256": "7a059264061b5240697a47db2f21eb373cd4c3e5d18213c6ead19fead8386905",
+      "v1_bytes": 6443,
+      "target_sha256": "bf8e5b9c3586826d848feb1fb9df7a1476600a0f8a88877d4ea4cf8883dfad97",
+      "admitted_by": "S4a"
+    },
+    {
+      "target_path": "lib/execution-receipt.mjs",
+      "v1_path": "lib/execution-receipt.mjs",
+      "v1_sha256": "308c16153d43a49f156fb7ebcd70fbdab70abdcef2f50107b9c81df6a1c0af2d",
+      "v1_bytes": 6842,
+      "target_sha256": "2c9861a7d205cc9320bf554807fa6c6cccc056df7f098cf998312f6970a6c4fe",
+      "admitted_by": "S4a"
+    },
+    {
+      "target_path": "lib/execution-runtime.mjs",
+      "v1_path": "lib/execution-runtime.mjs",
+      "v1_sha256": "327aef6ca0e8dcaaaef7f9b8acc5b09cdc92bdc650835f9808b4bae9343a4f60",
+      "v1_bytes": 23125,
+      "target_sha256": "327aef6ca0e8dcaaaef7f9b8acc5b09cdc92bdc650835f9808b4bae9343a4f60",
+      "admitted_by": "S4a"
+    },
+    {
+      "target_path": "lib/normalized-provider-cost.mjs",
+      "v1_path": "lib/normalized-provider-cost.mjs",
+      "v1_sha256": "911b29456dacb0c1c7855ad9c52fa48845455b0a564dbe9aab8e3acdf3edacd5",
+      "v1_bytes": 5845,
+      "target_sha256": "06f3346d6708941ee57e76da08017b45716002f879088b74ef62b228e345c20f",
+      "admitted_by": "S4b"
+    },
+    {
+      "target_path": "lib/omp-capacity.mjs",
+      "v1_path": "lib/omp-capacity.mjs",
+      "v1_sha256": "9bab8191ad13ecd570f216e0297a1f4ac4e11d02da2e0ffbec8d19217cd752a8",
+      "v1_bytes": 4914,
+      "target_sha256": "9bab8191ad13ecd570f216e0297a1f4ac4e11d02da2e0ffbec8d19217cd752a8",
+      "admitted_by": "S4a"
+    },
+    {
+      "target_path": "lib/slice-orchestrator.mjs",
+      "v1_path": "lib/slice-orchestrator.mjs",
+      "v1_sha256": "04812ed22822f1e25cf1a6c1ffea7d43b6934a626e8918ac12293052356b43b4",
+      "v1_bytes": 13444,
+      "target_sha256": "8c5167cc23a18661cec692338c644e25d8298e149edbee7e29d2ca4152400600",
+      "admitted_by": "S4a"
+    }
+  ],
+  "admitted_files": [
+    {
+      "target_path": "lib/admitted-source-bootstrap.mjs",
+      "v1_path": "lib/admitted-source-bootstrap.mjs",
+      "v1_sha256": "02fc445b9b4aae3e41bc42c1065444e98bc2a4050d16cd6066528024aecaee1f",
+      "v1_bytes": 6802,
+      "class": "adapted",
+      "reason": "Inline the exact committed-task source-manifest helpers and import parseExternalTaskConfig from admitted external-task-source; excluded product-cohort code does not port."
+    },
+    {
+      "target_path": "lib/artifact-transfer-projection.mjs",
+      "v1_path": "lib/artifact-transfer-projection.mjs",
+      "v1_sha256": "104823852030550b2a45a487c6a2d81ae471c1473f31092e25ed2101fb904b7a",
+      "v1_bytes": 61200,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/artifact-transfer-simulation.mjs",
+      "v1_path": "lib/artifact-transfer-simulation.mjs",
+      "v1_sha256": "ac0b16836fea519161d560ab6faa60f39801dabc8c072bdf44081432ac8697b2",
+      "v1_bytes": 18756,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/artifact-transfer-statistics.mjs",
+      "v1_path": "lib/artifact-transfer-statistics.mjs",
+      "v1_sha256": "f6ccd24fac957399eb01531a8919fad64dd00f0acbdc809056523b507924c35c",
+      "v1_bytes": 10646,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/artifact-transfer-throughput.mjs",
+      "v1_path": "lib/artifact-transfer-throughput.mjs",
+      "v1_sha256": "45262c527d49720e02884447102e65275048cfee3fd158ef0819bdf0b71a8d79",
+      "v1_bytes": 27688,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/benchmark-readiness.mjs",
+      "v1_path": "lib/benchmark-readiness.mjs",
+      "v1_sha256": "c91c4f537ab29a9a78a968546fd45945f12e5792eacfe06c070fcb6be3622897",
+      "v1_bytes": 4138,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/benchmark-readiness-adapter.mjs",
+      "v1_path": "lib/benchmark-readiness-adapter.mjs",
+      "v1_sha256": "056960725f5f1d6699bd72c92a7a53b75b23f368fe025c940ac0c8479165aca8",
+      "v1_bytes": 10266,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/benchmark-readiness-advisory.mjs",
+      "v1_path": "lib/benchmark-readiness-advisory.mjs",
+      "v1_sha256": "ad755b67fb59b81491a21511e879b6eaf46f92be9e3f0b691b55b91013beb880",
+      "v1_bytes": 17698,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/benchmark-readiness-omp.mjs",
+      "v1_path": "lib/benchmark-readiness-omp.mjs",
+      "v1_sha256": "3e3e499bd7bc5c349e8f2b43d5cd240bd2d8bca6db03aabc5fadd384ea77a564",
+      "v1_bytes": 17250,
+      "class": "adapted",
+      "reason": "Retarget current project-configuration evidence references from config to canonical registry while leaving S4d OMP files and historical evidence archive-bound."
+    },
+    {
+      "target_path": "lib/benchmark-readiness-policy.mjs",
+      "v1_path": "lib/benchmark-readiness-policy.mjs",
+      "v1_sha256": "6ebf6cbef2e85a37ca65f289eca04b37e849b26c4b198aeabd19139e578b4808",
+      "v1_bytes": 16671,
+      "class": "adapted",
+      "reason": "Retarget driver and paired-role bindings, including the inherited driver-policy hash, to canonical S3 registry successors."
+    },
+    {
+      "target_path": "lib/benchmark-readiness-qol.mjs",
+      "v1_path": "lib/benchmark-readiness-qol.mjs",
+      "v1_sha256": "bcddaa6ae818c2b2cbed18d482c6a15ee0f6e333a66227bbda480bcdedbbadbc",
+      "v1_bytes": 18281,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/controlled-egress-receipt.mjs",
+      "v1_path": "lib/controlled-egress-receipt.mjs",
+      "v1_sha256": "63ebf9fb440b807388596a1cb3ca4777cd517c042d8a173b2ede8df57dd9adf2",
+      "v1_bytes": 24153,
+      "class": "adapted",
+      "reason": "Retarget the controlled-egress receipt schema URL to contracts/controlled-egress-receipt.schema.json."
+    },
+    {
+      "target_path": "lib/controlled-egress-replay.mjs",
+      "v1_path": "lib/controlled-egress-replay.mjs",
+      "v1_sha256": "0c957552e562b07853f7640fed6022ada6dc8ea1317d04bb6faa3dd6a73a8870",
+      "v1_bytes": 15896,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/delegation-campaign-simulation.mjs",
+      "v1_path": "lib/delegation-campaign-simulation.mjs",
+      "v1_sha256": "671e6efdf9c5349fe144598b8f9ff5b4a37ebed1a0ce38ca719dca8c00e2dd9e",
+      "v1_bytes": 10248,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/delegation-task-substrate.mjs",
+      "v1_path": "lib/delegation-task-substrate.mjs",
+      "v1_sha256": "b1b2c140313b22f4ff4e0cab83bf144e1e1691e8ce9fea6b854c4675ac5e6406",
+      "v1_bytes": 14446,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/delegation-telemetry-candidate.mjs",
+      "v1_path": "lib/delegation-telemetry-candidate.mjs",
+      "v1_sha256": "2f9b5186612d64cdcd32a9462bbb6fa162e01dd4f0b8a7e6a14b084bd4db2b33",
+      "v1_bytes": 16093,
+      "class": "adapted",
+      "reason": "Retarget all nine candidate telemetry schema loads from packet-local copies to root contracts."
+    },
+    {
+      "target_path": "lib/durability-audit.mjs",
+      "v1_path": "lib/durability-audit.mjs",
+      "v1_sha256": "3044bb160661ccaf8b0b58d988d6204a238b5e3aa256799b31ca8d3881af5250",
+      "v1_bytes": 48987,
+      "class": "adapted",
+      "reason": "Retarget only the historical v1 large-artifact policy byte seal to a bounded fixture; current registry/large-artifact-policy.json remains canonical law."
+    },
+    {
+      "target_path": "lib/executable-think-pair.mjs",
+      "v1_path": "lib/executable-think-pair.mjs",
+      "v1_sha256": "9b16cd4da8f3568bbfb80f151cf51c8d318fa16cf1c5028c44f7443ed374d88e",
+      "v1_bytes": 18067,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/executable-think-replay.mjs",
+      "v1_path": "lib/executable-think-replay.mjs",
+      "v1_sha256": "205f9ea52cb0b35ce1ef134c4f5f45cd6346995ef1bc2b8afd33c9ec32b08c7c",
+      "v1_bytes": 21676,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/external-attempt-audit.mjs",
+      "v1_path": "lib/external-attempt-audit.mjs",
+      "v1_sha256": "6f5b5d4737c1f5d9b9b451c749dab82c55fad24cab9ebc8c262a6af3724c83c6",
+      "v1_bytes": 8334,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/external-attempt-audit-replay.mjs",
+      "v1_path": "lib/external-attempt-audit-replay.mjs",
+      "v1_sha256": "1c69c0195c5cf1143320ec1bd9e8489862209977cdcf68b910334e773e666366",
+      "v1_bytes": 5647,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/external-platform-receipt.mjs",
+      "v1_path": "lib/external-platform-receipt.mjs",
+      "v1_sha256": "6c0b3e321aaa3eb28d36b5833d86c38ba25b8a5945de513e093f0d68119e63df",
+      "v1_bytes": 8876,
+      "class": "adapted",
+      "reason": "Retarget the external-platform receipt schema URL to contracts/external-platform-receipt.schema.json."
+    },
+    {
+      "target_path": "lib/external-platform-replay.mjs",
+      "v1_path": "lib/external-platform-replay.mjs",
+      "v1_sha256": "db376860b68b2b0dfd0c2623c7daec045bb883bcfb3a7535e4d94c25ec27b319",
+      "v1_bytes": 5382,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/external-task-admission.mjs",
+      "v1_path": "lib/external-task-admission.mjs",
+      "v1_sha256": "a1aecb9b7346946300e43fd66ea94cd5ba9024852681927e7ee25fbc994a02bb",
+      "v1_bytes": 22558,
+      "class": "adapted",
+      "reason": "Retarget v1 and v2 external-task receipt schema URLs to root contracts."
+    },
+    {
+      "target_path": "lib/external-task-admission-replay.mjs",
+      "v1_path": "lib/external-task-admission-replay.mjs",
+      "v1_sha256": "03dc0ae299e72e5798259342790d09eda09c642f0e542a4a51c75256910f374e",
+      "v1_bytes": 14104,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/external-task-source.mjs",
+      "v1_path": "lib/external-task-source.mjs",
+      "v1_sha256": "5917eb4cd76c89d3abe1ff1e679424f0a84512ed7983fa1bbd7282c2c85adbe0",
+      "v1_bytes": 10873,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/git-object-store.mjs",
+      "v1_path": "lib/git-object-store.mjs",
+      "v1_sha256": "17c6397c8bd0518267b2f6763b6f27cc8fa3317c6a478e876f3d8464872614e3",
+      "v1_bytes": 8743,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/lift-tensor-simulation.mjs",
+      "v1_path": "lib/lift-tensor-simulation.mjs",
+      "v1_sha256": "ef6dcbd0232322b7846f1a91bd3d71116cc8aca2731e40cd97f46bdef941d584",
+      "v1_bytes": 19317,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/lift-tensor-statistics.mjs",
+      "v1_path": "lib/lift-tensor-statistics.mjs",
+      "v1_sha256": "cfb1e3cfc83b686bac8eb650deb8e144b6c4c02b995a02607180806db6aaa5d9",
+      "v1_bytes": 9822,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/repository-policy.mjs",
+      "v1_path": "lib/repository-policy.mjs",
+      "v1_sha256": "7b4853cfe7701d65087c4c9e3e8935cc85d8403017d05695702d92297daf92ce",
+      "v1_bytes": 2087,
+      "class": "adapted",
+      "reason": "Load the Ouroboros3 repository surface from canonical registry/repository-policy.json instead of maintaining a second hard-coded path law."
+    },
+    {
+      "target_path": "lib/swe-bench-calibration.mjs",
+      "v1_path": "lib/swe-bench-calibration.mjs",
+      "v1_sha256": "b7e4f9fe1281642670b6ac227a64ca1ca88e51da1c70b8cf8f199ea16500d2aa",
+      "v1_bytes": 18730,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/swe-bench-calibration-replay.mjs",
+      "v1_path": "lib/swe-bench-calibration-replay.mjs",
+      "v1_sha256": "c843d38f289fb7d7741d1924b8f7c2edff58283cec427a8b4785a17dd7e35ae9",
+      "v1_bytes": 12170,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/swe-bench-census.mjs",
+      "v1_path": "lib/swe-bench-census.mjs",
+      "v1_sha256": "c04629f35b10fb3d039c369be751f8d217bb886d57d19daeccf32b9376c0738f",
+      "v1_bytes": 15691,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/swe-bench-model-adjudication.mjs",
+      "v1_path": "lib/swe-bench-model-adjudication.mjs",
+      "v1_sha256": "d86fd545937410571a4671f872c906f341a686bba923b2c7a7b9c7df152aaaf9",
+      "v1_bytes": 14126,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/swe-bench-model-calibration.mjs",
+      "v1_path": "lib/swe-bench-model-calibration.mjs",
+      "v1_sha256": "5ba8f585332f83200c6cec2923510a67dafb327e7a77883ee5cfce366e55b37e",
+      "v1_bytes": 19012,
+      "class": "adapted",
+      "reason": "Import the exact reusable output evaluator from target-owned structured-worker-output; excluded adaptive/native pilot code does not port."
+    },
+    {
+      "target_path": "lib/swe-workspace-sanitization.mjs",
+      "v1_path": "lib/swe-workspace-sanitization.mjs",
+      "v1_sha256": "fb9e1c35a5ce57e4776d6218ef369aa1e16fd931f51ebc2759dea23d1ca6649f",
+      "v1_bytes": 11984,
+      "class": "byte"
+    },
+    {
+      "target_path": "lib/verifier-owned-state.mjs",
+      "v1_path": "lib/verifier-owned-state.mjs",
+      "v1_sha256": "7c0c17a4e1c5da2fff692114e9c24b2ed734d78dcbb4238e1faea602c67d5ae1",
+      "v1_bytes": 5081,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/adjudicate-swe-bench-model-calibration.mjs",
+      "v1_path": "scripts/adjudicate-swe-bench-model-calibration.mjs",
+      "v1_sha256": "b640ce97f051b22d4b9a067edb6528f4387adbb144c60c6fc1ccd6fff1de0cd3",
+      "v1_bytes": 3476,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/audit-controlled-egress-probe.mjs",
+      "v1_path": "scripts/audit-controlled-egress-probe.mjs",
+      "v1_sha256": "44527e008c19e09c01300a687451b9f12e1b1fbc8c8f2ab041ed2a3a8964ef93",
+      "v1_bytes": 5400,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/audit-executable-think-task.mjs",
+      "v1_path": "scripts/audit-executable-think-task.mjs",
+      "v1_sha256": "d71e6feaf9a6253a491a783b58a62ca172685f4c741b8dc66e4241303319b15e",
+      "v1_bytes": 1724,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/audit-external-platform-probe.mjs",
+      "v1_path": "scripts/audit-external-platform-probe.mjs",
+      "v1_sha256": "5a5691d90905261826beb9a40176a7ac570f77fab23099380f6702b2d2d415a2",
+      "v1_bytes": 2548,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/audit-external-task-admission.mjs",
+      "v1_path": "scripts/audit-external-task-admission.mjs",
+      "v1_sha256": "dd20e63840b1a3683a69ace028434aaf135d0db7fe041819610f57324a3b7554",
+      "v1_bytes": 10390,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/bootstrap-admitted-source.mjs",
+      "v1_path": "scripts/bootstrap-admitted-source.mjs",
+      "v1_sha256": "bfe9e2142b39ff6e005f0b2404375ba22aad3d039a1cdc32a47afbe0cdd17603",
+      "v1_bytes": 610,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/build-artifact-transfer-launch-package.mjs",
+      "v1_path": "scripts/build-artifact-transfer-launch-package.mjs",
+      "v1_sha256": "a25b9e45c2f0fe39314c7356c91aaad19f2fba158459a857df1b034aa1d480c6",
+      "v1_bytes": 15401,
+      "class": "adapted",
+      "reason": "Retarget root schemas and resolve the byte-identical artifact environment lock through the canonical registry alias."
+    },
+    {
+      "target_path": "scripts/build-artifact-transfer-throughput-bridge.mjs",
+      "v1_path": "scripts/build-artifact-transfer-throughput-bridge.mjs",
+      "v1_sha256": "afe9fd5922b93311927e72be64d39b6b4079225207691ebc3b64b773119a427b",
+      "v1_bytes": 10333,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/build-benchmark-readiness.mjs",
+      "v1_path": "scripts/build-benchmark-readiness.mjs",
+      "v1_sha256": "e27d18bcb84f4ebf6215e5bd8f59b1157cda94d35e7d93c0cf64de1a13add65c",
+      "v1_bytes": 15365,
+      "class": "adapted",
+      "reason": "Retarget root schemas and resolve the byte-identical benchmark environment lock through the canonical registry alias; retained v1 output remains archive-bound."
+    },
+    {
+      "target_path": "scripts/build-delegation-instrumentation-candidate.mjs",
+      "v1_path": "scripts/build-delegation-instrumentation-candidate.mjs",
+      "v1_sha256": "f37c2db526e00c1df2336babbe32aa2a0e0be8b150759b21e4c14a8d94ce33b8",
+      "v1_bytes": 3811,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/build-delegation-task-substrate.mjs",
+      "v1_path": "scripts/build-delegation-task-substrate.mjs",
+      "v1_sha256": "1d24f17f190d4526db0ed9bd3837a5cbe07a64d794dfdfff6115762d854e51e8",
+      "v1_bytes": 6175,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/build-durability-audit.mjs",
+      "v1_path": "scripts/build-durability-audit.mjs",
+      "v1_sha256": "288f886e4158a9831f01f8f704b8e857f82d926fbd7b4ecf47348ee0d4899919",
+      "v1_bytes": 5288,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/census-swe-bench-source-data.mjs",
+      "v1_path": "scripts/census-swe-bench-source-data.mjs",
+      "v1_sha256": "591bd5ee6a59135b9e13c0e4c681c2eef96cf356de4a70d9b955ea6f28fde500",
+      "v1_bytes": 31746,
+      "class": "adapted",
+      "reason": "Resolve the byte-identical SWE census environment lock through canonical registry while preserving its legacy protocol identity."
+    },
+    {
+      "target_path": "scripts/probe-controlled-egress.mjs",
+      "v1_path": "scripts/probe-controlled-egress.mjs",
+      "v1_sha256": "611e2c576b836f9af5f241382ea31a3c72a98c8d96c42a6d2c5570b0bc304111",
+      "v1_bytes": 20720,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/probe-external-platform.mjs",
+      "v1_path": "scripts/probe-external-platform.mjs",
+      "v1_sha256": "9883db54ee5ea4f42118cf1e689da0f07965df3e92e09e8370983781289a49e0",
+      "v1_bytes": 6854,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/repack-git-object-store.mjs",
+      "v1_path": "scripts/repack-git-object-store.mjs",
+      "v1_sha256": "94c50ace310044e67b41b254f71327ea1c12472bd4c04546c0a4adf5fb076e37",
+      "v1_bytes": 5953,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/replay-swe-bench-calibration.mjs",
+      "v1_path": "scripts/replay-swe-bench-calibration.mjs",
+      "v1_sha256": "68c32cfc4874d68750abd53362e66121967de836f9b754416efc7ec000a159a3",
+      "v1_bytes": 507,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/run-artifact-transfer-block.mjs",
+      "v1_path": "scripts/run-artifact-transfer-block.mjs",
+      "v1_sha256": "47a401290922279ea99b3a1c398ec4b3b3b852b719670302756c6980e9c14dd1",
+      "v1_bytes": 3049,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/run-executable-think-task.mjs",
+      "v1_path": "scripts/run-executable-think-task.mjs",
+      "v1_sha256": "14f4a08dbd024f8254a383c8706539d82d2ae5b1381fe6722a90355530945327",
+      "v1_bytes": 34343,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/run-external-task-admission.mjs",
+      "v1_path": "scripts/run-external-task-admission.mjs",
+      "v1_sha256": "e0bbcc09f107d4b2682d81c78816603c8c7752241340d9f622b376eca088a85a",
+      "v1_bytes": 24047,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/run-lift-tensor-simulations.mjs",
+      "v1_path": "scripts/run-lift-tensor-simulations.mjs",
+      "v1_sha256": "b56ebd1d39717aea605c311db6adc7e0b967e1c51a14f427f222fb7a627acdcf",
+      "v1_bytes": 5651,
+      "class": "adapted",
+      "reason": "Resolve the byte-identical lift-tensor environment lock through canonical registry while preserving its legacy protocol identity."
+    },
+    {
+      "target_path": "scripts/run-swe-bench-calibration.mjs",
+      "v1_path": "scripts/run-swe-bench-calibration.mjs",
+      "v1_sha256": "11ad8969cb64ea5376317f4f09a3811b68ba62f22829d1e07376abe9b3ecef9a",
+      "v1_bytes": 55924,
+      "class": "adapted",
+      "reason": "Resolve the byte-identical SWE calibration environment lock through canonical registry while preserving its legacy protocol identity."
+    },
+    {
+      "target_path": "scripts/run-swe-bench-model-calibration.mjs",
+      "v1_path": "scripts/run-swe-bench-model-calibration.mjs",
+      "v1_sha256": "99ad6f2f0a508ad5491bd39b29b20464133cccc0d508f9ebeaa3d67c32febd6d",
+      "v1_bytes": 49944,
+      "class": "adapted",
+      "reason": "Import the exact reusable prompt and output helpers from target-owned structured-worker-output; excluded adaptive/native pilot code does not port."
+    },
+    {
+      "target_path": "scripts/run-swe-workspace-sanitization.mjs",
+      "v1_path": "scripts/run-swe-workspace-sanitization.mjs",
+      "v1_sha256": "8e3c6aa845dd3c306d92386409e0f049156481f19508b0b984d669b841f0dc5f",
+      "v1_bytes": 27621,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/controlled-egress-probe-client.py",
+      "v1_path": "scripts/controlled-egress-probe-client.py",
+      "v1_sha256": "edc0cd12eed712bc914af833d002fb1b7d3846391123820fc000b20478406d6d",
+      "v1_bytes": 5584,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/controlled-egress-proxy.py",
+      "v1_path": "scripts/controlled-egress-proxy.py",
+      "v1_sha256": "745c4d8641c41569acfac104df21628052fda61ab2c212efa5a4d35afa6ee048",
+      "v1_bytes": 11706,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/extract-swe-bench-calibration.py",
+      "v1_path": "scripts/extract-swe-bench-calibration.py",
+      "v1_sha256": "7c700c6bc56e8869c7ae1089f9f3163f2d04f084c21fffb6e618cf5705d20adc",
+      "v1_bytes": 10475,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/materialize-swe-task.py",
+      "v1_path": "scripts/materialize-swe-task.py",
+      "v1_sha256": "65056fcacd1d1301fc976d7971619787a451afbba8c7ddc6edbbf31bd18c1064",
+      "v1_bytes": 8774,
+      "class": "byte"
+    },
+    {
+      "target_path": "scripts/read-swe-bench-parquet.py",
+      "v1_path": "scripts/read-swe-bench-parquet.py",
+      "v1_sha256": "edae1d978f0b215c68be8d98bf64f91834da6651c1c4c194585180014fe816c6",
+      "v1_bytes": 4989,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-external-runtime-probe-016.json",
+      "v1_path": "config/e1-external-runtime-probe-016.json",
+      "v1_sha256": "6344ae988c23b89c1e250c1badcd61311744022cf08b6eb85aea7d69f705d85c",
+      "v1_bytes": 3874,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-executable-task-admission-017.json",
+      "v1_path": "config/e1-executable-task-admission-017.json",
+      "v1_sha256": "84ba368be130e3a98aecfd783cdb122bd2d614290642bfd7b68b78390f906285",
+      "v1_bytes": 11330,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-controlled-egress-audit-018.json",
+      "v1_path": "config/e1-controlled-egress-audit-018.json",
+      "v1_sha256": "23bf1ffe44c83d1906fb6eb3542e7183764b61f7dbc623b6c43bb1e93dddef87",
+      "v1_bytes": 12455,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-executable-task-admission-019.json",
+      "v1_path": "config/e1-executable-task-admission-019.json",
+      "v1_sha256": "39e45b6e2739cc2a04b8978cc933339becebd5529dde475dff5aebddf886b28d",
+      "v1_bytes": 6240,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-artifact-transfer-documentation-successor-043.json",
+      "v1_path": "config/e1-artifact-transfer-documentation-successor-043.json",
+      "v1_sha256": "99fd3fd45499a4a747e430991e13cc14c588705e136bd358efdbe600d67bf59d",
+      "v1_bytes": 11926,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-artifact-transfer-zero-request-launch-package-044.json",
+      "v1_path": "config/e1-artifact-transfer-zero-request-launch-package-044.json",
+      "v1_sha256": "0c428629045fa4781b9a5a4b1e0ab2b4ec235b9fb4511d7f18e2c89690c7a675",
+      "v1_bytes": 34256,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-forward-only-durability-hardening-045.json",
+      "v1_path": "config/e1-forward-only-durability-hardening-045.json",
+      "v1_sha256": "70fe193a8cf7cf7af90ba05f0334684bdad8ae4ee8698245b69dd95a526104b6",
+      "v1_bytes": 8057,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-durability-known-fixture-allowlist-046.json",
+      "v1_path": "config/e1-durability-known-fixture-allowlist-046.json",
+      "v1_sha256": "90a2e80b943f9b940f84369e9a59d15061fc23cb29aee5e070dc6423abd69191",
+      "v1_bytes": 64925,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-forward-only-durability-fixture-successor-046.json",
+      "v1_path": "config/e1-forward-only-durability-fixture-successor-046.json",
+      "v1_sha256": "5e96f1de9c328935466cc00f39eef50fe979ba4aa8f46132c50be7f774b1ebeb",
+      "v1_bytes": 6319,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-artifact-package-manifest-replay-successor-047.json",
+      "v1_path": "config/e1-artifact-package-manifest-replay-successor-047.json",
+      "v1_sha256": "41d998fdacc67847f118685307a81bb1001646b074d5c6cc6707a6a6033d1422",
+      "v1_bytes": 2698,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-git-object-repack-048.json",
+      "v1_path": "config/e1-git-object-repack-048.json",
+      "v1_sha256": "7af658e90bfd2f9fe32d32acb1bafa7dc1d3d3d8c1819bf688cc71dbb2caa6e1",
+      "v1_bytes": 3083,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-durability-replay-successor-051.json",
+      "v1_path": "config/e1-durability-replay-successor-051.json",
+      "v1_sha256": "bfcf6ea936764a9ac4f3438b0d38f5898b6c2aeaf0994ae48c2c4bc713e16b05",
+      "v1_bytes": 3903,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-logical-object-reconstruction-successor-052.json",
+      "v1_path": "config/e1-logical-object-reconstruction-successor-052.json",
+      "v1_sha256": "d9e3e64a49efb4de5555a4e4d6f3f6e2db1c441242744803bcaf3748de1ce70b",
+      "v1_bytes": 2801,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-artifact-transfer-throughput-bridge-053.json",
+      "v1_path": "config/e1-artifact-transfer-throughput-bridge-053.json",
+      "v1_sha256": "b9e242b6b307446c38b2c57849f5f6c491f211232398444420230216f707785a",
+      "v1_bytes": 9424,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-benchmark-readiness-zero-request-055.json",
+      "v1_path": "config/e1-benchmark-readiness-zero-request-055.json",
+      "v1_sha256": "aff030bce1e9d2efa10dc993a882ff396fc2c0baa6b981106e44f5b3eda527ae",
+      "v1_bytes": 12549,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-swe-bench-source-data-census-056.json",
+      "v1_path": "config/e1-swe-bench-source-data-census-056.json",
+      "v1_sha256": "01709dd803919b18d4ba44e37600eff9ef03bd9270cb01590100d26d97189e5b",
+      "v1_bytes": 13147,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-swe-bench-calibration-probe-057.json",
+      "v1_path": "config/e1-swe-bench-calibration-probe-057.json",
+      "v1_sha256": "e0102f46257f2ac37dc565f8137174e788424f190880dc997f9d60269493ac0f",
+      "v1_bytes": 14239,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-swe-bench-calibration-probe-057a.json",
+      "v1_path": "config/e1-swe-bench-calibration-probe-057a.json",
+      "v1_sha256": "58e635ae0162d49f64c3c716dbbda55b2b70bb875b70d517f399c46586e0ce3f",
+      "v1_bytes": 4043,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-swe-bench-calibration-repair-058.json",
+      "v1_path": "config/e1-swe-bench-calibration-repair-058.json",
+      "v1_sha256": "17983f293037223e63bc30ca66ab223531ef29c011145299ff3e66de3dcc8ee0",
+      "v1_bytes": 2897,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-swe-bench-calibration-repair-059.json",
+      "v1_path": "config/e1-swe-bench-calibration-repair-059.json",
+      "v1_sha256": "2823f7a3327c406680742c19aa245b297c423e8fd95cef0c39cb2551826adc94",
+      "v1_bytes": 2478,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-swe-bench-calibration-repair-060.json",
+      "v1_path": "config/e1-swe-bench-calibration-repair-060.json",
+      "v1_sha256": "b58b2956f92a115f68d863d41adf41e3540999fad3e28e97c05db1622a6198fb",
+      "v1_bytes": 2196,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-swe-bench-model-calibration-061.json",
+      "v1_path": "config/e1-swe-bench-model-calibration-061.json",
+      "v1_sha256": "bb4d6947f341320dfd2437d433b6d9f072c90ea8896a93718e663eb58a923752",
+      "v1_bytes": 4378,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-swe-bench-model-calibration-062.json",
+      "v1_path": "config/e1-swe-bench-model-calibration-062.json",
+      "v1_sha256": "4b7a2024e5716451b87cc33e464446abc123f98287e8b3566551d640be42ffc0",
+      "v1_bytes": 4844,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/e1-swe-bench-model-adjudication-063.json",
+      "v1_path": "config/e1-swe-bench-model-adjudication-063.json",
+      "v1_sha256": "fe43eaa6e38c91cb4c0aa734462887132585ca21b92f87cd75ee9235781c77a0",
+      "v1_bytes": 3726,
+      "class": "byte"
+    },
+    {
+      "target_path": "config/paper-lift-tensor-analysis-v1.json",
+      "v1_path": "config/paper-lift-tensor-analysis-v1.json",
+      "v1_sha256": "d082741651073975bf3564e8db6e52c0c1f471a1157627eddc8657c1a68b5334",
+      "v1_bytes": 10983,
+      "class": "byte"
+    },
+    {
+      "target_path": "fixtures/artifact-transfer-synthetic-v1.json",
+      "v1_path": "fixtures/artifact-transfer-synthetic-v1.json",
+      "v1_sha256": "4f2578e39561731b1eb70cc6843370ac8236308a9626e07299763a9e34c5799d",
+      "v1_bytes": 6174,
+      "class": "byte"
+    },
+    {
+      "target_path": "fixtures/benchmark-readiness-v1/benchmark-adapter-fixtures.json",
+      "v1_path": "fixtures/benchmark-readiness-v1/benchmark-adapter-fixtures.json",
+      "v1_sha256": "7173a299824e704eeaa73ff10ef0d108f28daa938ea3641893d8427ab0851b3b",
+      "v1_bytes": 1826,
+      "class": "byte"
+    },
+    {
+      "target_path": "fixtures/benchmark-readiness-v1/qol-measurement.json",
+      "v1_path": "fixtures/benchmark-readiness-v1/qol-measurement.json",
+      "v1_sha256": "3d85aa0eb28ad27dfce94e3c6347b4c15011a70ff7c8449f0e0cdc221343c7de",
+      "v1_bytes": 1183,
+      "class": "byte"
+    },
+    {
+      "target_path": "fixtures/s4c-durability/large-artifact-policy-v1.json",
+      "v1_path": "config/large-artifact-policy-v1.json",
+      "v1_sha256": "b8d6191b9d1a3db4b179a3c82140096e38dfcacfe1c753269f2ef14d338722fd",
+      "v1_bytes": 1482,
+      "class": "byte",
+      "reason": "Relocate exact historical policy bytes into a bounded fixture; do not duplicate or supersede current canonical law."
+    },
+    {
+      "target_path": "test/admitted-source-bootstrap.test.mjs",
+      "v1_path": "test/admitted-source-bootstrap.test.mjs",
+      "v1_sha256": "2df227f65d0e010e3b59ccb73cceefddf9ab5010c3ca3a830c7623dbb6af56b7",
+      "v1_bytes": 1399,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/artifact-transfer-simulation.test.mjs",
+      "v1_path": "test/artifact-transfer-simulation.test.mjs",
+      "v1_sha256": "5af254df67a12a8adbb4ce4c396e45b6c43bdd234fa9ba12d7106ecc99453494",
+      "v1_bytes": 2077,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/artifact-transfer-statistics.test.mjs",
+      "v1_path": "test/artifact-transfer-statistics.test.mjs",
+      "v1_sha256": "c9d164b78b5b645edca007c971552a49e0a1a9a14eee8e4324861a9001e20b58",
+      "v1_bytes": 4769,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/artifact-transfer-throughput.test.mjs",
+      "v1_path": "test/artifact-transfer-throughput.test.mjs",
+      "v1_sha256": "aae92b0060fa0e7c629e241d0046ded09af38f5a54bbfb61243eeff691cbb1d3",
+      "v1_bytes": 10212,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/benchmark-readiness-adapter.test.mjs",
+      "v1_path": "test/benchmark-readiness-adapter.test.mjs",
+      "v1_sha256": "b2b64659b40be17e6b17216d9ed97f4cce1ce6129a659a1dacc0ed2391755e3e",
+      "v1_bytes": 4385,
+      "class": "adapted",
+      "reason": "Retarget the benchmark adapter schema fixture to root contracts."
+    },
+    {
+      "target_path": "test/benchmark-readiness-advisory.test.mjs",
+      "v1_path": "test/benchmark-readiness-advisory.test.mjs",
+      "v1_sha256": "6f8a92e770e17ee6924c696b3dc264fbb3d3cf5eb70a510fe8eaa3cfd36b7c56",
+      "v1_bytes": 5321,
+      "class": "adapted",
+      "reason": "Retarget the benchmark environment lock to canonical registry."
+    },
+    {
+      "target_path": "test/benchmark-readiness-build.test.mjs",
+      "v1_path": "test/benchmark-readiness-build.test.mjs",
+      "v1_sha256": "b91d48779ef78afd4610da7bbedfa2046394283916c7b0211029bed72db855d3",
+      "v1_bytes": 1427,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/benchmark-readiness-omp.test.mjs",
+      "v1_path": "test/benchmark-readiness-omp.test.mjs",
+      "v1_sha256": "62cc9215568beb07cdd9f2cde9d2563feb127e9d9c7b1653a26554cd3164f645",
+      "v1_bytes": 2578,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/benchmark-readiness-policy.test.mjs",
+      "v1_path": "test/benchmark-readiness-policy.test.mjs",
+      "v1_sha256": "52eab557e957d74b902fb02371ce3d5a48c531048e130abb41a2da47c7d4d8c6",
+      "v1_bytes": 3117,
+      "class": "adapted",
+      "reason": "Retarget policy-joint and PI artifact schemas to root contracts."
+    },
+    {
+      "target_path": "test/benchmark-readiness-qol.test.mjs",
+      "v1_path": "test/benchmark-readiness-qol.test.mjs",
+      "v1_sha256": "f076901b6cf47bd1639d0e94e10ec078721d914834ff39339103945d58d85585",
+      "v1_bytes": 2582,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/controlled-egress.test.mjs",
+      "v1_path": "test/controlled-egress.test.mjs",
+      "v1_sha256": "6aa71093c781e1625ce098f42139d1c2799d76ddb57e38ec4f2827f0dd8f634f",
+      "v1_bytes": 11411,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/delegation-campaign-simulation.test.mjs",
+      "v1_path": "test/delegation-campaign-simulation.test.mjs",
+      "v1_sha256": "cda8a07a73d4739f39997522dd01421e15c582c28d0b4e302c1790007492c5b4",
+      "v1_bytes": 3322,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/delegation-telemetry-candidate.test.mjs",
+      "v1_path": "test/delegation-telemetry-candidate.test.mjs",
+      "v1_sha256": "f6a29ae4ad78caa97bfd1dc27a56ee2317dcd97eed65592044e475030e0b0117",
+      "v1_bytes": 6206,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/durability-audit.test.mjs",
+      "v1_path": "test/durability-audit.test.mjs",
+      "v1_sha256": "efb0660fd1bb2b290db1228e7a6c80fcc9d516d8c718ecb4dbb007b7c14f58ff",
+      "v1_bytes": 13077,
+      "class": "adapted",
+      "reason": "Retarget the historical v1 large-artifact policy to its bounded S4c fixture."
+    },
+    {
+      "target_path": "test/external-attempt-audit.test.mjs",
+      "v1_path": "test/external-attempt-audit.test.mjs",
+      "v1_sha256": "5852b933766391c7a961237f14b0f89283bfd21f23cdaefc61de7c9be5711790",
+      "v1_bytes": 5677,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/external-platform-receipt.test.mjs",
+      "v1_path": "test/external-platform-receipt.test.mjs",
+      "v1_sha256": "83c40c536ff06158a67cc532628434ad416215ec1950d4bdda356ab2423d8273",
+      "v1_bytes": 5237,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/external-task-admission.test.mjs",
+      "v1_path": "test/external-task-admission.test.mjs",
+      "v1_sha256": "39c5df573a586a225196a84349ac615d335fc4ddde98da64a634f4544621794e",
+      "v1_bytes": 15272,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/git-object-store.test.mjs",
+      "v1_path": "test/git-object-store.test.mjs",
+      "v1_sha256": "df4d62b75e870f3d5bccb43d2de1e68d8cf3f912a11e8ebf9db6576e9bef4180",
+      "v1_bytes": 4620,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/lift-tensor-simulation.test.mjs",
+      "v1_path": "test/lift-tensor-simulation.test.mjs",
+      "v1_sha256": "764a412c0f5c77c9684d2a1619240a2312ad4839b75c02ef5b539eb869f227a2",
+      "v1_bytes": 3511,
+      "class": "adapted",
+      "reason": "Retarget the lift-tensor environment lock to canonical registry."
+    },
+    {
+      "target_path": "test/lift-tensor-statistics.test.mjs",
+      "v1_path": "test/lift-tensor-statistics.test.mjs",
+      "v1_sha256": "55f3841872b9aff13c861efc1ad9d51e027d4d24832954d7c5fce5dcdaadad2d",
+      "v1_bytes": 6385,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/repository-policy.test.mjs",
+      "v1_path": "test/repository-policy.test.mjs",
+      "v1_sha256": "ad824513fb9934e70180b84e86b6a5e0444cd6d74f17c79e04ba2462fc66244e",
+      "v1_bytes": 1657,
+      "class": "adapted",
+      "reason": "Assert the Ouroboros3 canonical root/packet/registry surface and reject the v1 knowledge-packets path."
+    },
+    {
+      "target_path": "test/swe-bench-calibration-replay.test.mjs",
+      "v1_path": "test/swe-bench-calibration-replay.test.mjs",
+      "v1_sha256": "39049d7dbcd7cb985c30a2e04deb7c036fae7a3fe5baf938390cf42b16088738",
+      "v1_bytes": 3275,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/swe-bench-calibration-runner.test.mjs",
+      "v1_path": "test/swe-bench-calibration-runner.test.mjs",
+      "v1_sha256": "02b8654548f28545ebc24b181a7de7eacd235bc14c704e85a381573d00fdd1ca",
+      "v1_bytes": 5549,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/swe-bench-census-core.test.mjs",
+      "v1_path": "test/swe-bench-census-core.test.mjs",
+      "v1_sha256": "0de7c909401ce836ae57304199ec13c40ea01a792eaf5be38fddc765474081bc",
+      "v1_bytes": 5255,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/swe-bench-census-runner.test.mjs",
+      "v1_path": "test/swe-bench-census-runner.test.mjs",
+      "v1_sha256": "f80ff09194b82f05f87ea5b151b87f0d9257d06e5a8f67bf6e8a07d0748e13ad",
+      "v1_bytes": 1478,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/swe-bench-model-adjudication.test.mjs",
+      "v1_path": "test/swe-bench-model-adjudication.test.mjs",
+      "v1_sha256": "0c6e1ed939ecfbdf853d51f0f56dcee1f57ef442545745350f2efaf466f8ff3c",
+      "v1_bytes": 5315,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/swe-bench-model-calibration.test.mjs",
+      "v1_path": "test/swe-bench-model-calibration.test.mjs",
+      "v1_sha256": "0dd38019c729641e2573e4913995d5300db60f7e8ae15c13f1be0cf65bfcc615",
+      "v1_bytes": 3466,
+      "class": "byte"
+    },
+    {
+      "target_path": "test/swe-workspace-sanitization.test.mjs",
+      "v1_path": "test/swe-workspace-sanitization.test.mjs",
+      "v1_sha256": "4c7b18b64bdfb1573c204691fcd5844be23546263933ca64e41cc3e3ac3005e1",
+      "v1_bytes": 4331,
+      "class": "byte"
+    }
+  ],
+  "donor_test_files": [
+    "test/admitted-source-bootstrap.test.mjs",
+    "test/artifact-transfer-simulation.test.mjs",
+    "test/artifact-transfer-statistics.test.mjs",
+    "test/artifact-transfer-throughput.test.mjs",
+    "test/benchmark-readiness-adapter.test.mjs",
+    "test/benchmark-readiness-advisory.test.mjs",
+    "test/benchmark-readiness-build.test.mjs",
+    "test/benchmark-readiness-omp.test.mjs",
+    "test/benchmark-readiness-policy.test.mjs",
+    "test/benchmark-readiness-qol.test.mjs",
+    "test/controlled-egress.test.mjs",
+    "test/delegation-campaign-simulation.test.mjs",
+    "test/delegation-telemetry-candidate.test.mjs",
+    "test/durability-audit.test.mjs",
+    "test/external-attempt-audit.test.mjs",
+    "test/external-platform-receipt.test.mjs",
+    "test/external-task-admission.test.mjs",
+    "test/git-object-store.test.mjs",
+    "test/lift-tensor-simulation.test.mjs",
+    "test/lift-tensor-statistics.test.mjs",
+    "test/repository-policy.test.mjs",
+    "test/swe-bench-calibration-replay.test.mjs",
+    "test/swe-bench-calibration-runner.test.mjs",
+    "test/swe-bench-census-core.test.mjs",
+    "test/swe-bench-census-runner.test.mjs",
+    "test/swe-bench-model-adjudication.test.mjs",
+    "test/swe-bench-model-calibration.test.mjs",
+    "test/swe-workspace-sanitization.test.mjs"
+  ],
+  "deferred_sources": [
+    {
+      "v1_path": "test/artifact-transfer-projection.test.mjs",
+      "v1_sha256": "d71f362f447b8004c5b97e75b742d24acbda86c2a29ee2179f7e9581f52e870c",
+      "v1_bytes": 14992,
+      "boundary": "v1-evidence-and-s4d-profiles",
+      "reason": "Historical pilot rows and S4d profile bindings remain in v1; replace with a target-owned synthetic projection verifier.",
+      "tests": 27
+    },
+    {
+      "v1_path": "test/delegation-task-substrate.test.mjs",
+      "v1_sha256": "63310aede374cb6651c2b54f4beb3429f7d6dfe1fca4b2c21d3c579dd65c3424",
+      "v1_bytes": 4289,
+      "boundary": "S6",
+      "reason": "The donor test requires the immutable kp-008 SWE slice and artifact-recipient role/runtime policy admitted only in S6.",
+      "tests": 6
+    },
+    {
+      "v1_path": "test/swe-bench-calibration-core.test.mjs",
+      "v1_sha256": "97311e130223989e2a6728c31c8ee9c2e18051803f3918b088faabd1181c2c33",
+      "v1_bytes": 8004,
+      "boundary": "v1-evidence",
+      "reason": "One retained-manifest case binds the v1 E1-056 evidence tree; use a target-owned synthetic retained-manifest boundary.",
+      "tests": 9
+    },
+    {
+      "v1_path": "test/executable-think-pair.test.mjs",
+      "v1_sha256": "af2c7da6e7a4e6e84d14a5d1340e7275cbc6f5eaa6db8a43dc01da08bcc29d05",
+      "v1_bytes": 24001,
+      "boundary": "S4d-and-v1-evidence",
+      "reason": "The donor test requires S4d OMP profiles/tool wall and historical pair inputs; use a target-owned synthetic pair verifier.",
+      "tests": 4
+    },
+    {
+      "v1_path": "test/durability-replay.test.mjs",
+      "v1_sha256": "3d59afc71e0d5ac37457758561ef15ad524fdc3ce20b084f2883401890d3bb7a",
+      "v1_bytes": 2429,
+      "boundary": "v1-evidence",
+      "reason": "Both cases require the retained v1 durability evidence package; keep replay evidence archive-bound.",
+      "tests": 2
+    },
+    {
+      "v1_path": "config/e1-executable-think-pair-020.json",
+      "v1_sha256": "5d8ce6e46dbc49415db664ae1ae9b9c7f74537ef90ba89af52c16c77912bc43c",
+      "v1_bytes": 6881,
+      "boundary": "S4d",
+      "reason": "The predecessor THINK protocol remains with its OMP profile and tool-wall closure."
+    },
+    {
+      "v1_path": "config/e1-executable-think-pair-020-v2.json",
+      "v1_sha256": "a15b43b77b23555f9f3096c5def1ad59bc441fe02f5e882e1afce4db7dffa3c6",
+      "v1_bytes": 7686,
+      "boundary": "S4d",
+      "reason": "The executable THINK successor remains with its OMP profile and tool-wall closure."
+    },
+    {
+      "v1_path": "config/e1-admitted-source-bootstrap-successor-050.json",
+      "v1_sha256": "f82e4ba596cf42489f3644d5ce63768f888b93f47ba4636abf083e2085e1dbe1",
+      "v1_bytes": 3650,
+      "boundary": "S4d",
+      "reason": "The clean-clone bootstrap successor travels with the S4d verification surface."
+    },
+    {
+      "v1_path": "config/e1-clean-clone-byte-fidelity-successor-049.json",
+      "v1_sha256": "46ef1ec2b4cbbbb7f1220fea117d5295a19ab94eb54433c529fbdb092733c4e0",
+      "v1_bytes": 3425,
+      "boundary": "S4d",
+      "reason": "The clean-clone protocol travels with verify-clean-clone in S4d."
+    },
+    {
+      "v1_path": "scripts/runtime-tool-wall.ts",
+      "v1_sha256": "2119205757a371c1d263f7fcdb025e10393d105c9e0bbebcf44bd9edd3e5d408",
+      "v1_bytes": 131,
+      "boundary": "S4d",
+      "reason": "The tool wall relocates to .omp/extensions in S4d and is not duplicated under scripts."
+    }
+  ],
+  "excluded_sources": [
+    {
+      "v1_path": "lib/adaptive-omp-calibration.mjs",
+      "v1_sha256": "26db8b771f24a5744db2fe1a08f9ea531c8a91b099418c345e65d8ca9dcfc0e3",
+      "v1_bytes": 62062,
+      "boundary": "native-codex-021-030",
+      "reason": "The module imports native-codex-pilot and binds the explicitly excluded 026/028/030 pilot protocols and historical evidence."
+    },
+    {
+      "v1_path": "scripts/run-adaptive-omp-calibration.mjs",
+      "v1_sha256": "3b5854f91ef8c6d9958edf3c80bf3f062103b0e1d85550a91dec96422faddb40",
+      "v1_bytes": 40421,
+      "boundary": "native-codex-021-030",
+      "reason": "The live runner belongs to the excluded adaptive/native calibration family."
+    },
+    {
+      "v1_path": "scripts/audit-adaptive-omp-calibration.mjs",
+      "v1_sha256": "123e69ea14be609df7bf2c79153e3ca7b4eb234204551ec1ff68c3fd7a9a9f96",
+      "v1_bytes": 542,
+      "boundary": "native-codex-021-030",
+      "reason": "The audit belongs to the excluded adaptive/native calibration family."
+    },
+    {
+      "v1_path": "test/adaptive-omp-calibration.test.mjs",
+      "v1_sha256": "902e32e9b7f52b5eaf2c49b2806e22871d9dd01f7d84871248684c2b773ffb97",
+      "v1_bytes": 17261,
+      "tests": 13,
+      "boundary": "native-codex-021-030",
+      "reason": "The donor test verifies the excluded native/adaptive family; only two reusable SWE helpers are extracted."
+    }
+  ],
+  "target_owned_verifiers": [
+    {
+      "path": "test/s4c-artifact-transfer.test.mjs",
+      "cases": 6,
+      "scope": "Synthetic artifact projection, assignment, cost-unknown, and hostile content checks without v1 pilot evidence."
+    },
+    {
+      "path": "test/s4c-delegation-substrate.test.mjs",
+      "cases": 4,
+      "scope": "Synthetic substrate identity, ordering, route, and malformed-input checks without S6 kp-008 data."
+    },
+    {
+      "path": "test/s4c-swe-calibration.test.mjs",
+      "cases": 5,
+      "scope": "Synthetic protocol, retained-manifest, output-contract, and verifier-owned-state checks without v1 evidence."
+    },
+    {
+      "path": "test/s4c-executable-think.test.mjs",
+      "cases": 4,
+      "scope": "Synthetic executable THINK assignment, structured output, replay, and failure checks without S4d OMP profiles."
+    },
+    {
+      "path": "test/s4c-boundaries.test.mjs",
+      "cases": 6,
+      "scope": "Repository policy, adaptive/product exclusion, sanitizer deferral, source protocol, and historical-policy boundaries."
+    }
+  ],
+  "adaptation_contract": {
+    "import_escapes": [
+      {
+        "source": "lib/admitted-source-bootstrap.mjs",
+        "excluded_import": "lib/product-cohort.mjs",
+        "replacement": "inline exact git/readProductTaskSourceFile/buildCommittedProductTaskSourceManifest helpers",
+        "source_line_spans": [
+          [
+            184,
+            251
+          ]
+        ],
+        "admitted_dependency": "lib/external-task-source.mjs#parseExternalTaskConfig",
+        "deviation_grade": "L2"
+      },
+      {
+        "sources": [
+          "lib/swe-bench-model-calibration.mjs",
+          "scripts/run-swe-bench-model-calibration.mjs"
+        ],
+        "excluded_import": "lib/adaptive-omp-calibration.mjs",
+        "replacement": "lib/structured-worker-output.mjs",
+        "source_line_spans": [
+          [
+            70,
+            75
+          ],
+          [
+            501,
+            565
+          ]
+        ],
+        "admitted_exports": [
+          "buildAdaptivePrompt",
+          "evaluateAdaptiveOutput"
+        ],
+        "deviation_grade": "L2"
+      }
+    ],
+    "root_schema_paths": [
+      [
+        "lib/controlled-egress-receipt.mjs",
+        "../knowledge-packets/kp-002-delegation-economics/contracts/controlled-egress-receipt.schema.json",
+        "../contracts/controlled-egress-receipt.schema.json"
+      ],
+      [
+        "lib/external-platform-receipt.mjs",
+        "../knowledge-packets/kp-002-delegation-economics/contracts/external-platform-receipt.schema.json",
+        "../contracts/external-platform-receipt.schema.json"
+      ],
+      [
+        "lib/external-task-admission.mjs",
+        "../knowledge-packets/kp-002-delegation-economics/contracts/external-task-admission-receipt.schema.json",
+        "../contracts/external-task-admission-receipt.schema.json"
+      ],
+      [
+        "lib/external-task-admission.mjs",
+        "../knowledge-packets/kp-002-delegation-economics/contracts/external-task-admission-receipt-v2.schema.json",
+        "../contracts/external-task-admission-receipt-v2.schema.json"
+      ],
+      [
+        "test/benchmark-readiness-adapter.test.mjs",
+        "knowledge-packets/kp-002-delegation-economics/contracts/benchmark-adapter-observation.schema.json",
+        "contracts/benchmark-adapter-observation.schema.json"
+      ],
+      [
+        "test/benchmark-readiness-policy.test.mjs",
+        "knowledge-packets/kp-002-delegation-economics/contracts/policy-joint-registry.schema.json",
+        "contracts/policy-joint-registry.schema.json"
+      ],
+      [
+        "test/benchmark-readiness-policy.test.mjs",
+        "knowledge-packets/kp-002-delegation-economics/contracts/pi-policy-artifact.schema.json",
+        "contracts/pi-policy-artifact.schema.json"
+      ]
+    ],
+    "registry_aliases": [
+      [
+        "config/artifact-transfer-environment-lock-v1.json",
+        "registry/artifact-transfer-environment-lock-v1.json"
+      ],
+      [
+        "config/benchmark-readiness-environment-lock-v1.json",
+        "registry/benchmark-readiness-environment-lock-v1.json"
+      ],
+      [
+        "config/complete-cost-policy-014.json",
+        "registry/complete-cost-policy-014.json"
+      ],
+      [
+        "config/driver-runtime-policy.json",
+        "registry/driver-runtime-policy.json"
+      ],
+      [
+        "config/paired-driver-role.md",
+        "registry/paired-driver-role.md"
+      ],
+      [
+        "config/paper-lift-tensor-environment-lock-v1.json",
+        "registry/paper-lift-tensor-environment-lock-v1.json"
+      ],
+      [
+        "config/swe-bench-calibration-environment-lock-v1.json",
+        "registry/swe-bench-calibration-environment-lock-v1.json"
+      ],
+      [
+        "config/swe-bench-census-environment-lock-v1.json",
+        "registry/swe-bench-census-environment-lock-v1.json"
+      ]
+    ],
+    "repository_policy_successor": {
+      "predecessor_v1_path": "config/repository-policy.json",
+      "source_record_sha256": "4076ab0975346bf2fef811ac446dad6a929bf9141a33d14a6e00c0439ac612b3",
+      "target_sha256": "4076ab0975346bf2fef811ac446dad6a929bf9141a33d14a6e00c0439ac612b3",
+      "target_path": "registry/repository-policy.json",
+      "target_document": {
+        "schema_version": 2,
+        "policy_id": "ouroboros3-repository-surface-v2",
+        "default": "deny",
+        "root_files": [
+          ".gitattributes",
+          ".gitignore",
+          "AGENTS.md",
+          "archive.json",
+          "constitution.md",
+          "i-think-the-repository-typed-harbor.md",
+          "LICENSE",
+          "MAP.md",
+          "package-lock.json",
+          "package.json",
+          "PORT-MANIFEST.json",
+          "QUESTIONS.md",
+          "README.md",
+          "SECURITY.md",
+          "STATE.json",
+          "vocabulary.json"
+        ],
+        "allowed_roots": [
+          ".agents/",
+          ".github/",
+          ".omp/",
+          "cas/",
+          "config/",
+          "contracts/",
+          "docs/",
+          "draft papers/",
+          "experiments/",
+          "fixtures/",
+          "knowledge/",
+          "lib/",
+          "packets/",
+          "registry/",
+          "scripts/",
+          "test/"
+        ],
+        "forbidden_surfaces": [
+          ".env*",
+          "*.local.*",
+          "auth/",
+          "credentials*",
+          "id_ed25519",
+          "id_rsa",
+          "knowledge-packets/",
+          "private/",
+          "runs/",
+          "runtime/",
+          "secrets*"
+        ],
+        "symlinks": "forbidden",
+        "text_eol": "lf",
+        "windows_launcher_eol": "lf"
+      },
+      "source_manifest_class_after_s4c": "adapted",
+      "deviation_grade": "L2"
+    },
+    "predecessor_verifier_transition": {
+      "verifier": "scripts/verify-s4b-freeze.mjs",
+      "later_active_packet": "packets/kp-005-campaign-benchmark",
+      "required_s4b_status": "pass",
+      "required_completed_sub_slice": "S4b",
+      "whole_s4_admitted": false
+    },
+    "durability_policy": {
+      "historical_source_ref": "config/large-artifact-policy-v1.json",
+      "historical_target_ref": "fixtures/s4c-durability/large-artifact-policy-v1.json",
+      "current_law_ref": "registry/large-artifact-policy.json",
+      "current_law_superseded": false,
+      "retained_replay_ported": false
+    },
+    "sanitizer_boundary": {
+      "module_and_synthetic_test_ported": true,
+      "runner_ported_but_not_executed": true,
+      "docker_runs": 0,
+      "fresh_sanitization_evidence": false,
+      "repair_earliest_slice": "S6",
+      "blocked_repair_id": "phase-c-swe-workspace-sanitizer"
+    },
+    "forward_dependencies": {
+      "s4d": [
+        "config/e1-executable-think-pair-020.json",
+        "config/e1-executable-think-pair-020-v2.json",
+        "scripts/runtime-tool-wall.ts",
+        ".omp/agents",
+        ".omp/extensions"
+      ],
+      "s5": [
+        "knowledge/omp-v16.4.6",
+        "docs/design",
+        "draft papers"
+      ],
+      "s6": [
+        "config/artifact-recipient-role-v1.md",
+        "config/artifact-recipient-runtime-policy-v1.json",
+        "knowledge-packets/kp-008-task-substrate/evidence/task-substrate-v1/swe-slice.json"
+      ]
+    },
+    "code_pin_policy": {
+      "source_identifiers": [
+        "ADMITTED_SOURCE_PROTOCOL_CANONICAL_SHA256",
+        "ADMITTED_SOURCE_PROTOCOL_RAW_SHA256",
+        "ARTIFACT_TRANSFER_PROTOCOL_FILE_SHA256",
+        "ARTIFACT_TRANSFER_THROUGHPUT_PROTOCOL_FILE_SHA256",
+        "BENCHMARK_READINESS_PROTOCOL_FILE_SHA256",
+        "DURABILITY_FIXTURE_ALLOWLIST_CANONICAL_SHA256",
+        "DURABILITY_FIXTURE_ALLOWLIST_RAW_SHA256",
+        "DURABILITY_FIXTURE_SUCCESSOR_CANONICAL_SHA256",
+        "DURABILITY_FIXTURE_SUCCESSOR_RAW_SHA256",
+        "DURABILITY_PROTOCOL_CANONICAL_SHA256",
+        "DURABILITY_PROTOCOL_RAW_SHA256",
+        "DURABILITY_RETAINED_MANIFEST_RAW_SHA256",
+        "EMPTY_SHA256",
+        "EXPECTED_LICENSE_SHA256",
+        "F2P_SHA256",
+        "LARGE_ARTIFACT_POLICY_CANONICAL_SHA256",
+        "LARGE_ARTIFACT_POLICY_RAW_SHA256",
+        "MANIFEST_REPLAY_PROTOCOL_CANONICAL_SHA256",
+        "MANIFEST_REPLAY_PROTOCOL_RAW_SHA256",
+        "P2P_SHA256",
+        "PARQUET_SHA256",
+        "PATCH_SHA256",
+        "PROBLEM_STATEMENT_SHA256",
+        "SWE_CENSUS_PROTOCOL_FILE_SHA256",
+        "SWE_MODEL_ADJUDICATION_PROTOCOL_FILE_SHA256",
+        "SWE_MODEL_PROBLEM_SHA256",
+        "SWE_PROBE_PROTOCOL_FILE_SHA256",
+        "SWE_PROBE_SUCCESSOR_FILE_SHA256",
+        "TEST_PATCH_SHA256"
+      ],
+      "new_identifier_allowed": false,
+      "frozen_ledger_ref": "registry/frozen.json"
+    }
+  },
+  "excluded_families": [
+    "lib/native-codex-*",
+    "scripts/*native-codex*",
+    "test/native-codex-*",
+    "config/e1-native-codex-*-021-through-030",
+    "lib/product-*",
+    "scripts/*product*",
+    "test/product-*",
+    "config/e1-product-*-031-through-040",
+    "knowledge-packets/kp-002-delegation-economics"
+  ],
+  "external_primary_sources": [
+    {
+      "url": "https://openreview.net/pdf?id=VTF8yNQM66",
+      "disposition": "adopt",
+      "use": "Adopt benchmark-instance, repository, and verifier semantics; reject imported scores or result claims."
+    },
+    {
+      "url": "https://github.com/SWE-bench/SWE-bench",
+      "disposition": "adapt",
+      "use": "Adapt pinned source and task materialization semantics without adding a dependency, vendoring the project, or running a live benchmark."
+    },
+    {
+      "url": "https://github.com/laude-institute/terminal-bench-2",
+      "disposition": "adopt",
+      "use": "Adopt the exact clean detached commit and Apache-2.0 source boundary used by source:bootstrap."
+    },
+    {
+      "url": "https://git-scm.com/docs/git-fsck",
+      "disposition": "adopt",
+      "use": "Use strict full and unreachable-object integrity checks for closure reconstruction."
+    },
+    {
+      "url": "https://docs.docker.com/engine/security/protect-access/",
+      "disposition": "adapt",
+      "use": "Apply least-authority Docker boundaries; reject Docker socket, credential, or live-container use in S4c verification."
+    }
+  ],
+  "source_control": {
+    "head": "a2e4c1950aaf0a1f302c891ae292d18ef8d517f5",
+    "no_local_object_reuse": true,
+    "alternates_file_absent": true,
+    "initial_runtime_absent_run": {
+      "tests": 219,
+      "pass": 218,
+      "fail": 1,
+      "expected_failure": "runtime/terminal-bench-2 is absent and network bootstrap is disabled"
+    },
+    "source_bootstrap": {
+      "action": "cloned_and_verified",
+      "commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+      "candidate_count": 10,
+      "model_requests": 0,
+      "benchmark_runs": 0
+    },
+    "source_verify": {
+      "status": "pass",
+      "clean": true,
+      "detached_head": true
+    },
+    "selected_test_files": 34,
+    "selected_tests": 219,
+    "selected_pass": 219,
+    "selected_fail": 0,
+    "disposable_transplant": {
+      "registered_tests": 121,
+      "pass": 100,
+      "fail": 21
+    },
+    "reconstruction_setup_retries": 0,
+    "npm_ci_packages": 1,
+    "npm_audit_vulnerabilities": 0,
+    "source_unchanged": true
+  },
+  "request_boundary": {
+    "model_requests": 0,
+    "provider_requests": 0,
+    "worker_requests": 0,
+    "docker_requests": 0,
+    "experiment_requests": 0,
+    "live_omp_requests": 0,
+    "web_tool_calls": 4,
+    "git_remote_probes": 1,
+    "source_bootstrap_git_clones": 1,
+    "underlying_http_requests": "unknown",
+    "driver_resource_telemetry": "unknown",
+    "helper_command_resource_telemetry": "unknown"
+  }
+}

@@ -1,0 +1,129 @@
+# S4c Campaign and Benchmark Checkpoint
+
+## Scope
+
+This packet opens one milestone: S4c. It inherits closed S4a and S4b but does
+not admit S4 as a whole, the S4d OMP/verification surface, S5 knowledge, S6
+Phase-C data, or any live model/provider/worker/Docker/experiment request.
+The v1 source remains read-only at
+`a2e4c1950aaf0a1f302c891ae292d18ef8d517f5`.
+
+## Primary Sources
+
+1. SWE-bench, ICLR 2024: **adopt** benchmark instance, repository, and
+   verifier semantics; reject imported scores and result claims.
+   <https://openreview.net/pdf?id=VTF8yNQM66>
+2. Official SWE-bench repository: **adapt** pinned-source and task
+   materialization semantics without adding a dependency, vendoring the
+   project, or running a live benchmark.
+   <https://github.com/SWE-bench/SWE-bench>
+3. Terminal-Bench 2 repository: **adopt** the exact clean detached commit and
+   Apache-2.0 source boundary used by `source:bootstrap`.
+   <https://github.com/laude-institute/terminal-bench-2>
+4. Git `fsck` documentation: **adopt** strict full and unreachable-object
+   checks for closure reconstruction. <https://git-scm.com/docs/git-fsck>
+5. Docker daemon security guidance: **adapt** least-authority boundaries and
+   reject socket, credential, or live-container use in S4c verification.
+   <https://docs.docker.com/engine/security/protect-access/>
+
+Four web-tool calls and one Git remote probe supported this prior-art record.
+The number of underlying HTTP requests and helper resource usage is unknown,
+not zero.
+
+## Cheapest Disconfirmation
+
+The frozen verifier fails before implementation if any of the 123 admitted
+source rows changes, an import leaves the admitted/inherited graph other than
+the three explicit extraction edges, a native/product/adaptive family enters
+the target, a deferred v1-evidence test is reported as admitted, a new
+code-level `*_SHA256` identifier appears, the repository policy omits the
+Ouroboros3 canonical paths, the sanitizer boundary moves before S6, or any
+project request counter becomes nonzero.
+
+The exact no-local source control initially passed 218/219 tests and failed
+only because `runtime/terminal-bench-2` was absent with network bootstrap
+disabled. `source:bootstrap` then produced and verified the exact detached
+`2fd12b88aafdd04a52c298e3940bcb189f9766d6` checkout; `source:verify` passed,
+and the selected 34-file source suite passed 219/219. No benchmark, Docker,
+model, provider, worker, experiment, or live OMP request occurred.
+
+## Dependency Findings
+
+1. The charter names adaptive OMP calibration but more specifically excludes
+   its native-codex 021-030 protocol family. The source module imports
+   `native-codex-pilot.mjs`; it, its runner, audit, test, and 026/028/030
+   configs remain excluded. The exact `buildAdaptivePrompt` and
+   `evaluateAdaptiveOutput` spans needed by SWE 061/062 move to one neutral
+   target module. This is an L2 causal correction.
+2. `admitted-source-bootstrap.mjs` imports the excluded product-cohort family.
+   Its exact committed-task Git manifest helper is inlined and the TOML parser
+   comes from admitted `external-task-source.mjs`. Product code does not port.
+3. Five donor test files bind historical v1 evidence or future S4d/S6 inputs.
+   They remain hash-recorded and are replaced by five target-owned synthetic
+   verifier files with 25 cases. The adaptive donor test remains excluded.
+4. The S3 repository policy is byte-identical to v1 and therefore denies
+   current `packets/`, `registry/`, `contracts/`, and canonical root files.
+   S4c freezes a v2 canonical-path successor. Runtime policy code will read
+   that registry document instead of maintaining a second path law.
+5. The v1 durability audit hash-pins a superseded large-artifact policy. Exact
+   historical bytes relocate to a bounded fixture for utility tests;
+   `registry/large-artifact-policy.json` remains current law and retained v1
+   durability evidence remains archive-bound.
+6. Sanitizer code and its synthetic test may port byte-for-byte, but no repair
+   or Docker execution occurs. Fresh sanitizer evidence remains blocked until
+   S6 under `phase-c-swe-workspace-sanitizer`.
+7. Executable THINK protocols 020/v2, the tool wall, OMP profiles, and clean
+   clone successors remain S4d dependencies. Their absence is visible rather
+   than disguised as S4c execution evidence.
+
+## Preserved Failures
+
+- An initial PowerShell brace/glob test selection did not enumerate the
+  intended files; the explicit 34-file source command replaced it.
+- The first exact source test run failed 1/219 because the admitted runtime
+  source was intentionally absent and network bootstrap was disabled.
+- The disposable target transplant registered 121 tests and passed 100 while
+  21 failed on missing root-schema aliases, canonical registry aliases,
+  package scripts, excluded imports, or deferred evidence. Those failures
+  define the frozen adaptation seams; they are not reported as target passes.
+- A PowerShell import-graph probe used an unavailable .NET
+  `Path.GetRelativePath` method and was discarded. A substring-safe retry
+  identified exactly 13 inherited modules and three explicit source escapes.
+- The first broader verify-chain run rejected two invented closure hash-field
+  labels. They were replaced with governed `source_record_sha256` and
+  `target_sha256` fields; the vocabulary verifier was not weakened.
+- The first broader test run passed 179/181 and exposed both those labels and
+  an S4b freeze verifier that only accepted S4b as the active packet. The S4b
+  verifier now accepts its exact closed/pass state in later S4 sub-slices
+  without weakening any source, adaptation, or whole-S4 admission check.
+
+## Frozen Verifier
+
+`scripts/verify-s4c-freeze.mjs` and `test/s4c-freeze.test.mjs` bind 38 charter
+modules, 37 admitted runtime modules, 24 JavaScript and five Python scripts,
+25 protocol configs, four fixtures, 28 donor test files/158 cases, five
+deferred donor files/48 cases, one excluded adaptive file/13 cases, five
+target-owned verifiers/25 cases, exact source pins, prior-art dispositions,
+and the all-zero project request boundary. Porting may begin only after both
+default and source-bound checks pass and the freeze commit reconstructs
+without local object reuse.
+
+## CLAIMS
+
+- `CLAIM-S4C-FREEZE-001`: the exact S4c source, dependency, test, config, and
+  adaptation boundary is frozen before target implementation.
+- `CLAIM-S4C-FREEZE-002`: the exact source control passed 219/219 tests after
+  the preserved runtime-absent failure and verified source bootstrap.
+- `CLAIM-S4C-FREEZE-003`: native/product/adaptive pilot code, historical v1
+  evidence, S6 sanitizer execution, and whole-S4 admission remain excluded.
+
+## EVIDENCE
+
+- `EVIDENCE-S4C-FREEZE-001`: `source-closure.json` plus default and
+  source-bound S4c freeze verification.
+- `EVIDENCE-S4C-FREEZE-002`: no-local source clone, exact archive HEAD,
+  absent alternates, clean status, exact TB2 source verification, and 219/219
+  selected tests.
+- `EVIDENCE-S4C-FREEZE-003`: explicit deferred/excluded arrays, L2 extraction
+  and repository-policy contracts, S6/S4d boundaries, and zero project
+  request counters.

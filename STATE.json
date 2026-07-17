@@ -8,8 +8,8 @@
     "owner_approved_on": "2026-07-16"
   },
   "current_slice": "S4",
-  "slice_status": "s4b-pass",
-  "active_packet": "packets/kp-004-governance-cost-knowledge",
+  "slice_status": "s4c-source-frozen",
+  "active_packet": "packets/kp-005-campaign-benchmark",
   "next_experiment_id": "E1-064",
   "registry_hashes": {
     "s2_source_closure": {
@@ -27,6 +27,10 @@
     "s4b_source_closure": {
       "path": "packets/kp-004-governance-cost-knowledge/source-closure.json",
       "sha256": "a705e8907272c0ef7a59eca6cf63937fd9d507ba5e52c9ef4320bb108024a059"
+    },
+    "s4c_source_closure": {
+      "path": "packets/kp-005-campaign-benchmark/source-closure.json",
+      "sha256": "355ec1c43366255dbdbfb3db4cbfe5fb2373b28f89e3c0b514914ff988f42e90"
     },
     "adaptive_driver_role": {
       "path": "registry/adaptive-driver-role.md",
@@ -308,8 +312,8 @@
       "zero_model_provider_worker_docker_experiment_requests": true
     },
     "s4": {
-      "status": "s4b-pass",
-      "active_sub_slice": "S4b",
+      "status": "s4c-source-frozen",
+      "active_sub_slice": "S4c",
       "completed_sub_slices": [
         "S4a",
         "S4b"
@@ -412,6 +416,34 @@
           "source_unchanged": true,
           "closed_on": "2026-07-17",
           "deviation_grade": "L2"
+        },
+        "whole_s4_admitted": false,
+        "zero_model_provider_worker_docker_experiment_requests": true
+      },
+      "s4c": {
+        "status": "source-frozen",
+        "source_closure_ref": "packets/kp-005-campaign-benchmark/source-closure.json",
+        "charter_modules": 38,
+        "inherited_files": 13,
+        "admitted_runtime_modules": 37,
+        "admitted_files": 123,
+        "byte_targets": 101,
+        "adapted_targets": 22,
+        "donor_test_files": 28,
+        "donor_tests": 158,
+        "deferred_donor_test_files": 5,
+        "deferred_donor_tests": 48,
+        "excluded_donor_test_files": 1,
+        "excluded_donor_tests": 13,
+        "target_owned_test_files": 5,
+        "target_owned_tests": 25,
+        "source_control": {
+          "status": "pass",
+          "no_local_object_reuse": true,
+          "setup_retries": 0,
+          "tests": 219,
+          "source_bootstrap_commit": "2fd12b88aafdd04a52c298e3940bcb189f9766d6",
+          "source_unchanged": true
         },
         "whole_s4_admitted": false,
         "zero_model_provider_worker_docker_experiment_requests": true

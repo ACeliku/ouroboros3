@@ -283,8 +283,13 @@ export function validateS4bClosure(root = DEFAULT_ROOT, { sourceBound = false } 
   const binding = state.registry_hashes?.s4b_source_closure;
   if (binding?.path !== CLOSURE_PATH) errors.push('STATE S4b closure path differs');
   else if (binding.sha256 !== hashFile(path.join(root, CLOSURE_PATH))) errors.push('STATE S4b closure hash differs');
-  if (state.current_slice !== 'S4' || state.active_packet !== 'packets/kp-004-governance-cost-knowledge'
-      || state.verification?.s4?.active_sub_slice !== 'S4b') errors.push('STATE does not identify the open S4b packet');
+  const s4bActive = state.active_packet === 'packets/kp-004-governance-cost-knowledge'
+    && state.verification?.s4?.active_sub_slice === 'S4b';
+  const s4bSucceeded = state.verification?.s4?.s4b?.status === 'pass'
+    && state.verification?.s4?.completed_sub_slices?.includes('S4b');
+  if (state.current_slice !== 'S4' || (!s4bActive && !s4bSucceeded)) {
+    errors.push('STATE identifies neither active nor completed S4b');
+  }
   if (!state.verification?.s4?.completed_sub_slices?.includes('S4a') || state.admitted_slices?.includes('S4')) {
     errors.push('STATE S4b boundary loses S4a or admits whole S4');
   }

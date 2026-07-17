@@ -121,6 +121,9 @@ backtick-delimited path in the table is a required repository-relative path.
 | `packets/kp-004-governance-cost-knowledge/packet.json` | Closed S4b packet metadata | current |
 | `packets/kp-004-governance-cost-knowledge/SUMMARY.md` | Closed S4b governance, cost, and knowledge outcome | current |
 | `packets/kp-004-governance-cost-knowledge/source-closure.json` | Frozen S4b source, exclusion, adaptation, and test boundary | current |
+| `packets/kp-005-campaign-benchmark/checkpoint.md` | Open S4c reasoning, prior-art, failure, and verifier record | current |
+| `packets/kp-005-campaign-benchmark/packet.json` | Open S4c packet metadata | current |
+| `packets/kp-005-campaign-benchmark/source-closure.json` | Frozen S4c source, exclusion, adaptation, config, and test boundary | current |
 | `PORT-MANIFEST.json` | Per-file v1 provenance | current |
 | `QUESTIONS.md` | Q0-Q8 research-question registry | current |
 | `registry/adaptive-driver-role.md` | Byte-bound adaptive Driver role law | current |
@@ -149,6 +152,7 @@ backtick-delimited path in the table is a required repository-relative path.
 | `scripts/verify-s4a-freeze.mjs` | S4a source-closure, dependency, adaptation, and request-boundary verifier | current |
 | `scripts/verify-s4a-target.mjs` | S4a target provenance, adaptation, import, and transport verifier | current |
 | `scripts/verify-s4b-freeze.mjs` | S4b source-closure, exclusion, adaptation, and request-boundary verifier | current |
+| `scripts/verify-s4c-freeze.mjs` | S4c source-closure, config, exclusion, adaptation, and request-boundary verifier | current |
 | `scripts/verify-s4b-target.mjs` | S4b target provenance, D6, cost, semantic, and deferral verifier | current |
 | `scripts/verify-schema-subset.mjs` | Fail-closed root schema subset guard | current |
 | `scripts/verify-vocabulary.mjs` | Governed vocabulary and source-binding verifier | current |
@@ -161,6 +165,7 @@ backtick-delimited path in the table is a required repository-relative path.
 | `test/s3-target.test.mjs` | S3 target and hostile-adaptation tests | current |
 | `test/s4a-freeze.test.mjs` | S4a closure-freeze and hostile-boundary tests | current |
 | `test/s4b-freeze.test.mjs` | S4b source-freeze and hostile-boundary tests | current |
+| `test/s4c-freeze.test.mjs` | S4c source-freeze and hostile-boundary tests | current |
 | `test/audit-policy.test.mjs` | Byte-bound branch-audit tests | current |
 | `test/bounded-repair.test.mjs` | Byte-bound bounded-repair tests | current |
 | `test/complete-cost-vector.test.mjs` | Adapted complete-cost vector tests | current |
